@@ -55,11 +55,7 @@ public sealed class CameraShakeService : MonoBehaviour
         if (Instance != null)
             return Instance;
 
-#if UNITY_2023_1_OR_NEWER
         CameraShakeService existing = RuntimeServiceOwnership.FindExistingService<CameraShakeService>();
-#else
-        CameraShakeService existing = RuntimeServiceOwnership.FindExistingService<CameraShakeService>();
-#endif
         if (existing != null)
         {
             Instance = existing;

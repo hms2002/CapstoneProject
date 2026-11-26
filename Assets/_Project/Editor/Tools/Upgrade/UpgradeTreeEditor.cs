@@ -6,9 +6,6 @@ using UnityEngine;
 public class UpgradeTreeEditor : EditorWindow
 {
     private const float SidebarWidth = 360f;
-    private const float NodeWidth = 132f;
-    private const float NodeHeight = 84f;
-    private const float CanvasPadding = 220f;
     private const string NodeFolder = "Assets/_Project/Resources/Upgrades/Nodes";
     private const string DefaultUpgradeTreePrefabPath = "Assets/_Project/Prefabs/UI/Upgrade/UpgradeTreePanel.prefab";
 
@@ -44,7 +41,6 @@ public class UpgradeTreeEditor : EditorWindow
     }
 
     private UpgradeDatabase selectedDatabase;
-    private Vector2 graphScrollPos;
     private Vector2 inspectorScrollPos;
     private Vector2 previewPan;
     private UpgradeNodeSO selectedNode;
@@ -187,7 +183,6 @@ public class UpgradeTreeEditor : EditorWindow
         isConnecting = false;
         ReleaseCachedNodeEditor();
         ReleaseCachedEffectEditors();
-        graphScrollPos = Vector2.zero;
     }
 
     private void DrawSplitter()
@@ -253,210 +248,6 @@ public class UpgradeTreeEditor : EditorWindow
 
         GUILayout.FlexibleSpace();
         EditorGUILayout.EndHorizontal();
-    }
-
-    private void HandleGraphPanInput(Rect canvasRect)
-    {
-        Event e = Event.current;
-        if (!canvasRect.Contains(e.mousePosition) || e.button != 1)
-            return;
-
-        if (e.type == EventType.MouseDown)
-        {
-            e.Use();
-            return;
-        }
-
-        if (e.type != EventType.MouseDrag)
-            return;
-
-        graphScrollPos -= e.delta;
-        graphScrollPos.x = Mathf.Max(0f, graphScrollPos.x);
-        graphScrollPos.y = Mathf.Max(0f, graphScrollPos.y);
-        e.Use();
-        Repaint();
-    }
-
-    private void DrawViewRangeToolbar()
-    {
-        EditorGUILayout.BeginHorizontal(EditorStyles.toolbar);
-        GUILayout.Label("X", GUILayout.Width(14f));
-        viewMinX = EditorGUILayout.IntField(viewMinX, GUILayout.Width(46f));
-        GUILayout.Label("to", GUILayout.Width(18f));
-        viewMaxX = EditorGUILayout.IntField(viewMaxX, GUILayout.Width(46f));
-
-        GUILayout.Space(12f);
-        GUILayout.Label("Y", GUILayout.Width(14f));
-        viewMinY = EditorGUILayout.IntField(viewMinY, GUILayout.Width(46f));
-        GUILayout.Label("to", GUILayout.Width(18f));
-        viewMaxY = EditorGUILayout.IntField(viewMaxY, GUILayout.Width(46f));
-
-        GUILayout.Space(12f);
-        if (GUILayout.Button("Expand", EditorStyles.toolbarButton, GUILayout.Width(70f)))
-        {
-            viewMinX -= 2;
-            viewMaxX += 2;
-            viewMinY -= 2;
-            viewMaxY += 2;
-        }
-
-        GUILayout.FlexibleSpace();
-        EditorGUILayout.EndHorizontal();
-    }
-
-    private void DrawBackgroundGrid(Rect canvasRect)
-    {
-        if (Event.current.type != EventType.Repaint)
-            return;
-
-        Handles.BeginGUI();
-
-        for (int x = viewMinX; x <= viewMaxX; x++)
-        {
-            float canvasX = GridToCanvas(canvasRect, x, 0).x;
-            Handles.color = x == 0 ? new Color(0.7f, 0.85f, 1f, 0.55f) : new Color(0.45f, 0.45f, 0.45f, 0.22f);
-            Handles.DrawLine(new Vector3(canvasX, canvasRect.y), new Vector3(canvasX, canvasRect.yMax));
-            GUI.Label(new Rect(canvasX + 4f, canvasRect.y + 4f, 46f, 18f), x.ToString(), EditorStyles.miniLabel);
-        }
-
-        for (int y = viewMinY; y <= viewMaxY; y++)
-        {
-            float canvasY = GridToCanvas(canvasRect, 0, y).y;
-            Handles.color = y == 0 ? new Color(0.7f, 0.85f, 1f, 0.55f) : new Color(0.45f, 0.45f, 0.45f, 0.22f);
-            Handles.DrawLine(new Vector3(canvasRect.x, canvasY), new Vector3(canvasRect.xMax, canvasY));
-            GUI.Label(new Rect(canvasRect.x + 6f, canvasY + 4f, 46f, 18f), y.ToString(), EditorStyles.miniLabel);
-        }
-
-        Handles.color = Color.white;
-        Handles.EndGUI();
-    }
-
-    private void DrawConnections(Rect canvasRect)
-    {
-        if (Event.current.type != EventType.Repaint || selectedDatabase.allUpgrades == null)
-            return;
-
-        Handles.BeginGUI();
-        HashSet<string> drawnEdges = new HashSet<string>();
-        Color lineColor = EditorGUIUtility.isProSkin ? new Color(0.85f, 0.9f, 1f, 0.88f) : new Color(0.1f, 0.15f, 0.22f, 0.9f);
-
-        foreach (UpgradeNodeSO node in selectedDatabase.allUpgrades)
-        {
-            if (node == null)
-                continue;
-
-            if (node.unlockedNodeIDs == null)
-                continue;
-
-            Vector3 start = GridToCanvas(canvasRect, node.gridX, node.gridY);
-            foreach (int childId in node.unlockedNodeIDs)
-            {
-                UpgradeNodeSO childNode = FindNodeById(childId);
-                if (childNode == null)
-                    continue;
-
-                string edgeKey = GetEdgeKey(node.nodeID, childId);
-                if (!drawnEdges.Add(edgeKey))
-                    continue;
-
-                Vector3 end = GridToCanvas(canvasRect, childNode.gridX, childNode.gridY);
-                Handles.color = lineColor;
-                Handles.DrawAAPolyLine(3f, start, end);
-                DrawDirectionMarker(start, end, lineColor);
-            }
-        }
-
-        Handles.color = Color.white;
-        Handles.EndGUI();
-    }
-
-    private void DrawDirectionMarker(Vector3 start, Vector3 end, Color color)
-    {
-        Vector3 direction = (end - start).normalized;
-        if (direction.sqrMagnitude < 0.01f)
-            return;
-
-        Handles.color = color;
-        Vector3 center = Vector3.Lerp(start, end, 0.62f);
-        Vector3 normal = new Vector3(-direction.y, direction.x, 0f);
-        Vector3 tip = center + (direction * 7f);
-        Vector3 left = center - (direction * 7f) + (normal * 5f);
-        Vector3 right = center - (direction * 7f) - (normal * 5f);
-        Handles.DrawAAConvexPolygon(tip, left, right);
-    }
-
-    private void DrawEmptySlots(Rect canvasRect)
-    {
-        if (isConnecting)
-            return;
-
-        Color previousColor = GUI.backgroundColor;
-        GUI.backgroundColor = new Color(1f, 1f, 1f, 0.26f);
-
-        for (int x = viewMinX; x <= viewMaxX; x++)
-        {
-            for (int y = viewMinY; y <= viewMaxY; y++)
-            {
-                if (GetNodeAt(x, y) != null)
-                    continue;
-
-                Vector2 center = GridToCanvas(canvasRect, x, y);
-                Rect buttonRect = new Rect(center.x - 13f, center.y - 13f, 26f, 26f);
-                if (GUI.Button(buttonRect, "+", EditorStyles.miniButton))
-                    CreateNode(x, y);
-            }
-        }
-
-        GUI.backgroundColor = previousColor;
-    }
-
-    private void DrawNodes(Rect canvasRect)
-    {
-        if (selectedDatabase.allUpgrades == null)
-            return;
-
-        foreach (UpgradeNodeSO node in selectedDatabase.allUpgrades)
-        {
-            if (node == null)
-                continue;
-
-            Rect nodeRect = GetNodeRect(canvasRect, node.gridX, node.gridY);
-            DrawNode(node, nodeRect);
-        }
-    }
-
-    private void DrawNode(UpgradeNodeSO node, Rect rect)
-    {
-        Color previousColor = GUI.backgroundColor;
-        if (node == selectedNode)
-            GUI.backgroundColor = new Color(0.35f, 1f, 0.45f);
-        else if (isConnecting)
-            GUI.backgroundColor = new Color(1f, 0.86f, 0.35f);
-        else
-            GUI.backgroundColor = new Color(0.35f, 0.68f, 1f);
-
-        string title = string.IsNullOrWhiteSpace(node.upgradeName) ? node.name : node.upgradeName;
-        if (GUI.Button(rect, $"{title}\n[{node.gridX}, {node.gridY}]"))
-        {
-            if (isConnecting)
-                CompleteConnection(node);
-            else
-                SelectNode(node);
-        }
-
-        GUI.backgroundColor = previousColor;
-    }
-
-    private void DrawConnectionPreview(Rect canvasRect)
-    {
-        if (!isConnecting || selectedNode == null || Event.current.type != EventType.Repaint)
-            return;
-
-        Handles.BeginGUI();
-        Handles.color = Color.green;
-        Handles.DrawAAPolyLine(3f, GridToCanvas(canvasRect, selectedNode.gridX, selectedNode.gridY), Event.current.mousePosition);
-        Handles.color = Color.white;
-        Handles.EndGUI();
     }
 
     private void DrawSidePanel()
@@ -1753,19 +1544,6 @@ public class UpgradeTreeEditor : EditorWindow
         return $"{value.x:0.#}, {value.y:0.#}";
     }
 
-    private Rect GetNodeRect(Rect canvasRect, int gridX, int gridY)
-    {
-        Vector2 center = GridToCanvas(canvasRect, gridX, gridY);
-        return new Rect(center.x - (NodeWidth * 0.5f), center.y - (NodeHeight * 0.5f), NodeWidth, NodeHeight);
-    }
-
-    private Vector2 GridToCanvas(Rect canvasRect, int gridX, int gridY)
-    {
-        float x = canvasRect.x + CanvasPadding + ((gridX - viewMinX) * CellSize.x);
-        float y = canvasRect.y + CanvasPadding + ((viewMaxY - gridY) * CellSize.y);
-        return new Vector2(x, y);
-    }
-
     private UpgradeNodeSO GetNodeAt(int gridX, int gridY)
     {
         if (selectedDatabase == null || selectedDatabase.allUpgrades == null)
@@ -2025,7 +1803,6 @@ public class UpgradeTreeEditor : EditorWindow
         viewMaxX = maxX + 4;
         viewMinY = minY - 4;
         viewMaxY = maxY + 4;
-        graphScrollPos = Vector2.zero;
     }
 
     private string GetDisplayName(UpgradeNodeSO node)

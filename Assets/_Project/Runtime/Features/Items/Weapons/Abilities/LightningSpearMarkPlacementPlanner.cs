@@ -1,3 +1,4 @@
+using static LightningSpearSettings;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -46,18 +47,18 @@ internal sealed class LightningSpearMarkPlacementPlanner
     internal List<PlacementPoint> GenerateRain(LightningSpearLoadout loadout,
         LightningSpearSkill2Data data, Vector2 origin, bool targeted)
     {
-        int count = data != null ? data.MarkRainCount : loadout.MarkRainCount;
+        int count = GetMarkRainCount(loadout, data);
         BeginRequest(loadout, data, origin, targeted, count > 0);
         try
         {
             if (count <= 0) return Pending;
-            float radius = data != null ? data.FallbackCombatRadius : loadout.FallbackCombatRadius;
+            float radius = GetFallbackCombatRadius(loadout, data);
             if (targeted)
                 PlacementFlow.RoundRobinFill(sources.FindTargets(world.Physics, origin, radius, resolveTarget),
                     count, search, world.Maps, session);
             // The same bounded fill supplies ordinary rain and the targeted program's remainder.
             var random = CandidateSources.RandomDisk(origin, radius);
-            int samples = data != null ? data.CandidateSamples : loadout.CandidateSamples;
+            int samples = GetCandidateSamples(loadout, data);
             PlacementFlow.FillWithinBudget(ref random, Mathf.Max(samples, count * 12), count, session);
             return Pending;
         }
@@ -73,7 +74,7 @@ internal sealed class LightningSpearMarkPlacementPlanner
             List<Transform> targets = sources.FindTargets(world.Physics, attackTip, 1.5f, resolveTarget);
             Vector2 preferred = targets.Count > 0 ? (Vector2)targets[0].position : attackTip;
             var fallback = CandidateSources.FixedThenRandom(preferred, attackTip, attackTip, 1.5f);
-            int samples = data != null ? data.CandidateSamples : loadout.CandidateSamples;
+            int samples = GetCandidateSamples(loadout, data);
             return PlacementFlow.FirstSuccess(preferred, search, world.Maps, ref fallback,
                 Mathf.Max(1, samples), session, out point);
         }
@@ -119,11 +120,11 @@ internal sealed class LightningSpearMarkPlacementPlanner
     private static PlacementSettings CreateSettings(LightningSpearLoadout loadout,
         LightningSpearSkill2Data data, Vector2 origin, MonsterRoomArea2D room, bool reuseGeometry) =>
         new PlacementSettings(origin,
-            data != null ? data.FallbackCombatRadius : loadout.FallbackCombatRadius, room,
-            data != null ? data.MinPlayerDistance : loadout.MinPlayerDistance,
-            data != null ? data.MinMarkSpacing : loadout.MinMarkSpacing,
+            GetFallbackCombatRadius(loadout, data), room,
+            GetMinPlayerDistance(loadout, data),
+            GetMinMarkSpacing(loadout, data),
             loadout.MarkRushBodyRadius, loadout.StrictRushBlockMask,
-            data != null ? data.LandingProbeRadius : loadout.LandingProbeRadius,
+            GetLandingProbeRadius(loadout, data),
             loadout.LandingBlockedMask, loadout.RequiredGroundLayers.value,
             true, true, true, reuseGeometry);
 

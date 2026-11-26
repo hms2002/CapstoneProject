@@ -9,10 +9,7 @@ using Object = UnityEngine.Object;
 
 public sealed class BossRewardRevealSceneValidatorWindow : EditorWindow
 {
-    private const string ChestDustName = "BossRewardChestRevealDust";
     private const string GateMaskName = "BossRewardGateRevealMask";
-    private const string GateLoopDustName = "BossRewardGateRevealLoopDust";
-    private const string GateBurstDustName = "BossRewardGateRevealBurstDust";
     private const string ChestDustPrefabPath = "Assets/_Project/Prefabs/VFX/Particle/ChestReavealDust.prefab";
     private const string GateLoopDustPrefabPath = "Assets/_Project/Prefabs/VFX/Particle/GateRevealLoopDust.prefab";
     private const string GateBurstDustPrefabPath = "Assets/_Project/Prefabs/VFX/Particle/GateRevealBurstDust.prefab";
@@ -560,7 +557,6 @@ public sealed class BossRewardRevealSceneValidatorWindow : EditorWindow
         ParticleSystem loopDustPrefab = LoadParticlePrefab(GateLoopDustPrefabPath);
         ParticleSystem burstDustPrefab = LoadParticlePrefab(GateBurstDustPrefabPath);
         SpriteMask revealMask = EnsureGateMaskObject(
-            scenePath,
             portalRoot.transform,
             renderers.Length > 0 ? renderers[0] : null,
             stats);
@@ -662,7 +658,6 @@ public sealed class BossRewardRevealSceneValidatorWindow : EditorWindow
     }
 
     private static SpriteMask EnsureGateMaskObject(
-        string scenePath,
         Transform portalRoot,
         SpriteRenderer sourceRenderer,
         ApplyStats stats)
@@ -723,103 +718,6 @@ public sealed class BossRewardRevealSceneValidatorWindow : EditorWindow
         EditorUtility.SetDirty(mask);
         EditorUtility.SetDirty(maskObject);
         return mask;
-    }
-
-    private static ParticleSystem EnsureParticleObject(
-        string scenePath,
-        Transform parent,
-        string objectName,
-        Vector3 localPosition,
-        bool loop,
-        ApplyStats stats)
-    {
-        GameObject particleObject = FindChildByName(parent, objectName);
-        if (particleObject == null)
-        {
-            particleObject = new GameObject(objectName);
-            Undo.RegisterCreatedObjectUndo(particleObject, $"Create {objectName}");
-            if (parent != null)
-                particleObject.transform.SetParent(parent, false);
-            else
-                MoveToActiveScene(particleObject, scenePath);
-            stats.ObjectsCreated++;
-        }
-
-        EnsureTransformParent(particleObject.transform, parent, SceneManager.GetActiveScene());
-
-        Undo.RecordObject(particleObject.transform, $"Position {objectName}");
-        if (parent != null)
-        {
-            particleObject.transform.localPosition = localPosition;
-            particleObject.transform.localRotation = Quaternion.identity;
-        }
-        else
-        {
-            particleObject.transform.position = localPosition;
-            particleObject.transform.rotation = Quaternion.identity;
-        }
-
-        particleObject.transform.localScale = Vector3.one;
-
-        ParticleSystem particle = particleObject.GetComponent<ParticleSystem>();
-        if (particle == null)
-        {
-            particle = Undo.AddComponent<ParticleSystem>(particleObject);
-            stats.ComponentsAdded++;
-        }
-
-        ConfigureParticle(particle, loop);
-        EditorUtility.SetDirty(particleObject);
-        return particle;
-    }
-
-    private static void MoveToActiveScene(GameObject gameObject, string scenePath)
-    {
-        if (gameObject == null)
-            return;
-
-        Scene scene = SceneManager.GetActiveScene();
-        if (scene.IsValid() && scene.isLoaded)
-            SceneManager.MoveGameObjectToScene(gameObject, scene);
-    }
-
-    private static void ConfigureParticle(ParticleSystem particle, bool loop)
-    {
-        if (particle == null)
-            return;
-
-        Undo.RecordObject(particle, "Configure boss reward reveal particle");
-        ParticleSystem.MainModule main = particle.main;
-        main.loop = loop;
-        main.playOnAwake = false;
-        main.duration = loop ? 3f : 0.7f;
-        main.startLifetime = loop ? 0.45f : 0.55f;
-        main.startSpeed = loop ? 0.28f : 0.8f;
-        main.startSize = loop ? 0.18f : 0.24f;
-        main.startColor = new ParticleSystem.MinMaxGradient(new Color(0.62f, 0.56f, 0.48f, 0.55f));
-        main.simulationSpace = ParticleSystemSimulationSpace.Local;
-
-        ParticleSystem.EmissionModule emission = particle.emission;
-        emission.enabled = true;
-        emission.rateOverTime = loop ? 14f : 0f;
-        if (!loop)
-            emission.SetBursts(new[] { new ParticleSystem.Burst(0f, 18) });
-
-        ParticleSystem.ShapeModule shape = particle.shape;
-        shape.enabled = true;
-        shape.shapeType = ParticleSystemShapeType.Circle;
-        shape.radius = loop ? 0.42f : 0.55f;
-
-        ParticleSystemRenderer renderer = particle.GetComponent<ParticleSystemRenderer>();
-        if (renderer != null)
-        {
-            Undo.RecordObject(renderer, "Configure boss reward reveal particle renderer");
-            renderer.sortingLayerName = "Default";
-            renderer.sortingOrder = 20;
-            EditorUtility.SetDirty(renderer);
-        }
-
-        EditorUtility.SetDirty(particle);
     }
 
     private static ParticleSystem LoadParticlePrefab(string assetPath)
@@ -1651,45 +1549,6 @@ public sealed class BossRewardRevealSceneValidatorWindow : EditorWindow
         return true;
     }
 
-    private static bool AssignFloatIfInvalid(
-        SerializedObject serializedObject,
-        string propertyName,
-        float value,
-        float minimumValue)
-    {
-        SerializedProperty property = serializedObject != null ? serializedObject.FindProperty(propertyName) : null;
-        if (property == null || property.floatValue >= minimumValue)
-            return false;
-
-        property.floatValue = value;
-        return true;
-    }
-
-    private static bool AssignVector3IfInvalid(SerializedObject serializedObject, string propertyName, Vector3 value)
-    {
-        SerializedProperty property = serializedObject != null ? serializedObject.FindProperty(propertyName) : null;
-        if (property == null || property.vector3Value.y < 0f)
-            return false;
-
-        property.vector3Value = value;
-        return true;
-    }
-
-    private static bool AssignObjectReferenceIfMissing(
-        SerializedObject serializedObject,
-        string propertyName,
-        Object value,
-        ApplyStats stats)
-    {
-        SerializedProperty property = serializedObject != null ? serializedObject.FindProperty(propertyName) : null;
-        if (property == null || property.objectReferenceValue != null || value == null)
-            return false;
-
-        property.objectReferenceValue = value;
-        stats.ReferencesAssigned++;
-        return true;
-    }
-
     private static bool AssignObjectReference(
         SerializedObject serializedObject,
         string propertyName,
@@ -1701,20 +1560,6 @@ public sealed class BossRewardRevealSceneValidatorWindow : EditorWindow
             return false;
 
         property.objectReferenceValue = value;
-        stats.ReferencesAssigned++;
-        return true;
-    }
-
-    private static bool ClearObjectReference(
-        SerializedObject serializedObject,
-        string propertyName,
-        ApplyStats stats)
-    {
-        SerializedProperty property = serializedObject != null ? serializedObject.FindProperty(propertyName) : null;
-        if (property == null || property.objectReferenceValue == null)
-            return false;
-
-        property.objectReferenceValue = null;
         stats.ReferencesAssigned++;
         return true;
     }
@@ -1866,105 +1711,6 @@ public sealed class BossRewardRevealSceneValidatorWindow : EditorWindow
         return true;
     }
 
-    private static bool AssignObjectArrayIfEmpty(
-        SerializedObject serializedObject,
-        string propertyName,
-        IEnumerable<Object> values,
-        ApplyStats stats)
-    {
-        SerializedProperty property = serializedObject != null ? serializedObject.FindProperty(propertyName) : null;
-        if (property == null || !property.isArray || CountObjectReferences(serializedObject, propertyName) > 0)
-            return false;
-
-        List<Object> validValues = new();
-        if (values != null)
-        {
-            foreach (Object value in values)
-            {
-                if (value != null)
-                    validValues.Add(value);
-            }
-        }
-
-        if (validValues.Count == 0)
-            return false;
-
-        property.arraySize = validValues.Count;
-        for (int i = 0; i < validValues.Count; i++)
-        {
-            property.GetArrayElementAtIndex(i).objectReferenceValue = validValues[i];
-        }
-
-        stats.ReferencesAssigned++;
-        return true;
-    }
-
-    private static bool AssignObjectArrayIfEmptyOrContainsPersistent(
-        SerializedObject serializedObject,
-        string propertyName,
-        IEnumerable<Object> values,
-        ApplyStats stats)
-    {
-        SerializedProperty property = serializedObject != null ? serializedObject.FindProperty(propertyName) : null;
-        if (property == null || !property.isArray)
-            return false;
-
-        if (CountObjectReferences(serializedObject, propertyName) > 0 &&
-            CountPersistentObjectReferences(serializedObject, propertyName) == 0)
-        {
-            return false;
-        }
-
-        List<Object> validValues = new();
-        if (values != null)
-        {
-            foreach (Object value in values)
-            {
-                if (value != null)
-                    validValues.Add(value);
-            }
-        }
-
-        if (validValues.Count == 0)
-            return false;
-
-        property.arraySize = validValues.Count;
-        for (int i = 0; i < validValues.Count; i++)
-        {
-            property.GetArrayElementAtIndex(i).objectReferenceValue = validValues[i];
-        }
-
-        stats.ReferencesAssigned++;
-        return true;
-    }
-
-    private static bool ClearObjectArrayIfNoObjectReference(
-        SerializedObject serializedObject,
-        string requiredReferenceName,
-        string arrayPropertyName,
-        ApplyStats stats)
-    {
-        SerializedProperty requiredReference = serializedObject != null
-            ? serializedObject.FindProperty(requiredReferenceName)
-            : null;
-        SerializedProperty arrayProperty = serializedObject != null
-            ? serializedObject.FindProperty(arrayPropertyName)
-            : null;
-
-        if (requiredReference == null ||
-            requiredReference.objectReferenceValue != null ||
-            arrayProperty == null ||
-            !arrayProperty.isArray ||
-            arrayProperty.arraySize == 0)
-        {
-            return false;
-        }
-
-        arrayProperty.arraySize = 0;
-        stats.ReferencesAssigned++;
-        return true;
-    }
-
     private static GameObject FindChildByName(Transform parent, string objectName)
     {
         if (parent == null)
@@ -1991,24 +1737,6 @@ public sealed class BossRewardRevealSceneValidatorWindow : EditorWindow
         {
             SerializedProperty element = property.GetArrayElementAtIndex(i);
             if (element != null && element.objectReferenceValue != null)
-                count++;
-        }
-
-        return count;
-    }
-
-    private static int CountPersistentObjectReferences(SerializedObject serializedObject, string propertyName)
-    {
-        SerializedProperty property = serializedObject != null ? serializedObject.FindProperty(propertyName) : null;
-        if (property == null || !property.isArray)
-            return 0;
-
-        int count = 0;
-        for (int i = 0; i < property.arraySize; i++)
-        {
-            SerializedProperty element = property.GetArrayElementAtIndex(i);
-            Object value = element != null ? element.objectReferenceValue : null;
-            if (value != null && EditorUtility.IsPersistent(value))
                 count++;
         }
 

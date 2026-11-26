@@ -62,16 +62,6 @@ public class LootManager : MonoBehaviour
         RefreshServices();
     }
 
-    private void OnEnable()
-    {
-        MonsterDrop.OnAnyMonsterDropRequested += SpawnMonsterLoot;
-    }
-
-    private void OnDisable()
-    {
-        MonsterDrop.OnAnyMonsterDropRequested -= SpawnMonsterLoot;
-    }
-
     private void OnValidate()
     {
 #if UNITY_EDITOR

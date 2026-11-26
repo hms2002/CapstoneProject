@@ -20,11 +20,11 @@ public sealed class SceneTransitionCoordinator : MonoBehaviour, ISceneTransition
     [SerializeField] private bool completePresentationPreloadBeforeSceneLoad = true;
     [SerializeField] private bool logLoadingHandoffDiagnostics;
 
-    private Coroutine transitionRoutine;
+    private bool isTransitionActive;
     private ISceneEntryReadiness failedSceneEntry;
     private bool retrySceneEntryRequested;
     private Vector2 sceneFailureScroll;
-    public bool IsTransitionActive => transitionRoutine != null;
+    public bool IsTransitionActive => isTransitionActive;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void AutoBootstrap()
@@ -151,6 +151,14 @@ public sealed class SceneTransitionCoordinator : MonoBehaviour, ISceneTransition
             fadeInDurationOverride: null);
     }
 
+    public bool TryLoadScene(
+        string targetSceneName,
+        System.Action onLoadStarted,
+        System.Action onLoadFailed)
+    {
+        return TryLoadScene(targetSceneName, onLoadStarted, onLoadFailed, profile: null);
+    }
+
     public bool TryLoadScene(string targetSceneName, float fadeOutDurationOverride)
     {
         return TryLoadScene(
@@ -172,6 +180,22 @@ public sealed class SceneTransitionCoordinator : MonoBehaviour, ISceneTransition
             (float?)Mathf.Max(0f, fadeInDurationOverride));
     }
 
+    public bool TryLoadScene(
+        string targetSceneName,
+        float fadeOutDurationOverride,
+        float fadeInDurationOverride,
+        System.Action onLoadStarted,
+        System.Action onLoadFailed)
+    {
+        return TryLoadScene(
+            targetSceneName,
+            SceneTransitionVisualMode.AlphaFade,
+            (float?)Mathf.Max(0f, fadeOutDurationOverride),
+            (float?)Mathf.Max(0f, fadeInDurationOverride),
+            onLoadStarted,
+            onLoadFailed);
+    }
+
     /// <summary>
     /// 책임 : 데이터 기반 이동 연결이 선택한 화면 전환 방식과 양쪽 재생 시간을 적용해 씬 로드를 시작한다.
     /// </summary>
@@ -188,20 +212,50 @@ public sealed class SceneTransitionCoordinator : MonoBehaviour, ISceneTransition
             (float?)Mathf.Max(0f, revealDuration));
     }
 
+    internal static bool CanLoadScene(string targetSceneName)
+    {
+        return !string.IsNullOrWhiteSpace(targetSceneName) && Application.CanStreamedLevelBeLoaded(targetSceneName);
+    }
+
+    internal bool TryLoadScene(
+        string targetSceneName,
+        System.Action onLoadStarted,
+        System.Action onLoadFailed,
+        SceneTravelPresentationProfileSO profile)
+    {
+        return TryLoadScene(targetSceneName,
+            profile != null ? profile.TransitionVisualMode : SceneTransitionVisualMode.AlphaFade,
+            profile != null ? (float?)profile.CoverDuration : null,
+            profile != null ? (float?)profile.RevealDuration : null,
+            onLoadStarted, onLoadFailed);
+    }
+
     private bool TryLoadScene(
         string targetSceneName,
         SceneTransitionVisualMode visualMode,
         float? fadeOutDurationOverride,
-        float? fadeInDurationOverride)
+        float? fadeInDurationOverride,
+        System.Action onLoadStarted = null,
+        System.Action onLoadFailed = null)
     {
-        if (string.IsNullOrWhiteSpace(targetSceneName) || transitionRoutine != null)
+        if (string.IsNullOrWhiteSpace(targetSceneName) || isTransitionActive)
             return false;
 
-        transitionRoutine = StartCoroutine(CoTransition(
+        if (!CanLoadScene(targetSceneName))
+        {
+            Debug.LogError($"[SceneTransitionCoordinator] Scene '{targetSceneName}' cannot be loaded. Check Build Settings.", this);
+            return false;
+        }
+
+        // Reserve before StartCoroutine, which may also finish synchronously.
+        isTransitionActive = true;
+        StartCoroutine(CoTransition(
             targetSceneName,
             visualMode,
             fadeOutDurationOverride,
-            fadeInDurationOverride));
+            fadeInDurationOverride,
+            onLoadStarted,
+            onLoadFailed));
         return true;
     }
 
@@ -209,7 +263,9 @@ public sealed class SceneTransitionCoordinator : MonoBehaviour, ISceneTransition
         string targetSceneName,
         SceneTransitionVisualMode visualMode,
         float? fadeOutDurationOverride,
-        float? fadeInDurationOverride)
+        float? fadeInDurationOverride,
+        System.Action onLoadStarted,
+        System.Action onLoadFailed)
     {
         SceneFadeTransitionService fadeService = SceneFadeTransitionService.EnsureInstance(allowRuntimeFallback: true);
         if (fadeService == null)
@@ -217,8 +273,8 @@ public sealed class SceneTransitionCoordinator : MonoBehaviour, ISceneTransition
             CapstoneDiagnostics.EditorOnlyLog.LogWarning(
                 $"[SceneTransitionCoordinator] No fade service was available. Loading scene '{targetSceneName}' without transition fade.",
                 this);
-            transitionRoutine = null;
-            LoadSceneImmediately(targetSceneName);
+            yield return LoadSceneWithoutFade(targetSceneName, onLoadStarted, onLoadFailed);
+            isTransitionActive = false;
             yield break;
         }
 
@@ -227,8 +283,8 @@ public sealed class SceneTransitionCoordinator : MonoBehaviour, ISceneTransition
             CapstoneDiagnostics.EditorOnlyLog.LogWarning(
                 $"[SceneTransitionCoordinator] Could not begin a fade transition session. Loading scene '{targetSceneName}' without transition fade.",
                 this);
-            transitionRoutine = null;
-            LoadSceneImmediately(targetSceneName);
+            yield return LoadSceneWithoutFade(targetSceneName, onLoadStarted, onLoadFailed);
+            isTransitionActive = false;
             yield break;
         }
 
@@ -291,9 +347,13 @@ public sealed class SceneTransitionCoordinator : MonoBehaviour, ISceneTransition
 
             yield return RevealAsync(fadeService, visualMode, fadeInDurationOverride);
             fadeService.EndTransitionSession();
-            transitionRoutine = null;
+            isTransitionActive = false;
+            InvokeTransitionCallback(onLoadFailed);
             yield break;
         }
+
+        // Commit run changes only after Unity accepts the load, before destination Awake/OnEnable.
+        InvokeTransitionCallback(onLoadStarted);
 
         while (!loadOperation.isDone)
         {
@@ -309,7 +369,7 @@ public sealed class SceneTransitionCoordinator : MonoBehaviour, ISceneTransition
         fadeService = ResolvePostLoadFadeService(fadeService, targetSceneName, this);
         if (fadeService == null)
         {
-            transitionRoutine = null;
+            isTransitionActive = false;
             yield break;
         }
 
@@ -345,7 +405,7 @@ public sealed class SceneTransitionCoordinator : MonoBehaviour, ISceneTransition
 
         fadeService.EndTransitionSession();
         LogLoadingHandoffDiagnostics("after EndTransitionSession");
-        transitionRoutine = null;
+        isTransitionActive = false;
     }
 
     private static SceneFadeTransitionService ResolvePostLoadFadeService(
@@ -471,17 +531,43 @@ public sealed class SceneTransitionCoordinator : MonoBehaviour, ISceneTransition
         return true;
     }
 
-    private void LoadSceneImmediately(string targetSceneName)
+    private IEnumerator LoadSceneWithoutFade(
+        string targetSceneName,
+        System.Action onLoadStarted,
+        System.Action onLoadFailed)
     {
+        AsyncOperation operation = null;
         try
         {
-            SceneManager.LoadScene(targetSceneName, LoadSceneMode.Single);
+            operation = SceneManager.LoadSceneAsync(targetSceneName, LoadSceneMode.Single);
         }
         catch (System.Exception ex)
         {
             Debug.LogError(
                 $"[SceneTransitionCoordinator] Failed to load scene '{targetSceneName}' without transition fade: {ex.Message}",
             this);
+        }
+
+        if (operation == null)
+        {
+            InvokeTransitionCallback(onLoadFailed);
+            yield break;
+        }
+
+        InvokeTransitionCallback(onLoadStarted);
+        yield return operation;
+    }
+
+    private void InvokeTransitionCallback(System.Action callback)
+    {
+        try
+        {
+            callback?.Invoke();
+        }
+        catch (System.Exception ex)
+        {
+            // An accepted native load cannot be cancelled; finish its fade/lock cleanup.
+            Debug.LogException(ex, this);
         }
     }
 

@@ -201,16 +201,8 @@ namespace UnityGAS
 
             Vector2 safeMultiplier = SanitizeScaleMultiplier(scaleMultiplier);
 
-            if (resolvedSizingMode == MeleeHitboxSizingMode.UsePrefabAuthoredShape)
-            {
-                transform.localScale = new Vector3(
-                    authoredLocalScale.x * safeMultiplier.x,
-                    authoredLocalScale.y * safeMultiplier.y,
-                    authoredLocalScale.z);
-                return;
-            }
-
-            if (resolvedSizingMode == MeleeHitboxSizingMode.OverrideColliderWorldSizeKeepVisualScale)
+            if (resolvedSizingMode == MeleeHitboxSizingMode.UsePrefabAuthoredShape ||
+                resolvedSizingMode == MeleeHitboxSizingMode.OverrideColliderWorldSizeKeepVisualScale)
             {
                 transform.localScale = new Vector3(
                     authoredLocalScale.x * safeMultiplier.x,

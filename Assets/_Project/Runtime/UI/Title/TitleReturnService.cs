@@ -54,17 +54,26 @@ internal static class TitleReturnService
         if (!request.IsValid)
             return new TitleReturnResult(false, false);
 
-        request.UiManager?.CloseAllPopups();
-        request.UiManager?.HideHoverImmediate();
-        request.UiManager?.HideWorldPrompt();
+        void CommitReturn()
+        {
+            request.UiManager?.CloseAllPopups();
+            request.UiManager?.HideHoverImmediate();
+            request.UiManager?.HideWorldPrompt();
+            request.GamePlayDataManager?.EndRun(RunEndReason.None);
+        }
 
-        request.GamePlayDataManager?.EndRun(RunEndReason.None);
+        void ShowFailedReturn()
+        {
+            WarningPopupPlayback.ShowMessage(GameText.Get("code.sceneconnectiontravelservice.35842031b3", "지금은 이동할 수 없습니다."));
+        }
 
         SceneTransitionCoordinator transitionCoordinator = SceneTransitionCoordinator.EnsureInstance();
-        if (transitionCoordinator != null && transitionCoordinator.TryLoadScene(request.TargetSceneName))
-            return new TitleReturnResult(true, true);
+        bool accepted = transitionCoordinator != null
+            ? transitionCoordinator.TryLoadScene(request.TargetSceneName, CommitReturn, ShowFailedReturn)
+            : SceneTransitionPlayback.TryLoadScene(request.TargetSceneName, false, CommitReturn, ShowFailedReturn);
+        if (!accepted)
+            ShowFailedReturn();
 
-        SceneManager.LoadScene(request.TargetSceneName);
-        return new TitleReturnResult(true, false);
+        return new TitleReturnResult(accepted, accepted && transitionCoordinator != null);
     }
 }

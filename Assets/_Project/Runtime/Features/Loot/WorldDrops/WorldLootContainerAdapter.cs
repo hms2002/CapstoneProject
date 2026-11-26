@@ -35,7 +35,7 @@ public class WorldLootContainerAdapter : IItemContainer, IRelicLevelProvider
     {
         if (index < 0 || index >= slotCount) return null;
         var w = slots[index];
-        return w != null ? w.Item : null;
+        return w != null && w.isActiveAndEnabled && w.CanInteract(null) ? w.Item : null;
     }
 
     public bool CanPlace(ScriptableObject item, int index, int ignoreIndex = -1)
@@ -59,6 +59,7 @@ public class WorldLootContainerAdapter : IItemContainer, IRelicLevelProvider
         // Destroy the world object when removed
         if (w != null)
         {
+            w.SetInteractionLocked(true);
             UnityEngine.Object.Destroy(w.gameObject);
         }
 
@@ -101,8 +102,7 @@ public class WorldLootContainerAdapter : IItemContainer, IRelicLevelProvider
             for (int i = 0; i < all.Count; i++)
             {
                 var it = all[i];
-                if (it == null) continue;
-                if (it.Item == null) continue;
+                if (it == null || !it.isActiveAndEnabled || !it.CanInteract(null)) continue;
 
                 var d2 = (it.transform.position - origin).sqrMagnitude;
                 if (d2 <= r2) nearby.Add(it);

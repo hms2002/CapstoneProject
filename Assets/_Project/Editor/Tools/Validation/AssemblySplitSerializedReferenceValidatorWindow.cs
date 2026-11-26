@@ -956,7 +956,7 @@ public sealed class AssemblySplitSerializedReferenceValidatorWindow : EditorWind
     {
         results.Clear();
 
-        Dictionary<string, AsmdefInfo> asmdefsByName = LoadProjectAsmdefs();
+        Dictionary<string, AsmdefInfo> asmdefsByName = LoadAsmdefs(Path.Combine(Application.dataPath, "_Project"));
         ValidateTargetAssemblies(asmdefsByName);
         ValidateAsmdefNameUniqueness();
         ValidateAssetAsmdefAllowedPaths();
@@ -966,7 +966,7 @@ public sealed class AssemblySplitSerializedReferenceValidatorWindow : EditorWind
         ValidateAsmdefPlatformSettings(asmdefsByName);
         ValidateAsmdefReferenceOptionSettings(asmdefsByName);
         ValidateRuntimeAsmdefEditorReferences(asmdefsByName);
-        ValidateAsmdefMetaImporters(asmdefsByName);
+        ValidateAsmdefMetaImporters();
         ValidateExtraProjectAsmdefs(asmdefsByName);
         ValidateProjectOwnedProductionAssemblySet(asmdefsByName);
         ValidateProjectAssemblyReferences(asmdefsByName);
@@ -1068,7 +1068,7 @@ public sealed class AssemblySplitSerializedReferenceValidatorWindow : EditorWind
             ValidateGeneratedSolutionContents(solutionFiles);
         }
 
-        Dictionary<string, AsmdefInfo> asmdefsByName = LoadProjectAsmdefs();
+        Dictionary<string, AsmdefInfo> asmdefsByName = LoadAsmdefs(Path.Combine(Application.dataPath, "_Project"));
         for (int i = 0; i < TargetAssemblyNames.Length; i++)
         {
             string assemblyName = TargetAssemblyNames[i];
@@ -1331,50 +1331,9 @@ public sealed class AssemblySplitSerializedReferenceValidatorWindow : EditorWind
         AddResult(outputPath, 0, Severity.Warning, $"Legacy default assembly output still exists: {assemblyFileName}. Confirm it is stale or remove remaining default-assembly source.", outputInfo.LastWriteTime.ToString("yyyy-MM-dd HH:mm:ss"));
     }
 
-    private static Dictionary<string, AsmdefInfo> LoadProjectAsmdefs()
+    private static Dictionary<string, AsmdefInfo> LoadAsmdefs(string assetsRoot)
     {
         Dictionary<string, AsmdefInfo> asmdefsByName = new Dictionary<string, AsmdefInfo>();
-        string projectRoot = Directory.GetParent(Application.dataPath).FullName;
-        string projectAsmdefRoot = Path.Combine(projectRoot, "Assets/_Project".Replace('/', Path.DirectorySeparatorChar));
-        if (!Directory.Exists(projectAsmdefRoot))
-            return asmdefsByName;
-
-        foreach (string path in Directory.GetFiles(projectAsmdefRoot, "*.asmdef", SearchOption.AllDirectories))
-        {
-            string text = File.ReadAllText(path);
-            Match nameMatch = AsmdefNameRegex.Match(text);
-            if (!nameMatch.Success)
-                continue;
-
-            string name = nameMatch.Groups[1].Value;
-            asmdefsByName[name] = new AsmdefInfo
-            {
-                Name = name,
-                Path = ToProjectRelativePath(path),
-                RootNamespace = ParseAsmdefStringProperty(text, "rootNamespace"),
-                References = ParseAsmdefStringArray(text, "references")
-                    .Select(ResolveAsmdefReferenceName)
-                    .ToArray(),
-                IncludePlatforms = ParseAsmdefStringArray(text, "includePlatforms"),
-                ExcludePlatforms = ParseAsmdefStringArray(text, "excludePlatforms"),
-                OptionalUnityReferences = ParseAsmdefStringArray(text, "optionalUnityReferences"),
-                PrecompiledReferences = ParseAsmdefStringArray(text, "precompiledReferences"),
-                DefineConstraints = ParseAsmdefStringArray(text, "defineConstraints"),
-                VersionDefines = ParseAsmdefStringArray(text, "versionDefines"),
-                OverrideReferences = ParseAsmdefBool(text, "overrideReferences"),
-                AllowUnsafeCode = ParseAsmdefBool(text, "allowUnsafeCode"),
-                AutoReferenced = ParseAsmdefBool(text, "autoReferenced", true),
-                NoEngineReferences = ParseAsmdefBool(text, "noEngineReferences")
-            };
-        }
-
-        return asmdefsByName;
-    }
-
-    private static Dictionary<string, AsmdefInfo> LoadAssetAsmdefs()
-    {
-        Dictionary<string, AsmdefInfo> asmdefsByName = new Dictionary<string, AsmdefInfo>();
-        string assetsRoot = Application.dataPath;
         if (!Directory.Exists(assetsRoot))
             return asmdefsByName;
 
@@ -1924,7 +1883,7 @@ public sealed class AssemblySplitSerializedReferenceValidatorWindow : EditorWind
         }
     }
 
-    private void ValidateAsmdefMetaImporters(Dictionary<string, AsmdefInfo> asmdefsByName)
+    private void ValidateAsmdefMetaImporters()
     {
         int issueCount = 0;
         int asmdefCount = 0;
@@ -2023,7 +1982,7 @@ public sealed class AssemblySplitSerializedReferenceValidatorWindow : EditorWind
 
     private void ValidateAssetAsmdefReferencePolicy()
     {
-        Dictionary<string, AsmdefInfo> asmdefsByName = LoadAssetAsmdefs();
+        Dictionary<string, AsmdefInfo> asmdefsByName = LoadAsmdefs(Application.dataPath);
         HashSet<string> knownAssemblyNames = LoadKnownAsmdefNames();
         HashSet<string> targetAssemblyNames = new HashSet<string>(TargetAssemblyNames, StringComparer.Ordinal);
         HashSet<string> supportAssemblyNames = new HashSet<string>(ExpectedSupportAsmdefPaths.Keys, StringComparer.Ordinal);
@@ -2377,15 +2336,7 @@ public sealed class AssemblySplitSerializedReferenceValidatorWindow : EditorWind
     private void ValidateProjectNamespaceAssemblySpans()
     {
         string projectRoot = Directory.GetParent(Application.dataPath).FullName;
-        Dictionary<string, string> assemblyRoots = new Dictionary<string, string>
-        {
-            { "Core", "Assets/_Project/Runtime/Core" },
-            { "Gameplay", "Assets/_Project/Runtime/Features" },
-            { "Infrastructure", "Assets/_Project/Runtime/Infrastructure" },
-            { "Presentation", "Assets/_Project/Runtime/Presentation" },
-            { "UI", "Assets/_Project/Runtime/UI" },
-            { "Editor", "Assets/_Project/Editor" }
-        };
+        Dictionary<string, string> assemblyRoots = TargetAssemblySourceRoots;
 
         Dictionary<string, HashSet<string>> namespaceAssemblies = new Dictionary<string, HashSet<string>>();
         foreach (KeyValuePair<string, string> entry in assemblyRoots)
@@ -2441,15 +2392,7 @@ public sealed class AssemblySplitSerializedReferenceValidatorWindow : EditorWind
     private void ValidateDuplicateTargetTypeDeclarations()
     {
         string projectRoot = Directory.GetParent(Application.dataPath).FullName;
-        Dictionary<string, string> assemblyRoots = new Dictionary<string, string>
-        {
-            { "Core", "Assets/_Project/Runtime/Core" },
-            { "Gameplay", "Assets/_Project/Runtime/Features" },
-            { "Infrastructure", "Assets/_Project/Runtime/Infrastructure" },
-            { "Presentation", "Assets/_Project/Runtime/Presentation" },
-            { "UI", "Assets/_Project/Runtime/UI" },
-            { "Editor", "Assets/_Project/Editor" }
-        };
+        Dictionary<string, string> assemblyRoots = TargetAssemblySourceRoots;
 
         Dictionary<string, List<TypeDeclarationLocation>> declarationsByName = new Dictionary<string, List<TypeDeclarationLocation>>();
         foreach (KeyValuePair<string, string> entry in assemblyRoots)
@@ -2562,15 +2505,7 @@ public sealed class AssemblySplitSerializedReferenceValidatorWindow : EditorWind
     private static Dictionary<string, HashSet<string>> LoadTargetNamespaceOwners()
     {
         string projectRoot = Directory.GetParent(Application.dataPath).FullName;
-        Dictionary<string, string> assemblyRoots = new Dictionary<string, string>
-        {
-            { "Core", "Assets/_Project/Runtime/Core" },
-            { "Gameplay", "Assets/_Project/Runtime/Features" },
-            { "Infrastructure", "Assets/_Project/Runtime/Infrastructure" },
-            { "Presentation", "Assets/_Project/Runtime/Presentation" },
-            { "UI", "Assets/_Project/Runtime/UI" },
-            { "Editor", "Assets/_Project/Editor" }
-        };
+        Dictionary<string, string> assemblyRoots = TargetAssemblySourceRoots;
         Dictionary<string, HashSet<string>> namespaceOwners = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
 
         foreach (KeyValuePair<string, string> entry in assemblyRoots)

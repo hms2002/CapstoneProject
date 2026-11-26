@@ -31,13 +31,13 @@ public sealed class CandlestickSealPipPresentation : MonoBehaviour, ICandlestick
 
     public void ShowSeal(int currentStacks, int maxStacks)
     {
-        EnsureMarks(maxStacks);
+        ResolveConfiguredPipRenderers();
         SetVisibleCount(currentStacks);
     }
 
     public void UpdateSealStacks(int currentStacks, int maxStacks)
     {
-        EnsureMarks(maxStacks);
+        ResolveConfiguredPipRenderers();
         SetVisibleCount(currentStacks);
     }
 
@@ -60,11 +60,6 @@ public sealed class CandlestickSealPipPresentation : MonoBehaviour, ICandlestick
             if (marks[i] != null)
                 marks[i].gameObject.SetActive(false);
         }
-    }
-
-    private void EnsureMarks(int maxStacks)
-    {
-        ResolveConfiguredPipRenderers();
     }
 
     private void SetVisibleCount(int currentStacks)

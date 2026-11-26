@@ -130,7 +130,6 @@ public sealed class NpcCustomizationHubWindow : EditorWindow
     private sealed class NpcRecord
     {
         public NPCData Npc;
-        public string Path;
         public bool InSelectedDatabase;
     }
 
@@ -232,14 +231,14 @@ public sealed class NpcCustomizationHubWindow : EditorWindow
             false,
             GUILayout.Width(260f)) as NPCDatabase;
         if (EditorGUI.EndChangeCheck())
-            RefreshAll(false);
+            RefreshAll();
 
         GUILayout.FlexibleSpace();
 
         if (GUILayout.Button("Save Assets", EditorStyles.toolbarButton, GUILayout.Width(90f)))
         {
             AssetDatabase.SaveAssets();
-            RefreshAll(false);
+            RefreshAll();
         }
 
         EditorGUILayout.EndHorizontal();
@@ -496,7 +495,7 @@ public sealed class NpcCustomizationHubWindow : EditorWindow
                 selectedDatabase.npcList.Add(selectedNpc);
                 EditorUtility.SetDirty(selectedDatabase);
                 AssetDatabase.SaveAssets();
-                RefreshAll(false);
+                RefreshAll();
             }
         }
         EditorGUI.EndDisabledGroup();
@@ -514,7 +513,7 @@ public sealed class NpcCustomizationHubWindow : EditorWindow
                 selectedDatabase.npcList.Remove(selectedNpc);
                 EditorUtility.SetDirty(selectedDatabase);
                 AssetDatabase.SaveAssets();
-                RefreshAll(false);
+                RefreshAll();
             }
         }
         EditorGUI.EndDisabledGroup();
@@ -784,7 +783,7 @@ public sealed class NpcCustomizationHubWindow : EditorWindow
 
         EditorUtility.SetDirty(target);
         AssetDatabase.SaveAssets();
-        RefreshAll(false);
+        RefreshAll();
         return true;
     }
 
@@ -840,7 +839,7 @@ public sealed class NpcCustomizationHubWindow : EditorWindow
         serialized.ApplyModifiedProperties();
         EditorUtility.SetDirty(selectedNpc);
         AssetDatabase.SaveAssets();
-        RefreshAll(false);
+        RefreshAll();
     }
 
     private void CreateInkTemplateAndAssign(string propertyName, string undoName)
@@ -875,7 +874,7 @@ public sealed class NpcCustomizationHubWindow : EditorWindow
                 Debug.LogWarning($"[NpcCustomizationHub] Created {path}, but compiled JSON was not available yet.");
             }
 
-            RefreshAll(false);
+            RefreshAll();
         }
         catch (Exception ex)
         {
@@ -1004,14 +1003,8 @@ public sealed class NpcCustomizationHubWindow : EditorWindow
             .ToList();
     }
 
-    private void RefreshAll(bool keepSelection = true)
+    private void RefreshAll()
     {
-        if (!keepSelection)
-        {
-            selectedNpc = selectedNpc != null ? selectedNpc : null;
-            selectedRunSpecial = selectedRunSpecial != null ? selectedRunSpecial : null;
-        }
-
         RefreshDatabases();
         RefreshNpcRecords();
         RefreshRunSpecialRecords();
@@ -1056,7 +1049,6 @@ public sealed class NpcCustomizationHubWindow : EditorWindow
             npcRecords.Add(new NpcRecord
             {
                 Npc = npc,
-                Path = path,
                 InSelectedDatabase = databaseSet.Contains(npc),
             });
         }

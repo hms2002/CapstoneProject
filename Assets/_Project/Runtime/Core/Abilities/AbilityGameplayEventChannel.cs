@@ -113,14 +113,7 @@ namespace UnityGAS
         public void CancelAllWaiters()
         {
             foreach (var kv in waitersBySpec)
-            {
-                var list = kv.Value;
-                if (list == null)
-                    continue;
-
-                for (int i = 0; i < list.Count; i++)
-                    list[i]?.Cancel();
-            }
+                CancelWaiters(kv.Key);
 
             waitersBySpec.Clear();
         }

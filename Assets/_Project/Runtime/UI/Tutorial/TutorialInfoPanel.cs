@@ -533,15 +533,7 @@ public sealed class TutorialInfoPanel : MonoBehaviour, ITutorialInfoPanel
 
     private void SetAdvanceHoldButtonRootActive(bool active)
     {
-        GameObject rootObject = ResolveAdvanceHoldButtonRoot();
-        if (rootObject == null)
-            return;
-
-        if (rootObject == gameObject || rootObject == root)
-            return;
-
-        if (rootObject.activeSelf != active)
-            rootObject.SetActive(active);
+        SetOptionalRootActive(ResolveAdvanceHoldButtonRoot(), active);
     }
 
     private GameObject ResolveAdvanceHoldButtonRoot()

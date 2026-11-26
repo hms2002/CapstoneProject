@@ -22,7 +22,6 @@ public class StrangeCandlestick : Mob, IMobAttackDecisionSource, IMobProjectileL
     private EnemyChaseIntent2D detectionSensor;
     private IMobAbilityHelperAccess helperAccess;
     private CandlestickSeal candlestickSeal;
-    private IAttackTelegraphPresenter telegraphPresenter;
     private AttackTelegraphStyle runtimeLockOnStyle;
     private float nextProjectileFireTime;
     private readonly MobProjectileBurstCadence burstCadence = new();
@@ -36,7 +35,6 @@ public class StrangeCandlestick : Mob, IMobAttackDecisionSource, IMobProjectileL
         base.Awake();
         detectionSensor = GetComponent<EnemyChaseIntent2D>();
         candlestickSeal = GetComponent<CandlestickSeal>();
-        telegraphPresenter = AttackTelegraphPresenterResolver.Resolve(this);
         runtimeLockOnStyle = null;
 
         if (abilityCoordinator == null)
@@ -81,10 +79,11 @@ public class StrangeCandlestick : Mob, IMobAttackDecisionSource, IMobProjectileL
             instances.Add(this);
     }
 
-    private void OnDisable()
+    protected override void OnDisable()
     {
         instances.Remove(this);
         attackRunner?.Cancel();
+        base.OnDisable();
     }
 
     protected override void OnDestroy()
@@ -352,11 +351,6 @@ public class StrangeCandlestick : Mob, IMobAttackDecisionSource, IMobProjectileL
             target: target != null ? target.gameObject : null,
             position: transform.position,
             sourceObject: this);
-    }
-
-    private void HideLockOnTelegraph()
-    {
-        telegraphPresenter?.HideCurrent();
     }
 
     public AttackTelegraphSpec MakeLockOnSpec(GameObject explicitTarget, float durationOverride = -1f)

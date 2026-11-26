@@ -72,17 +72,6 @@ public sealed class MerchantPurchaseService
         return new MerchantPurchaseResult(MerchantPurchaseResultType.Success);
     }
 
-    private static bool CanAcquire(Component playerComponent, ScriptableObject definition)
-    {
-        return definition switch
-        {
-            WeaponDefinition weapon => CanAcquireWeapon(playerComponent, weapon),
-            RelicDefinition relic => CanAcquireRelic(playerComponent, relic),
-            ConsumableDefinition consumable => CanAcquireConsumable(playerComponent, consumable),
-            _ => false
-        };
-    }
-
     /// <summary>
     /// 책임 :
     /// - 상점 구매 대상이 현재 어떤 사유로 획득 불가능한지 구체적으로 판정한다.
@@ -128,13 +117,6 @@ public sealed class MerchantPurchaseService
         };
     }
 
-    private static bool CanAcquireWeapon(Component playerComponent, WeaponDefinition weapon)
-    {
-        WeaponInventory2D inventory = playerComponent.GetComponent<WeaponInventory2D>();
-        return inventory != null &&
-               inventory.PreviewAcquireWithoutReplacement(weapon) == WeaponInventory2D.AcquireResult.Success;
-    }
-
     /// <summary>
     /// 책임 :
     /// - 무기 구매 실패 사유를 WeaponInventory2D의 상세 결과로부터 MerchantPurchaseResultType으로 변환한다.
@@ -154,13 +136,6 @@ public sealed class MerchantPurchaseService
             WeaponInventory2D.AcquireResult.DuplicateRejected => MerchantPurchaseResultType.WeaponInventoryFull,
             _ => MerchantPurchaseResultType.InvalidRequest
         };
-    }
-
-    private static bool CanAcquireRelic(Component playerComponent, RelicDefinition relic)
-    {
-        RelicInventory inventory = playerComponent.GetComponent<RelicInventory>();
-        return inventory != null &&
-               inventory.PreviewAcquireOrUpgrade(relic) == RelicInventory.AcquireResult.Success;
     }
 
     /// <summary>

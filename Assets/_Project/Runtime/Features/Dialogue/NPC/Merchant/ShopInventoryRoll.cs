@@ -212,9 +212,6 @@ public sealed class ShopInventoryRoll
                 consumableSlotCount++;
         }
 
-        while (entries.Count < slotCount)
-            entries.Add(MerchantStockEntryState.Empty());
-
         return entries;
     }
 

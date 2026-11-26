@@ -103,10 +103,7 @@ public sealed class MobAIContext
     /// </summary>
     public void PerformSuppressionCleanup()
     {
-        ChaseIntent?.StopChase();
-        CancelPatternRunners();
-        AbilityBridge?.CancelActiveAbility(true);
-        CleanupPresentation();
+        PerformFailSafeCleanup();
     }
 
     /// <summary>

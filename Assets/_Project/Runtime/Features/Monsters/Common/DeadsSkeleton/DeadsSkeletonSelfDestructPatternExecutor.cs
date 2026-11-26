@@ -43,6 +43,9 @@ public class DeadsSkeletonSelfDestructPatternExecutor : MonoBehaviour, IMobPatte
             abilityCoordinator = GetComponent<MobAbilityCoordinator>();
     }
 
+    // AbilitySystem owns the iterator, so disabling this component must cancel it explicitly.
+    private void OnDisable() => Cancel();
+
     public IEnumerator Run(AbilitySystem system, AbilitySpec spec, GameObject initialTarget)
     {
         if (owner == null)

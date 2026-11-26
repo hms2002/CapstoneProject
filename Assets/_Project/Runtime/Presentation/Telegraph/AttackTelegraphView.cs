@@ -866,26 +866,18 @@ namespace UnityGAS
                 fillRenderer.enabled = true;
             }
 
+            Color borderColor = activeStyle != null
+                ? Color.Lerp(activeStyle.borderColorStart, activeStyle.borderColorEnd, curved)
+                : new Color(1f, 0.9f, 0.4f, 1f);
+            borderColor.a *= blinkMultiplier;
+
             if (borderRenderer != null)
             {
-                Color borderColor = activeStyle != null
-                    ? Color.Lerp(activeStyle.borderColorStart, activeStyle.borderColorEnd, curved)
-                    : new Color(1f, 0.9f, 0.4f, 1f);
-
-                borderColor.a *= blinkMultiplier;
                 borderRenderer.color = borderColor;
                 borderRenderer.enabled = !(activeUseMeshOutline && !activeUseWallClipping && activeShape == AttackTelegraphShape.Rectangle);
-                ApplyThinOutlineStyle(borderColor);
             }
-            else
-            {
-                Color borderColor = activeStyle != null
-                    ? Color.Lerp(activeStyle.borderColorStart, activeStyle.borderColorEnd, curved)
-                    : new Color(1f, 0.9f, 0.4f, 1f);
 
-                borderColor.a *= blinkMultiplier;
-                ApplyThinOutlineStyle(borderColor);
-            }
+            ApplyThinOutlineStyle(borderColor);
         }
 
         private void ApplyThinOutlineStyle(Color color)

@@ -54,6 +54,9 @@ Map loot, boss rewards, drops, pickups, currency, and reward presentation bounda
 
 ## Ownership And Lifecycle
 
+- `MagicStonePickup.TryCollectForTravel` resolves the registered player even before its initial following delay finishes, matching Gold/EXP travel collection. Collection remains gated by active/uncollected state.
+- Successful `WorldItemPickup2D` delivery locks interaction before deferred destruction. `WorldLootContainerAdapter` omits inactive/locked pickups and locks a cleared source slot before destroying it, preserving the destination-first transfer/rollback order while preventing same-frame duplicate delivery.
+- `CurrencyManager.SpendMagicStone` rejects negative amounts, matching SpendGold; an invalid authored price cannot turn a spend into a credit.
 - Base boss chest rewards should come from the Boss Reward section of `StageLootTable` through `LootManager.GenerateBossChestLoot(...)`.
 - Route sets may reference an optional boss special reward preset, but must not own common prefabs, portal objects, spawn positions, offsets, magic stone bonuses, field-heal bonuses, or chest-count deltas.
 - Current boss scenes use `BossEncounterEndDirector` with a clear condition and authored inactive chest/exit objects. `BossBattleEndHandler` remains the event-driven compatibility path. Authored transforms own chest and portal positions.

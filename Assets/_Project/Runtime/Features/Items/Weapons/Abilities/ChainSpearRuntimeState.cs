@@ -38,15 +38,6 @@ public sealed class ChainSpearRuntimeState : WeaponAbilityRuntimeState
         ResetState();
     }
 
-    public override bool TrySelectAbility(
-        WeaponDefinition weapon,
-        WeaponAbilitySlot slot,
-        out AbilityDefinition ability)
-    {
-        ability = null;
-        return false;
-    }
-
     public override void HandleAbilityActivated(
         WeaponDefinition weapon,
         WeaponAbilitySlot slot,

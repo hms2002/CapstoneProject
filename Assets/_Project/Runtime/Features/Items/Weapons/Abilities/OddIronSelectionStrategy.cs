@@ -26,6 +26,15 @@ public sealed class OddIronSelectionStrategy : WeaponAbilitySelectionStrategy
         OddIronRuntimeData oddIronData = context.RuntimeData as OddIronRuntimeData;
         bool hasAmmo = oddIronData == null || oddIronData.HasAmmo;
 
+        if (!hasAmmo &&
+            (context.Slot == WeaponAbilitySlot.Attack || context.Slot == WeaponAbilitySlot.Skill2) &&
+            WeaponExclusiveRelics.Has(context.Owner, WeaponExclusiveRelics.OddIronMagazine))
+        {
+            // Both empty inputs use the shot's existing reload-only activation.
+            ability = oddIronLoadout.Shot;
+            return ability != null;
+        }
+
         switch (context.Slot)
         {
             case WeaponAbilitySlot.Attack:

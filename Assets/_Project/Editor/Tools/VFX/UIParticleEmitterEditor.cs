@@ -67,7 +67,7 @@ public sealed class UIParticleEmitterEditor : Editor
         if (emitter == null)
             return;
 
-        if (!TryBuildGizmoData(serializedObject, emitter.transform, out GizmoData gizmoData, out _))
+        if (!TryBuildGizmoData(serializedObject, emitter.transform, out GizmoData gizmoData))
             return;
 
         UnityEngine.Rendering.CompareFunction previousZTest = Handles.zTest;
@@ -156,48 +156,36 @@ public sealed class UIParticleEmitterEditor : Editor
 
     private static bool TryBuildGizmoData(UIParticleEmitter emitter, out GizmoData gizmoData)
     {
-        return TryBuildGizmoData(emitter, out gizmoData, out _);
-    }
-
-    private static bool TryBuildGizmoData(UIParticleEmitter emitter, out GizmoData gizmoData, out string failureReason)
-    {
         gizmoData = default;
-        failureReason = null;
         if (emitter == null)
         {
-            failureReason = "emitter is null";
             return false;
         }
 
         SerializedObject serializedEmitter = new(emitter);
-        return TryBuildGizmoData(serializedEmitter, emitter.transform, out gizmoData, out failureReason);
+        return TryBuildGizmoData(serializedEmitter, emitter.transform, out gizmoData);
     }
 
     private static bool TryBuildGizmoData(
         SerializedObject serializedEmitter,
         Transform fallbackTransform,
-        out GizmoData gizmoData,
-        out string failureReason)
+        out GizmoData gizmoData)
     {
         gizmoData = default;
-        failureReason = null;
         if (serializedEmitter == null)
         {
-            failureReason = "serializedObject is null";
             return false;
         }
 
         SerializedProperty showGizmos = serializedEmitter.FindProperty(ShowGizmosPropertyName);
         if (showGizmos != null && !showGizmos.boolValue)
         {
-            failureReason = "showGizmos is false";
             return false;
         }
 
         RectTransform root = ResolveRoot(serializedEmitter, fallbackTransform);
         if (root == null)
         {
-            failureReason = $"root is null. fallback={fallbackTransform?.name ?? "null"}";
             return false;
         }
 
@@ -235,7 +223,7 @@ public sealed class UIParticleEmitterEditor : Editor
             if (emitter == null)
                 continue;
 
-            if (TryBuildGizmoData(emitter, out GizmoData gizmoData, out _))
+            if (TryBuildGizmoData(emitter, out GizmoData gizmoData))
                 DrawEmitterGizmos(gizmoData);
         }
     }

@@ -24,8 +24,6 @@ public sealed class LoadingOverlayController : MonoBehaviour, ILoadingPresentati
     private static bool s_isQuitting;
     private const int ActiveOverlaySortingOrder = short.MaxValue;
     private const int DebugPreviewBatchId = -7001;
-    private const float FallbackTrackWidth = 560f;
-    private const float TravelRange = 172f;
     private bool ownsRuntimeInstance;
 
     [Header("Policy")]
@@ -86,8 +84,6 @@ public sealed class LoadingOverlayController : MonoBehaviour, ILoadingPresentati
     private RectTransform travelTrackBoundsRect;
     private Image travelTrackFillImage;
     private RectTransform travelWalkerRect;
-    private Vector2 baseTravelWalkerAnchoredPosition;
-    private bool hasBaseTravelWalkerAnchoredPosition;
     private LoadingOverlayView runtimeFallbackView;
     private GameObject runtimeFallbackCanvas;
     private Canvas elevatedOverlayCanvas;
@@ -101,7 +97,6 @@ public sealed class LoadingOverlayController : MonoBehaviour, ILoadingPresentati
     private bool targetVisible;
     private float visibleSinceRealtime;
     private float displayedProgress;
-    private float shimmerPhase;
     private bool debugPreviewActive;
     private float debugPreviewStartedRealtime;
     private int trackedRealBatchId;
@@ -185,7 +180,6 @@ public sealed class LoadingOverlayController : MonoBehaviour, ILoadingPresentati
         targetVisible = false;
         visibleSinceRealtime = managedPresentationStartedRealtime;
         displayedProgress = 0f;
-        shimmerPhase = 0f;
 
         if (!showImmediately)
             return;
@@ -368,7 +362,7 @@ public sealed class LoadingOverlayController : MonoBehaviour, ILoadingPresentati
                 targetVisible = false;
         }
 
-        UpdateCopy(routeManager, effectivePendingCount, batchActive, previewBatch);
+        UpdateCopy(previewBatch);
         UpdateVisualState();
         bool corridorLoadingContext =
             routeManager != null &&
@@ -396,7 +390,6 @@ public sealed class LoadingOverlayController : MonoBehaviour, ILoadingPresentati
         targetVisible = true;
         visibleSinceRealtime = Time.realtimeSinceStartup;
         displayedProgress = 0f;
-        shimmerPhase = 0f;
     }
 
     private void ResolveViewIfNeeded(bool allowRuntimeFallback)
@@ -431,12 +424,6 @@ public sealed class LoadingOverlayController : MonoBehaviour, ILoadingPresentati
         travelTrackBoundsRect = desiredView.TravelTrackBoundsRect;
         travelTrackFillImage = desiredView.TravelTrackFillImage;
         travelWalkerRect = desiredView.TravelWalkerRect;
-        hasBaseTravelWalkerAnchoredPosition = travelWalkerRect != null;
-        if (hasBaseTravelWalkerAnchoredPosition)
-            baseTravelWalkerAnchoredPosition = travelWalkerRect.anchoredPosition;
-
-        if (overlayRoot != null && !overlayRoot.gameObject.activeSelf)
-            overlayRoot.gameObject.SetActive(false);
 
         if (firstBind && overlayRoot != null && canvasGroup != null && !targetVisible)
         {
@@ -526,14 +513,9 @@ public sealed class LoadingOverlayController : MonoBehaviour, ILoadingPresentati
         travelTrackBoundsRect = null;
         travelTrackFillImage = null;
         travelWalkerRect = null;
-        hasBaseTravelWalkerAnchoredPosition = false;
     }
 
-    private void UpdateCopy(
-        PortalRouteManager routeManager,
-        int pendingCount,
-        bool batchActive,
-        bool previewActive)
+    private void UpdateCopy(bool previewActive)
     {
         ApplyCompactViewVisibility();
         UpdateCompactLoadingText(previewActive ? debugPreviewStartedRealtime : visibleSinceRealtime);
@@ -583,95 +565,6 @@ public sealed class LoadingOverlayController : MonoBehaviour, ILoadingPresentati
         loadingText.text = GameText.Get("ui.loading", "Loading") + new string('.', dotCount);
     }
 
-    private void UpdateLegacyCopy(
-        PortalRouteManager routeManager,
-        int pendingCount,
-        bool batchActive,
-        bool previewActive)
-    {
-        string title = previewActive ? "ENTERING CORRIDOR [PREVIEW]" : BuildTitle(routeManager);
-        string status = BuildStatus(routeManager, batchActive, previewActive);
-        string detail = BuildDetail(routeManager, pendingCount, batchActive, previewActive);
-        string percent = $"{Mathf.RoundToInt(displayedProgress * 100f):0}%";
-        string tipLabel = previewActive ? "LAYOUT CHECK" : "TMI";
-        string tip = BuildTip(previewActive);
-
-        if (titleText != null)
-            titleText.text = title;
-
-        if (statusText != null)
-            statusText.text = status;
-
-        if (detailText != null)
-            detailText.text = detail;
-
-        if (percentText != null)
-            percentText.text = percent;
-
-        if (tipLabelText != null)
-            tipLabelText.text = tipLabel;
-
-        if (tipText != null)
-            tipText.text = tip;
-    }
-
-    private string BuildTitle(PortalRouteManager routeManager)
-    {
-        if (routeManager == null)
-            return "STREAMING CONTENT";
-
-        return routeManager.LastLoadPresentationTransitionType switch
-        {
-            TransitionType.HubToRunStart => "STARTING RUN",
-            TransitionType.BossToCorridor => "ENTERING NEXT CORRIDOR",
-            _ => "STREAMING CONTENT"
-        };
-    }
-
-    private string BuildStatus(PortalRouteManager routeManager, bool batchActive, bool previewActive)
-    {
-        if (previewActive)
-            return "Corridor Loading Layout Preview";
-
-        if (routeManager != null && !string.IsNullOrWhiteSpace(routeManager.LastLoadPresentationTargetSceneName))
-            return $"Preparing {FormatDisplayName(routeManager.LastLoadPresentationTargetSceneName)}";
-
-        if (routeManager != null && routeManager.CurrentStageSet != null)
-            return $"Preparing {FormatDisplayName(routeManager.CurrentStageSet.name)}";
-
-        return batchActive ? "Preparing corridor presentation" : "Standing by";
-    }
-
-    private string BuildDetail(
-        PortalRouteManager routeManager,
-        int pendingCount,
-        bool batchActive,
-        bool previewActive)
-    {
-        if (previewActive)
-            return "Debug preview is active from inspector settings";
-
-        string stageText = routeManager != null && routeManager.HasActivePlan
-            ? $"Stage {routeManager.CurrentStageIndex + 1}/{Mathf.Max(1, routeManager.TotalStageCount)}"
-            : "Standalone";
-        string transitionText = routeManager != null
-            ? FormatTransitionLabel(routeManager.LastLoadPresentationTransitionType)
-            : "Route transition";
-
-        if (batchActive)
-        {
-            string workText = pendingCount > 0
-                ? $"{pendingCount} async ops remaining"
-                : "Finalizing loaded assets";
-            return $"{stageText} | {transitionText} | {workText}";
-        }
-
-        if (routeManager != null && !string.IsNullOrWhiteSpace(routeManager.LastTransitionEvent))
-            return $"{stageText} | {routeManager.LastTransitionEvent}";
-
-        return $"{stageText} | Standing by";
-    }
-
     private bool ForceCompleteStalledRealBatch(
         bool previewBatch,
         bool allowedRealBatch,
@@ -719,19 +612,6 @@ public sealed class LoadingOverlayController : MonoBehaviour, ILoadingPresentati
         lastObservedRealBatchProgress = 0f;
         lastObservedRealBatchRealtime = 0f;
         return true;
-    }
-
-    private string BuildTip(bool previewActive)
-    {
-        if (previewActive)
-            return "Use this preview to check layout. Later you can assign a custom travel prefab here.";
-
-        if (defaultCorridorTips == null || defaultCorridorTips.Count == 0)
-            return "Assign corridor TMI copy on LoadingOverlayController when the final copy is ready.";
-
-        float elapsed = Mathf.Max(0f, Time.realtimeSinceStartup - visibleSinceRealtime);
-        int tipIndex = Mathf.FloorToInt(elapsed / Mathf.Max(1f, tipCycleSeconds)) % defaultCorridorTips.Count;
-        return defaultCorridorTips[tipIndex];
     }
 
     private void CreateRuntimeFallbackViewIfNeeded()
@@ -968,113 +848,6 @@ public sealed class LoadingOverlayController : MonoBehaviour, ILoadingPresentati
             defaultTravelRoot.gameObject.SetActive(boundCustomTravelVisualPrefab == null);
     }
 
-    private void UpdateDefaultTravelVisual()
-    {
-        if (defaultTravelRoot == null || !defaultTravelRoot.gameObject.activeSelf || travelWalkerRect == null)
-            return;
-
-        float walkerProgress01 = Mathf.Clamp01(displayedProgress);
-        float trackFillProgress01 = EvaluateTrackFillProgress01(displayedProgress);
-        if (travelTrackFillImage != null)
-            travelTrackFillImage.fillAmount = trackFillProgress01;
-
-        Vector2 anchoredPosition = hasBaseTravelWalkerAnchoredPosition
-            ? baseTravelWalkerAnchoredPosition
-            : travelWalkerRect.anchoredPosition;
-        anchoredPosition.x = ResolveTravelWalkerAnchoredX(walkerProgress01, anchoredPosition.x);
-        travelWalkerRect.anchoredPosition = anchoredPosition;
-    }
-
-    private float EvaluateTrackFillProgress01(float progress01)
-    {
-        float start = Mathf.Clamp01(trackFillProgressStart01);
-        float end = Mathf.Clamp01(trackFillProgressEnd01);
-        if (end < start)
-        {
-            float swap = start;
-            start = end;
-            end = swap;
-        }
-
-        if (Mathf.Approximately(start, end))
-            return progress01 >= end ? 1f : 0f;
-
-        return Mathf.InverseLerp(start, end, Mathf.Clamp01(progress01));
-    }
-
-    private float ResolveTravelWalkerAnchoredX(float travel01, float fallbackX)
-    {
-        RectTransform walkerParent = travelWalkerRect.parent as RectTransform;
-        RectTransform trackRect = ResolveTravelTrackRect();
-        if (walkerParent == null || trackRect == null)
-            return Mathf.Lerp(-TravelRange, TravelRange, travel01);
-
-        Vector3[] corners = new Vector3[4];
-        trackRect.GetWorldCorners(corners);
-        Vector3 leftWorld = (corners[0] + corners[1]) * 0.5f;
-        Vector3 rightWorld = (corners[2] + corners[3]) * 0.5f;
-        float halfWalkerWidth = ResolveHalfWalkerWidthOnTrack(walkerParent, leftWorld, rightWorld);
-        Vector3 trackDirection = rightWorld - leftWorld;
-        float trackLength = trackDirection.magnitude;
-        if (trackLength > 0.0001f)
-        {
-            Vector3 direction = trackDirection / trackLength;
-            float safeOffset = Mathf.Min(halfWalkerWidth, trackLength * 0.5f);
-            leftWorld += direction * safeOffset;
-            rightWorld -= direction * safeOffset;
-        }
-
-        Vector3 worldPoint = Vector3.Lerp(leftWorld, rightWorld, travel01);
-        Vector3 localPoint = walkerParent.InverseTransformPoint(worldPoint);
-        return !float.IsNaN(localPoint.x) && !float.IsInfinity(localPoint.x) ? localPoint.x : fallbackX;
-    }
-
-    private RectTransform ResolveTravelTrackRect()
-    {
-        if (travelTrackBoundsRect != null)
-            return travelTrackBoundsRect;
-
-        if (travelTrackFillImage != null)
-        {
-            RectTransform fillRect = travelTrackFillImage.rectTransform;
-            if (fillRect.parent is RectTransform trackParentRect)
-                return trackParentRect;
-
-            return fillRect;
-        }
-
-        return defaultTravelRoot;
-    }
-
-    private float ResolveHalfWalkerWidthOnTrack(RectTransform walkerParent, Vector3 leftWorld, Vector3 rightWorld)
-    {
-        if (travelWalkerRect == null)
-            return 0f;
-
-        Vector3[] walkerCorners = new Vector3[4];
-        travelWalkerRect.GetWorldCorners(walkerCorners);
-        Vector3 walkerLeftWorld = (walkerCorners[0] + walkerCorners[1]) * 0.5f;
-        Vector3 walkerRightWorld = (walkerCorners[2] + walkerCorners[3]) * 0.5f;
-
-        Vector3 localLeft = walkerParent.InverseTransformPoint(walkerLeftWorld);
-        Vector3 localRight = walkerParent.InverseTransformPoint(walkerRightWorld);
-        float localWidth = Mathf.Abs(localRight.x - localLeft.x);
-        if (localWidth <= 0.0001f)
-            return 0f;
-
-        Vector3 localTrackLeft = walkerParent.InverseTransformPoint(leftWorld);
-        Vector3 localTrackRight = walkerParent.InverseTransformPoint(rightWorld);
-        float localTrackWidth = Mathf.Abs(localTrackRight.x - localTrackLeft.x);
-        if (localTrackWidth <= 0.0001f)
-            return 0f;
-
-        float worldTrackWidth = Vector3.Distance(leftWorld, rightWorld);
-        if (worldTrackWidth <= 0.0001f)
-            return 0f;
-
-        return (localWidth / localTrackWidth) * worldTrackWidth * 0.5f;
-    }
-
     private static float SmoothTowards(float current, float target, float speed)
     {
         if (Mathf.Approximately(current, target))
@@ -1082,23 +855,6 @@ public sealed class LoadingOverlayController : MonoBehaviour, ILoadingPresentati
 
         float blend = 1f - Mathf.Exp(-Mathf.Max(0.01f, speed) * Time.unscaledDeltaTime);
         return Mathf.Lerp(current, target, blend);
-    }
-
-    private static string FormatDisplayName(string rawName)
-    {
-        return string.IsNullOrWhiteSpace(rawName) ? "<unknown>" : rawName.Replace('_', ' ');
-    }
-
-    private static string FormatTransitionLabel(TransitionType transitionType)
-    {
-        return transitionType switch
-        {
-            TransitionType.HubToRunStart => "Hub -> Corridor",
-            TransitionType.BossToCorridor => "Boss -> Corridor",
-            TransitionType.CorridorToBoss => "Corridor -> Boss",
-            TransitionType.ReturnToHubAfterRun => "Run -> Hub",
-            _ => "Route transition"
-        };
     }
 
     private float EvaluateDebugPreviewProgress()

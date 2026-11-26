@@ -130,6 +130,11 @@ public class UpgradeManager : MonoBehaviour
         return PlayerInteractor2D.Instance;
     }
 
+    internal bool TryReapplyPlayerEffectsForRestore(PlayerInteractor2D player)
+    {
+        return runtimeEffectService != null && runtimeEffectService.TryReapplyPlayerEffectsForRestore(player);
+    }
+
     public void CheckAndUnlockNodes(bool requestSaveOnChange = true)
     {
         progressSaveService?.CheckAndUnlockNodes(requestSaveOnChange);

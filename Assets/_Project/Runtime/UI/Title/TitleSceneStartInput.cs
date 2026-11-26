@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -56,10 +55,13 @@ public sealed class TitleSceneStartInput : MonoBehaviour
 
         isLoading = true;
 
-        SceneTransitionCoordinator transitionCoordinator = SceneTransitionCoordinator.EnsureInstance();
-        if (transitionCoordinator != null && transitionCoordinator.TryLoadScene(targetSceneName))
-            return;
+        void RestoreFailedStart() => isLoading = false;
 
-        SceneManager.LoadScene(targetSceneName);
+        SceneTransitionCoordinator transitionCoordinator = SceneTransitionCoordinator.EnsureInstance();
+        bool accepted = transitionCoordinator != null
+            ? transitionCoordinator.TryLoadScene(targetSceneName, null, RestoreFailedStart)
+            : SceneTransitionPlayback.TryLoadScene(targetSceneName, false, null, RestoreFailedStart);
+        if (!accepted)
+            RestoreFailedStart();
     }
 }

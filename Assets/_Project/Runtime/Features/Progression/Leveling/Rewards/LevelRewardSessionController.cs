@@ -107,16 +107,11 @@ public sealed class LevelRewardSessionController : MonoBehaviour
         if (!RunLevelRewardOffers.TrySelectCandidate(rewardId, out failureReason))
             return false;
 
-        if (PendingRewardCount > 0)
+        if (PendingRewardCount > 0 &&
+            !RunLevelRewardOffers.TryEnsureOffer(maxRerollsPerOffer, out failureReason))
         {
-            if (!RunLevelRewardOffers.TryEnsureOffer(maxRerollsPerOffer, out failureReason))
-            {
-                CloseSession();
-                return false;
-            }
-
-            SessionChanged?.Invoke();
-            return true;
+            CloseSession();
+            return false;
         }
 
         SessionChanged?.Invoke();

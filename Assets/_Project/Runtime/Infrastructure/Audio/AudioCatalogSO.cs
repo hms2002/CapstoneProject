@@ -99,10 +99,9 @@ namespace CapstoneAudio
             if (!HasPlayableClip)
                 return false;
 
-            if (variantPlaybackMode == AudioVariantPlaybackMode.First)
-                return TryPickFirstClip(out clip);
-
-            int startIndex = UnityEngine.Random.Range(0, variants.Length);
+            int startIndex = variantPlaybackMode == AudioVariantPlaybackMode.First
+                ? 0
+                : UnityEngine.Random.Range(0, variants.Length);
             for (int i = 0; i < variants.Length; i++)
             {
                 int index = (startIndex + i) % variants.Length;
@@ -132,24 +131,6 @@ namespace CapstoneAudio
             }
 
             return clips.Count > 0;
-        }
-
-        private bool TryPickFirstClip(out AudioClip clip)
-        {
-            clip = null;
-            if (variants == null || variants.Length == 0)
-                return false;
-
-            for (int i = 0; i < variants.Length; i++)
-            {
-                if (variants[i] == null)
-                    continue;
-
-                clip = variants[i];
-                return true;
-            }
-
-            return false;
         }
 
         public float PickPitch()

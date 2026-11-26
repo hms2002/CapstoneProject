@@ -1,4 +1,5 @@
 using UnityGAS;
+using UnityEngine;
 
 /// <summary>
 /// 책임 :
@@ -7,6 +8,7 @@ using UnityGAS;
 /// </summary>
 public readonly struct WeaponSelectionContext
 {
+    public GameObject Owner { get; }
     public WeaponDefinition Weapon { get; }
     public int SlotIndex { get; }
     public WeaponAbilitySlot Slot { get; }
@@ -17,6 +19,7 @@ public readonly struct WeaponSelectionContext
     public WeaponRuntimeData OtherRuntimeData { get; }
 
     public WeaponSelectionContext(
+        GameObject owner,
         WeaponDefinition weapon,
         int slotIndex,
         WeaponAbilitySlot slot,
@@ -26,6 +29,7 @@ public readonly struct WeaponSelectionContext
         int otherSlotIndex,
         WeaponRuntimeData otherRuntimeData)
     {
+        Owner = owner;
         Weapon = weapon;
         SlotIndex = slotIndex;
         Slot = slot;

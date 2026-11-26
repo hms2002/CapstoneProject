@@ -72,6 +72,12 @@ internal static class SceneConnectionTravelCoordinator
             return false;
         }
 
+        if (!SceneTransitionCoordinator.CanLoadScene(resolved.Destination.SceneName))
+        {
+            WarningPopupPlayback.ShowMessage(GameText.Get("code.sceneconnectiontravelservice.c5204ce78e", "이동 경로를 사용할 수 없습니다."));
+            return false;
+        }
+
         if (!endpoint.TryReserveTravel())
             return false;
 
@@ -164,24 +170,42 @@ internal static class SceneConnectionTravelExecutor
         DungeonGenerator activeDungeon = Object.FindAnyObjectByType<DungeonGenerator>();
         activeDungeon?.CaptureStateBeforeSceneExit();
 
+        PlayerRuntimeState previousPlayerState = RunSessionStore.PeekPendingPlayerState();
+        SceneTransitionContext previousTransition = RunSessionStore.PeekPendingTransition();
+        System.Action restoreRoute = PortalRouteManager.EnsureInstance()?.CaptureTravelStateRestoration();
+
         if (resolved.Direction.PreservePlayerRuntimeState)
             CapturePlayerRuntimeState(endpoint, playerTransform.gameObject);
         else
             RunSessionStore.ClearPendingPlayerState();
 
-        ApplyRunAction(resolved.Direction);
-
         SceneTransitionContext context = CreateTransitionContext(endpoint, resolved, profile);
-        RunSessionStore.PrepareTransition(context);
         ActivateDestinationRouteContext(resolved);
 
-        bool accepted = profile != null
-            ? transitionCoordinator.TryLoadScene(
-                resolved.Destination.SceneName,
-                profile.TransitionVisualMode,
-                profile.CoverDuration,
-                profile.RevealDuration)
-            : transitionCoordinator.TryLoadScene(resolved.Destination.SceneName);
+        void CommitTravel()
+        {
+            ApplyRunAction(resolved.Direction);
+            RunSessionStore.PrepareTransition(context);
+            // EndRun clears route state, so restore the authored destination after committing it.
+            ActivateDestinationRouteContext(resolved);
+        }
+
+        void RestoreFailedTravel()
+        {
+            RunSessionStore.PreparePlayerState(previousPlayerState);
+            RunSessionStore.PrepareTransition(previousTransition);
+            restoreRoute?.Invoke();
+            if (endpoint != null) endpoint.ReleaseTravelReservation();
+            if (playerTransform != null)
+            {
+                playerTransform.SetPositionAndRotation(originalPosition, originalRotation);
+                player.SetInteractState(InteractState.Idle);
+            }
+            WarningPopupPlayback.ShowMessage(GameText.Get("code.sceneconnectiontravelservice.35842031b3", "지금은 이동할 수 없습니다."));
+        }
+
+        bool accepted = transitionCoordinator.TryLoadScene(
+            resolved.Destination.SceneName, CommitTravel, RestoreFailedTravel, profile);
 
         if (accepted)
         {
@@ -193,11 +217,7 @@ internal static class SceneConnectionTravelExecutor
             yield break;
         }
 
-        RunSessionStore.ConsumePendingTransition();
-        endpoint.ReleaseTravelReservation();
-        playerTransform.SetPositionAndRotation(originalPosition, originalRotation);
-        player.SetInteractState(InteractState.Idle);
-        WarningPopupPlayback.ShowMessage(GameText.Get("code.sceneconnectiontravelservice.35842031b3", "지금은 이동할 수 없습니다."));
+        RestoreFailedTravel();
     }
 
     /// <summary>

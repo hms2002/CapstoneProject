@@ -626,15 +626,6 @@ public sealed class GameSettingsService : MonoBehaviour
             resolutionOptions.Add(option);
         }
 
-        resolutionOptions.Sort((a, b) =>
-        {
-            int widthCompare = a.width.CompareTo(b.width);
-            if (widthCompare != 0)
-                return widthCompare;
-
-            return a.height.CompareTo(b.height);
-        });
-
         if (resolutionOptions.Count == 0)
             resolutionOptions.Add(new DisplayResolutionOption(resolutionWidth, resolutionHeight));
 

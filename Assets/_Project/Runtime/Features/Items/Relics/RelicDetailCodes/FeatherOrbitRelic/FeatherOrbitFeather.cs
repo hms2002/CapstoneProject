@@ -11,7 +11,6 @@ using UnityGAS;
 public class FeatherOrbitFeather : MonoBehaviour
 {
     private FeatherOrbitController _controller;
-    private int _index;
 
     // 같은 적 재타격 제한
     private readonly Dictionary<int, float> _lastHitTimeByTargetId = new();
@@ -22,7 +21,6 @@ public class FeatherOrbitFeather : MonoBehaviour
     public void Bind(FeatherOrbitController controller, int index)
     {
         _controller = controller;
-        _index = index;
 
         var col = GetComponent<Collider2D>();
         col.isTrigger = true;

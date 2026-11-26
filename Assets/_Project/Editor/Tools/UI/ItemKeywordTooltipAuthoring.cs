@@ -285,10 +285,8 @@ public static class ItemKeywordTooltipAuthoring
     static void ImportKeywordRows(Report report)
     {
         // Reuse the project's parser, including its multiline CSV and escaped-quote handling.
-        MethodInfo parser = typeof(LocalizationSheetSetup).GetMethod("ReadRows", BindingFlags.Static | BindingFlags.NonPublic);
-        if (parser == null) throw new MissingMethodException("LocalizationSheetSetup.ReadRows");
         using var reader = File.OpenText("DataSheets/Localization/GameText.csv");
-        var rows = ((IEnumerable<string[]>)parser.Invoke(null, new object[] { reader })).ToList();
+        var rows = LocalizationSheetSetup.ReadRows(reader).ToList();
         Require(rows[0].SequenceEqual(new[] { "key" }.Concat(Codes)), "Existing CSV has the expected five locale columns.", report);
         var selected = rows.Skip(1).Where(row => Keys.Contains(row[0])).ToDictionary(row => row[0], StringComparer.Ordinal);
         Require(selected.Count == Keys.Length && selected.Values.All(row => row.Length == 6 && row.Skip(1).All(value => !string.IsNullOrWhiteSpace(value))),

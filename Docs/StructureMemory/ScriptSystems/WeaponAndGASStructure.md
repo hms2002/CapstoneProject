@@ -13,6 +13,14 @@ Map the weapon, GAS/ability, combat, status, movement, and player-adjacent runti
 
 For the current direct weapon HP/gauge boundary, capture timing, one-effect hit application and element/critical popup ownership, see [ElementDirectHitDamage](../ElementDirectHitDamage.md). That map distinguishes additional HP constituents from the pre-existing gauge snapshot path and records the fixed-damage Odd Iron and explicit Crimson Boundary branches.
 
+## Selection and Lightning Spear settings (2026-11-08)
+
+- `WeaponAbilitySelector` tries the authored selection strategy, then Loadout defaults, then WeaponDefinition. RuntimeState supplies live state/hooks; it no longer has a second, unused selection override API.
+- `WeaponSelectionContext.Owner` identifies the inventory owner. `OddIronSelectionStrategy` owns the empty-magazine relic rule for Attack/Skill2, including inactive-slot HUD queries. The authored Odd Iron Loadout supplies that strategy and its Shot ability.
+- `LightningSpearSettings`, beside `LightningSpearLoadout`, resolves existing Skill1/Skill2 source data and legacy Loadout fallbacks. Runtime, placement planner and world query share those reads. RuntimeState still owns marks, activation and cleanup.
+- Placement clearance deliberately keeps `Loadout.MarkRushBodyRadius`; actual rush collision prefers Skill1Data. Treating them as one value changes existing behavior. Serialized settings consolidation remains tracked in [Lightning Spear settings debt](../../RefactorBacklog/LightningSpearSettingsOwnership.md).
+- `FloweringDashSlashHitboxActor` uses inherited `AttackBase.IsIgnoredTarget`; there is no second target-ignore implementation to maintain.
+
 ## Weapon Facing Dead Zone
 
 - `WeaponPresentationRig2D.UpdateSideOffset` owns the last left/right side. Cursor X within the owner-centered dead zone preserves that side; `PF Player.prefab` and the script default use 0.2 world units per side.
@@ -135,6 +143,7 @@ For the current direct weapon HP/gauge boundary, capture timing, one-effect hit 
 
 ## Ownership And Lifecycle
 
+- `AbilityExecutionCoordinator` clears exclusive execution state or parallel tracking in finally around `NotifyExecutionEnded`, then retains the existing buffered-activation handoff. A throwing end notification cannot strand that tracking. Start callbacks, tag/effect callbacks and arbitrary user logic are not covered by a general rollback transaction.
 - Weapon state should stay owned by weapon runtime data, processors, and selected weapon runtime state objects.
 - GAS/ASC should execute selected ability behavior; it should not become the owner of weapon-specific persistent state.
 - Combat damage/hit pipeline is shared infrastructure and should remain independent from a single weapon or enemy.

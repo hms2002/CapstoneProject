@@ -1272,9 +1272,6 @@ namespace CapstonePresentation.EditorTools
             if (source is IList list)
                 return index >= 0 && index < list.Count ? list[index] : null;
 
-            if (source is Array array)
-                return index >= 0 && index < array.Length ? array.GetValue(index) : null;
-
             return null;
         }
 

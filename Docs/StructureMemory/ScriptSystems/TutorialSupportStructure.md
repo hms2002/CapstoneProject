@@ -101,6 +101,8 @@ The tutorial support layer provides reusable authoring pieces for future tutoria
 
 ## Ownership And Lifecycle
 
+- `TutorialScenePortal` owns prepared pending-state/entrance snapshots until the transition request is accepted. Disable before acceptance or rejected/failed loading restores the snapshots once. Once the coordinator accepts a request, it owns the continuing fade/load; portal disable no longer rolls back its pending state, and a later load-failure callback performs that rollback. Overlapping active transitions block new interaction.
+- `PrototypeTutorialUpgrade` exits the entrance-close wait if the door disappears or is disabled and releases cinematic/input/event ownership through its existing finally cleanup. A cancelled close stays latched until owner reinitialization, because ForceClose already changes IsOpen before the closing presentation completes; automatic retry would otherwise mistake cancellation for successful closure.
 - UI hierarchy, canvas, TMP text, Images, and sprite assignment should be authored in a scene or prefab, then referenced by `TutorialInfoPanel`.
 - `TutorialInfoPanel.hideOnPlayStart` defaults to enabled so an authored active UI can be reviewed in Scene view but is hidden automatically when Play Mode starts.
 - `TutorialInfoPanel` blocks normal gameplay input while open through `GameFlowInputBlocker` when `blockGameFlowWhileOpen` is enabled.

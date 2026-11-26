@@ -88,7 +88,6 @@ public sealed class DungeonReturnPortal : InteractableBase
             if (clearSince < 0f) clearSince = Time.unscaledTime;
             if (Time.unscaledTime - clearSince >= 0.35f) Reveal(false);
         }
-        else if (EncounterBusy) clearSince = -1f;
         if (!revealed && visited && entryUnlock) Reveal(false);
         if (interaction != null) interaction.enabled = revealed && (view == null || !view.IsOpening);
     }

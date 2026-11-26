@@ -389,9 +389,6 @@ public sealed class GameOverPresentationController : MonoBehaviour
         yield return FadeCanvasGroup(infoGroup, 0f, ReturnInfoFadeSeconds);
         yield return PlayReturnUiPresentation();
 
-        if (request.EndRunOnReturn && GamePlayDataManager.Instance != null)
-            GamePlayDataManager.Instance.EndRun(request.EndRunReason);
-
         LoadHubScene();
     }
 
@@ -401,22 +398,30 @@ public sealed class GameOverPresentationController : MonoBehaviour
             ? DefaultHubSceneName
             : request.HubSceneName;
 
-        if (!request.IsVictory &&
-            (request.EndRunReason == RunEndReason.Defeat || request.EndRunReason == RunEndReason.TimeOver))
-            PlayerHubSpawnPresentation2D.RequestDeathReturn(hubSceneName);
-
-        if (request.UseSceneTransitionService)
+        void CommitReturn()
         {
-            SceneTransitionCoordinator coordinator = SceneTransitionCoordinator.Instance;
-            if (coordinator != null && coordinator.TryLoadScene(hubSceneName))
-            {
-                hideOnNextSceneLoaded = true;
-                return;
-            }
+            hideOnNextSceneLoaded = true;
+            if (request.EndRunOnReturn)
+                RunSessionStore.EndRun(request.EndRunReason);
+            if (!request.IsVictory &&
+                (request.EndRunReason == RunEndReason.Defeat || request.EndRunReason == RunEndReason.TimeOver))
+                PlayerHubSpawnPresentation2D.RequestDeathReturn(hubSceneName);
         }
 
-        hideOnNextSceneLoaded = true;
-        SceneManager.LoadScene(hubSceneName);
+        if (!SceneTransitionPlayback.TryLoadScene(
+                hubSceneName, request.UseSceneTransitionService, CommitReturn, RestoreFailedReturn))
+            RestoreFailedReturn();
+    }
+
+    private void RestoreFailedReturn()
+    {
+        hideOnNextSceneLoaded = false;
+        returnRoutine = null;
+        ResetReturnPresentationPose(showPlayer: true, showHole: false);
+        SetInfoVisible(alpha: 1f, interactable: true);
+        if (returnButton != null)
+            returnButton.interactable = true;
+        WarningPopupPlayback.ShowMessage(GameText.Get("code.sceneconnectiontravelservice.35842031b3", "지금은 이동할 수 없습니다."));
     }
 
     private void PrepareGameplayState(Transform playerTransform)
@@ -1572,34 +1577,6 @@ public sealed class GameOverPresentationController : MonoBehaviour
         int minutes = totalSeconds / 60;
         int remainderSeconds = totalSeconds % 60;
         return $"{minutes:00}:{remainderSeconds:00}";
-    }
-
-    private static IEnumerator FadeGraphic(Graphic graphic, float targetAlpha, float duration)
-    {
-        if (graphic == null)
-            yield break;
-
-        Color color = graphic.color;
-        float startAlpha = color.a;
-        if (duration <= 0f)
-        {
-            color.a = targetAlpha;
-            graphic.color = color;
-            yield break;
-        }
-
-        float elapsed = 0f;
-        while (elapsed < duration)
-        {
-            elapsed += Time.unscaledDeltaTime;
-            float t = Mathf.Clamp01(elapsed / duration);
-            color.a = Mathf.Lerp(startAlpha, targetAlpha, t);
-            graphic.color = color;
-            yield return null;
-        }
-
-        color.a = targetAlpha;
-        graphic.color = color;
     }
 
     private static IEnumerator FadeCanvasGroup(CanvasGroup canvasGroup, float targetAlpha, float duration)

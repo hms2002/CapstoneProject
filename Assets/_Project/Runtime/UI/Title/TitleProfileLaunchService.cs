@@ -64,7 +64,8 @@ internal static class TitleProfileLaunchService
         if (gameDataManager != null)
         {
             PresentationPreloadService.EnsureInstance();
-            gameDataManager.LoadSlot(request.SlotIndex);
+            if (!gameDataManager.LoadSlot(request.SlotIndex))
+                return false;
         }
 
         return true;
@@ -80,7 +81,8 @@ internal static class TitleProfileLaunchService
         if (gameDataManager != null)
         {
             PresentationPreloadService.EnsureInstance();
-            gameDataManager.LoadSlot(request.SlotIndex);
+            if (!gameDataManager.LoadSlot(request.SlotIndex))
+                return new TitleProfileLaunchResult(false, null);
             gameDataManager.EnsureData().hasInitializedProfile = true;
             gameDataManager.SaveData();
         }

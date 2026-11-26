@@ -93,7 +93,7 @@ public class CurrencyManager : MonoBehaviour
 
     public bool SpendMagicStone(int amount)
     {
-        if (!TryGetData(out GameData data))
+        if (amount < 0 || !TryGetData(out GameData data))
             return false;
 
         if (GetMagicStone() < amount)

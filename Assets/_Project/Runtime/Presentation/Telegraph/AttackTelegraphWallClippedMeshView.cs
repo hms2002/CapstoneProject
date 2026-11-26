@@ -446,7 +446,7 @@ namespace UnityGAS
 
             for (int i = 0; i < safeSampleCount; i++)
             {
-                float t = safeSampleCount <= 1 ? 0.5f : i / (float)(safeSampleCount - 1);
+                float t = i / (float)(safeSampleCount - 1);
                 float offset = Mathf.Lerp(-halfWidth, halfWidth, t);
                 Vector2 lateral = right * offset;
                 float visibleDistance = ResolveVisibleDistance(origin + lateral, forward,
@@ -592,7 +592,7 @@ namespace UnityGAS
             int safeSampleCount = Mathf.Max(3, sampleCount);
             int outerVertexCount = isFullCircle ? safeSampleCount : safeSampleCount + 1;
             int vertexCount = outerVertexCount + 1;
-            EnsureMeshBuffers(vertexCount, isFullCircle ? safeSampleCount : safeSampleCount);
+            EnsureMeshBuffers(vertexCount, safeSampleCount);
 
             vertices[0] = Vector3.zero;
             float halfAngle = Mathf.Clamp(angleDegrees, 0.1f, 360f) * 0.5f;

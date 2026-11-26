@@ -38,7 +38,8 @@ internal readonly struct ScenePortalTravelExecutionResult
 
 internal static class ScenePortalTravelExecutor
 {
-    public static ScenePortalTravelExecutionResult Execute(ScenePortalTravelExecutionRequest request)
+    public static ScenePortalTravelExecutionResult Execute(
+        ScenePortalTravelExecutionRequest request, System.Action onLoadFailed)
     {
         if (request.Gameplay == null || request.TransitionCoordinator == null)
             return new ScenePortalTravelExecutionResult(false, default);
@@ -54,12 +55,6 @@ internal static class ScenePortalTravelExecutor
                     request.Gameplay));
         }
 
-        if (request.RunDirective.ShouldStartRun)
-            request.Gameplay.StartRun();
-
-        if (request.RunDirective.ShouldEndRun)
-            request.Gameplay.EndRun(request.RunDirective.endReason);
-
         ScenePortalTravelPlan plan = ScenePortalTravelPlanner.CreatePlan(
             request.TravelRequest,
             request.Route,
@@ -69,13 +64,22 @@ internal static class ScenePortalTravelExecutor
             $"[ScenePortalTravelService] PrepareTransition from={plan.Context.fromScene} to={plan.Context.toScene}, entry={plan.Context.entryPointId}, exit={plan.Context.exitPointId}, type={plan.Context.transitionType}, run={plan.RunDirective}, policy={plan.TransitionPolicy}",
             request.TravelRequest.Portal);
 
-        request.Gameplay.PrepareTransition(plan.Context);
-
         PortalRouteManager notifyRouteManager = PortalRouteManager.EnsureInstance();
         if (notifyRouteManager != null)
             notifyRouteManager.NotifyTransitionConsumed(plan.Route.TransitionType);
 
-        bool loaded = request.TransitionCoordinator.TryLoadScene(plan.Route.TargetSceneName);
+        void CommitTravel()
+        {
+            if (request.RunDirective.ShouldStartRun)
+                request.Gameplay.StartRun();
+            if (request.RunDirective.ShouldEndRun)
+                request.Gameplay.EndRun(request.RunDirective.endReason);
+            request.Gameplay.PrepareTransition(plan.Context);
+            request.TravelRequest.Portal.ClearOneShotDestinationOverride(null);
+        }
+
+        bool loaded = request.TransitionCoordinator.TryLoadScene(
+            plan.Route.TargetSceneName, CommitTravel, onLoadFailed, profile: null);
         return new ScenePortalTravelExecutionResult(loaded, plan);
     }
 }

@@ -67,9 +67,11 @@ internal static class ScenePortalTravelCoordinator
             return false;
         }
 
+        System.Action restoreRoute = request.RouteManager?.CaptureTravelStateRestoration();
         var route = ScenePortalTravelPlanner.ResolveRoute(request);
-        if (!route.IsValid)
+        if (!route.IsValid || !SceneTransitionCoordinator.CanLoadScene(route.TargetSceneName))
         {
+            restoreRoute?.Invoke();
             Debug.LogError($"[ScenePortalTravelService] Invalid route for portal {portal.name}", portal);
             return false;
         }
@@ -77,8 +79,18 @@ internal static class ScenePortalTravelCoordinator
         var gameplay = GamePlayDataManager.EnsureInstance();
         if (gameplay == null)
         {
+            restoreRoute?.Invoke();
             Debug.LogError($"[ScenePortalTravelService] GamePlayDataManager is null. portal={portal.name}", portal);
             return false;
+        }
+
+        PlayerRuntimeState previousPlayerState = gameplay.PeekPendingPlayerState();
+        SceneTransitionContext previousTransition = gameplay.PeekPendingTransition();
+        void RestoreFailedTravel()
+        {
+            gameplay.PreparePlayerState(previousPlayerState);
+            gameplay.PrepareTransition(previousTransition);
+            restoreRoute?.Invoke();
         }
 
         RunTransitionDirective runDirective = ScenePortalTravelPlanner.ResolveRunTransition(route);
@@ -88,10 +100,10 @@ internal static class ScenePortalTravelCoordinator
                 route,
                 runDirective,
                 gameplay,
-                transitionCoordinator));
+                transitionCoordinator), RestoreFailedTravel);
 
-        if (result.Succeeded)
-            portal.ClearOneShotDestinationOverride(null);
+        if (!result.Succeeded)
+            RestoreFailedTravel();
 
         return result.Succeeded;
     }

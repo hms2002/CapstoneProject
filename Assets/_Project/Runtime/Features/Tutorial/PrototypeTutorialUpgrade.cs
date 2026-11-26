@@ -458,7 +458,13 @@ public sealed class PrototypeTutorialUpgrade : MonoBehaviour
                 dodgeEntranceDoor.ClosedPresentationCompleted += OnEntranceClosed;
                 dodgeEntranceDoor.ForceClose();
             }
-            while (!entranceClosed) yield return null;
+            while (!entranceClosed)
+            {
+                if (dodgeEntranceDoor == null || !dodgeEntranceDoor.isActiveAndEnabled)
+                    yield break;
+
+                yield return null;
+            }
             volleyCamera = GameplayCameraFocusPlayback.Capture(this);
             volleyLetterbox = CinematicLetterboxPlayback.CreateOverlay();
             yield return volleyLetterbox.PlayIn(0f, .14f, 0f);
@@ -520,7 +526,8 @@ public sealed class PrototypeTutorialUpgrade : MonoBehaviour
         volleyProtection = null;
         volleyInput?.Release();
         volleyInput = null;
-        if (volleyCinematic && Array.TrueForAll(bulletConsumed, consumed => consumed)) gunnerVolleyStarted = false;
+        // A cancelled close must not be retried as an already-closed door.
+        if (volleyCinematic && entranceClosed && Array.TrueForAll(bulletConsumed, consumed => consumed)) gunnerVolleyStarted = false;
         volleyCinematic = false;
         if (player != null) previousPlayerPosition = player.transform.position;
     }

@@ -15,7 +15,70 @@ public sealed class SceneConnectionRouteContextPlayModeTests
     private const string ShadowEndpointId = "Lobby.shadow.Corridor";
     private const string ShadowCorridorSceneName = "ProceduralShadowCorridor";
 
+    [Test]
+    public void UnloadableScene_IsRejectedWithoutLeavingTransitionActive()
+    {
+        var coordinator = SceneTransitionCoordinator.EnsureInstance();
+        const string missingScene = "__missing_scene_travel_regression__";
+        Assert.That(coordinator.IsTransitionActive, Is.False);
+        LogAssert.Expect(LogType.Error,
+            $"[SceneTransitionCoordinator] Scene '{missingScene}' cannot be loaded. Check Build Settings.");
+        Assert.That(coordinator.TryLoadScene(missingScene), Is.False);
+        Assert.That(coordinator.IsTransitionActive, Is.False);
+    }
+
+    [Test]
+    public void LateLoadFailure_InvokesRecoveryWithoutCommittingTravel()
+    {
+        var coordinator = SceneTransitionCoordinator.EnsureInstance();
+        var method = typeof(SceneTransitionCoordinator).GetMethod(
+            "LoadSceneWithoutFade", BindingFlags.Instance | BindingFlags.NonPublic);
+        Assert.That(method, Is.Not.Null);
+        bool committed = false;
+        int recoveryCount = 0;
+        var routine = (IEnumerator)method.Invoke(coordinator, new object[]
+        {
+            "__missing_scene_travel_regression__",
+            (System.Action)(() => committed = true),
+            (System.Action)(() => recoveryCount++)
+        });
+        LogAssert.Expect(LogType.Error, new System.Text.RegularExpressions.Regex(
+            "\\[SceneTransitionCoordinator\\] Failed to load scene .* without transition fade:"));
+        Assert.That(routine.MoveNext(), Is.False);
+        Assert.That(committed, Is.False);
+        Assert.That(recoveryCount, Is.EqualTo(1));
+    }
+
 #if UNITY_EDITOR
+    [Test]
+    public void FailedTravel_RestoresRouteStageAndLoadingContext()
+    {
+        var manager = PortalRouteManager.EnsureInstance();
+        var capture = typeof(PortalRouteManager).GetMethod(
+            "CaptureTravelStateRestoration", BindingFlags.Instance | BindingFlags.NonPublic);
+        Assert.That(capture, Is.Not.Null);
+        var restoreOriginal = (System.Action)capture.Invoke(manager, null);
+        var catalog = UnityEditor.AssetDatabase.LoadAssetAtPath<RunRouteCatalogSO>(
+            "Assets/_Project/Data/SceneFlow/Routes/GrandHall/GrandHall_ShadowRouteCatalog.asset");
+        try
+        {
+            manager.SeedDevelopmentPlan(catalog, catalog.FinalRouteSet, ShadowCorridorSceneName);
+            var stage = manager.CurrentStageSet;
+            int index = manager.CurrentStageIndex;
+            var transition = manager.LastLoadPresentationTransitionType;
+            string target = manager.LastLoadPresentationTargetSceneName;
+            var restore = (System.Action)capture.Invoke(manager, null);
+            manager.ClearPlan();
+            restore();
+            Assert.That(manager.ActiveRouteCatalog, Is.SameAs(catalog));
+            Assert.That(manager.CurrentStageSet, Is.SameAs(stage));
+            Assert.That(manager.CurrentStageIndex, Is.EqualTo(index));
+            Assert.That(manager.LastLoadPresentationTransitionType, Is.EqualTo(transition));
+            Assert.That(manager.LastLoadPresentationTargetSceneName, Is.EqualTo(target));
+        }
+        finally { restoreOriginal(); }
+    }
+
     [Test]
     public void CheckpointQueries_PreserveCommittedRouteAndEventCandidates_UntilDeparture()
     {
@@ -206,4 +269,71 @@ public sealed class SceneConnectionRouteContextPlayModeTests
         Assert.That(field, Is.Not.Null);
         return field.GetValue(SoundManager.EnsureInstance()) as string;
     }
+}
+
+/// <summary>씬 이동/종료 시 사용되는 저장소를 임시 파일로 검증하며 실제 프로필을 읽거나 쓰지 않는다.</summary>
+public sealed class GameDataRepositoryRecoveryTests
+{
+    private string directory;
+    private string path;
+
+    [SetUp]
+    public void SetUp()
+    {
+        directory = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "CapstoneSave-" + System.Guid.NewGuid().ToString("N"));
+        System.IO.Directory.CreateDirectory(directory);
+        path = System.IO.Path.Combine(directory, "profile.json");
+    }
+
+    [TearDown]
+    public void TearDown() => System.IO.Directory.Delete(directory, recursive: true);
+
+    [Test]
+    public void CorruptPrimaryAndBackup_AreNotReplacedWithFreshData()
+    {
+        System.IO.File.WriteAllText(path, "broken primary");
+        System.IO.File.WriteAllText(path + ".bak", "broken backup");
+        ExpectReadFailure();
+        ExpectReadFailure();
+        Assert.Throws<System.IO.InvalidDataException>(() => new GameDataRepository(1, path).LoadOrCreate());
+        Assert.That(System.IO.File.ReadAllText(path), Is.EqualTo("broken primary"));
+        Assert.That(System.IO.File.ReadAllText(path + ".bak"), Is.EqualTo("broken backup"));
+    }
+
+    [TestCase(true)]
+    [TestCase(false)]
+    public void BackupRecovery_PreservesGoodBackupOnNextSave(bool corruptPrimaryExists)
+    {
+        if (corruptPrimaryExists)
+        {
+            System.IO.File.WriteAllText(path, "broken primary");
+            ExpectReadFailure();
+        }
+        const string backup = "{\"magicStone\":42}";
+        System.IO.File.WriteAllText(path + ".bak", backup);
+        var repository = new GameDataRepository(1, path);
+        GameData recovered = repository.LoadOrCreate();
+        Assert.That(recovered.magicStone, Is.EqualTo(42));
+        if (corruptPrimaryExists)
+            Assert.That(System.IO.File.ReadAllText(path), Is.EqualTo("broken primary"));
+        repository.Save(recovered);
+        Assert.That(JsonUtility.FromJson<GameData>(System.IO.File.ReadAllText(path + ".bak")).magicStone, Is.EqualTo(42));
+        Assert.That(new GameDataRepository(1, path).LoadOrCreate().magicStone, Is.EqualTo(42));
+        Assert.That(System.IO.Directory.GetFiles(directory, "*.tmp"), Is.Empty);
+    }
+
+    [Test]
+    public void NormalLoad_DoesNotRewritePrimaryOrBackup()
+    {
+        const string primary = "{\"magicStone\":9}";
+        const string backup = "{\"magicStone\":3}";
+        System.IO.File.WriteAllText(path, primary);
+        System.IO.File.WriteAllText(path + ".bak", backup);
+        Assert.That(new GameDataRepository(1, path).LoadOrCreate().magicStone, Is.EqualTo(9));
+        Assert.That(System.IO.File.ReadAllText(path), Is.EqualTo(primary));
+        Assert.That(System.IO.File.ReadAllText(path + ".bak"), Is.EqualTo(backup));
+    }
+
+    private static void ExpectReadFailure() => LogAssert.Expect(LogType.Error,
+        new System.Text.RegularExpressions.Regex(@"\[GameDataRepository\] Failed to load save at "));
 }

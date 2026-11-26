@@ -62,10 +62,7 @@ public class KnightJumpSlamRunner : MonoBehaviour, IMobPatternRunner, IMobPresen
 
     private void OnDisable()
     {
-        HideWarning();
-        motionController?.CancelMotion();
-        heightState?.SetGrounded();
-        collisionProfile?.RestoreDefaultMode();
+        Cancel();
     }
 
     /// <summary>나이트의 점프 내려치기 패턴을 실행합니다.</summary>

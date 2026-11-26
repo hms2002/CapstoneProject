@@ -47,19 +47,13 @@ public class WeaponEquipController : MonoBehaviour, IWeaponRuntimeStateProvider
         presentationRig?.ResetAimPresentationOverrideForWeaponChange();
         abilitySystem?.OnWeaponEquipped();
 
-        if (currentPrefab == weaponPrefab && currentWeaponGO != null)
+        if (currentPrefab != weaponPrefab || currentWeaponGO == null)
         {
-            ActivateInstance(currentWeaponGO, weaponPrefab);
-            CacheCurrentWeaponComponents();
-            RegisterAnimatorAndRelays(currentWeaponGO);
-            ApplyCurrentVisualRig();
-            return;
+            DeactivateCurrent();
+
+            currentPrefab = weaponPrefab;
+            currentWeaponGO = GetOrCreateInstance(weaponPrefab);
         }
-
-        DeactivateCurrent();
-
-        currentPrefab = weaponPrefab;
-        currentWeaponGO = GetOrCreateInstance(weaponPrefab);
 
         ActivateInstance(currentWeaponGO, weaponPrefab);
         CacheCurrentWeaponComponents();

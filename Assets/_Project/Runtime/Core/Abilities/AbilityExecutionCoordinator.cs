@@ -135,17 +135,22 @@ namespace UnityGAS
             spec.Token = null;
 
             // Finish the old activation before consuming a buffered successor (which may reuse spec).
-            system.NotifyExecutionEnded(spec, cancelled);
-
-            if (isParallel)
+            try
             {
-                system.EndParallelExecution(spec);
+                system.NotifyExecutionEnded(spec, cancelled);
             }
-            else
+            finally
             {
-                system.SetExecutionState(false, null, null);
-                system.ClearActiveExecutionCoroutine();
-                system.TryConsumeBufferedActivation_Internal();
+                if (isParallel)
+                {
+                    system.EndParallelExecution(spec);
+                }
+                else
+                {
+                    system.SetExecutionState(false, null, null);
+                    system.ClearActiveExecutionCoroutine();
+                    system.TryConsumeBufferedActivation_Internal();
+                }
             }
         }
 

@@ -59,7 +59,7 @@ public sealed class TutorialDefaultWeaponBootstrap : MonoBehaviour
             applyRoutine = null;
         }
 
-        ApplyDefaultWeapon(invokeFailureEvent: true);
+        ApplyDefaultWeapon();
     }
 
     public void BeginApplyAfterStartupDelay()
@@ -79,7 +79,7 @@ public sealed class TutorialDefaultWeaponBootstrap : MonoBehaviour
             yield return null;
 
         applyRoutine = null;
-        ApplyDefaultWeapon(invokeFailureEvent: true);
+        ApplyDefaultWeapon();
     }
 
     private void HandlePlayerRegistered(PlayerInteractor2D registeredPlayer)
@@ -91,12 +91,12 @@ public sealed class TutorialDefaultWeaponBootstrap : MonoBehaviour
         BeginApplyAfterStartupDelay();
     }
 
-    private bool ApplyDefaultWeapon(bool invokeFailureEvent)
+    private bool ApplyDefaultWeapon()
     {
         if (defaultWeapon == null)
         {
             CapstoneDiagnostics.EditorOnlyLog.LogWarning("[TutorialDefaultWeaponBootstrap] Default weapon is missing.", this);
-            InvokeFailureIfRequested(invokeFailureEvent);
+            onApplyFailed?.Invoke();
             return false;
         }
 
@@ -104,14 +104,14 @@ public sealed class TutorialDefaultWeaponBootstrap : MonoBehaviour
         if (inventory == null)
         {
             CapstoneDiagnostics.EditorOnlyLog.LogWarning("[TutorialDefaultWeaponBootstrap] Weapon inventory is missing.", this);
-            InvokeFailureIfRequested(invokeFailureEvent);
+            onApplyFailed?.Invoke();
             return false;
         }
 
         if (inventory.SlotCount <= 0)
         {
             CapstoneDiagnostics.EditorOnlyLog.LogWarning("[TutorialDefaultWeaponBootstrap] Weapon inventory has no slots.", inventory);
-            InvokeFailureIfRequested(invokeFailureEvent);
+            onApplyFailed?.Invoke();
             return false;
         }
 
@@ -129,7 +129,7 @@ public sealed class TutorialDefaultWeaponBootstrap : MonoBehaviour
                     CapstoneDiagnostics.EditorOnlyLog.LogWarning(
                         $"[TutorialDefaultWeaponBootstrap] Failed to clear weapon slot {i}.",
                         inventory);
-                    InvokeFailureIfRequested(invokeFailureEvent);
+                    onApplyFailed?.Invoke();
                     return false;
                 }
             }
@@ -140,7 +140,7 @@ public sealed class TutorialDefaultWeaponBootstrap : MonoBehaviour
             CapstoneDiagnostics.EditorOnlyLog.LogWarning(
                 $"[TutorialDefaultWeaponBootstrap] Failed to set default weapon '{defaultWeapon.name}' to slot {targetIndex}.",
                 inventory);
-            InvokeFailureIfRequested(invokeFailureEvent);
+            onApplyFailed?.Invoke();
             return false;
         }
 
@@ -187,9 +187,4 @@ public sealed class TutorialDefaultWeaponBootstrap : MonoBehaviour
         return player;
     }
 
-    private void InvokeFailureIfRequested(bool invokeFailureEvent)
-    {
-        if (invokeFailureEvent)
-            onApplyFailed?.Invoke();
-    }
 }

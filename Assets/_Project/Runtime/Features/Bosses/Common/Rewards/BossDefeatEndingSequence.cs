@@ -38,6 +38,7 @@ public sealed class BossDefeatEndingSequence : MonoBehaviour
     private bool isRunning;
     private bool completedViaTerminalEnding;
     private bool keepTerminalStateUntilDisable;
+    private bool sceneLoadPending;
     private bool hasWarnedMultipleOutroPlayers;
 
     public bool IsRunning => isRunning;
@@ -96,8 +97,13 @@ public sealed class BossDefeatEndingSequence : MonoBehaviour
 
             yield return PlayOutroRoutine();
 
-            completedViaTerminalEnding = true;
             keepTerminalStateUntilDisable = CompleteTerminalEnding();
+            while (sceneLoadPending)
+                yield return null;
+
+            keepTerminalStateUntilDisable = completedViaTerminalEnding;
+            if (!completedViaTerminalEnding)
+                HideOutroViewIfAlive();
         }
         finally
         {
@@ -185,7 +191,10 @@ public sealed class BossDefeatEndingSequence : MonoBehaviour
         ReleaseTerminalState();
 
         if (GameOverPresentationPlayback.TryShow(request))
+        {
+            completedViaTerminalEnding = true;
             return true;
+        }
 
         CapstoneDiagnostics.EditorOnlyLog.LogWarning(
             "[BossDefeatEndingSequence] Victory game-over presentation was not accepted. Falling back to target scene transition.",
@@ -195,8 +204,6 @@ public sealed class BossDefeatEndingSequence : MonoBehaviour
 
     private bool CompleteRunAndLoadTargetScene()
     {
-        RunSessionStore.EndRun(endRunReason);
-
         if (string.IsNullOrWhiteSpace(targetSceneName))
         {
             CapstoneDiagnostics.EditorOnlyLog.LogWarning("[BossDefeatEndingSequence] Target scene name is empty.", this);
@@ -210,11 +217,25 @@ public sealed class BossDefeatEndingSequence : MonoBehaviour
             return false;
         }
 
+        sceneLoadPending = true;
         if (!coordinator.TryLoadScene(
                 targetSceneName,
                 titleSceneFadeOutDuration,
-                titleSceneFadeInDuration))
+                titleSceneFadeInDuration,
+                () =>
+                {
+                    completedViaTerminalEnding = true;
+                    sceneLoadPending = false;
+                    RunSessionStore.EndRun(endRunReason);
+                },
+                () =>
+                {
+                    sceneLoadPending = false;
+                    CapstoneDiagnostics.EditorOnlyLog.LogWarning(
+                        $"[BossDefeatEndingSequence] Scene transition to '{targetSceneName}' failed.", this);
+                }))
         {
+            sceneLoadPending = false;
             CapstoneDiagnostics.EditorOnlyLog.LogWarning(
                 $"[BossDefeatEndingSequence] Scene transition to '{targetSceneName}' was not accepted.",
                 this);

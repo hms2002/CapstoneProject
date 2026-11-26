@@ -107,7 +107,7 @@ public class TreasureChest : MonoBehaviour
         WorldStateChanged?.Invoke(this);
         ReleaseOpeningUiInputBlockIfNeeded();
         RestorePreludeTimeIfNeeded();
-        DestroySpawnedRewardRevealParticles(immediate: true);
+        DestroySpawnedRewardRevealParticles();
         isOpening = false;
     }
 
@@ -492,7 +492,7 @@ public class TreasureChest : MonoBehaviour
         return Mathf.Max(0.1f, main.duration + main.startLifetime.constantMax);
     }
 
-    private void DestroySpawnedRewardRevealParticles(bool immediate)
+    private void DestroySpawnedRewardRevealParticles()
     {
         for (int i = 0; i < spawnedRewardRevealParticles.Count; i++)
         {
@@ -500,7 +500,7 @@ public class TreasureChest : MonoBehaviour
             if (particle == null)
                 continue;
 
-            if (immediate && !Application.isPlaying)
+            if (!Application.isPlaying)
                 DestroyImmediate(particle.gameObject);
             else
                 Destroy(particle.gameObject);

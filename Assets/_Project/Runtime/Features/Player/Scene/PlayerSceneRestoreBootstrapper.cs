@@ -185,6 +185,10 @@ public sealed class PlayerSceneRestoreBootstrapper : MonoBehaviour
         if (!restoreResult.Succeeded)
             return false;
 
+        // Permanent max-health bonuses must exist before GAS/relic restoration sets current HP.
+        if (!PlayerHealthRestoreUtility.TryPrepareHealthDeficitRestore(restoreResult.Player))
+            return false;
+
         // 梨낆엫 : ?щ쭏???덈줈 ?앹꽦???뚮젅?댁뼱 湲곗??쇰줈 runtime restorer瑜??ㅼ떆 ?〓뒗??
         RebindRuntimeRestorers(restoreResult.Player);
 

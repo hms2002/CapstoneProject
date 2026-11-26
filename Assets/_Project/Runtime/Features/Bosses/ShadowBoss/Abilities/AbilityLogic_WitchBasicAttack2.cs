@@ -65,8 +65,7 @@ public class AbilityLogic_WitchBasicAttack2 : AbilityLogic
         MigrateLegacyHitPresentation();
 
         Witch witch = system != null ? system.GetComponent<Witch>() : null;
-        GE_Damage_Spec resolvedDamageEffect = ResolveDamageEffect(witch);
-        if (witch == null || resolvedDamageEffect == null)
+        if (witch == null || damageEffect == null)
             yield break;
 
         Vector3 center = witch.transform.position;
@@ -149,7 +148,7 @@ public class AbilityLogic_WitchBasicAttack2 : AbilityLogic
     private CombatHitPayload MakeHitPayload(Witch witch)
     {
         CombatDamageSnapshot snapshot = new CombatDamageSnapshot(
-            finalHpDamage: ResolveDamageAmount(witch),
+            finalHpDamage: damageAmount,
             finalStaggerBuildUp: 0f,
             finalKnockbackImpulse: 0f,
             isCriticalHit: false);
@@ -157,7 +156,7 @@ public class AbilityLogic_WitchBasicAttack2 : AbilityLogic
         return CombatHitPayload.FromSnapshot(
             sourceSystem: witch.AbilitySystem,
             sourceSpec: null,
-            damageEffect: ResolveDamageEffect(witch),
+            damageEffect: damageEffect,
             knockbackEffect: null,
             snapshot: snapshot,
             hitConfirmedTag: null,
@@ -325,13 +324,4 @@ public class AbilityLogic_WitchBasicAttack2 : AbilityLogic
         return Mathf.Max(0f, warningSeconds);
     }
 
-    private GE_Damage_Spec ResolveDamageEffect(Witch witch)
-    {
-        return damageEffect;
-    }
-
-    private float ResolveDamageAmount(Witch witch)
-    {
-        return damageAmount;
-    }
 }

@@ -11,6 +11,13 @@ last_reviewed: 2026-11-04
 
 상점 후보 선택, 저장 재고, 구매와 표시의 현재 책임을 빠르게 찾는 구조 지도다. Architecture/Contracts를 대체하지 않는다.
 
+## Typed text projection (2026-11-08)
+
+- `Core/Presentation/TextPresentationBinding.cs` keeps the Component-facing API used by ShopSlot, MerchantRefreshInteractable and StatueShortcut. Serialized references remain on those callers.
+- `Presentation/TextPresentationBackend.cs` supplies TMP/uGUI property and mesh calls through `ITextPresentationBackend`. Editor initialization and runtime subsystem registration install the adapter; it creates no GameObject and owns no gameplay state.
+- `ITextValueSink` still supports explicit custom setters. Other custom text types need an explicit backend implementation; a property named `text` alone is no longer a binding contract. TMP-derived `ShopOriginalPriceText` uses the TMP path.
+- Child lookup keeps its existing traversal order and excludes the root. Core/Gameplay do not reference TMP or uGUI assemblies. This follows the existing presentation-backend direction; no new Architecture/Contracts promotion is needed.
+
 ## Current structure and ownership
 
 - `ShopDefinitionSO`: 상점 사용 조건, 슬롯 수, 종류별 최대 개수, 가중치, 가격과 새로고침 설정.

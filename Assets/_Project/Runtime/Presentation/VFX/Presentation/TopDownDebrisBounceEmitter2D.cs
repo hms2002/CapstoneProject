@@ -297,7 +297,7 @@ namespace CapstonePresentation
             DrawWireEllipse(Vector2.zero, firstContactRadii, groundSpreadRotationDegrees);
 
             Gizmos.color = GizmoOriginColor;
-            float originMarkerRadius = Mathf.Max(0.08f, Mathf.Min(MaxComponent(firstContactRadii), 0.25f));
+            float originMarkerRadius = Mathf.Max(0.08f, Mathf.Min(MaxAbs(firstContactRadii), 0.25f));
             DrawCross(Vector2.zero, originMarkerRadius);
 
             Gizmos.color = GizmoHeightOffsetColor;
@@ -455,10 +455,6 @@ namespace CapstonePresentation
             return Mathf.Max(0f, Mathf.Max(range.x, range.y));
         }
 
-        private static float MaxComponent(Vector2 value)
-        {
-            return Mathf.Max(Mathf.Abs(value.x), Mathf.Abs(value.y));
-        }
 #endif
 
         private void Tick(float deltaTime)
@@ -569,7 +565,7 @@ namespace CapstonePresentation
 
                     if (canBounce)
                     {
-                        EmitContactPuff(piece, groundPosition, finalContact: false);
+                        EmitContactPuff(piece, groundPosition);
                         height = 0f;
                         verticalVelocity = -verticalVelocity
                             * bounceDamping
@@ -631,7 +627,7 @@ namespace CapstonePresentation
             return count;
         }
 
-        private void EmitContactPuff(DebrisPiece piece, Vector2 groundPosition, bool finalContact)
+        private void EmitContactPuff(DebrisPiece piece, Vector2 groundPosition)
         {
             if (contactParticles == null)
                 return;
@@ -639,7 +635,6 @@ namespace CapstonePresentation
             int min = Mathf.Max(0, Mathf.Min(contactBurstCountRange.x, contactBurstCountRange.y));
             int max = Mathf.Max(min, Mathf.Max(contactBurstCountRange.x, contactBurstCountRange.y));
             int count = RangeInt(min, max);
-            float finalScale = finalContact ? 1.25f : 1f;
             Color color = Color.Lerp(contactColor, piece.Color, contactInheritFragmentColor);
 
             for (int i = 0; i < count; i++)
@@ -650,7 +645,7 @@ namespace CapstonePresentation
                     position = new Vector3(groundPosition.x, groundPosition.y, 0f),
                     velocity = new Vector3(direction.x, direction.y, 0f) * Range(contactSpeedRange),
                     startLifetime = Range(contactLifetimeRange),
-                    startSize = piece.Size * Range(contactSizeMultiplierRange) * finalScale,
+                    startSize = piece.Size * Range(contactSizeMultiplierRange),
                     startColor = color,
                     rotation = Range(0f, 360f) * Mathf.Deg2Rad
                 };

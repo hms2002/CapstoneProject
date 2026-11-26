@@ -83,11 +83,7 @@ namespace CapstonePresentation
             if (Instance != null)
                 return Instance;
 
-#if UNITY_2023_1_OR_NEWER
             PresentationSpawnService existing = RuntimeServiceOwnership.FindExistingService<PresentationSpawnService>();
-#else
-            PresentationSpawnService existing = RuntimeServiceOwnership.FindExistingService<PresentationSpawnService>();
-#endif
             if (existing != null)
             {
                 Instance = existing;

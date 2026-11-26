@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.IO;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityGAS;
@@ -452,7 +451,7 @@ public class UIManager : MonoBehaviour, IWarningPopupBackend, IUiInteractionStat
     {
         TitleReturnRequest request = new TitleReturnRequest(
             this,
-            ResolveTitleSceneName(),
+            TitleSceneNameResolver.Resolve(titleSceneNameOverride),
             GamePlayDataManager.Instance);
         if (!request.IsValid)
         {
@@ -505,11 +504,6 @@ public class UIManager : MonoBehaviour, IWarningPopupBackend, IUiInteractionStat
         return keyBindingPanel;
     }
 
-    private string ResolveTitleSceneName()
-    {
-        return TitleSceneNameResolver.Resolve(titleSceneNameOverride);
-    }
-
     private static bool IsInputBlockedByLoading()
     {
         if (SceneTransitionCoordinator.Instance != null &&
@@ -525,7 +519,7 @@ public class UIManager : MonoBehaviour, IWarningPopupBackend, IUiInteractionStat
     public void CloseAllPopups(bool force = true)
     {
         var snapshot = popupStack.Snapshot();
-        if (snapshot == null || snapshot.Count == 0)
+        if (snapshot.Count == 0)
             return;
 
         for (int i = snapshot.Count - 1; i >= 0; i--)
@@ -648,7 +642,7 @@ public class UIManager : MonoBehaviour, IWarningPopupBackend, IUiInteractionStat
         if (string.IsNullOrWhiteSpace(message))
             return;
 
-        WarningPopupService service = ResolveWarningPopupService();
+        WarningPopupService service = warningPopupService;
         if (service == null)
         {
             CapstoneDiagnostics.EditorOnlyLog.LogWarning("[UIManager] WarningPopupService could not be resolved.", this);
@@ -724,16 +718,6 @@ public class UIManager : MonoBehaviour, IWarningPopupBackend, IUiInteractionStat
 
         gameplayHudCurrencyUI = currencyUIs[0];
         return gameplayHudCurrencyUI;
-    }
-
-    /// <summary>
-    /// 책임 :
-    /// - 경고 팝업 서비스 참조를 UIManager가 가진 직렬화 필드에서만 제공한다.
-    /// - 경고 팝업 의존 경로를 UIManager -> WarningPopupService 한 단계로 단순화한다.
-    /// </summary>
-    private WarningPopupService ResolveWarningPopupService()
-    {
-        return warningPopupService;
     }
 
     /// <summary>

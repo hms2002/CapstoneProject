@@ -26,15 +26,6 @@ public sealed class EclipseSwordRuntimeState : WeaponAbilityRuntimeState
         CacheInventory();
     }
 
-    public override bool TrySelectAbility(
-        WeaponDefinition weapon,
-        WeaponAbilitySlot slot,
-        out AbilityDefinition ability)
-    {
-        ability = null;
-        return false;
-    }
-
     public override void HandleAbilityActivated(
         WeaponDefinition weapon,
         WeaponAbilitySlot slot,

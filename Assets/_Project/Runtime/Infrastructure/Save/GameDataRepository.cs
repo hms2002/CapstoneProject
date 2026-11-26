@@ -7,12 +7,15 @@ public sealed class GameDataRepository
     public int SlotIndex { get; }
     public string SavePath { get; }
     public string InspectableSavePath { get; }
+    private readonly bool useLegacySlotFallback;
+    private bool recoveredFromBackup;
 
     public GameDataRepository(int slotIndex = 0, string savePath = null)
     {
         SlotIndex = NormalizeSlotIndex(slotIndex);
+        useLegacySlotFallback = SlotIndex == 0 && string.IsNullOrWhiteSpace(savePath);
         SavePath = string.IsNullOrWhiteSpace(savePath) ? GetDefaultSavePath(SlotIndex) : savePath;
-        InspectableSavePath = GetInspectableSavePath(SlotIndex);
+        InspectableSavePath = string.IsNullOrWhiteSpace(savePath) ? GetInspectableSavePath(SlotIndex) : null;
     }
 
     public static string GetDefaultSavePath(int slotIndex = 0)
@@ -47,20 +50,34 @@ public sealed class GameDataRepository
     public bool TryLoad(out GameData data)
     {
         data = null;
+        recoveredFromBackup = false;
 
         if (!TryGetReadablePath(out string readablePath))
             return false;
 
+        if (TryRead(readablePath, out data))
+            return true;
+
+        recoveredFromBackup = TryRead(readablePath + ".bak", out data);
+        return recoveredFromBackup;
+    }
+
+    private static bool TryRead(string path, out GameData data)
+    {
+        data = null;
         try
         {
-            string json = File.ReadAllText(readablePath);
-            GameData loaded = JsonUtility.FromJson<GameData>(json);
-            data = loaded ?? new GameData();
+            string json = File.ReadAllText(path);
+            data = JsonUtility.FromJson<GameData>(json);
+            if (data == null)
+                throw new InvalidDataException("Save did not contain game data.");
             return true;
         }
+        catch (FileNotFoundException) { return false; }
+        catch (DirectoryNotFoundException) { return false; }
         catch (Exception e)
         {
-            Debug.LogError($"[GameDataRepository] Failed to load save at {readablePath}. {e.Message}");
+            Debug.LogError($"[GameDataRepository] Failed to load save at {path}. {e.Message}");
             return false;
         }
     }
@@ -69,9 +86,14 @@ public sealed class GameDataRepository
     {
         if (TryLoad(out GameData loadedData))
         {
-            Save(loadedData);
+            // Only migrate a legacy/backup-only slot; ordinary reads must not rewrite a save.
+            if (!File.Exists(SavePath))
+                Save(loadedData);
             return loadedData;
         }
+
+        if (Exists())
+            throw new InvalidDataException($"Existing save for slot {SlotIndex + 1} could not be loaded. Files were preserved.");
 
         GameData freshData = new GameData();
         Save(freshData);
@@ -89,7 +111,8 @@ public sealed class GameDataRepository
         if (!string.IsNullOrWhiteSpace(directory))
             Directory.CreateDirectory(directory);
 
-        WriteAllTextAtomic(SavePath, json);
+        WriteAllTextAtomic(SavePath, json, preserveBackup: recoveredFromBackup);
+        recoveredFromBackup = false;
         TryWriteInspectableCopy(json);
     }
 
@@ -97,28 +120,35 @@ public sealed class GameDataRepository
     {
         if (File.Exists(SavePath))
             File.Delete(SavePath);
+        if (File.Exists(SavePath + ".bak"))
+            File.Delete(SavePath + ".bak");
 
         TryDeleteInspectableCopy();
 
-        if (SlotIndex == 0)
+        if (useLegacySlotFallback)
         {
             TryDeleteFile(GetLegacyDefaultSavePath());
+            TryDeleteFile(GetLegacyDefaultSavePath() + ".bak");
             TryDeleteFile(GetLegacyInspectableSavePath());
+            string legacyInspectablePath = GetLegacyInspectableSavePath();
+            if (!string.IsNullOrWhiteSpace(legacyInspectablePath))
+                TryDeleteFile(legacyInspectablePath + ".bak");
         }
     }
 
     private bool TryGetReadablePath(out string readablePath)
     {
-        if (File.Exists(SavePath))
+        if (File.Exists(SavePath) || File.Exists(SavePath + ".bak"))
         {
             readablePath = SavePath;
             return true;
         }
 
-        if (SlotIndex == 0)
+        if (useLegacySlotFallback)
         {
             string legacySavePath = GetLegacyDefaultSavePath();
-            if (!string.IsNullOrWhiteSpace(legacySavePath) && File.Exists(legacySavePath))
+            if (!string.IsNullOrWhiteSpace(legacySavePath) &&
+                (File.Exists(legacySavePath) || File.Exists(legacySavePath + ".bak")))
             {
                 readablePath = legacySavePath;
                 return true;
@@ -163,6 +193,8 @@ public sealed class GameDataRepository
         {
             if (File.Exists(InspectableSavePath))
                 File.Delete(InspectableSavePath);
+            if (File.Exists(InspectableSavePath + ".bak"))
+                File.Delete(InspectableSavePath + ".bak");
         }
         catch (Exception e)
         {
@@ -175,7 +207,7 @@ public sealed class GameDataRepository
         return Mathf.Max(0, slotIndex);
     }
 
-    private static void WriteAllTextAtomic(string path, string contents)
+    private static void WriteAllTextAtomic(string path, string contents, bool preserveBackup = false)
     {
         if (string.IsNullOrWhiteSpace(path))
             throw new ArgumentException("Save path is null or empty.", nameof(path));
@@ -200,33 +232,13 @@ public sealed class GameDataRepository
                 return;
             }
 
-            TryDeleteFile(backupPath);
-
-            try
-            {
-                File.Replace(tempPath, path, backupPath);
-            }
-            catch (Exception e) when (IsAtomicReplaceFallbackException(e))
-            {
-                File.Copy(path, backupPath, true);
-                File.Delete(path);
-                File.Move(tempPath, path);
-            }
-
-            TryDeleteFile(backupPath);
+            // Fail closed when atomic replacement is unavailable; never delete the live save first.
+            File.Replace(tempPath, path, preserveBackup ? null : backupPath);
         }
         finally
         {
             TryDeleteFile(tempPath);
         }
-    }
-
-    private static bool IsAtomicReplaceFallbackException(Exception e)
-    {
-        return e is IOException
-               || e is UnauthorizedAccessException
-               || e is PlatformNotSupportedException
-               || e is NotSupportedException;
     }
 
     private static string GetLegacyDefaultSavePath()

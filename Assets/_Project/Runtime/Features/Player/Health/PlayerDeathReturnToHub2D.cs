@@ -498,19 +498,23 @@ public sealed class PlayerDeathReturnToHub2D : MonoBehaviour
 
     private void ReturnToHub(RunEndReason endRunReason, string targetHubSceneName, bool useSceneTransitionService)
     {
-        RunSessionStore.EndRun(endRunReason);
-
         string resolvedHubSceneName = ResolveHubSceneName(targetHubSceneName);
-        PlayerHubSpawnPresentation2D.RequestDeathReturn(resolvedHubSceneName);
 
-        if (useSceneTransitionService)
+        void CommitReturn()
         {
-            ISceneTransitionHandle transitionCoordinator = SceneTransitionPlayback.Instance;
-            if (transitionCoordinator != null && transitionCoordinator.TryLoadScene(resolvedHubSceneName))
-                return;
+            RunSessionStore.EndRun(endRunReason);
+            PlayerHubSpawnPresentation2D.RequestDeathReturn(resolvedHubSceneName);
         }
 
-        SceneManager.LoadScene(resolvedHubSceneName);
+        void RestoreFailedReturn()
+        {
+            isDeathSequenceRunning = false;
+            WarningPopupPlayback.ShowMessage(GameText.Get("code.sceneconnectiontravelservice.35842031b3", "지금은 이동할 수 없습니다."));
+        }
+
+        if (!SceneTransitionPlayback.TryLoadScene(
+                resolvedHubSceneName, useSceneTransitionService, CommitReturn, RestoreFailedReturn))
+            RestoreFailedReturn();
     }
 
     /// <summary>

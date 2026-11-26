@@ -11,6 +11,12 @@ last_reviewed: 2026-11-02
 
 Map dialogue, NPC features, affection, merchant, upgrade, and boss dialogue scripts.
 
+## Dialogue text source boundary (2026-11-08)
+
+- `DialogueView.cs` owns authored references, dialogue UI state and presentation lifecycle. `DialogueCameraShakePreset` retains its existing type and values.
+- `DialogueTextAnimationUtility.cs` contains the existing public facade plus `DialogueInlinePause`, reveal plan/run types, parser and reveal helpers previously declared in DialogueView.cs. Callers, signatures and parsing/reveal behavior are unchanged.
+- Text syntax or reveal-plan changes start in the utility file; screen timing and cleanup changes start in DialogueView. This is a source split within UI, with no new component, assembly or runtime owner.
+
 ## Chloe and Melta area benefits
 
 - Their level-2 rewards use existing `UnlockItemAffectionEffect`: `MeltaRelicUnlockReward` unlocks `RD_SlimeBottle`; `ChloeRelicUnlockReward` unlocks `RD_ChloeLantern`, `RD_ShadowEcho`, and `RD_ShadowWisp`. The existing popup produces one item icon/tooltip slot per reference (Melta 1, Chloe 3) with a five-locale summary. These relics remain registered in allRelics and absent from defaults. `ItemManager` restores every missing earned reference from committed profile affection during initialization/unlock queries, so existing Chloe affection >=2 also receives the added unlocks without replaying reward popups. [Tier-two scope](../../ActiveTasks/melta-chloe-tier-two-unlocks.md).
@@ -118,6 +124,8 @@ Map dialogue, NPC features, affection, merchant, upgrade, and boss dialogue scri
 
 ## Ownership And Lifecycle
 
+- Pooled `EmoteController` cancels its sequence and deactivates its root on disable. `PortraitActor` kills transform, image and CanvasGroup tweens on disable, so a later reuse is not moved or faded by an earlier dialogue.
+- Forced disable of `DialogueController` still needs a coordinated immediate session abort: its callback notification alone does not end IsPlaying while the service remains bound. See [dialogue disable cleanup debt](../../RefactorBacklog/DialogueDisableSessionCleanup.md); pooled visual cleanup does not resolve that service ownership issue.
 - Dialogue playback and its input block should be owned by `DialogueService`.
 - NPC features that open stack UI after dialogue should wait for dialogue blockers to release before opening their UI.
 - Merchant stock and upgrade progress are run/save-policy sensitive; do not treat UI state as the source of truth.

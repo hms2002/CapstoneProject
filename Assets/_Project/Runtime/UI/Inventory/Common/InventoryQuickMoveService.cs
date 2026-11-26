@@ -127,13 +127,7 @@ public static class InventoryQuickMoveService
         if (source is WorldLootContainerAdapter)
             return TryResolveWorldLootToPlayerTarget(item, definition, consumableEquip, weaponEquip, relicEquip, out target, out targetIndex);
 
-        if (source == consumableEquip && chest != null)
-            return ResolveFirstEmpty(chest, item, out target, out targetIndex);
-
-        if (source == weaponEquip && chest != null)
-            return ResolveFirstEmpty(chest, item, out target, out targetIndex);
-
-        if (source == relicEquip && chest != null)
+        if (chest != null && (source == consumableEquip || source == weaponEquip || source == relicEquip))
             return ResolveFirstEmpty(chest, item, out target, out targetIndex);
 
         return false;

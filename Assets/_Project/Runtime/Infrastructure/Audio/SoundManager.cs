@@ -188,11 +188,7 @@ namespace CapstoneAudio
             if (Instance != null)
                 return Instance;
 
-#if UNITY_2023_1_OR_NEWER
             SoundManager existing = RuntimeServiceOwnership.FindExistingService<SoundManager>();
-#else
-            SoundManager existing = RuntimeServiceOwnership.FindExistingService<SoundManager>();
-#endif
             if (existing != null)
             {
                 Instance = existing;
@@ -872,7 +868,7 @@ namespace CapstoneAudio
                     return source;
                 }
 
-                if (source != null && !source.isPlaying)
+                if (!source.isPlaying)
                 {
                     UntrackOneShotSource(source);
                     return source;

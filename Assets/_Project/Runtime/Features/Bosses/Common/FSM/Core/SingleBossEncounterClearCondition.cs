@@ -32,11 +32,6 @@ public sealed class SingleBossEncounterClearCondition : BossEncounterClearCondit
         hasObservedBoss = boss != null;
     }
 
-    public override bool ControlsBoss(BossControllerBase targetBoss)
-    {
-        return targetBoss != null && boss != null && ReferenceEquals(targetBoss, boss);
-    }
-
     private static bool IsBossDefeated(BossControllerBase targetBoss)
     {
         return targetBoss == null ||

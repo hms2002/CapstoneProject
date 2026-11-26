@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// 책임: 복원된 플레이어 장비/인벤토리 상태가 pending 상태와 일치하는지 확인하고 소비 처리한다.
+// 책임: 장비 복원을 확인하고 Grand Hall 복귀/보스방 진입의 체력 손실량을 확정한 뒤 pending 상태를 소비한다.
 internal static class PlayerSceneRestoreConfirmationService
 {
     public static bool TryConfirm(
@@ -19,6 +19,11 @@ internal static class PlayerSceneRestoreConfirmationService
             CapstoneDiagnostics.EditorOnlyLog.LogWarning("[PlayerSceneRestoreBootstrapper] Restored equipment state does not match pending state.", logContext);
             return false;
         }
+
+        // Equipment hooks and Start-time initialization have completed before this confirmation.
+        if (!PlayerHealthRestoreUtility.TryPrepareHealthDeficitRestore(player) ||
+            !PlayerHealthRestoreUtility.TryRestoreHealthDeficit(player, pendingState, logContext))
+            return false;
 
         RunSessionStore.ConsumePendingPlayerState();
         return true;

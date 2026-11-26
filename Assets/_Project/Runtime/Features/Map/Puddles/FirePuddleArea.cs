@@ -36,13 +36,6 @@ namespace UnityGAS
 
         public override PuddleElementType ElementType => PuddleElementType.Fire;
 
-        protected override void Awake()
-        {
-            base.Awake();
-            // Blob visual + outline은 Noita풍 particle field 전환 테스트 동안 비활성화한다.
-            // BlobVisual?.SetColor(fireColor);
-        }
-
         protected override void OnEnable()
         {
             base.OnEnable();

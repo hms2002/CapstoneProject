@@ -73,9 +73,9 @@ public sealed class BossRewardObjectRevealPresentation : MonoBehaviour
         if (!isActiveAndEnabled)
             return;
 
-        StopRevealRoutine(complete: true);
+        StopRevealRoutine();
         StopLoopDustParticles(clear: true);
-        DestroySpawnedParticles(immediate: true);
+        DestroySpawnedParticles();
         revealRoutine = StartCoroutine(PlayRevealRoutine());
     }
 
@@ -88,9 +88,9 @@ public sealed class BossRewardObjectRevealPresentation : MonoBehaviour
 
     private void OnDisable()
     {
-        StopRevealRoutine(complete: true);
+        StopRevealRoutine();
         StopLoopDustParticles(clear: true);
-        DestroySpawnedParticles(immediate: true);
+        DestroySpawnedParticles();
     }
 
     private IEnumerator PlayRevealRoutine()
@@ -225,7 +225,7 @@ public sealed class BossRewardObjectRevealPresentation : MonoBehaviour
         if (stopLoopDustOnComplete)
             StopLoopDustParticles(clear: false);
 
-        RestoreRevealState(complete: true);
+        RestoreRevealState();
         ReleaseInputBlocker();
         revealRoutine = null;
     }
@@ -304,7 +304,7 @@ public sealed class BossRewardObjectRevealPresentation : MonoBehaviour
         return hasRevealRootState && ResolveRevealRoot() != null && ResolveFirstMaskedRenderer() != null;
     }
 
-    private void StopRevealRoutine(bool complete)
+    private void StopRevealRoutine()
     {
         if (revealRoutine != null)
         {
@@ -312,17 +312,17 @@ public sealed class BossRewardObjectRevealPresentation : MonoBehaviour
             revealRoutine = null;
         }
 
-        RestoreRevealState(complete);
+        RestoreRevealState();
         ReleaseInputBlocker();
     }
 
-    private void RestoreRevealState(bool complete)
+    private void RestoreRevealState()
     {
         if (hasRevealRootState)
         {
             Transform root = ResolveRevealRoot();
             if (root != null)
-                root.localPosition = complete ? revealRootFinalLocalPosition : root.localPosition;
+                root.localPosition = revealRootFinalLocalPosition;
         }
 
         RestoreRendererMasks();
@@ -696,7 +696,7 @@ public sealed class BossRewardObjectRevealPresentation : MonoBehaviour
             anchor.IsChildOf(root))
         {
             Matrix4x4 endRootMatrix = ComposeWorldMatrix(root, revealRootFinalLocalPosition);
-            Matrix4x4 anchorMatrix = ResolveEndMatrixForTransform(anchor, root, endRootMatrix);
+            Matrix4x4 anchorMatrix = ResolveMatrixForTransform(anchor, root, endRootMatrix);
             spawnPosition = anchorMatrix.MultiplyPoint3x4(particleSpawnLocalOffset);
             spawnRotation = anchor.rotation;
             return;
@@ -725,13 +725,13 @@ public sealed class BossRewardObjectRevealPresentation : MonoBehaviour
         return Mathf.Max(spawnedParticleDestroyDelay, main.duration + lifetime);
     }
 
-    private void DestroySpawnedParticles(bool immediate)
+    private void DestroySpawnedParticles()
     {
-        DestroySpawnedParticles(spawnedLoopDustParticles, immediate);
-        DestroySpawnedParticles(spawnedBurstDustParticles, immediate);
+        DestroySpawnedParticles(spawnedLoopDustParticles);
+        DestroySpawnedParticles(spawnedBurstDustParticles);
     }
 
-    private void DestroySpawnedParticles(List<ParticleSystem> particles, bool immediate)
+    private void DestroySpawnedParticles(List<ParticleSystem> particles)
     {
         for (int i = 0; i < particles.Count; i++)
         {
@@ -739,10 +739,7 @@ public sealed class BossRewardObjectRevealPresentation : MonoBehaviour
             if (particle == null)
                 continue;
 
-            if (immediate)
-                Destroy(particle.gameObject);
-            else
-                Destroy(particle.gameObject, spawnedParticleDestroyDelay);
+            Destroy(particle.gameObject);
         }
 
         particles.Clear();
@@ -802,8 +799,8 @@ public sealed class BossRewardObjectRevealPresentation : MonoBehaviour
             if (renderer == null)
                 continue;
 
-            Matrix4x4 endMatrix = ResolveEndMatrixForTransform(renderer.transform, root, endRootMatrix);
-            Matrix4x4 startMatrix = ResolveStartMatrixForTransform(renderer.transform, root, startRootMatrix);
+            Matrix4x4 endMatrix = ResolveMatrixForTransform(renderer.transform, root, endRootMatrix);
+            Matrix4x4 startMatrix = ResolveMatrixForTransform(renderer.transform, root, startRootMatrix);
             DrawSpriteBoundsGizmo(startMatrix, renderer.sprite, GizmoRevealStartColor);
             DrawSpriteBoundsGizmo(endMatrix, renderer.sprite, GizmoRevealEndColor);
 
@@ -854,7 +851,7 @@ public sealed class BossRewardObjectRevealPresentation : MonoBehaviour
         Transform root = ResolveRevealRoot();
         Matrix4x4 endRootMatrix = Matrix4x4.identity;
         TryResolveRevealRootMatrices(out _, out endRootMatrix, out _, out _);
-        Matrix4x4 sourceMatrix = ResolveEndMatrixForTransform(sourceTransform, root, endRootMatrix);
+        Matrix4x4 sourceMatrix = ResolveMatrixForTransform(sourceTransform, root, endRootMatrix);
         DrawSpriteBoundsGizmo(sourceMatrix, sourceSprite, GizmoMaskColor);
         if (drawLabels)
             DrawGizmoLabel(ResolveSpriteCenterWorld(sourceMatrix, sourceSprite), label, GizmoMaskColor);
@@ -888,7 +885,7 @@ public sealed class BossRewardObjectRevealPresentation : MonoBehaviour
         Transform root = ResolveRevealRoot();
         Matrix4x4 endRootMatrix = Matrix4x4.identity;
         TryResolveRevealRootMatrices(out _, out endRootMatrix, out _, out _);
-        Matrix4x4 anchorMatrix = ResolveEndMatrixForTransform(anchor, root, endRootMatrix);
+        Matrix4x4 anchorMatrix = ResolveMatrixForTransform(anchor, root, endRootMatrix);
         return anchorMatrix.MultiplyPoint3x4(particleSpawnLocalOffset);
     }
 
@@ -972,30 +969,16 @@ public sealed class BossRewardObjectRevealPresentation : MonoBehaviour
             : localMatrix;
     }
 
-    private static Matrix4x4 ResolveStartMatrixForTransform(
+    private static Matrix4x4 ResolveMatrixForTransform(
         Transform target,
         Transform root,
-        Matrix4x4 startRootMatrix)
+        Matrix4x4 rootMatrix)
     {
         if (target == null)
             return Matrix4x4.identity;
 
         if (root != null && target.IsChildOf(root))
-            return startRootMatrix * root.worldToLocalMatrix * target.localToWorldMatrix;
-
-        return target.localToWorldMatrix;
-    }
-
-    private static Matrix4x4 ResolveEndMatrixForTransform(
-        Transform target,
-        Transform root,
-        Matrix4x4 endRootMatrix)
-    {
-        if (target == null)
-            return Matrix4x4.identity;
-
-        if (root != null && target.IsChildOf(root))
-            return endRootMatrix * root.worldToLocalMatrix * target.localToWorldMatrix;
+            return rootMatrix * root.worldToLocalMatrix * target.localToWorldMatrix;
 
         return target.localToWorldMatrix;
     }

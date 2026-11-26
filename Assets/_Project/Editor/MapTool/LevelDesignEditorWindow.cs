@@ -672,36 +672,7 @@ public sealed class LevelDesignEditorWindow : EditorWindow
         if (component is ScenePortal portal)
             return portal;
 
-        ShortcutBase parentShortcut = component.GetComponentInParent<ShortcutBase>(true);
-        if (parentShortcut != null)
-            return parentShortcut;
-
-        DoorObject parentDoor = component.GetComponentInParent<DoorObject>(true);
-        if (parentDoor != null)
-            return parentDoor;
-
-        MonsterSpawnContainer parentSpawn = component.GetComponentInParent<MonsterSpawnContainer>(true);
-        if (parentSpawn != null)
-            return parentSpawn;
-
-        ChestMonsterKillLock parentChestLock = component.GetComponentInParent<ChestMonsterKillLock>(true);
-        if (parentChestLock != null)
-            return parentChestLock;
-
-        TreasureChest parentChest = component.GetComponentInParent<TreasureChest>(true);
-        if (parentChest != null)
-            return parentChest;
-
-        RoomDoorMonsterKillLock parentDoorLock = component.GetComponentInParent<RoomDoorMonsterKillLock>(true);
-        if (parentDoorLock != null)
-            return parentDoorLock;
-
-        MonsterSpawnRoomGroup parentRoom = component.GetComponentInParent<MonsterSpawnRoomGroup>(true);
-        if (parentRoom != null)
-            return parentRoom;
-
-        ScenePortal parentPortal = component.GetComponentInParent<ScenePortal>(true);
-        return parentPortal != null ? parentPortal : null;
+        return ResolveLevelDesignComponent(component.gameObject);
     }
 
     private void NavigateFromSceneComponent(Component component, bool allowLinking)
@@ -1374,7 +1345,7 @@ public sealed class LevelDesignEditorWindow : EditorWindow
     {
         Event e = Event.current;
         if (showGrid)
-            DrawGrid(sceneView);
+            DrawGrid();
 
         DrawSceneMarkers();
         DrawSceneConnections();
@@ -1392,7 +1363,7 @@ public sealed class LevelDesignEditorWindow : EditorWindow
         HandleSceneInput(e);
     }
 
-    private void DrawGrid(SceneView sceneView)
+    private void DrawGrid()
     {
         if (gridSize <= 0f || Event.current.type != EventType.Repaint)
             return;
@@ -1748,19 +1719,6 @@ public sealed class LevelDesignEditorWindow : EditorWindow
             ClearSelectedPolygonVertex();
     }
 
-    private void DeleteLastPolygonRoomPoint(PolygonCollider2D polygonCollider)
-    {
-        List<Vector3> worldPoints = GetPolygonWorldPoints(polygonCollider);
-        if (worldPoints.Count <= 3)
-        {
-            ShowNotification(new GUIContent("다각형 방은 꼭짓점이 3개 이상 필요합니다."));
-            return;
-        }
-
-        worldPoints.RemoveAt(worldPoints.Count - 1);
-        TryApplyPolygonWorldPoints(polygonCollider, worldPoints, "Delete Room Polygon Vertex");
-    }
-
     private void DeleteSelectedPolygonRoomPoint(PolygonCollider2D polygonCollider)
     {
         List<Vector3> worldPoints = GetPolygonWorldPoints(polygonCollider);
@@ -2001,7 +1959,7 @@ public sealed class LevelDesignEditorWindow : EditorWindow
             HandlePlacementInput(e);
 
         if (mode == ToolMode.Link)
-            HandleLinkInput(e);
+            HandleSceneNavigationInput(e);
 
         if (mode == ToolMode.BattleRoom && drawRoomMode)
             HandleBattleRoomDrawingInput(e);
@@ -2071,22 +2029,6 @@ public sealed class LevelDesignEditorWindow : EditorWindow
             return;
 
         DeleteSelectedPolygonRoomPoint(polygonCollider);
-        e.Use();
-    }
-
-    private void HandleLinkInput(Event e)
-    {
-        if (e.type != EventType.MouseDown || e.button != 0)
-            return;
-
-        Component picked = PickLevelDesignComponent(e.mousePosition);
-        if (picked == null)
-            picked = ResolveLevelDesignComponent(HandleUtility.PickGameObject(e.mousePosition, false));
-
-        if (picked == null)
-            return;
-
-        NavigateFromSceneComponent(picked, allowLinking: true);
         e.Use();
     }
 
@@ -3692,7 +3634,6 @@ public sealed class LevelDesignEditorWindow : EditorWindow
         {
             LeverShortcut => new Color(0.2f, 1f, 0.35f, 1f),
             StatueShortcut => new Color(0.3f, 0.7f, 1f, 1f),
-            AffectionShortcut => new Color(0.8f, 0.4f, 1f, 1f),
             _ => new Color(0.9f, 0.9f, 0.9f, 1f)
         };
     }

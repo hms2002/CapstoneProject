@@ -10,6 +10,13 @@ This pipeline turns reusable fixed-layer/object room templates into a connected 
 
 Designer workflow: [절차적 던전 방 제작 툴 사용 가이드](../Guides/ContentAuthoring/ProceduralDungeonRoomAuthoringGuide.md)
 
+## Builder source map (2026-11-08)
+
+- `DungeonRoomBuilder.cs` retains serialized configuration, TryBuild orchestration, generated-object snapshots and cleanup entry points.
+- `.TilesAndCorridors.cs` contains tile validation/placement, void fill, socket cleanup, corridor realization and geometry helpers; `.RoomObjects.cs` contains discovery, encounters, object realization and feature binding.
+- `.ReturnPortals.cs` also contains the existing authored travel-endpoint construction helpers. `.ChestCandidates.cs` retains optional-chest selection. All are one partial builder with the same runtime ownership, call order and cleanup.
+- Extend the relevant partial without adding another owner for generated objects. Partial files improve navigation; they do not make shared mutable builder state independent services.
+
 ## Current Flow
 
 ### Foreground Occlusion Fade
@@ -166,6 +173,7 @@ Designer workflow: [절차적 던전 방 제작 툴 사용 가이드](../Guides/
 
 ## Ownership And Lifecycle
 
+- Builder cleanup deactivates generated door, socket-blocker, room-object and travel-endpoint children before deferred Destroy, matching encounter/map-trigger/return-root cleanup. Regeneration in the same frame therefore does not leave those old colliders active during return-portal overlap checks.
 - `RoomThemeLibrarySO` and `RoomTemplateSO` are authored assets and do not own runtime state.
 - `DungeonGenerationProfileSO` owns persistent per-theme generation settings, not generated layout state. Editing it changes the next generation request for every scene that references it.
 - `RunMapEventGenerationProfileSO` owns the selectable event pool for one theme profile. `RunSessionStore.Data.presentedRunMapEventIds` owns run-wide appearance history; room objects do not own that selection state.

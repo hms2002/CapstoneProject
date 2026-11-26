@@ -311,8 +311,6 @@ namespace UnityGAS
             ApplyColliderMode(newMode);
             ShaderVisual?.SetMode(newMode);
             ParticleVisual?.ApplyMode(newMode);
-            // Blob visual + outline은 Noita풍 particle field 전환 테스트 동안 비활성화한다.
-            // ApplyBlobVisualMode(newMode);
             HandleModeChanged(previousMode, newMode);
             LogDebug($"모드 변경: {previousMode} -> {newMode}");
         }
@@ -350,23 +348,6 @@ namespace UnityGAS
         {
             CachePresentation();
             SyncPresentationContext();
-        }
-
-        private void ApplyBlobVisualMode(PuddleAreaMode mode)
-        {
-            IPuddleBlobVisual visual = BlobVisual;
-            if (visual == null)
-                return;
-
-            if (mode == PuddleAreaMode.AbsorbProjectile)
-            {
-                visual.SetAbsorbTarget(1f);
-                visual.SetProjectileMotion(true);
-                return;
-            }
-
-            visual.SetAbsorbTarget(0f);
-            visual.SetProjectileMotion(false);
         }
 
         private void SyncColliderRadii()

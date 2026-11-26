@@ -575,6 +575,35 @@ public class RelicInventory : MonoBehaviour
             return;
         }
 
+        // Snapshot old tokens before callbacks or slot resizing can replace them.
+        var previousContexts = new List<(Entry entry, RelicContext context)>();
+        for (int i = 0; i < slots.Length; i++)
+        {
+            if (!TryGetRuntimeContextForSlot(i, out var ctx))
+                continue;
+
+            previousContexts.Add((slots[i], ctx));
+        }
+
+        var procManager = GetComponent<RelicProcManager>();
+        foreach (var previous in previousContexts)
+        {
+            var ctx = previous.context;
+            if (previous.entry.token != ctx.token)
+                continue;
+
+            previous.entry.token = null;
+            try
+            {
+                ctx.relicDef.logic?.OnRestoreDetached(ctx);
+            }
+            finally
+            {
+                try { procManager?.UnregisterAll(ctx.token); }
+                finally { Destroy(ctx.token); }
+            }
+        }
+
         if (state.slots != null && state.slots.Length > runtimeMinimumCapacity)
         {
             runtimeMinimumCapacity = state.slots.Length;

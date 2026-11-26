@@ -100,11 +100,7 @@ public class SafetyTracker : MonoBehaviour
     {
         // 현재 위치에서 유효한 땅 타일 찾기 시도
         Vector3 currentPos = transform.position;
-        if (UpdateSafePositionIfValid(currentPos))
-        {
-            // 성공적으로 LastSafePosition 갱신됨
-        }
-        else
+        if (!UpdateSafePositionIfValid(currentPos))
         {
             // 실패 시 그냥 현재 위치 사용 (어쩔 수 없음)
             LastSafePosition = currentPos;

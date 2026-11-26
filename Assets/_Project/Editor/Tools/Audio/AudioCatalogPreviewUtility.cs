@@ -53,7 +53,6 @@ namespace CapstoneAudio.EditorTools
             if (previewSource == null)
                 return;
 
-            ResetFadeState();
             float targetVolume = Mathf.Clamp01(volume);
             ConfigurePreviewSource(
                 previewSource,
@@ -81,7 +80,6 @@ namespace CapstoneAudio.EditorTools
                 return;
 
             StopPreviewImmediate();
-            ResetFadeState();
 
             int playableIndex = 0;
             AudioClip firstPlayableClip = null;

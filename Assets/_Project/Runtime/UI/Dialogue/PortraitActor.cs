@@ -18,6 +18,13 @@ public class PortraitActor : MonoBehaviour
         if (canvasGroup == null) canvasGroup = GetComponent<CanvasGroup>();
     }
 
+    private void OnDisable()
+    {
+        transform.DOKill();
+        if (image != null) image.DOKill();
+        if (canvasGroup != null) canvasGroup.DOKill();
+    }
+
     public void SetSprite(Sprite newFace)
     {
         if (newFace != null && image != null)

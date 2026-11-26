@@ -88,11 +88,7 @@ namespace CapstonePresentation
             if (Instance != null)
                 return Instance;
 
-#if UNITY_2023_1_OR_NEWER
             Instance = RuntimeServiceOwnership.FindExistingService<CueCatalogService>();
-#else
-            Instance = RuntimeServiceOwnership.FindExistingService<CueCatalogService>();
-#endif
             return Instance;
         }
 

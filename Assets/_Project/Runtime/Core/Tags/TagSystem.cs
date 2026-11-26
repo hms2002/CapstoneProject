@@ -47,26 +47,7 @@ namespace UnityGAS
 
         public void AddTag(GameplayTag tag, int amount = 1)
         {
-            EnsureCapacity();
-            int id = TagRegistry.GetId(tag);
-            if (id < 0 || amount <= 0) return;
-
-            _explicitCounts[id] += amount;
-
-            var closure = TagRegistry.GetClosureIds(id);
-            for (int i = 0; i < closure.Length; i++)
-            {
-                int cid = closure[i];
-                int oldCount = _counts[cid];
-                int newCount = oldCount + amount;
-                _counts[cid] = newCount;
-
-                if (oldCount == 0 && newCount > 0) _bits[cid >> 6] |= 1UL << (cid & 63);
-
-                var ctag = TagRegistry.GetTag(cid);
-                OnTagCountChanged?.Invoke(ctag, oldCount, newCount);
-                if (oldCount == 0 && newCount > 0) OnTagAdded?.Invoke(ctag);
-            }
+            AddTagId(TagRegistry.GetId(tag), amount);
         }
         // TagSystem.cs 안에 추가
         public void AddTagId(int id, int amount = 1)
@@ -138,31 +119,7 @@ namespace UnityGAS
         }        
         public void RemoveTag(GameplayTag tag, int amount = 1)
         {
-            EnsureCapacity();
-            int id = TagRegistry.GetId(tag);
-            if (id < 0 || amount <= 0) return;
-
-            int have = _explicitCounts[id];
-            if (have <= 0) return;
-
-            if (amount > have) amount = have;
-            _explicitCounts[id] = have - amount;
-
-            var closure = TagRegistry.GetClosureIds(id);
-            for (int i = 0; i < closure.Length; i++)
-            {
-                int cid = closure[i];
-                int oldCount = _counts[cid];
-                int newCount = oldCount - amount;
-                if (newCount < 0) newCount = 0;
-                _counts[cid] = newCount;
-
-                if (oldCount > 0 && newCount == 0) _bits[cid >> 6] &= ~(1UL << (cid & 63));
-
-                var ctag = TagRegistry.GetTag(cid);
-                OnTagCountChanged?.Invoke(ctag, oldCount, newCount);
-                if (oldCount > 0 && newCount == 0) OnTagRemoved?.Invoke(ctag);
-            }
+            RemoveTagId(TagRegistry.GetId(tag), amount);
         }
         public void RemoveTags(List<GameplayTag> tags)
         {

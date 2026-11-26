@@ -279,7 +279,7 @@ public sealed class UIParticleEmitter : MonoBehaviour
     public void EmitBurst(int count)
     {
         EnsurePool();
-        Emit(count, 0f);
+        Emit(count);
     }
 
     public void Stop(bool clear = true)
@@ -295,8 +295,7 @@ public sealed class UIParticleEmitter : MonoBehaviour
         playbackTime = 0f;
         emissionAccumulator = 0f;
 
-        if (clear)
-            HideAll();
+        HideAll();
     }
 
     public void StopEmitting()
@@ -395,7 +394,7 @@ public sealed class UIParticleEmitter : MonoBehaviour
             {
                 float burstTime = burst.time + interval * cycle;
                 if (WasCrossedThisFrame(burstTime))
-                    Emit(burst.count, burstTime);
+                    Emit(burst.count);
             }
         }
     }
@@ -414,10 +413,10 @@ public sealed class UIParticleEmitter : MonoBehaviour
             return;
 
         emissionAccumulator -= count;
-        Emit(count, playbackTime);
+        Emit(count);
     }
 
-    private void Emit(int count, float burstTime)
+    private void Emit(int count)
     {
         count = Mathf.Min(Mathf.Max(0, count), maxParticles);
         for (int i = 0; i < count; i++)
@@ -426,11 +425,11 @@ public sealed class UIParticleEmitter : MonoBehaviour
             if (particle == null)
                 return;
 
-            InitializeParticle(particle, i, count, burstTime);
+            InitializeParticle(particle, i, count);
         }
     }
 
-    private void InitializeParticle(Particle particle, int indexInBurst, int burstCount, float burstTime)
+    private void InitializeParticle(Particle particle, int indexInBurst, int burstCount)
     {
         float angle = ResolveEmissionAngle(indexInBurst, burstCount);
         Vector2 direction = AngleToVector(angle);
@@ -594,7 +593,7 @@ public sealed class UIParticleEmitter : MonoBehaviour
 
         if (!trailsEnabled || particle.TrailImages.Count == 0)
         {
-            SetTrailsActive(particle, false);
+            HideTrails(particle);
             return;
         }
 
@@ -761,10 +760,10 @@ public sealed class UIParticleEmitter : MonoBehaviour
         particle.Active = false;
         particle.Image.color = Color.clear;
         particle.GameObject.SetActive(false);
-        SetTrailsActive(particle, false);
+        HideTrails(particle);
     }
 
-    private void SetTrailsActive(Particle particle, bool active)
+    private void HideTrails(Particle particle)
     {
         for (int i = 0; i < particle.TrailImages.Count; i++)
         {
@@ -773,7 +772,7 @@ public sealed class UIParticleEmitter : MonoBehaviour
                 continue;
 
             image.color = Color.clear;
-            image.gameObject.SetActive(active);
+            image.gameObject.SetActive(false);
         }
     }
 
@@ -821,7 +820,7 @@ public sealed class UIParticleEmitter : MonoBehaviour
 
         if (distributeBurstEvenly && burstCount > 1)
         {
-            float t = burstCount <= 1 ? 0.5f : indexInBurst / (burstCount - 1f);
+            float t = indexInBurst / (burstCount - 1f);
             baseAngle = directionAngle - halfSpread + spreadAngle * t;
         }
         else
@@ -944,23 +943,6 @@ public sealed class UIParticleEmitter : MonoBehaviour
 
         Vector2 point = UnityEngine.Random.insideUnitCircle;
         return new Vector2(point.x * size.x * 0.5f, point.y * size.y * 0.5f);
-    }
-
-    private static Vector2 RandomPointOnEllipse(Vector2 size)
-    {
-        if (size.x <= 0f && size.y <= 0f)
-            return Vector2.zero;
-
-        if (size.y <= 0f)
-            return RandomPointOnLine(size.x);
-
-        if (size.x <= 0f)
-            return new Vector2(0f, UnityEngine.Random.Range(size.y * -0.5f, size.y * 0.5f));
-
-        float radians = UnityEngine.Random.Range(0f, Mathf.PI * 2f);
-        return new Vector2(
-            Mathf.Cos(radians) * size.x * 0.5f,
-            Mathf.Sin(radians) * size.y * 0.5f);
     }
 
     private static Vector2 PointOnEllipseEdge(Vector2 size, Vector2 direction)

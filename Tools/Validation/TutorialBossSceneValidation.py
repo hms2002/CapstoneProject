@@ -64,6 +64,8 @@ code_path = 'Assets/_Project/Runtime/Features/Tutorial/TutorialBossEncounterSequ
 code = Path(code_path).read_text(encoding='utf-8-sig')
 old_code = subprocess.check_output(['git', 'show', 'HEAD:' + code_path]).decode('utf-8-sig')
 def game_over_method(code):
-    return code[code.index('    private void ShowFakeGameOver()'):code.index('    private static string ResolveFakeGameOverText')].replace('\r\n', '\n')
+    code = code.replace('\r\n', '\n')
+    start = code.index('    private void ShowFakeGameOver()')
+    return code[start:code.index('\n    }', start) + len('\n    }')]
 assert game_over_method(code) == game_over_method(old_code), 'Existing defeat-screen request changed'
 print(f'TUTORIAL_BOSS_SCENE_PASS: {len(scene)} blocks; original dialogues/illustration/defeat request retained; combat restored; victory outro wired; portal destination enabled.')

@@ -802,16 +802,7 @@ public sealed class MouseCursorService : MonoBehaviour, IMouseCursorBackend
 
     private void RestoreSystemCursor()
     {
-        if (appliedCursorTexture == null && appliedCursorHotspot == new Vector2(float.MinValue, float.MinValue))
-        {
-            Cursor.visible = true;
-            return;
-        }
-
-        appliedCursorTexture = null;
-        appliedCursorHotspot = new Vector2(float.MinValue, float.MinValue);
-        forceCursorTextureReapply = false;
-        Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
+        ClearSystemCursorTexture();
         Cursor.visible = true;
     }
 

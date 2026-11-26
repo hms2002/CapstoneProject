@@ -209,13 +209,7 @@ public class WeaponInventory2D : MonoBehaviour
 
     public bool CanAcquireWithoutReplacement(WeaponDefinition weapon)
     {
-        if (weapon == null)
-            return false;
-
-        if (disallowDuplicateWeapons && ContainsWeaponId(weapon.weaponId))
-            return false;
-
-        return FindEmptySlot() >= 0;
+        return PreviewAcquireWithoutReplacement(weapon) == AcquireResult.Success;
     }
 
     public AcquireResult PreviewAcquireWithoutReplacement(WeaponDefinition weapon)
@@ -297,18 +291,6 @@ public class WeaponInventory2D : MonoBehaviour
         runtimeCoordinator?.Tick(Time.deltaTime);
     }
 
-    //private void Start()
-    //{
-    //    if (HasEquippedWeapon)
-    //    {
-    //        var result = equipRuntime.Equip(ActiveIndex, ActiveWeapon);
-    //        SyncActiveStateFromRuntime();
-
-    //        if (result.Changed)
-    //            OnEquippedChanged?.Invoke(result.PreviousIndex, result.NewIndex, result.PreviousWeapon, result.NewWeapon);
-    //    }
-    //}
-
     // -----------------------
     // Public API
     // -----------------------
@@ -352,19 +334,8 @@ public class WeaponInventory2D : MonoBehaviour
         abilityBinder.OnWeaponAdded(weapon);
         ApplyWeaponPersistentState(weapon, runtimePayload);
 
-        if (!HasEquippedWeapon)
-        {
+        if (!HasEquippedWeapon || (replaced && replacedWasActive))
             Equip(targetIndex);
-            NotifyInventoryChanged();
-            return true;
-        }
-
-        if (replaced && replacedWasActive)
-        {
-            Equip(targetIndex);
-            NotifyInventoryChanged();
-            return true;
-        }
 
         NotifyInventoryChanged();
         return true;
@@ -901,11 +872,6 @@ public class WeaponInventory2D : MonoBehaviour
         return -1;
     }
 
-    private int FindFirstFilledSlot()
-    {
-        return FindFirstAccessibleFilledSlot();
-    }
-
     private int FindFirstAccessibleFilledSlot(int excludedSlotIndex = -1)
     {
         for (int i = 0; i < slots.Length; i++)
@@ -914,18 +880,6 @@ public class WeaponInventory2D : MonoBehaviour
                 return i;
         }
         return -1;
-    }
-
-    private int CountFilledSlots()
-    {
-        int count = 0;
-        for (int i = 0; i < slots.Length; i++)
-        {
-            if (slots[i] != null)
-                count++;
-        }
-
-        return count;
     }
 
     private int CountAccessibleFilledSlots()
@@ -1074,7 +1028,7 @@ public class WeaponInventory2D : MonoBehaviour
         if (IsValidSlot(current) && slots[current] != null)
             return current;
 
-        return FindFirstFilledSlot();
+        return FindFirstAccessibleFilledSlot();
     }
 
     private void NotifyInventoryChanged()

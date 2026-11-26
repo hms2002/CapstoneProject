@@ -31,8 +31,6 @@ namespace CapstoneAudio.EditorTools
                 lineRect.y,
                 lineRect.width,
                 lineHeight);
-            Rect pickRect = new Rect(lineRect.xMax - (ButtonWidth + ToolWidth + 4f), lineRect.y, ButtonWidth, lineHeight);
-            Rect toolRect = new Rect(lineRect.xMax - ToolWidth, lineRect.y, ToolWidth, lineHeight);
 
             string headerText = string.IsNullOrWhiteSpace(keyProperty.stringValue)
                 ? label.text
@@ -43,8 +41,8 @@ namespace CapstoneAudio.EditorTools
             float buttonSpacing = 4f;
             float totalButtonWidth = ButtonWidth + ToolWidth + buttonSpacing;
             float buttonStartX = lineRect.xMax - totalButtonWidth;
-            pickRect = new Rect(buttonStartX, lineRect.y, ButtonWidth, lineHeight);
-            toolRect = new Rect(pickRect.xMax + buttonSpacing, lineRect.y, ToolWidth, lineHeight);
+            Rect pickRect = new Rect(buttonStartX, lineRect.y, ButtonWidth, lineHeight);
+            Rect toolRect = new Rect(pickRect.xMax + buttonSpacing, lineRect.y, ToolWidth, lineHeight);
 
             if (GUI.Button(pickRect, "Pick"))
                 ShowKeyPicker(property.serializedObject, keyProperty.propertyPath, volumeMultiplierProperty.propertyPath);

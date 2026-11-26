@@ -13,6 +13,13 @@ Map the editor-only level-design tool used to inspect and author corridor, battl
 
 This document is project memory only. Runtime contracts remain in `Docs/Architecture/` and `Docs/Contracts/`.
 
+## Procedural installer and Demon King preview source map (2026-11-08)
+
+- `ProceduralDungeonSceneInstaller.cs` retains menu entry points and scene/route orchestration. `.Rooms.cs`, `.HubUi.cs` and `.Validation.cs` group existing room generation, UI reference rebinding and verification helpers on the same static partial class.
+- Interactive boss-theme installation, prototype installation and Hub UI synchronization check `SaveCurrentModifiedScenesIfUserWantsTo` before changing assets or opening another scene. Cancellation returns immediately; batch invocation retains the existing non-interactive policy. This guard does not make the multi-asset installer transactional.
+- `DemonKingVisualTuningPreviewWindow.cs` retains window state/lifecycle and main UI. `.Patterns.cs` and `.Preview.cs` group pattern controls and preview rendering. `DemonKingPatternPreviewDefinition.cs` owns the existing preview model types; pattern matching uses concrete ability types.
+- These source splits preserve menus, asset paths, serialized property names and cleanup ownership. They do not authorize running installation or validation menus as part of a code-only refactor.
+
 ## Current Structure
 
 - `Assets/LeeJunMo/Script/Editor/LevelDesignEditorWindow.cs` owns the `Tools/Level Design/Level Design Editor` window and SceneView overlay.
@@ -55,6 +62,7 @@ This document is project memory only. Runtime contracts remain in `Docs/Architec
 
 ## Key Ownership Rules
 
+- Interactive Demon King lesson/Shadow boss dialogue authoring, corridor travel install/removal, normal-boss hub return installation, lobby staging installation and designer-feedback migration check `SaveCurrentModifiedScenesIfUserWantsTo` at the outer entry point before mutations. Batch mode keeps the existing non-interactive path. This protects cancellation before work; it does not roll back subsequent asset writes on arbitrary exceptions.
 - The tool must remain editor-only under `Assets/LeeJunMo/Script/Editor/`.
 - Scene changes must be explicit, Undo-backed, and use serialized APIs where possible.
 - The tool may call existing editor sync helpers such as `DoorObject.EditorSyncConfigurationFromLinkedShortcuts()`.

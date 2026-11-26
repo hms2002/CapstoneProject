@@ -255,8 +255,8 @@ public sealed partial class ArcaneTankGolemSlamRunner : MonoBehaviour, IMobPatte
         heightState = GetComponent<CombatHeightState2D>();
         if (heightState == null)
             heightState = gameObject.AddComponent<CombatHeightState2D>();
-        landingWarningStyle = CreateWarningStyle(new Color(0.58f, 0.08f, 1f, 1f));
-        rockWarningStyle = CreateWarningStyle(new Color(0.35f, 0.65f, 1f, 1f));
+        landingWarningStyle = CreateWarningStyle();
+        rockWarningStyle = CreateWarningStyle();
     }
 
     private void OnDestroy()
@@ -589,7 +589,7 @@ public sealed partial class ArcaneTankGolemSlamRunner : MonoBehaviour, IMobPatte
         return spec != null && spec.Token != null && spec.Token.IsCancelled;
     }
 
-    private static AttackTelegraphStyle CreateWarningStyle(Color accent)
+    private static AttackTelegraphStyle CreateWarningStyle()
     {
         AttackTelegraphStyle style = ScriptableObject.CreateInstance<AttackTelegraphStyle>();
         AttackTelegraphStyleUtility.ApplyDangerAreaColors(style);

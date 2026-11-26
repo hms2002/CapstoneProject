@@ -1,3 +1,4 @@
+using static LightningSpearSettings;
 using System.Collections;
 using System.Collections.Generic;
 using CapstoneAudio;
@@ -95,25 +96,13 @@ public sealed partial class LightningSpearRuntimeState : WeaponAbilityRuntimeSta
 
     private void OnDisable()
     {
-        isExecutingMarkRush = false;
-        ClearMarkRushDestinationOrigin();
-        forcedBufferedMarkRushTarget = null;
-        ClearForcedMarkRushOrigin();
-        ClearMarkRushInputBuffer();
-        ClearAllMarks();
-        ClearRecoveredSpearState();
+        ClearWeaponState();
         ClearFeedback();
     }
 
     private void OnDestroy()
     {
-        isExecutingMarkRush = false;
-        ClearMarkRushDestinationOrigin();
-        forcedBufferedMarkRushTarget = null;
-        ClearForcedMarkRushOrigin();
-        ClearMarkRushInputBuffer();
-        ClearAllMarks();
-        ClearRecoveredSpearState();
+        ClearWeaponState();
         ClearFeedback();
     }
 
@@ -122,15 +111,18 @@ public sealed partial class LightningSpearRuntimeState : WeaponAbilityRuntimeSta
         CacheOwnerReferences(null);
 
         if (previousWeapon != newWeapon && previousWeapon?.abilityLoadout is LightningSpearLoadout)
-        {
-            isExecutingMarkRush = false;
-            ClearMarkRushDestinationOrigin();
-            forcedBufferedMarkRushTarget = null;
-            ClearForcedMarkRushOrigin();
-            ClearMarkRushInputBuffer();
-            ClearAllMarks();
-            ClearRecoveredSpearState();
-        }
+            ClearWeaponState();
+    }
+
+    private void ClearWeaponState()
+    {
+        isExecutingMarkRush = false;
+        ClearMarkRushDestinationOrigin();
+        forcedBufferedMarkRushTarget = null;
+        ClearForcedMarkRushOrigin();
+        ClearMarkRushInputBuffer();
+        ClearAllMarks();
+        ClearRecoveredSpearState();
     }
 
     public override bool TryHandleAbilityInput(
@@ -1143,195 +1135,6 @@ public sealed partial class LightningSpearRuntimeState : WeaponAbilityRuntimeSta
 
         if (fallbackDelay > 0f)
             yield return AbilityTasks.WaitDelay(system, spec, fallbackDelay);
-    }
-
-    private static LightningSpearSkill1Data ResolveSkill1Data(LightningSpearLoadout loadout)
-    {
-        return loadout != null && loadout.MarkRushOrSweep != null
-            ? loadout.MarkRushOrSweep.sourceObject as LightningSpearSkill1Data
-            : null;
-    }
-
-    private static LightningSpearSkill2Data ResolveSkill2Data(LightningSpearLoadout loadout)
-    {
-        return loadout != null && loadout.MarkRain != null
-            ? loadout.MarkRain.sourceObject as LightningSpearSkill2Data
-            : null;
-    }
-
-    private static string GetMarkRushAnimationTrigger(LightningSpearSkill1Data data)
-    {
-        return data != null ? data.MarkRushAnimationTrigger : null;
-    }
-
-    private static string GetNoMarkSweepAnimationTrigger(LightningSpearSkill1Data data)
-    {
-        return data != null ? data.NoMarkSweepAnimationTrigger : null;
-    }
-
-    private static WeaponAimPresentationSettings GetMarkRushAimPresentation(LightningSpearSkill1Data data)
-    {
-        return data != null ? data.MarkRushAimPresentation : null;
-    }
-
-    private static WeaponAimPresentationSettings GetNoMarkSweepAimPresentation(LightningSpearSkill1Data data)
-    {
-        return data != null ? data.NoMarkSweepAimPresentation : null;
-    }
-
-    private static GameplayTag GetNoMarkSweepHitEventTag(LightningSpearSkill1Data data)
-    {
-        return data != null ? data.NoMarkSweepHitEventTag : null;
-    }
-
-    private static float GetNoMarkSweepHitEventTimeout(LightningSpearSkill1Data data)
-    {
-        return data != null ? data.NoMarkSweepHitEventTimeout : 0f;
-    }
-
-    private static float GetNoMarkSweepFallbackHitDelay(LightningSpearSkill1Data data)
-    {
-        return data != null ? data.NoMarkSweepFallbackHitDelay : 0f;
-    }
-
-    private static float GetCursorSelectRadius(LightningSpearLoadout loadout, LightningSpearSkill1Data data)
-    {
-        return (data != null ? data.CursorSelectRadius : loadout.CursorSelectRadius) * 1.38f;
-    }
-
-    private static float GetMarkRushBodyRadius(LightningSpearLoadout loadout, LightningSpearSkill1Data data)
-    {
-        return data != null ? data.MarkRushBodyRadius : loadout.MarkRushBodyRadius;
-    }
-
-    private static float GetMarkRushArrivalHitDelay(LightningSpearLoadout loadout, LightningSpearSkill1Data data)
-    {
-        return data != null ? data.MarkRushArrivalHitDelay : loadout.MarkRushArrivalHitDelay;
-    }
-
-    private static float GetMarkRushInternalDelay(LightningSpearLoadout loadout, LightningSpearSkill1Data data)
-    {
-        return data != null ? data.MarkRushInternalDelay : loadout.MarkRushInternalDelay;
-    }
-
-    private static float GetMarkRushInputBufferSeconds(LightningSpearSkill1Data data)
-    {
-        return data != null ? data.MarkRushInputBufferSeconds : 0.35f;
-    }
-
-    private static LightningSpearDashStabTrailEffect GetMarkRushTrailEffectPrefab(
-        LightningSpearLoadout loadout,
-        LightningSpearSkill1Data data)
-    {
-        if (data != null && data.MarkRushTrailEffectPrefab != null)
-            return data.MarkRushTrailEffectPrefab;
-
-        return loadout != null ? loadout.MarkRushTrailEffectPrefab : null;
-    }
-
-    private static LightningSpearHitConfig GetMarkRushHit(
-        LightningSpearLoadout loadout,
-        LightningSpearSkill1Data data)
-    {
-        if (data != null && data.MarkRushHit != null)
-            return data.MarkRushHit;
-
-        return loadout != null ? loadout.MarkRushHit : null;
-    }
-
-    private static LightningSpearHitConfig GetNoMarkSweepHit(
-        LightningSpearLoadout loadout,
-        LightningSpearSkill1Data data)
-    {
-        if (data != null && data.NoMarkSweepHit != null)
-            return data.NoMarkSweepHit;
-
-        return loadout != null ? loadout.NoMarkSweepHit : null;
-    }
-
-    private static string GetMarkRainAnimationTrigger(LightningSpearSkill2Data data)
-    {
-        return data != null ? data.MarkRainAnimationTrigger : null;
-    }
-
-    private static WeaponAimPresentationSettings GetMarkRainAimPresentation(LightningSpearSkill2Data data)
-    {
-        return data != null ? data.MarkRainAimPresentation : null;
-    }
-
-    private static GameplayTag GetMarkRainSpawnEventTag(LightningSpearSkill2Data data)
-    {
-        return data != null ? data.MarkRainSpawnEventTag : null;
-    }
-
-    private static float GetMarkRainSpawnEventTimeout(LightningSpearSkill2Data data)
-    {
-        return data != null ? data.MarkRainSpawnEventTimeout : 0f;
-    }
-
-    private static float GetMarkRainFallbackSpawnDelay(LightningSpearSkill2Data data)
-    {
-        return data != null ? data.MarkRainFallbackSpawnDelay : 0f;
-    }
-
-    private static LightningSpearMarkActor GetMarkPrefab(
-        LightningSpearLoadout loadout,
-        LightningSpearSkill2Data data)
-    {
-        if (data != null && data.MarkPrefab != null)
-            return data.MarkPrefab;
-
-        return loadout != null ? loadout.MarkPrefab : null;
-    }
-
-    private static float GetMarkLifetimeSeconds(LightningSpearLoadout loadout, LightningSpearSkill2Data data)
-    {
-        return data != null ? data.MarkLifetimeSeconds : loadout.MarkLifetimeSeconds;
-    }
-
-    private static int GetMarkRainCount(LightningSpearLoadout loadout, LightningSpearSkill2Data data)
-    {
-        return data != null ? data.MarkRainCount : loadout.MarkRainCount;
-    }
-
-    private static float GetMarkRainDelay(LightningSpearLoadout loadout, LightningSpearSkill2Data data)
-    {
-        return data != null ? data.MarkRainDelay : loadout.MarkRainDelay;
-    }
-
-    private static float GetFallbackCombatRadius(LightningSpearLoadout loadout, LightningSpearSkill2Data data)
-    {
-        return data != null ? data.FallbackCombatRadius : loadout.FallbackCombatRadius;
-    }
-
-    private static float GetMinPlayerDistance(LightningSpearLoadout loadout, LightningSpearSkill2Data data)
-    {
-        return data != null ? data.MinPlayerDistance : loadout.MinPlayerDistance;
-    }
-
-    private static float GetMinMarkSpacing(LightningSpearLoadout loadout, LightningSpearSkill2Data data)
-    {
-        return data != null ? data.MinMarkSpacing : loadout.MinMarkSpacing;
-    }
-
-    private static float GetLandingProbeRadius(LightningSpearLoadout loadout, LightningSpearSkill2Data data)
-    {
-        return data != null ? data.LandingProbeRadius : loadout.LandingProbeRadius;
-    }
-
-    private static int GetCandidateSamples(LightningSpearLoadout loadout, LightningSpearSkill2Data data)
-    {
-        return data != null ? data.CandidateSamples : loadout.CandidateSamples;
-    }
-
-    private static LightningSpearHitConfig GetLandingHit(
-        LightningSpearLoadout loadout,
-        LightningSpearSkill2Data data)
-    {
-        if (data != null && data.LandingHit != null)
-            return data.LandingHit;
-
-        return loadout != null ? loadout.LandingHit : null;
     }
 
     private static void PlaySoundAt(

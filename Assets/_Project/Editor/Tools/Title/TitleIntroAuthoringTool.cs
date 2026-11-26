@@ -55,7 +55,7 @@ public static class TitleIntroAuthoringTool
         string[] imageGuids = AssetDatabase.FindAssets(string.Empty, new[] { IntroImagesFolder });
         List<string> imagePaths = imageGuids
             .Select(AssetDatabase.GUIDToAssetPath)
-            .Where(IsSupportedImageAsset)
+            .Where(IsSupportedImageFile)
             .OrderBy(path => path, StringComparer.OrdinalIgnoreCase)
             .ToList();
 
@@ -610,11 +610,6 @@ public static class TitleIntroAuthoringTool
             return;
 
         AssetDatabase.CreateFolder(parent, child);
-    }
-
-    private static bool IsSupportedImageAsset(string assetPath)
-    {
-        return IsSupportedImageFile(assetPath);
     }
 
     private static bool IsSupportedImageFile(string path)

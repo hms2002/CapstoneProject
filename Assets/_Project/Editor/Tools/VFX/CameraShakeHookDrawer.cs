@@ -5,7 +5,6 @@ using UnityEngine;
 [CustomPropertyDrawer(typeof(CameraShakeHook))]
 public sealed class CameraShakeHookDrawer : PropertyDrawer
 {
-    private const float TestButtonWidth = 88f;
     private const float BottomPadding = 6f;
 
     public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
@@ -29,7 +28,6 @@ public sealed class CameraShakeHookDrawer : PropertyDrawer
             lineRect.y,
             lineRect.width,
             lineHeight);
-        Rect buttonRect = new Rect(lineRect.xMax - TestButtonWidth, lineRect.y, TestButtonWidth, lineHeight);
 
         property.isExpanded = EditorGUI.Foldout(
             headerRect,
@@ -38,7 +36,7 @@ public sealed class CameraShakeHookDrawer : PropertyDrawer
             true);
 
         lineRect.y += lineHeight + spacing;
-        buttonRect = new Rect(lineRect.x, lineRect.y, lineRect.width, lineHeight);
+        Rect buttonRect = new Rect(lineRect.x, lineRect.y, lineRect.width, lineHeight);
 
         using (new EditorGUI.DisabledScope(!CanPreviewButton(amplitudeProperty, amplitudeMultiplierProperty, maxAmplitudeProperty)))
         {

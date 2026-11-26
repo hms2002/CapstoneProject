@@ -301,18 +301,8 @@ public sealed class EncyclopediaCreatureDetailView : MonoBehaviour
         SetArrow(fullViewPreviousButton, interactionEnabled && portraitIndex > 0);
         SetArrow(fullViewNextButton, interactionEnabled && portraitIndex >= 0 && portraitIndex < portraits.Count - 1);
         SetText(fullViewPageText, portraits.Count > 0 ? $"{portraitIndex + 1} / {portraits.Count}" : string.Empty);
-        if (previousPortraitButton != null)
-        {
-            bool canMovePrevious = interactionEnabled && portraitIndex > 0;
-            previousPortraitButton.interactable = canMovePrevious;
-            previousPortraitButton.gameObject.SetActive(canMovePrevious);
-        }
-        if (nextPortraitButton != null)
-        {
-            bool canMoveNext = interactionEnabled && portraitIndex >= 0 && portraitIndex < portraits.Count - 1;
-            nextPortraitButton.interactable = canMoveNext;
-            nextPortraitButton.gameObject.SetActive(canMoveNext);
-        }
+        SetArrow(previousPortraitButton, interactionEnabled && portraitIndex > 0);
+        SetArrow(nextPortraitButton, interactionEnabled && portraitIndex >= 0 && portraitIndex < portraits.Count - 1);
         if (fullViewButton != null)
             fullViewButton.interactable = interactionEnabled && CurrentPortrait != null;
         int dotCount = EncyclopediaPortraitUtility.GetDotCount(portraits.Count);

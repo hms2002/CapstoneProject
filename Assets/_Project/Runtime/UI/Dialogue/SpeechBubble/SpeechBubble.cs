@@ -773,7 +773,7 @@ public class SpeechBubble : MonoBehaviour
 
     private void StopActiveTweens()
     {
-        StopTextEffectRoutine(true);
+        StopTextEffectRoutine();
 
         if (typingRoutine != null)
         {
@@ -821,7 +821,7 @@ public class SpeechBubble : MonoBehaviour
 
     private void StartTextEffectRoutine(DialogueTextRevealPlan revealPlan, int visibleCharacterCount)
     {
-        StopTextEffectRoutine(true);
+        StopTextEffectRoutine();
 
         if (!DialogueTextRevealUtility.HasTextEffects(revealPlan) || bubbleText == null)
             return;
@@ -843,7 +843,7 @@ public class SpeechBubble : MonoBehaviour
         }
     }
 
-    private void StopTextEffectRoutine(bool resetText)
+    private void StopTextEffectRoutine()
     {
         if (textEffectRoutine != null)
         {
@@ -851,8 +851,7 @@ public class SpeechBubble : MonoBehaviour
             textEffectRoutine = null;
         }
 
-        if (resetText)
-            DialogueTextRevealUtility.ResetTextEffects(bubbleText);
+        DialogueTextRevealUtility.ResetTextEffects(bubbleText);
     }
 
     private void OnDestroy()

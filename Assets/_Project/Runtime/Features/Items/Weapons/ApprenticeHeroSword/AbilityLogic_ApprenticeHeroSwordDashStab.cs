@@ -191,24 +191,4 @@ public sealed class AbilityLogic_ApprenticeHeroSwordDashStab : AbilityLogic
         system.TryPlayAnimationTriggerHash(Animator.StringToHash(animationTrigger), definition);
     }
 
-    private static IEnumerator WaitForHitEvent(
-        AbilitySystem system,
-        AbilitySpec spec,
-        ApprenticeHeroSwordDashStabData data)
-    {
-        if (system == null || spec == null || data == null || data.HitEventTag == null)
-            yield break;
-
-        float timeout = data.HitEventTimeout > 0f
-            ? data.HitEventTimeout
-            : data.DashDuration;
-
-        yield return AbilityTasks.WaitGameplayEvent(
-            system,
-            spec,
-            data.HitEventTag,
-            onReceived: null,
-            timeout: timeout,
-            predicate: eventData => eventData.Spec == spec);
-    }
 }

@@ -839,20 +839,6 @@ public sealed class TutorialBossEncounterSequence : MonoBehaviour
         GameOverPresentationPlayback.TryShow(request);
     }
 
-    private static string ResolveFakeGameOverText(string value, string legacyValue, string fallback)
-    {
-        if (string.IsNullOrWhiteSpace(value))
-            return fallback;
-
-        if (!string.IsNullOrWhiteSpace(legacyValue) &&
-            string.Equals(value, legacyValue, System.StringComparison.Ordinal))
-        {
-            return fallback;
-        }
-
-        return value;
-    }
-
     private void AcquireSequenceState()
     {
         AcquireTransitionPlayerUnlockBlock();

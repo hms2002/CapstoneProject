@@ -10,7 +10,7 @@ public interface IWeaponAttackComboReset
 /// <summary>
 /// 책임 :
 /// - 무기 고유 런타임 상태(자세, 차지, 연계 정보 등)의 소유 경계를 정의한다.
-/// - 현재 단계에서는 입력 슬롯별 ability 선택을 선택적으로 override할 수 있는 훅만 제공한다.
+/// - 장착 변경, 입력 처리, 발동 결과와 이벤트에 반응하는 live 훅을 제공한다.
 /// - GAS가 무기 세부 상태를 직접 알지 않도록, 무기 상태는 이 계층에서만 해석되게 만든다.
 /// </summary>
 public abstract class WeaponAbilityRuntimeState : MonoBehaviour
@@ -22,20 +22,6 @@ public abstract class WeaponAbilityRuntimeState : MonoBehaviour
     /// </summary>
     public virtual void HandleEquippedWeaponChanged(WeaponDefinition previousWeapon, WeaponDefinition newWeapon)
     {
-    }
-
-    /// <summary>
-    /// 책임 :
-    /// - 현재 무기 상태를 기준으로 입력 슬롯이 실행할 ability를 바꿔야 할 때 선택 결과를 돌려준다.
-    /// - false를 반환하면 상위 선택기는 WeaponDefinition의 기본 슬롯 ability를 그대로 사용한다.
-    /// </summary>
-    public virtual bool TrySelectAbility(
-        WeaponDefinition weapon,
-        WeaponAbilitySlot slot,
-        out AbilityDefinition ability)
-    {
-        ability = null;
-        return false;
     }
 
     /// <summary>

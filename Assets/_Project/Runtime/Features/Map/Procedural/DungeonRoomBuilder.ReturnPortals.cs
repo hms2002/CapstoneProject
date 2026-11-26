@@ -346,4 +346,246 @@ public sealed partial class DungeonRoomBuilder
     public void EditorConfigureReturnPortals(DungeonReturnPortal portal, DungeonReturnTravel travel)
     { returnPortalPrefab = portal; returnTravelPrefab = travel; }
 #endif
+
+    private bool TryBuildTravelEndpoints(DungeonLayoutResult layout)
+    {
+        for (int roomIndex = 0; roomIndex < layout.Rooms.Count; roomIndex++)
+        {
+            DungeonRoomPlacement roomPlacement = layout.Rooms[roomIndex];
+            List<RoomTravelEndpointPlacementData> placements =
+                roomPlacement.Template.BuildData.travelEndpointPlacements;
+            if (placements == null || placements.Count == 0)
+                continue;
+
+            var slotIds = new HashSet<string>(System.StringComparer.Ordinal);
+            for (int placementIndex = 0; placementIndex < placements.Count; placementIndex++)
+            {
+                RoomTravelEndpointPlacementData placement = placements[placementIndex];
+                if (string.IsNullOrWhiteSpace(placement.slotId) || !slotIds.Add(placement.slotId))
+                {
+                    Debug.LogError(
+                        $"Room '{roomPlacement.Template.name}' has an empty or duplicate travel slot Id '{placement.slotId}'.",
+                        roomPlacement.Template);
+                    return false;
+                }
+
+                if (!TryBuildTravelEndpoint(roomPlacement, placement, out SceneTravelEndpoint endpoint))
+                    return false;
+
+                generatedTravelEndpoints.Add(endpoint);
+            }
+        }
+
+        return true;
+    }
+
+    private bool TryBuildTravelEndpoint(
+        DungeonRoomPlacement roomPlacement,
+        RoomTravelEndpointPlacementData placement,
+        out SceneTravelEndpoint endpoint)
+    {
+        endpoint = null;
+        Vector2Int worldCell = roomPlacement.Origin + placement.localCell;
+        Vector3Int tileCell = new(worldCell.x, worldCell.y, 0);
+        if (!floorTilemap.HasTile(tileCell))
+        {
+            Debug.LogError(
+                $"Room '{roomPlacement.Template.name}' travel slot '{placement.slotId}' requires a Floor tile at {placement.localCell}.",
+                roomPlacement.Template);
+            return false;
+        }
+
+        GridLayout grid = floorTilemap.layoutGrid;
+        Vector3 worldOffset = grid != null
+            ? grid.transform.TransformVector(new Vector3(placement.localOffset.x, placement.localOffset.y, 0f))
+            : new Vector3(placement.localOffset.x, placement.localOffset.y, 0f);
+        Vector3 worldPosition = floorTilemap.GetCellCenterWorld(tileCell) + worldOffset;
+        Quaternion worldRotation = (grid != null ? grid.transform.rotation : Quaternion.identity) *
+                                   Quaternion.Euler(0f, 0f, placement.localRotationDegrees);
+        Transform endpointRoot = ResolveGeneratedTravelEndpointRoot();
+        GameObject instance = placement.mediumPrefab != null
+            ? Instantiate(placement.mediumPrefab, worldPosition, worldRotation, endpointRoot)
+            : new GameObject();
+
+        if (placement.mediumPrefab == null)
+        {
+            instance.name = $"TravelEndpoint_{roomPlacement.PlacementId}_{placement.slotId}";
+            instance.transform.SetParent(endpointRoot, false);
+            instance.transform.SetPositionAndRotation(worldPosition, worldRotation);
+        }
+        else
+        {
+            instance.name = $"TravelEndpoint_{roomPlacement.PlacementId}_{placement.slotId}_{placement.mediumPrefab.name}";
+        }
+
+        instance.transform.localScale = placement.localScale == Vector3.zero
+            ? placement.mediumPrefab != null ? placement.mediumPrefab.transform.localScale : Vector3.one
+            : placement.localScale;
+
+        endpoint = instance.GetComponentInChildren<SceneTravelEndpoint>(includeInactive: true);
+        if (endpoint == null)
+            endpoint = instance.AddComponent<SceneTravelEndpoint>();
+        endpoint.ConfigureRuntimeSlot(placement.slotId);
+        if (placement.useSeparateArrivalPoint)
+        {
+            Vector2Int arrivalWorldCell = roomPlacement.Origin + placement.arrivalLocalCell;
+            Vector3Int arrivalTileCell = new(arrivalWorldCell.x, arrivalWorldCell.y, 0);
+            if (!floorTilemap.HasTile(arrivalTileCell))
+            {
+                Debug.LogError(
+                    $"Room '{roomPlacement.Template.name}' travel slot '{placement.slotId}' " +
+                    $"requires a Floor tile at separate arrival cell {placement.arrivalLocalCell}.",
+                    roomPlacement.Template);
+                Destroy(instance);
+                endpoint = null;
+                return false;
+            }
+
+            Vector3 arrivalWorldOffset = grid != null
+                ? grid.transform.TransformVector(new Vector3(
+                    placement.arrivalLocalOffset.x,
+                    placement.arrivalLocalOffset.y,
+                    0f))
+                : new Vector3(
+                    placement.arrivalLocalOffset.x,
+                    placement.arrivalLocalOffset.y,
+                    0f);
+            Vector3 arrivalWorldPosition =
+                floorTilemap.GetCellCenterWorld(arrivalTileCell) + arrivalWorldOffset;
+            GameObject arrivalAnchorObject = new("ArrivalAnchor");
+            arrivalAnchorObject.transform.SetParent(instance.transform, worldPositionStays: true);
+            arrivalAnchorObject.transform.SetPositionAndRotation(
+                arrivalWorldPosition,
+                worldRotation);
+            endpoint.ConfigureRuntimeArrivalAnchor(arrivalAnchorObject.transform);
+        }
+        ConfigureTravelMedium(
+            endpoint.gameObject,
+            placement.kind,
+            RoomTravelEndpointGeometry.ResolveTriggerSize(placement));
+
+        ProceduralRoomTravelBinding binding = FindTravelBinding(
+            roomPlacement.Template.LayoutData.roomId,
+            placement.slotId);
+        if (!binding.IsConfigured)
+        {
+            SetTravelMediumEnabled(endpoint.gameObject, false);
+            CapstoneDiagnostics.EditorOnlyLog.LogWarning(
+                $"[DungeonRoomBuilder] Travel slot '{roomPlacement.Template.LayoutData.roomId}:{placement.slotId}' " +
+                "has no scene binding and will remain inactive.",
+                this);
+            return true;
+        }
+
+        if (endpoint.BindRuntime(binding.Connection, binding.ConnectionSide))
+            return true;
+
+        Debug.LogError(
+            $"[DungeonRoomBuilder] Failed to bind travel slot '{binding.RoomId}:{binding.SlotId}' " +
+            $"to connection '{binding.Connection.name}'. Check the connection side scene name and duplicate endpoints.",
+            this);
+        return false;
+    }
+
+    private static void SetTravelMediumEnabled(GameObject endpointObject, bool enabled)
+    {
+        if (endpointObject == null)
+            return;
+
+        SceneTravelInteractable interactable = endpointObject.GetComponent<SceneTravelInteractable>();
+        if (interactable != null)
+            interactable.enabled = enabled;
+
+        SceneTravelTrigger2D trigger = endpointObject.GetComponent<SceneTravelTrigger2D>();
+        if (trigger != null)
+            trigger.enabled = enabled;
+    }
+
+    private ProceduralRoomTravelBinding FindTravelBinding(string roomId, string slotId)
+    {
+        if (travelEndpointBindings == null)
+            return default;
+
+        for (int i = 0; i < travelEndpointBindings.Count; i++)
+        {
+            ProceduralRoomTravelBinding binding = travelEndpointBindings[i];
+            if (string.Equals(binding.RoomId, roomId, System.StringComparison.Ordinal) &&
+                string.Equals(binding.SlotId, slotId, System.StringComparison.Ordinal))
+            {
+                return binding;
+            }
+        }
+
+        return default;
+    }
+
+    private static void ConfigureTravelMedium(
+        GameObject endpointObject,
+        RoomTravelEndpointKind kind,
+        Vector2 triggerSize)
+    {
+        if (endpointObject == null)
+            return;
+
+        SceneTravelInteractable interactable = endpointObject.GetComponent<SceneTravelInteractable>();
+        SceneTravelTrigger2D trigger = endpointObject.GetComponent<SceneTravelTrigger2D>();
+        switch (kind)
+        {
+            case RoomTravelEndpointKind.Interaction:
+                interactable ??= endpointObject.AddComponent<SceneTravelInteractable>();
+                interactable.enabled = true;
+                if (trigger != null)
+                    trigger.enabled = false;
+                EnsureTravelTriggerCollider(endpointObject);
+                break;
+
+            case RoomTravelEndpointKind.Trigger:
+                trigger ??= endpointObject.AddComponent<SceneTravelTrigger2D>();
+                trigger.enabled = true;
+                if (interactable != null)
+                    interactable.enabled = false;
+                EnsureTravelTriggerBoxCollider(endpointObject, triggerSize);
+                break;
+
+            case RoomTravelEndpointKind.ArrivalOnly:
+                if (interactable != null)
+                    interactable.enabled = false;
+                if (trigger != null)
+                    trigger.enabled = false;
+                break;
+        }
+    }
+
+    private static void EnsureTravelTriggerCollider(GameObject endpointObject)
+    {
+        Collider2D collider = endpointObject.GetComponent<Collider2D>();
+        if (collider == null)
+            collider = endpointObject.AddComponent<BoxCollider2D>();
+
+        collider.isTrigger = true;
+    }
+
+    private static void EnsureTravelTriggerBoxCollider(
+        GameObject endpointObject,
+        Vector2 desiredWorldSize)
+    {
+        BoxCollider2D boxCollider = endpointObject.GetComponent<BoxCollider2D>();
+        if (boxCollider == null)
+            boxCollider = endpointObject.AddComponent<BoxCollider2D>();
+
+        Collider2D[] colliders = endpointObject.GetComponents<Collider2D>();
+        for (int colliderIndex = 0; colliderIndex < colliders.Length; colliderIndex++)
+        {
+            Collider2D collider = colliders[colliderIndex];
+            if (collider != boxCollider && collider.isTrigger)
+                collider.enabled = false;
+        }
+
+        boxCollider.enabled = true;
+        boxCollider.isTrigger = true;
+        boxCollider.size = RoomTravelEndpointGeometry.ResolveLocalColliderSize(
+            desiredWorldSize,
+            endpointObject.transform.lossyScale);
+    }
+
 }

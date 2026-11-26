@@ -144,7 +144,7 @@ public struct GameOverPresentationRequest
         if (normalized.Contains("demon") || normalized.Contains("king"))
             return GameText.Get("location.demon_king", "\uB9C8\uC655\uC758 \uC54C\uD604\uC2E4");
 
-        if (normalized.Contains("dragon") || normalized.Contains("dragon") ||
+        if (normalized.Contains("dragon") ||
             sceneName == "ProtoTypeCorridor 1" || sceneName == "ProtoTypeBoss 2")
         {
             return isBossRoom ? GameText.Get("location.dragon_boss", "\uB4DC\uB798\uACE4\uC758 \uBC29") : GameText.Get("location.dragon_corridor", "\uBCF4\uBB3C\uCC3D\uACE0");

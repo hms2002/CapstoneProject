@@ -44,7 +44,6 @@ namespace UnityGAS
 
         // Runtime-compiled cache per AttributeSet instance (avoids repeated Dictionary lookups per hit)
         private readonly Dictionary<int, CompiledFormula> _compiledBySource = new Dictionary<int, CompiledFormula>(8);
-        private int _termsHash;
 
         private sealed class CompiledFormula
         {
@@ -55,16 +54,12 @@ namespace UnityGAS
         private readonly struct CompiledTerm
         {
             public readonly IReadOnlyAttributeValue value;
-            public readonly StatId statId;
-            public readonly bool useStatId;
             public readonly float rate;
             public readonly float flat;
 
-            public CompiledTerm(IReadOnlyAttributeValue value, StatId statId, bool useStatId, float rate, float flat)
+            public CompiledTerm(IReadOnlyAttributeValue value, float rate, float flat)
             {
                 this.value = value;
-                this.statId = statId;
-                this.useStatId = useStatId;
                 this.rate = rate;
                 this.flat = flat;
             }
@@ -76,7 +71,6 @@ namespace UnityGAS
         private void OnValidate()
         {
             _compiledBySource.Clear();
-            _termsHash = 0;
         }
 
 
@@ -96,16 +90,7 @@ namespace UnityGAS
                 var t = cterms[i];
                 // NOTE: StatId-backed terms require a provider to resolve.
                 // For AttributeSet-only evaluation, StatId terms contribute 0 unless they also have sourceAttribute set.
-                float src;
-                if (t.useStatId)
-                {
-                    // Fallback: if author also provided sourceAttribute, use it.
-                    src = t.value != null ? t.value.CurrentValue : 0f;
-                }
-                else
-                {
-                    src = t.value != null ? t.value.CurrentValue : 0f;
-                }
+                float src = t.value != null ? t.value.CurrentValue : 0f;
                 v += src * t.rate + t.flat;
             }
             return v;
@@ -176,7 +161,7 @@ namespace UnityGAS
                 if (t.sourceAttribute != null)
                     source.TryGetReadOnly(t.sourceAttribute, out v);
 
-                outTerms[i] = new CompiledTerm(v, t.statId, t.useStatId, t.rate, t.flat);
+                outTerms[i] = new CompiledTerm(v, t.rate, t.flat);
             }
             return outTerms;
         }

@@ -25,6 +25,9 @@ internal static class ShadowBossDialogueAuthoring
     [MenuItem("Tools/Dialogue/Apply Chloe Dialogue")]
     public static void Apply()
     {
+        if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+            return;
+
         CompileInk();
         LinkSelectorToBossScene();
         LocalizationSheetSetup.Import();

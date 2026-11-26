@@ -123,7 +123,7 @@ public class WorldItemPickup2D : InteractableBase
 
     public override void OnPlayerInteract(IPlayerInteractor player)
     {
-        if (item == null || presentationOnly)
+        if (item == null || interactionLocked || presentationOnly)
             return;
 
         WorldPickupDeliveryResult result = WorldPickupDeliveryService.TryDeliver(
@@ -131,6 +131,7 @@ public class WorldItemPickup2D : InteractableBase
 
         if (result.Succeeded)
         {
+            SetInteractionLocked(true);
             PlayGetItemSoundIfNeeded();
             Destroy(gameObject);
             return;

@@ -883,12 +883,6 @@ public class DeadsSkeleton : Mob, IDamageReceiver, IMobAttackDecisionSource, IMo
             causer: gameObject);
     }
 
-    /// <summary>자폭 발동 반경을 구합니다.</summary>
-    private float GetSelfDestructRadius()
-    {
-        return GetExplosionRadius();
-    }
-
     /// <summary>자폭 인트로 시작/취소 판정에 사용할 반경입니다.</summary>
     private float GetSelfDestructTriggerRadius()
     {

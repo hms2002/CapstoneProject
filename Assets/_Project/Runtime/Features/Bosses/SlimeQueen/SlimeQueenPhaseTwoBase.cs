@@ -960,26 +960,10 @@ public abstract class SlimeQueenPhaseTwoBase : SlimeQueenBossBase, ISlimeQueenBo
             return;
 
         if (!hasIsDeadParameter.HasValue)
-            hasIsDeadParameter = HasAnimatorBoolParameter(IsDeadHash);
+            hasIsDeadParameter = HasAnimatorParameter(IsDeadHash, AnimatorControllerParameterType.Bool);
 
         if (hasIsDeadParameter.Value)
             animator.SetBool(IsDeadHash, value);
-    }
-
-    private bool HasAnimatorBoolParameter(int parameterHash)
-    {
-        if (animator == null)
-            return false;
-
-        AnimatorControllerParameter[] parameters = animator.parameters;
-        for (int i = 0; i < parameters.Length; i++)
-        {
-            AnimatorControllerParameter parameter = parameters[i];
-            if (parameter.nameHash == parameterHash && parameter.type == AnimatorControllerParameterType.Bool)
-                return true;
-        }
-
-        return false;
     }
 
     /// <summary>2페이즈 패배 색상 고정에 사용할 SpriteRenderer와 원본 색을 캐싱합니다.</summary>

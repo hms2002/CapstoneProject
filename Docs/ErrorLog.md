@@ -7,6 +7,20 @@ last_reviewed: 2026-09-14
 
 # Error Log
 
+## 2026-11-08 — transition callbacks and inherited disable cleanup
+
+A run/save callback can throw after Unity has accepted a scene load. Guard both load-start and failure callbacks, log the original exception, and let the coordinator finish its existing load/fade/unlock path. Reporting an accepted native load as rejected or restoring the old scene's route at that point is unsafe; this boundary does not roll back partially executed gameplay callbacks.
+
+Death, time-over and game-over returns now use `SceneTransitionPlayback.TryLoadScene`: a busy/rejected managed request does not fall through to `SceneManager.LoadScene`, and run end/arrival publication happens only after the native load request succeeds. A late native-load failure restores the game-over button and pose for retry. The original no-service/no-fade direct path remains available after destination validation.
+
+`StrangeCandlestick.OnDisable` previously hid private `Mob.OnDisable`, skipping the FSM/context shutdown. The shared hook is now protected virtual and the derived hook calls it after its local list/runner cleanup. Other monster files containing an `OnDisable` may declare separate runner components; check the enclosing type before changing them. See the [follow-up verification record](SessionLogs/2026-11-08-nadoman354-save-travel-failure-protection.md#follow-up--transition-callbacks-return-rejection-and-mob-disable).
+
+## 2026-11-08 — failed save loads and accepted travel requests are not successful commits
+
+`TryLoad == false` previously caused `LoadOrCreate` to overwrite corrupt saves with defaults. Distinguish missing files from failed reads, try the retained `.bak`, and block automatic saves from fallback in-memory defaults after a failed profile load. Atomic-write failure must preserve the live save rather than delete it before moving a replacement. Explicit deletion removes the backup too, preventing a deleted slot from reappearing.
+
+`TryLoadScene == true` only accepts a coroutine request; a later `LoadSceneAsync` call can still fail. SceneConnection and ScenePortal now retain reversible route/pending-state snapshots, restore reservations and player interaction on failure, and defer destructive run actions until Unity accepts the native load request. Keep player capture before fade input locking. See the [implementation and verification record](SessionLogs/2026-11-08-nadoman354-save-travel-failure-protection.md).
+
 ## 2026-10-10 — native language name and title alignment escaped validation
 
 SettingsPanelUI.ChangeLanguage refreshes the stepper immediately after SetLanguage. Reading pending CurrentLanguage for the native name placed 日本語 into the still-active Korean font and produced U+8A9E replacement squares. Display the applied SelectedLocale's native name while arrows use the pending choice. Prior render checks covered fixed StringEvents/fonts, not this dynamic value, and called SetLanguage directly instead of the actual button listener. Add dynamic caption/replacement-glyph checks and invoke real button listeners. The title width layout also reset authored y=-40 to full-sprite center; retain that offset as top80/bottom0 padding in the fixed-height panel. Width/line-count checks alone do not prove visual centering.
@@ -2262,6 +2276,7 @@ These are verified code/diagnostic issues, not proven causes of the run-entry na
 - A motor can stop at a wall while an ability coroutine later overwrites Transform.position with the unvalidated requested destination. HeavySlash first approach had this path even with motor wall safety enabled.
 - First approach now clamps its body-cast destination and retains the achieved position at completion; no minimum positive travel is forced when already touching a wall. Regression checks blocked/clear casts and absence of completion teleport.
 - This confirms a wall bypass mechanism, not the user's opposite-side target-coordinate cause. Commit-dash/other-pattern direct position writes remain outside this initial-approach fix.
+- 2026-11-06 follow-up: HeavySlash commit prediction now clamps the player-derived root destination before deriving the warning origin from `SwordSlashOrigin`. Locked warning, slash damage/VFX and explosion lanes retain the same geometry. Commit completion no longer snaps over the motor's wall stop; existing direct-move branches cast before placement, and a failed arrival suppresses the attack. Other patterns remain outside this fix. Source/reference review and MSBuild are recorded in [the session log](SessionLogs/2026-11-06-nadoman354-demon-king-heavy-slash-wall.md); runtime reproduction and automated tests were not executed.
 
 ### 2026-09-18 — Tutorial gunner retreat assumed a root Animator
 - Symptom: gunner reacts to attacks but the basic-attack tutorial counter stays at zero.
@@ -2744,3 +2759,28 @@ Suggested Later: expanded validation found `CombatFeelLootQuestPlayModeTests.Imp
 - Fix: read DialoguePlayback.IsPlaying plus the owner's Talking interaction state (held through camera lead-in/return); block firing, clear owned shots and reset the interval. The shared projectile independently discards without applying damage in TickAttack and Enter/Stay contact handling.
 - Prevention: an input lock alone does not suppress autonomous gameplay. Guard both the producer and detached attack's contact path; physics can run before the producer's Update. Deactivate before delayed destruction, retain attachment ownership, and resume from a fresh interval after the flow releases its state.
 - Verification: source/diff review and Gameplay MSBuild passed. Automated tests and actual dialogue/combat acceptance were not executed. [Session](SessionLogs/2026-11-05-CubeHood-chloe-lantern-dialogue-guard.md), [structure](StructureMemory/ScriptSystems/RelicRuntimeStructure.md).
+
+## 2026-11-06 — Grand Hall restore clamps health before maximum bonuses are ready
+
+- Report: 보스 처치 후 Grand Hall 복귀 시 증가한 최대 체력은 남지만 현재 체력이 기본 수치로 잘린다.
+- Source-supported cause: 플레이어 복원과 영구 강화 재적용은 별도 등록/씬 이벤트에 의존했다. 최대 체력 보너스가 준비되기 전에 현재 체력을 설정하면 linked max clamp가 값을 깎는다. 같은 영구 modifier를 remove/add로 교체할 때도 제거 순간의 clamp가 현재 체력을 영구적으로 낮출 수 있다. 에디터에서 동일 증상을 직접 재현한 것은 아니다.
+- Fix: Grand Hall 활성 런 복원은 영구 강화를 먼저 적용하고 기존 유물 훅으로 최대 체력을 재구성한다. 다음 프레임 확인 단계에서 출발 스냅샷의 최대·현재 체력으로 계산한 손실량을 최종 최대 체력에 반영한 뒤 pending 상태를 소비한다. 영구 강화 재적용은 modifier 교체 전 현재 체력을 복구하며 구매 회복을 지급하지 않는다.
+- Prevention: 손실량은 초기화/clamp 이전의 스냅샷에서 읽는다. 파생 최대 수치를 base에 복사해 보너스를 중복 가산하거나, 순서 문제를 전부 회복으로 덮지 않는다. modifier가 모두 붙은 뒤에도 반복 reapply가 현재 체력을 훼손하지 않는지 확인한다.
+- Verification: 변경 소스 6개가 포함된 Gameplay MSBuild 통과. 소스/참조/변경 범위를 검토했으며 자동 테스트, Unity Editor import/compile 및 실제 보스→Grand Hall 이동 확인은 실행하지 않았다. [작업 기록](SessionLogs/2026-11-06-nadoman354-grand-hall-health-restore.md).
+- Boss-entry follow-up: 최초 보호 조건은 Grand Hall에 한정돼 보스방의 복원 선후관계는 보장하지 않았다. 사용자의 추가 승인으로 동일한 pre-restore 강화 적용과 next-frame 손실량 확정을 보스 진입에도 적용했다. 현재 목적지 씬과 일치하는 pending transition의 `CorridorToBoss` 또는 `Boss.*` 도착 endpoint로 판정한다. 네 보스 연결은 기존 상태 보존/회복 없음 설정이며, 마왕 연결은 route context 없이도 처리된다. Gameplay MSBuild와 소스/참조 검토를 마쳤고 실제 체력 수치의 런타임 재현 및 자동 테스트는 실행하지 않았다.
+
+## 2026-11-08 — Interactive installers can discard an unsaved scene
+
+- Source-supported risk: boss-theme installation, prototype installation and Hub UI synchronization could open another scene in Single mode without checking the current dirty scene first.
+- Correction: use the existing SaveCurrentModifiedScenesIfUserWantsTo guard at each interactive entry point before mutations or scene replacement. Cancel returns immediately; batch mode retains the established non-interactive behavior.
+- Prevention: review scene-replacement entry points together with their callers; adding a guard after asset writes is too late. This guard is not transaction rollback for failures later in an installer.
+- Verification: Unity script compilation and Editor MSBuild passed; source ordering was reviewed. Installer execution and dirty-scene cancellation were not exercised. [Session](SessionLogs/2026-11-08-nadoman354-save-travel-failure-protection.md).
+
+## 2026-11-08 — Disable and deferred destruction do not finish external ownership
+
+- Source-supported traps: an AbilitySystem-owned attack iterator can continue after its runner is disabled; pooled presentation tweens can survive reuse; Destroy leaves a pickup or generated collider usable until the end of the frame. Repeating a release without owning a lock can overwrite state already restored by the real owner.
+- Correction: six runners call their existing Cancel path on disable; portrait/emote/groggy presentation stops owned work; delivered world pickups lock immediately; regenerated door/blocker/object/endpoint children deactivate before Destroy. Time-scale and cinematic release only restore state when they held ownership.
+- Related restore trap: replacing relic slot tokens during a same-player restore retry can orphan hooks/procs. RestoreShellState now detaches captured old contexts before resizing/replacing slots and destroys each processed token in finally.
+- Prevention: trace the actual coroutine/tween owner and the immediate-versus-deferred cleanup boundary. End callbacks can throw; AbilityExecutionCoordinator now clears execution tracking in finally around its end notification. This does not claim exception safety for every startup/effect/proc callback.
+- Editor guard follow-up: seven additional public dialogue/dungeon authoring entry points now check dirty-scene save/cancel before mutations, extending the installer correction above. No authoring menu was executed.
+- Verification: source/reference/diff review and Editor MSBuild passed (0 errors, 427 warnings). Unity import, Play Mode and tests were not executed for this follow-up. [Session](SessionLogs/2026-11-08-nadoman354-save-travel-failure-protection.md).

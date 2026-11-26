@@ -12,6 +12,7 @@ public class GameDataManager : MonoBehaviour, IGameDataStoreBackend
     public event System.Action<GameData, int> OnDataLoaded;
 
     private GameDataRepository repository;
+    private bool hasLoadedData;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void AutoBootstrap()
@@ -69,18 +70,33 @@ public class GameDataManager : MonoBehaviour, IGameDataStoreBackend
 
     public void LoadData(int slotIndex)
     {
-        ActiveSlotIndex = Mathf.Max(0, slotIndex);
-        repository = new GameDataRepository(ActiveSlotIndex);
-        Data = repository.LoadOrCreate();
-        NormalizeLoadedData();
-        CapstoneDiagnostics.EditorOnlyLog.Log($"[GameDataManager] Game data loaded for slot {ActiveSlotIndex + 1}.");
-        OnDataLoaded?.Invoke(Data, ActiveSlotIndex);
+        LoadSlot(slotIndex);
     }
 
     public bool LoadSlot(int slotIndex)
     {
         int normalizedSlotIndex = Mathf.Max(0, slotIndex);
-        LoadData(normalizedSlotIndex);
+        var candidate = new GameDataRepository(normalizedSlotIndex);
+        GameData loadedData;
+        try
+        {
+            loadedData = candidate.LoadOrCreate();
+        }
+        catch (System.Exception e) when (e is System.IO.IOException || e is System.UnauthorizedAccessException || e is System.NotSupportedException)
+        {
+            if (normalizedSlotIndex == ActiveSlotIndex)
+                hasLoadedData = false;
+            Debug.LogError($"[GameDataManager] Could not load slot {normalizedSlotIndex + 1}. Current profile and save files were preserved. {e.Message}");
+            return false;
+        }
+
+        repository = candidate;
+        ActiveSlotIndex = normalizedSlotIndex;
+        Data = loadedData;
+        NormalizeLoadedData();
+        hasLoadedData = true;
+        CapstoneDiagnostics.EditorOnlyLog.Log($"[GameDataManager] Game data loaded for slot {ActiveSlotIndex + 1}.");
+        OnDataLoaded?.Invoke(Data, ActiveSlotIndex);
         return true;
     }
 
@@ -93,6 +109,7 @@ public class GameDataManager : MonoBehaviour, IGameDataStoreBackend
         repository = new GameDataRepository(ActiveSlotIndex);
         Data = new GameData();
         NormalizeLoadedData();
+        hasLoadedData = true;
         OnDataLoaded?.Invoke(Data, ActiveSlotIndex);
     }
 
@@ -106,6 +123,10 @@ public class GameDataManager : MonoBehaviour, IGameDataStoreBackend
 
     public void SaveData()
     {
+        // EnsureData can supply transient defaults after a failed boot load; those are not a profile.
+        if (!hasLoadedData)
+            return;
+
         EnsureData();
 
         if (Data.itemData == null)

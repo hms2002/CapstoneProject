@@ -1,3 +1,4 @@
+using static LightningSpearSettings;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -29,7 +30,7 @@ internal sealed class LightningSpearPlacementWorldQuery
     internal bool IsLandingValid(LightningSpearLoadout loadout, LightningSpearSkill2Data data, Vector2 position)
     {
         if (loadout == null) return false;
-        float radius = data != null ? data.LandingProbeRadius : loadout.LandingProbeRadius;
+        float radius = GetLandingProbeRadius(loadout, data);
         return !Physics.HasOverlap(position, radius, loadout.LandingBlockedMask) &&
             (Maps.HasGroundTileAt(position) || HasRequiredGroundOverlap(loadout, position, radius));
     }

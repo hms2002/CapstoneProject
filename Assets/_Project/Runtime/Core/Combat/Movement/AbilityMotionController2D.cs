@@ -58,13 +58,6 @@ namespace UnityGAS
             activeKind = MotionKind.ConstantVelocity;
             motionVelocity = direction * speed;
             motionRemainingTime = duration;
-            motionDamping = 0f;
-
-            moveToStart = Vector2.zero;
-            moveToEnd = Vector2.zero;
-            moveToDuration = 0f;
-            moveToElapsed = 0f;
-            moveToEaseOutPower = 2f;
         }
 
         /// <summary>
@@ -87,12 +80,6 @@ namespace UnityGAS
             motionVelocity = direction * initialSpeed;
             motionRemainingTime = duration;
             motionDamping = Mathf.Max(0f, damping);
-
-            moveToStart = Vector2.zero;
-            moveToEnd = Vector2.zero;
-            moveToDuration = 0f;
-            moveToElapsed = 0f;
-            moveToEaseOutPower = 2f;
         }
 
         /// <summary>

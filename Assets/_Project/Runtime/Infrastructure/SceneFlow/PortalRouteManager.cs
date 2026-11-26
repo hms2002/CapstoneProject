@@ -244,6 +244,35 @@ public sealed class PortalRouteManager : MonoBehaviour, IRunRouteBackend
         RaiseLoadWindowChanged();
     }
 
+    internal Action CaptureTravelStateRestoration()
+    {
+        var stages = activeRouteStages.ToArray();
+        var pendingPlans = new Dictionary<string, PendingPortalPlan>(pendingPlansByPortalId);
+        var catalog = activeRouteCatalog;
+        int stageIndex = currentStageIndex;
+        var transitionType = LastLoadPresentationTransitionType;
+        string targetScene = LastLoadPresentationTargetSceneName;
+        string entryPoint = LastLoadPresentationEntryPointId;
+        float presentationTime = LastLoadPresentationRealtimeSeconds;
+
+        return () =>
+        {
+            if (this == null) return;
+            activeRouteStages.Clear();
+            activeRouteStages.AddRange(stages);
+            pendingPlansByPortalId.Clear();
+            foreach (var pair in pendingPlans)
+                pendingPlansByPortalId.Add(pair.Key, pair.Value);
+            activeRouteCatalog = catalog;
+            currentStageIndex = stageIndex;
+            LastLoadPresentationTransitionType = transitionType;
+            LastLoadPresentationTargetSceneName = targetScene;
+            LastLoadPresentationEntryPointId = entryPoint;
+            LastLoadPresentationRealtimeSeconds = presentationTime;
+            RaiseLoadWindowChanged();
+        };
+    }
+
     public void CompleteLoadPresentationContext(string reason = null)
     {
         if (LastLoadPresentationTransitionType == TransitionType.None &&

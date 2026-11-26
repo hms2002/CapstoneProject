@@ -29,12 +29,12 @@ public static class EncyclopediaExistingGlobalUIRootWireTool
     public static void WireAllAuthoringContracts()
     {
         bool changed = false;
-        changed |= WireBookAnimatorAssetsInternal(logSummary: true);
-        changed |= WireAbilityBlockPrefabInternal(logSummary: true);
-        changed |= WireEntrySlotPrefabInternal(logSummary: true);
-        changed |= WireStandPrefabInternal(logSummary: true);
-        changed |= WireEncyclopediaUIPrefabInternal(logSummary: true);
-        changed |= WireExistingGlobalUIRootInternal(logSummary: true);
+        changed |= WireBookAnimatorAssetsInternal();
+        changed |= WireAbilityBlockPrefabInternal();
+        changed |= WireEntrySlotPrefabInternal();
+        changed |= WireStandPrefabInternal();
+        changed |= WireEncyclopediaUIPrefabInternal();
+        changed |= WireExistingGlobalUIRootInternal();
 
         if (changed)
             AssetDatabase.SaveAssets();
@@ -57,9 +57,9 @@ public static class EncyclopediaExistingGlobalUIRootWireTool
     [MenuItem("Tools/Encyclopedia/Wire Existing GlobalUIRoot Encyclopedia")]
     public static void WireExistingGlobalUIRoot()
     {
-        bool changed = WireBookAnimatorAssetsInternal(logSummary: true);
-        changed |= WireAbilityBlockPrefabInternal(logSummary: true);
-        changed |= WireExistingGlobalUIRootInternal(logSummary: true);
+        bool changed = WireBookAnimatorAssetsInternal();
+        changed |= WireAbilityBlockPrefabInternal();
+        changed |= WireExistingGlobalUIRootInternal();
         if (changed)
             AssetDatabase.SaveAssets();
     }
@@ -67,9 +67,9 @@ public static class EncyclopediaExistingGlobalUIRootWireTool
     [MenuItem("Tools/Encyclopedia/Wire EncyclopediaUI Prefab")]
     public static void WireEncyclopediaUIPrefab()
     {
-        bool changed = WireBookAnimatorAssetsInternal(logSummary: true);
-        changed |= WireAbilityBlockPrefabInternal(logSummary: true);
-        changed |= WireEncyclopediaUIPrefabInternal(logSummary: true);
+        bool changed = WireBookAnimatorAssetsInternal();
+        changed |= WireAbilityBlockPrefabInternal();
+        changed |= WireEncyclopediaUIPrefabInternal();
         if (changed)
             AssetDatabase.SaveAssets();
     }
@@ -77,32 +77,32 @@ public static class EncyclopediaExistingGlobalUIRootWireTool
     [MenuItem("Tools/Encyclopedia/Repair Book Animator Assets")]
     public static void RepairBookAnimatorAssets()
     {
-        if (WireBookAnimatorAssetsInternal(logSummary: true))
+        if (WireBookAnimatorAssetsInternal())
             AssetDatabase.SaveAssets();
     }
 
     [MenuItem("Tools/Encyclopedia/Wire Entry Slot Prefab")]
     public static void WireEntrySlotPrefab()
     {
-        if (WireEntrySlotPrefabInternal(logSummary: true))
+        if (WireEntrySlotPrefabInternal())
             AssetDatabase.SaveAssets();
     }
 
     [MenuItem("Tools/Encyclopedia/Wire Ability Block Prefab")]
     public static void WireAbilityBlockPrefab()
     {
-        if (WireAbilityBlockPrefabInternal(logSummary: true))
+        if (WireAbilityBlockPrefabInternal())
             AssetDatabase.SaveAssets();
     }
 
     [MenuItem("Tools/Encyclopedia/Wire Encyclopedia Stand Prefab")]
     public static void WireEncyclopediaStandPrefab()
     {
-        if (WireStandPrefabInternal(logSummary: true))
+        if (WireStandPrefabInternal())
             AssetDatabase.SaveAssets();
     }
 
-    private static bool WireExistingGlobalUIRootInternal(bool logSummary)
+    private static bool WireExistingGlobalUIRootInternal()
     {
         GameObject root = PrefabUtility.LoadPrefabContents(GlobalUIRootPrefabPath);
         if (root == null)
@@ -116,8 +116,7 @@ public static class EncyclopediaExistingGlobalUIRootWireTool
             var context = new WireContext(root);
             context.Wire();
             PrefabUtility.SaveAsPrefabAsset(root, GlobalUIRootPrefabPath);
-            if (logSummary)
-                Debug.Log("[EncyclopediaWire] Wired existing GlobalUIRoot encyclopedia references.");
+            Debug.Log("[EncyclopediaWire] Wired existing GlobalUIRoot encyclopedia references.");
             return true;
         }
         finally
@@ -126,7 +125,7 @@ public static class EncyclopediaExistingGlobalUIRootWireTool
         }
     }
 
-    private static bool WireEncyclopediaUIPrefabInternal(bool logSummary)
+    private static bool WireEncyclopediaUIPrefabInternal()
     {
         GameObject root = PrefabUtility.LoadPrefabContents(EncyclopediaUIPrefabPath);
         if (root == null)
@@ -140,8 +139,7 @@ public static class EncyclopediaExistingGlobalUIRootWireTool
             var context = new WireContext(root);
             context.Wire();
             PrefabUtility.SaveAsPrefabAsset(root, EncyclopediaUIPrefabPath);
-            if (logSummary)
-                Debug.Log("[EncyclopediaWire] Wired EncyclopediaUI prefab references.");
+            Debug.Log("[EncyclopediaWire] Wired EncyclopediaUI prefab references.");
             return true;
         }
         finally
@@ -186,7 +184,7 @@ public static class EncyclopediaExistingGlobalUIRootWireTool
         return AssetDatabase.LoadAssetAtPath<GameObject>(StandPrefabPath) != null;
     }
 
-    private static bool WireEntrySlotPrefabInternal(bool logSummary)
+    private static bool WireEntrySlotPrefabInternal()
     {
         GameObject root = PrefabUtility.LoadPrefabContents(EntrySlotPrefabPath);
         if (root == null)
@@ -211,8 +209,7 @@ public static class EncyclopediaExistingGlobalUIRootWireTool
             EditorUtility.SetDirty(entryButton);
             PrefabUtility.SaveAsPrefabAsset(root, EntrySlotPrefabPath);
 
-            if (logSummary)
-                Debug.Log("[EncyclopediaWire] Wired EncyclopediaEntrySlot prefab references.");
+            Debug.Log("[EncyclopediaWire] Wired EncyclopediaEntrySlot prefab references.");
 
             return true;
         }
@@ -222,7 +219,7 @@ public static class EncyclopediaExistingGlobalUIRootWireTool
         }
     }
 
-    private static bool WireAbilityBlockPrefabInternal(bool logSummary)
+    private static bool WireAbilityBlockPrefabInternal()
     {
         GameObject root = PrefabUtility.LoadPrefabContents(AbilityBlockPrefabPath);
         if (root == null)
@@ -264,8 +261,7 @@ public static class EncyclopediaExistingGlobalUIRootWireTool
             EditorUtility.SetDirty(view);
             PrefabUtility.SaveAsPrefabAsset(root, AbilityBlockPrefabPath);
 
-            if (logSummary)
-                Debug.Log("[EncyclopediaWire] Wired Panel_AbilityBlock_Encyclopedia prefab references.");
+            Debug.Log("[EncyclopediaWire] Wired Panel_AbilityBlock_Encyclopedia prefab references.");
 
             return true;
         }
@@ -275,7 +271,7 @@ public static class EncyclopediaExistingGlobalUIRootWireTool
         }
     }
 
-    private static bool WireStandPrefabInternal(bool logSummary)
+    private static bool WireStandPrefabInternal()
     {
         GameObject root = PrefabUtility.LoadPrefabContents(StandPrefabPath);
         if (root == null)
@@ -302,8 +298,7 @@ public static class EncyclopediaExistingGlobalUIRootWireTool
             EditorUtility.SetDirty(interactable);
             PrefabUtility.SaveAsPrefabAsset(root, StandPrefabPath);
 
-            if (logSummary)
-                Debug.Log("[EncyclopediaWire] Wired EncyclopediaStand prefab scene-screen fallback.");
+            Debug.Log("[EncyclopediaWire] Wired EncyclopediaStand prefab scene-screen fallback.");
 
             return true;
         }
@@ -313,7 +308,7 @@ public static class EncyclopediaExistingGlobalUIRootWireTool
         }
     }
 
-    private static bool WireBookAnimatorAssetsInternal(bool logSummary)
+    private static bool WireBookAnimatorAssetsInternal()
     {
         AnimatorController controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(BookControllerPath);
         if (controller == null)
@@ -333,8 +328,7 @@ public static class EncyclopediaExistingGlobalUIRootWireTool
         if (changed)
         {
             EditorUtility.SetDirty(controller);
-            if (logSummary)
-                Debug.Log("[EncyclopediaWire] Repaired Book animator state motions.");
+            Debug.Log("[EncyclopediaWire] Repaired Book animator state motions.");
         }
 
         return changed;
@@ -678,7 +672,7 @@ public static class EncyclopediaExistingGlobalUIRootWireTool
             EncyclopediaBookPresentation bookPresentation = GetOrAdd<EncyclopediaBookPresentation>(book.gameObject);
             EncyclopediaItemTab itemTab = GetOrAdd<EncyclopediaItemTab>(book.gameObject);
             EncyclopediaItemLeftPage itemLeftPage = GetOrAdd<EncyclopediaItemLeftPage>(leftPage.gameObject);
-            EncyclopediaEntryGridView entryGridView = WireEntryGrid(slotGrid, leftPage);
+            EncyclopediaEntryGridView entryGridView = WireEntryGrid(slotGrid);
             EncyclopediaItemRightPage itemRightPage = GetOrAdd<EncyclopediaItemRightPage>(rightPage.gameObject);
             RemoveLegacyLeftPagePresenters(leftPage);
             RemoveDuplicateItemRightPagePresenters(rightPage, itemRightPage);
@@ -691,7 +685,7 @@ public static class EncyclopediaExistingGlobalUIRootWireTool
             WireScreen(screen, encyclopediaRoot, book, rightPage, canvasGroup, itemTab, bookPresentation);
         }
 
-        private EncyclopediaEntryGridView WireEntryGrid(Transform slotGrid, Transform leftPage)
+        private EncyclopediaEntryGridView WireEntryGrid(Transform slotGrid)
         {
             if (slotGrid == null)
             {
@@ -777,7 +771,7 @@ public static class EncyclopediaExistingGlobalUIRootWireTool
             Transform abilitySearchRoot = weaponAbilityRoot != null ? weaponAbilityRoot : detailHost;
             Transform abilityContainer = Find(abilitySearchRoot, "AbilityContainer") ?? Find(abilitySearchRoot, "AbilityBlockContainer") ??
                 Find(detailHost, "AbilityContainer") ?? Find(detailHost, "AbilityBlockContainer");
-            ConfigureAbilityContainerLayout(abilityContainer);
+            ConfigureVerticalLayout(abilityContainer);
             RemoveLegacyInventoryDetailViews(detailHost);
             ConfigureDetailScrollHost(detailHost, contentRoot, abilityContainer);
 
@@ -1215,22 +1209,6 @@ public static class EncyclopediaExistingGlobalUIRootWireTool
             return false;
         }
 
-        private static void ConfigureAbilityContainerLayout(Transform abilityContainer)
-        {
-            if (abilityContainer == null)
-                return;
-
-            VerticalLayoutGroup verticalLayout = abilityContainer.GetComponent<VerticalLayoutGroup>();
-            if (verticalLayout == null)
-                return;
-
-            verticalLayout.childControlWidth = true;
-            verticalLayout.childControlHeight = true;
-            verticalLayout.childForceExpandWidth = true;
-            verticalLayout.childForceExpandHeight = false;
-            EditorUtility.SetDirty(verticalLayout);
-        }
-
         private static void ConfigureDetailScrollHost(Transform detailHost, Transform contentRoot, Transform abilityContainer)
         {
             if (detailHost == null)
@@ -1327,20 +1305,6 @@ public static class EncyclopediaExistingGlobalUIRootWireTool
     {
         if (GetRef(so, propertyName) == null)
             report.Error($"{label} is unassigned.");
-    }
-
-    private static void RequireNamedRef(ContractReport report, SerializedObject so, string propertyName, string expectedName, string label)
-    {
-        Object value = GetRef(so, propertyName);
-        if (value == null)
-        {
-            report.Error($"{label} is unassigned.");
-            return;
-        }
-
-        string actualName = value is Component component ? component.name : value.name;
-        if (!string.Equals(actualName, expectedName, StringComparison.OrdinalIgnoreCase))
-            report.Error($"{label} should reference {expectedName}, found {actualName}.");
     }
 
     private static void ValidateGuideLayout(ContractReport report, Transform root, string guideName, string label)

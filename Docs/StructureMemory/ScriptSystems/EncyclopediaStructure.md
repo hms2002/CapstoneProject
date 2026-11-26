@@ -49,7 +49,7 @@ This is a fast structure map, not a final Architecture or Contract document.
 - `EncyclopediaBookPresentation` requests authored UI book `Animator` states for book open/close/page turns, and drives content transitions through an authored `PageCover` image plus `ContentAppear` clip. Content appear samples the clip forward; content disappear samples the same clip backward. It supports either `CanvasGroup` or plain `Graphic/Image` DimPanel fade, treats DimPanel as part of the active lifecycle by turning it on during fade/open and off when transparent/closed/disabled, activates its own presentation object before open/page-turn playback when needed, and prefers Book/Tome/EarthTome named Animator objects or controllers containing `BookOpen`, `BookClose`, `BookLeftPage`, or `BookRightPage` states/clips.
 - `BookWorldSpriteSequencePresentation` keeps its legacy serialized class name, but it now requests EarthTome world-book `Animator` states for closed/opened idle and open/close presentation.
 - `EncyclopediaInteractable` opens the screen from a hub/world interactable.
-- `EncyclopediaBookAssetPostprocessor` keeps encyclopedia book PNG imports on point-filtered Sprite settings. `EncyclopediaV1AssetBuilder` applies EarthTome 48x40 slicing before it wires generated prefabs.
+- Book sprite import and slicing settings come from the authored texture metadata. The empty `EncyclopediaBookAssetPostprocessor` had no import callbacks and was removed in the 2026-11-10 file audit; the current `EncyclopediaV1AssetBuilder` consumes existing sprites rather than applying an automatic slicing/import policy.
 - `EncyclopediaV1AssetBuilder` is editor-only support for generating the temporary catalog, popup prefab, and stand prefab. It is not the current `GlobalUIRoot` repair path and should not add legacy `EncyclopediaLeftPageView` or `EncyclopediaDetailPanel` presenters to new generated item UI.
 
 The current authored Item visibility boundary is `ItemPageContent`: the existing scroll panel, fixed bottom description shortcut and centered unknown-item message. `SetContentVisible` toggles this wrapper without changing the current detail/unknown state. `descriptionRoot` points to the whole `StoryTextPanel`, so hidden relic stories leave no empty border. `EncyclopediaLayoutAuthoring.Apply` runs after the legacy creature/skin authoring. [Current layout evidence](../../../outputs/encyclopedia-layout-2026-11-01/README.md).
@@ -71,7 +71,6 @@ The current authored Item visibility boundary is `ItemPageContent`: the existing
 - `Assets/LeeJunMo/Script/Encyclopedia/BookWorldSpriteSequencePresentation.cs`
 - `Assets/LeeJunMo/Script/Encyclopedia/EncyclopediaInteractable.cs`
 - `Assets/Shader/UIBookPixelRevealOverlay.shader`
-- `Assets/Editor/EncyclopediaBookAssetPostprocessor.cs`
 - `Assets/Editor/EncyclopediaV1AssetBuilder.cs`
 - `Assets/Editor/EncyclopediaExistingGlobalUIRootWireTool.cs`
 - `Assets/LeeJunMo/Prefab/UI/PopupUI/Encyclopedia/EncyclopediaEntrySlot.prefab`
@@ -165,7 +164,7 @@ The current authored Item visibility boundary is `ItemPageContent`: the existing
 - `EncyclopediaInteractable.OnDisable()` should snap/stop authored book presentation state instead of calling the normal unhighlight close animation, because inactive objects cannot start coroutines.
 - Do not treat UI book close as stack-free visual-only cleanup. The current close animation relies on `ICloseRequestHandler` so gameplay lock remains until the deferred pop.
 - If `pageContentRoots` are not assigned, page-turn presentation can still hide content visually through the page content `CanvasGroup`, but it will not physically deactivate individual LeftPage/RightPage objects.
-- EarthTome sprite sheet slicing assumes 48x40 frame cells. If the asset changes size or spacing, update `EncyclopediaBookAssetPostprocessor` before rebuilding prefabs.
+- When EarthTome sprite sheets change size or spacing, verify their authored slicing and filter settings before rebuilding prefabs; there is no book-specific automatic import callback.
 - Do not store discovered IDs in the catalog; discovery is player save state.
 - Do not copy item/weapon/relic/consumable definitions into the catalog as encyclopedia source data. Use existing item data and keep encyclopedia-specific UI state in presenters/views.
 - Do not re-add common metadata output for item definitions in `EncyclopediaItemRightPage`. ID, relic rarity/max level, and consumable restore amount/target belong to later explicit layout decisions, not automatic shared presenter text.

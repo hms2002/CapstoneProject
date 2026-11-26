@@ -116,11 +116,11 @@ public static class TimeScalePauseService
         if (owner == null)
             return false;
 
+        CleanupDeadOwners();
         int ownerId = owner.GetInstanceID();
         bool removed = owners.Remove(ownerId);
-        CleanupDeadOwners();
-
-        ApplyRequestedScale();
+        if (removed)
+            ApplyRequestedScale();
 
         return removed;
     }

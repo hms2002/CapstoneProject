@@ -1097,9 +1097,6 @@ public class DialogueController : MonoBehaviour
             return false;
 
         string[] split = tag.Split(':');
-        if (split.Length == 0)
-            return false;
-
         command = split[0].Trim().ToLowerInvariant();
         if (split.Length >= 2)
             value = split[split.Length - 1].Trim();

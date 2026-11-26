@@ -1096,18 +1096,6 @@ public static class EncyclopediaV1AssetBuilder
             property.intValue = value;
     }
 
-    private static void SetObjectArray<T>(SerializedObject so, string propertyName, IReadOnlyList<T> values) where T : Object
-    {
-        SerializedProperty property = so.FindProperty(propertyName);
-        if (property == null || !property.isArray)
-            return;
-
-        int count = values != null ? values.Count : 0;
-        property.arraySize = count;
-        for (int i = 0; i < count; i++)
-            property.GetArrayElementAtIndex(i).objectReferenceValue = values[i];
-    }
-
     private static void EnsureParentDirectory(string assetPath)
     {
         string directory = Path.GetDirectoryName(assetPath);

@@ -3,7 +3,7 @@ using UnityGAS;
 /// <summary>
 /// 책임 :
 /// - 현재 장착 무기와 무기 런타임 상태를 함께 보고 입력 슬롯이 실행할 AbilityDefinition을 결정한다.
-/// - 무기 상태가 별도 선택을 제안하지 않으면 WeaponDefinition의 기본 attack/skill1/skill2를 fallback으로 사용한다.
+/// - 선택 전략, Loadout 기본값, WeaponDefinition 순서로 능력을 선택한다.
 /// - 입력 계층이 WeaponInventory와 WeaponAbilityRuntimeState의 세부를 직접 섞지 않도록 선택 책임을 한 곳에 모은다.
 /// </summary>
 public sealed class WeaponAbilitySelector
@@ -64,16 +64,10 @@ public sealed class WeaponAbilitySelector
             return null;
 
         WeaponAbilityLoadout loadout = activeWeapon.abilityLoadout;
-        if (loadout is OddIronLoadout oddIron && runtimeData is OddIronRuntimeData ammo && !ammo.HasAmmo &&
-            WeaponExclusiveRelics.Has(weaponInventory.gameObject, WeaponExclusiveRelics.OddIronMagazine))
-        {
-            if (slot == WeaponAbilitySlot.Attack) return oddIron.Shot;
-            // Empty barrage input uses the same reload-only activation as a basic attack.
-            if (slot == WeaponAbilitySlot.Skill2) return oddIron.Shot;
-        }
         if (loadout != null)
         {
             var context = new WeaponSelectionContext(
+                weaponInventory.gameObject,
                 activeWeapon,
                 weaponSlotIndex,
                 slot,
@@ -93,13 +87,6 @@ public sealed class WeaponAbilitySelector
             AbilityDefinition loadoutDefault = loadout.GetDefaultAbility(slot);
             if (loadoutDefault != null)
                 return loadoutDefault;
-        }
-
-        if (runtimeState != null &&
-            runtimeState.TrySelectAbility(activeWeapon, slot, out AbilityDefinition selectedAbility) &&
-            selectedAbility != null)
-        {
-            return selectedAbility;
         }
 
         return activeWeapon.GetAbility(slot);

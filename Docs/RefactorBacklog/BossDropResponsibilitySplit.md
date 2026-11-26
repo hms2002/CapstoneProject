@@ -2,10 +2,14 @@
 status: resolved
 authority: refactor-backlog
 category: refactor-item
-last_reviewed: 2026-05-16
+last_reviewed: 2026-11-10
 ---
 
 # BossDrop Responsibility Split
+
+## Current Compatibility Note — 2026-11-10
+
+The historical deletion described below was followed by the July 4 compatibility restoration recorded in `DecisionLog.md` and `AssemblyDefinitionSplit.md`. `Assets/_Project/Runtime/Features/Loot/BossDrop.cs` currently exists with historical GUID `42667dfbf3529e6489882ac43545fe3b`. The full file audit found no current type/creation/GUID root, but retained this explicitly restored compatibility component until its compatibility obligation is retired. Treat the earlier deletion paragraphs as migration history, not proof that the current file is absent. See [the current classification](../StructureMemory/CodebaseFileClassification/README.md).
 
 ## Status
 

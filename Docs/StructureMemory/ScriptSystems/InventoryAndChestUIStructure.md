@@ -14,6 +14,12 @@ last_reviewed: 2026-11-03
 
 Map inventory, chest UI, HUD inventory entry points, item details, inventory runtime, world drops, and interaction scripts.
 
+## Chest first-open presentation source boundary (2026-11-08)
+
+- `ChestFirstOpenRevealPresentation.cs` retains authored fields, animation sequencing, interaction blocking, VFX and lifecycle cleanup. `.Layout.cs` holds the existing LayoutMetrics value and geometry/pose helpers on the same partial MonoBehaviour.
+- During `AnimatePanels`, the closed reveal pose is applied once; only panel positions vary afterward. Opening reveal progress still updates geometry and retains the existing individual layout rebuilds.
+- `CaptureInitialLayout`/`ReleaseInitialLayout` remain the layout snapshot lifecycle. The optimization assumes the closed geometry stays fixed during that short positional animation; live resizing/content changes need a separate invalidation decision before widening this optimization.
+
 ## Current Structure
 
 ### Chest relic rarity frames (2026-11-03)

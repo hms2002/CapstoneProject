@@ -572,26 +572,6 @@ public class Rook : Slime, IMobTargetDetectionOverride
         ChaseIntent.SetDetectionRange(chaseAssistRange);
     }
 
-    /// <summary>타깃 위치가 룩이 소속된 방 경계 안에 있는지 확인합니다.</summary>
-    /// <summary>룩 돌진 경로 검사용 시작점을 계산합니다.</summary>
-    private Vector2 ResolveChargeLineOrigin()
-    {
-        if (collision != null)
-            return collision.bounds.center;
-
-        return transform.position;
-    }
-
-    /// <summary>
-    /// 책임:
-    /// - 룩 돌진 경고/거리 계산의 시작점을 body 중심이 아니라 진행 방향 앞면으로 보정한다.
-    /// - 경고 표시가 본체 중앙이나 뒤쪽에서 시작해 보이는 어색함을 줄인다.
-    /// </summary>
-    private Vector2 ResolveChargeStartPosition(Vector2 direction)
-    {
-        return transform.position;
-    }
-
     /// <summary>
     /// 책임:
     /// - 룩 돌진 경고와 실제 이동이 함께 사용할 단일 cast 결과를 보관한다.
@@ -674,7 +654,7 @@ public class Rook : Slime, IMobTargetDetectionOverride
     /// </summary>
     private ChargeCastResult ResolveChargeCast(Vector2 direction, GameObject targetObject)
     {
-        Vector2 origin = ResolveChargeStartPosition(direction);
+        Vector2 origin = transform.position;
         if (direction.sqrMagnitude <= 0.0001f)
             return new ChargeCastResult(origin, DashDistance, null);
 

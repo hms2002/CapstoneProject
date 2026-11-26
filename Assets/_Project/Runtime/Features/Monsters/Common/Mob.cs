@@ -548,7 +548,7 @@ public class Mob : Enemy
         return monster.GetComponentInChildren<Mob>(includeInactive: true);
     }
 
-    private void OnDisable()
+    protected virtual void OnDisable()
     {
         pitFallDeathResolutionDepth = 0;
         StopPostAttackRecoveryRetreat();

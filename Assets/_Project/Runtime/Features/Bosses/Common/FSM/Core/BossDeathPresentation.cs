@@ -342,7 +342,7 @@ public sealed class BossDeathPresentation : MonoBehaviour
         for (int i = 0; i < cachedDeathRenderers.Count; i++)
         {
             Renderer renderer = cachedDeathRenderers[i];
-            if (renderer != null && !ShouldPreserveRenderer(renderer))
+            if (renderer != null)
                 renderer.enabled = false;
         }
 
@@ -554,11 +554,6 @@ public sealed class BossDeathPresentation : MonoBehaviour
             return;
 
         cachedDeathRenderers.AddRange(renderers);
-    }
-
-    private bool ShouldPreserveRenderer(Renderer renderer)
-    {
-        return false;
     }
 
     private void NotifyRewardsReady()

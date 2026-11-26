@@ -191,11 +191,7 @@ namespace UnityGAS
             float shake = payload.CameraShake > 0f ? payload.CameraShake : defaultShake;
 
             // 1) 피격 진입
-            AddReactionTags(
-                addInvulnerable: true,
-                addAttackBlock: true,
-                addSkillBlock: true,
-                addHitState: true);
+            AddReactionTags();
 
             CancelCurrentActionIfAllowed();
 
@@ -360,16 +356,12 @@ namespace UnityGAS
         /// 책임 :
         /// - 피격 진입 시 필요한 태그를 현재 규칙에 맞게 부여한다.
         /// </summary>
-        private void AddReactionTags(
-            bool addInvulnerable,
-            bool addAttackBlock,
-            bool addSkillBlock,
-            bool addHitState)
+        private void AddReactionTags()
         {
-            if (addInvulnerable) AddTagSafe(invulnerableTag);
-            if (addAttackBlock) AddTagSafe(attackingBlockedTag);
-            if (addSkillBlock) AddTagSafe(skillBlockedTag);
-            if (addHitState) AddTagSafe(hitReactStateTag);
+            AddTagSafe(invulnerableTag);
+            AddTagSafe(attackingBlockedTag);
+            AddTagSafe(skillBlockedTag);
+            AddTagSafe(hitReactStateTag);
         }
 
         /// <summary>
@@ -440,10 +432,5 @@ namespace UnityGAS
             return Vector3.up;
         }
 
-        /// <summary>
-        /// 책임 :
-        /// - 현재 MainCamera에서 Cinemachine impulse source를 찾고, 없으면 카메라에 자동으로 추가한다.
-        /// - 피격 연출은 플레이어가 아니라 실제 출력 카메라 기준으로 흔들림을 내보내도록 한다.
-        /// </summary>
     }
 }

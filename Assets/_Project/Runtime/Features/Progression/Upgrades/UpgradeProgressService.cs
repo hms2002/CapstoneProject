@@ -63,13 +63,6 @@ public sealed class UpgradeProgressService
             if (data.purchasedIDs.Contains(node.nodeID) || data.unlockedIDs.Contains(node.nodeID))
                 continue;
 
-            if (node.requiredParentIDs == null || node.requiredParentIDs.Count == 0)
-            {
-                data.unlockedIDs.Add(node.nodeID);
-                isChanged = true;
-                continue;
-            }
-
             if (AreParentsPurchased(node, data.purchasedIDs))
             {
                 data.unlockedIDs.Add(node.nodeID);

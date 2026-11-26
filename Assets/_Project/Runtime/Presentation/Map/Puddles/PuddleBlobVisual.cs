@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 namespace UnityGAS
@@ -128,18 +127,13 @@ namespace UnityGAS
         [SerializeField, Range(0f, 1f)] private float pixelTextureSparkleChance = 0.08f;
         [SerializeField] private int pixelTextureSeed = 2301;
 
-        private readonly Vector2[] restPoints = Array.Empty<Vector2>();
         private Vector2[] generatedRestPoints;
         private Vector2[] currentPoints;
         private float[] pointPhaseOffsets;
         private Mesh mesh;
-        private Mesh outlineMesh;
         private MeshFilter meshFilter;
         private MeshRenderer meshRenderer;
-        private MeshFilter outlineMeshFilter;
-        private MeshRenderer outlineMeshRenderer;
         private MaterialPropertyBlock materialProperties;
-        private MaterialPropertyBlock outlineMaterialProperties;
         private Texture2D proceduralPixelTexture;
         private int generatedPixelTextureSize;
         private PixelTexturePattern generatedPixelTexturePattern;
@@ -150,7 +144,6 @@ namespace UnityGAS
         private float generatedPixelTextureSparkleChance = -1f;
         private int generatedPixelTextureSeed;
         private Vector3[] vertices;
-        private Vector3[] outlineVertices;
         private Vector2[] uvs;
         private int[] triangles;
         private float targetAbsorbProgress;
@@ -168,7 +161,6 @@ namespace UnityGAS
         {
             EnsureComponents();
             EnsureMesh();
-            EnsureOutlineMesh();
             RebuildPointLayout();
             RebuildMeshTopology();
             ApplyRendererSettings();
@@ -210,10 +202,9 @@ namespace UnityGAS
 
             EnsureComponents();
             EnsureMesh();
-            EnsureOutlineMesh(false);
             RebuildPointLayout();
             RebuildMeshTopology();
-            ApplyRendererSettings(false);
+            ApplyRendererSettings();
             geometryDirty = true;
         }
 
@@ -222,14 +213,10 @@ namespace UnityGAS
             if (mesh != null)
                 Destroy(mesh);
 
-            if (outlineMesh != null)
-                Destroy(outlineMesh);
-
             if (proceduralPixelTexture != null)
                 Destroy(proceduralPixelTexture);
 
             mesh = null;
-            outlineMesh = null;
             proceduralPixelTexture = null;
         }
 
@@ -358,7 +345,6 @@ namespace UnityGAS
 
             EnsureComponents();
             EnsureMesh();
-            EnsureOutlineMesh();
             RebuildPointLayout();
             RebuildMeshTopology();
             ApplyRendererSettings();
@@ -397,7 +383,6 @@ namespace UnityGAS
                 meshRenderer = GetComponent<MeshRenderer>();
 
             materialProperties ??= new MaterialPropertyBlock();
-            outlineMaterialProperties ??= new MaterialPropertyBlock();
         }
 
         private void EnsureMesh()
@@ -413,72 +398,6 @@ namespace UnityGAS
 
             if (meshFilter != null)
                 meshFilter.sharedMesh = mesh;
-        }
-
-        private void EnsureOutlineMesh(bool allowCreateObject = true)
-        {
-            // Particle 기반 Noita풍 장판으로 전환하면서 outline mesh 생성은 폐기한다.
-            if (outlineMeshRenderer != null)
-                outlineMeshRenderer.enabled = false;
-
-            return;
-
-#pragma warning disable CS0162
-            if (!renderOutline)
-            {
-                if (outlineMeshRenderer != null)
-                    outlineMeshRenderer.enabled = false;
-
-                return;
-            }
-
-            if (!EnsureOutlineComponents(allowCreateObject))
-                return;
-
-            if (outlineMesh == null)
-            {
-                outlineMesh = new Mesh
-                {
-                    name = $"{nameof(PuddleBlobVisual)}OutlineMesh",
-                    hideFlags = HideFlags.DontSave
-                };
-            }
-
-            if (outlineMeshFilter != null)
-                outlineMeshFilter.sharedMesh = outlineMesh;
-#pragma warning restore CS0162
-        }
-
-        private bool EnsureOutlineComponents(bool allowCreateObject)
-        {
-            Transform outlineTransform = transform.Find("PuddleBlobOutline");
-            if (outlineTransform == null)
-            {
-                if (!allowCreateObject)
-                    return false;
-
-                GameObject outlineObject = new("PuddleBlobOutline");
-                outlineTransform = outlineObject.transform;
-                outlineTransform.SetParent(transform, false);
-            }
-
-            if (outlineMeshFilter == null)
-                outlineMeshFilter = outlineTransform.GetComponent<MeshFilter>();
-
-            if (outlineMeshFilter == null)
-                outlineMeshFilter = outlineTransform.gameObject.AddComponent<MeshFilter>();
-
-            if (outlineMeshRenderer == null)
-                outlineMeshRenderer = outlineTransform.GetComponent<MeshRenderer>();
-
-            if (outlineMeshRenderer == null)
-                outlineMeshRenderer = outlineTransform.gameObject.AddComponent<MeshRenderer>();
-
-            if (meshRenderer != null && outlineMeshRenderer.sharedMaterial == null)
-                outlineMeshRenderer.sharedMaterial = meshRenderer.sharedMaterial;
-
-            outlineMeshRenderer.enabled = true;
-            return true;
         }
 
         private void RebuildPointLayout()
@@ -506,12 +425,10 @@ namespace UnityGAS
         {
             int samples = Mathf.Clamp(radialSampleCount, 16, 128);
             vertices = new Vector3[samples + 1];
-            outlineVertices = new Vector3[samples + 1];
             uvs = new Vector2[samples + 1];
             triangles = new int[samples * 3];
 
             vertices[0] = Vector3.zero;
-            outlineVertices[0] = Vector3.zero;
             uvs[0] = new Vector2(0.5f, 0.5f);
 
             for (int i = 0; i < samples; i++)
@@ -529,14 +446,6 @@ namespace UnityGAS
             mesh.vertices = vertices;
             mesh.uv = uvs;
             mesh.triangles = triangles;
-
-            if (outlineMesh != null)
-            {
-                outlineMesh.Clear();
-                outlineMesh.vertices = outlineVertices;
-                outlineMesh.uv = uvs;
-                outlineMesh.triangles = triangles;
-            }
         }
 
         private void RebuildGeometry()
@@ -550,7 +459,6 @@ namespace UnityGAS
             int samples = Mathf.Clamp(radialSampleCount, 16, 128);
 
             vertices[0] = Vector3.zero;
-            outlineVertices[0] = Vector3.zero;
             uvs[0] = new Vector2(0.5f, 0.5f);
 
             for (int i = 0; i < samples; i++)
@@ -560,13 +468,9 @@ namespace UnityGAS
                 float outerDistance = ResolveOuterDistance(direction);
                 float wobble = 1f + Mathf.Sin(angle * 3.1f + randomSeed * 0.13f) * edgeWobble;
                 Vector2 point = direction * outerDistance * wobble * radiusScale;
-                Vector2 outlinePoint = ResolveOutlinePoint(point, direction);
-
                 point = ResolvePixelPoint(point);
-                outlinePoint = ResolvePixelPoint(outlinePoint);
 
                 vertices[i + 1] = point;
-                outlineVertices[i + 1] = outlinePoint;
                 uvs[i + 1] = ResolvePixelUv(new Vector2(
                     Mathf.InverseLerp(-baseRadius, baseRadius, point.x),
                     Mathf.InverseLerp(-baseRadius, baseRadius, point.y)));
@@ -575,13 +479,6 @@ namespace UnityGAS
             mesh.vertices = vertices;
             mesh.uv = uvs;
             mesh.RecalculateBounds();
-
-            if (outlineMesh != null && renderOutline)
-            {
-                outlineMesh.vertices = outlineVertices;
-                outlineMesh.uv = uvs;
-                outlineMesh.RecalculateBounds();
-            }
 
             geometryDirty = false;
         }
@@ -629,27 +526,7 @@ namespace UnityGAS
             return Mathf.Max(outerDistance, scaledPointRadius);
         }
 
-        private bool ContainsGeneratedLocalPoint(Vector2 point)
-        {
-            bool inside = false;
-            int samples = Mathf.Clamp(radialSampleCount, 16, 128);
-
-            for (int i = 0, j = samples - 1; i < samples; j = i++)
-            {
-                Vector3 a = vertices[i + 1];
-                Vector3 b = vertices[j + 1];
-                bool crosses =
-                    (a.y > point.y) != (b.y > point.y) &&
-                    point.x < (b.x - a.x) * (point.y - a.y) / Mathf.Max(0.0001f, b.y - a.y) + a.x;
-
-                if (crosses)
-                    inside = !inside;
-            }
-
-            return inside;
-        }
-
-        private void ApplyRendererSettings(bool allowCreateOutlineObject = true)
+        private void ApplyRendererSettings()
         {
             if (meshRenderer == null)
                 return;
@@ -670,54 +547,6 @@ namespace UnityGAS
             }
 
             meshRenderer.SetPropertyBlock(materialProperties);
-
-            ApplyOutlineRendererSettings(allowCreateOutlineObject);
-        }
-
-        private void ApplyOutlineRendererSettings(bool allowCreateObject)
-        {
-            // Particle 기반 Noita풍 장판으로 전환하면서 outline mesh 렌더링은 폐기한다.
-            if (outlineMeshRenderer != null)
-                outlineMeshRenderer.enabled = false;
-
-            return;
-
-#pragma warning disable CS0162
-            if (!renderOutline)
-            {
-                if (outlineMeshRenderer != null)
-                    outlineMeshRenderer.enabled = false;
-
-                return;
-            }
-
-            if (!EnsureOutlineComponents(allowCreateObject))
-                return;
-
-            if (outlineMeshRenderer == null)
-                return;
-
-            outlineMeshRenderer.enabled = true;
-            outlineMeshRenderer.sortingLayerName = sortingLayerName;
-            outlineMeshRenderer.sortingOrder = sortingOrder + outlineSortingOrderOffset;
-            outlineMeshRenderer.GetPropertyBlock(outlineMaterialProperties);
-            outlineMaterialProperties.Clear();
-            outlineMaterialProperties.SetColor(ColorProperty, outlineColor);
-            outlineMaterialProperties.SetColor(BaseColorProperty, outlineColor);
-            outlineMeshRenderer.SetPropertyBlock(outlineMaterialProperties);
-#pragma warning restore CS0162
-        }
-
-        private Vector3 ResolveOutlinePoint(Vector2 point, Vector2 fallbackDirection)
-        {
-            if (!renderOutline || outlineWidth <= 0f)
-                return point;
-
-            Vector2 direction = point.sqrMagnitude > 0.0001f
-                ? point.normalized
-                : fallbackDirection;
-
-            return point + direction * outlineWidth;
         }
 
         private Vector2 ResolvePixelPoint(Vector2 point)

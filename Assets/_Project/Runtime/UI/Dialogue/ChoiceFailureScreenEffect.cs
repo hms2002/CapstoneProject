@@ -93,7 +93,7 @@ public sealed class ChoiceFailureScreenEffect : MonoBehaviour, IChoiceFailurePre
     public void Play(Action onComplete = null)
     {
         EnsureOverlay();
-        PlayFailureSound();
+        AffectionFeedbackSoundPlayer.PlayDown();
 
         if (overlayObject == null || borderGraphic == null || heartRoot == null)
         {
@@ -173,14 +173,6 @@ public sealed class ChoiceFailureScreenEffect : MonoBehaviour, IChoiceFailurePre
         SpawnStaticPreviewHearts();
     }
 
-    /// <summary>
-    /// 책임 : 호감도 수치 감소가 없는 부정 선택지에서도 동일한 실패 피드백 사운드를 재생한다.
-    /// </summary>
-    private static void PlayFailureSound()
-    {
-        AffectionFeedbackSoundPlayer.PlayDown();
-    }
-
     public void ClearPreview()
     {
         StopActiveEffect();
@@ -247,7 +239,7 @@ public sealed class ChoiceFailureScreenEffect : MonoBehaviour, IChoiceFailurePre
         if (rect.width <= 0f || rect.height <= 0f)
             rect = new Rect(0f, 0f, Screen.width, Screen.height);
 
-        Sprite sprite = heartSprite != null ? heartSprite : GetFallbackHeartSprite();
+        Sprite sprite = heartSprite != null ? heartSprite : null;
         int heartCount = Mathf.Min(
             heartPool.Count,
             UnityEngine.Random.Range(minHeartCount, Mathf.Max(minHeartCount, maxHeartCount) + 1));
@@ -269,7 +261,7 @@ public sealed class ChoiceFailureScreenEffect : MonoBehaviour, IChoiceFailurePre
         if (rect.width <= 0f || rect.height <= 0f)
             rect = new Rect(0f, 0f, Screen.width, Screen.height);
 
-        Sprite sprite = heartSprite != null ? heartSprite : GetFallbackHeartSprite();
+        Sprite sprite = heartSprite != null ? heartSprite : null;
         int heartCount = Mathf.Min(heartPool.Count, maxHeartCount);
 
         for (int i = 0; i < heartCount; i++)
@@ -494,8 +486,4 @@ public sealed class ChoiceFailureScreenEffect : MonoBehaviour, IChoiceFailurePre
         return null;
     }
 
-    private static Sprite GetFallbackHeartSprite()
-    {
-        return null;
-    }
 }

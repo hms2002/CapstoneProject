@@ -145,9 +145,6 @@ public sealed class AbilityLogic_DragonAlcoholThrow : AbilityLogic
     private Vector3 ResolveTrackedImpactPosition(DragonController dragon)
     {
         Vector3 center = dragon.CurrentTarget != null ? dragon.CurrentTarget.position : dragon.transform.position;
-        if (targetScatterRadius <= 0f)
-            return center;
-
         return center;
     }
 

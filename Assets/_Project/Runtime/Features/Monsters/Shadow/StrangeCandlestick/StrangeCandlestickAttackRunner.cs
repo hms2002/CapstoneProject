@@ -49,6 +49,9 @@ public class StrangeCandlestickAttackRunner : MonoBehaviour, IMobPatternRunner, 
         telegraphPresenter = AttackTelegraphPresenterResolver.Resolve(telegraphService, this);
     }
 
+    // AbilitySystem owns the iterator, so disabling this component must cancel it explicitly.
+    private void OnDisable() => Cancel();
+
     public IEnumerator Run(AbilitySystem system, AbilitySpec spec, GameObject initialTarget)
     {
         if (owner == null)
@@ -119,26 +122,6 @@ public class StrangeCandlestickAttackRunner : MonoBehaviour, IMobPatternRunner, 
     private bool IsSuppressed()
     {
         return abilityCoordinator != null && abilityCoordinator.IsAbilityExecutionSuppressed;
-    }
-
-    private void ShowWarning(AttackContext context, float duration)
-    {
-        if (telegraphPresenter == null)
-            return;
-
-        telegraphPresenter.Show(owner.MakeLockOnSpec(context.TargetObject, duration));
-    }
-
-    private void UpdateWarning(AttackContext context, float duration)
-    {
-        if (telegraphPresenter == null)
-            return;
-
-        AttackTelegraphSpec spec = owner.MakeLockOnSpec(context.TargetObject, duration);
-        if (telegraphPresenter.HasActiveTelegraph)
-            telegraphPresenter.UpdateCurrentGeometry(spec);
-        else
-            telegraphPresenter.Show(spec);
     }
 
     private void HideWarning()

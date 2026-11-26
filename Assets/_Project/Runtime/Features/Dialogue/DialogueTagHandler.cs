@@ -26,7 +26,6 @@ public class DialogueTagHandler : MonoBehaviour
         foreach (string tag in tags)
         {
             string[] split = tag.Split(':');
-            if (split.Length < 1) continue;
 
             string command = split[0].Trim().ToLower();
             string targetId = defaultNpcId;

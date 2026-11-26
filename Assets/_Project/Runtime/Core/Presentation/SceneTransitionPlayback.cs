@@ -1,3 +1,7 @@
+using System;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
 /// <summary>
 /// 책임 : Gameplay 계층이 구체 씬 전환 구현 없이 현재 전환 상태를 조회하고 씬 이동을 요청하게 하는 계약이다.
 /// </summary>
@@ -5,8 +9,11 @@ public interface ISceneTransitionHandle
 {
     bool IsTransitionActive { get; }
     bool TryLoadScene(string targetSceneName);
+    bool TryLoadScene(string targetSceneName, Action onLoadStarted, Action onLoadFailed);
     bool TryLoadScene(string targetSceneName, float fadeOutDurationOverride);
     bool TryLoadScene(string targetSceneName, float fadeOutDurationOverride, float fadeInDurationOverride);
+    bool TryLoadScene(string targetSceneName, float fadeOutDurationOverride, float fadeInDurationOverride,
+        Action onLoadStarted, Action onLoadFailed);
 }
 
 /// <summary>
@@ -38,5 +45,48 @@ public static class SceneTransitionPlayback
     public static ISceneTransitionHandle EnsureInstance()
     {
         return backend?.EnsureInstance();
+    }
+
+    // A rejected managed request must not fall through to an overlapping direct load.
+    public static bool TryLoadScene(
+        string targetSceneName,
+        bool useTransition,
+        Action onLoadStarted,
+        Action onLoadFailed)
+    {
+        ISceneTransitionHandle coordinator = Instance;
+        if (coordinator != null && coordinator.IsTransitionActive)
+            return false;
+
+        if (useTransition && coordinator != null)
+            return coordinator.TryLoadScene(targetSceneName, onLoadStarted, onLoadFailed);
+
+        if (string.IsNullOrWhiteSpace(targetSceneName) ||
+            !Application.CanStreamedLevelBeLoaded(targetSceneName))
+        {
+            Debug.LogError($"[SceneTransitionPlayback] Scene '{targetSceneName}' cannot be loaded. Check Build Settings.");
+            return false;
+        }
+
+        try
+        {
+            SceneManager.LoadScene(targetSceneName);
+        }
+        catch (Exception ex)
+        {
+            Debug.LogException(ex);
+            return false;
+        }
+
+        // LoadScene activates on the next frame; commit only after its request succeeds.
+        try
+        {
+            onLoadStarted?.Invoke();
+        }
+        catch (Exception ex)
+        {
+            Debug.LogException(ex);
+        }
+        return true;
     }
 }

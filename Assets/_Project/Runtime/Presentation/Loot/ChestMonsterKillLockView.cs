@@ -146,14 +146,7 @@ public sealed class ChestMonsterKillLockView : MonoBehaviour
         if (lockEffectObject == null)
             return;
 
-        if (isUnlocked)
-        {
-            lockEffectObject.SetActive(!hideLockEffectWhenUnlocked);
-        }
-        else
-        {
-            lockEffectObject.SetActive(true);
-        }
+        lockEffectObject.SetActive(!isUnlocked || !hideLockEffectWhenUnlocked);
     }
 
     /// <summary>

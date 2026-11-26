@@ -513,33 +513,13 @@ namespace CapstoneAudio.EditorTools
             if (variantsProperty == null || variantsProperty.arraySize == 0)
                 return false;
 
-            if (playbackMode == AudioVariantPlaybackMode.First)
-                return TryPickFirstPreviewClip(variantsProperty, out clip);
-
-            int startIndex = Random.Range(0, variantsProperty.arraySize);
+            int startIndex = playbackMode == AudioVariantPlaybackMode.First
+                ? 0
+                : Random.Range(0, variantsProperty.arraySize);
             for (int i = 0; i < variantsProperty.arraySize; i++)
             {
                 int index = (startIndex + i) % variantsProperty.arraySize;
                 clip = variantsProperty.GetArrayElementAtIndex(index).objectReferenceValue as AudioClip;
-                if (clip != null)
-                    return true;
-            }
-
-            clip = null;
-            return false;
-        }
-
-        private static bool TryPickFirstPreviewClip(
-            SerializedProperty variantsProperty,
-            out AudioClip clip)
-        {
-            clip = null;
-            if (variantsProperty == null || variantsProperty.arraySize == 0)
-                return false;
-
-            for (int i = 0; i < variantsProperty.arraySize; i++)
-            {
-                clip = variantsProperty.GetArrayElementAtIndex(i).objectReferenceValue as AudioClip;
                 if (clip != null)
                     return true;
             }

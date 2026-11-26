@@ -1960,11 +1960,7 @@ public sealed class CombatBalanceEditorWindow : EditorWindow
                 return true;
 
             string key = Normalize(property.propertyPath);
-            return key.EndsWith("damageformula", StringComparison.OrdinalIgnoreCase) ||
-                   key.EndsWith("knockbackformula", StringComparison.OrdinalIgnoreCase) ||
-                   key.EndsWith("staggerformula", StringComparison.OrdinalIgnoreCase) ||
-                   key.EndsWith("elementformulas.formula", StringComparison.OrdinalIgnoreCase) ||
-                   key.EndsWith("formula", StringComparison.OrdinalIgnoreCase);
+            return key.EndsWith("formula", StringComparison.OrdinalIgnoreCase);
         }
     }
 

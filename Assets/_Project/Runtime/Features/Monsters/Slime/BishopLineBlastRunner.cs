@@ -86,8 +86,7 @@ public class BishopLineBlastRunner : MonoBehaviour, IMobPatternRunner, IMobPrese
 
     private void OnDisable()
     {
-        HideLine();
-        ClearBlastParticles();
+        Cancel();
     }
 
     /// <summary>비숍의 경고선과 동시 폭발 공격을 실행합니다.</summary>

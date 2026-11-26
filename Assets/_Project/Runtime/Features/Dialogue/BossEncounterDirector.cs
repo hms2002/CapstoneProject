@@ -123,22 +123,11 @@ public class BossEncounterDirector : MonoBehaviour
     private IEnumerator SequenceRoutine()
     {
         ICameraPresentationDirector resolvedCameraDirector = CameraDirector;
-        if (resolvedCameraDirector == null)
+        if (resolvedCameraDirector == null || dialogueRunner == null)
         {
-            Debug.LogError("[BossEncounterDirector] cameraDirector is missing.", this);
-            ReleaseTransitionPlayerLock();
-            ReleaseEncounterInputBlock();
-            shouldHoldPlayerLock = false;
-            ReleasePlayerCinematicProtection();
-            RestorePlayerState();
-            ReleaseRunTimerPause();
-            runningSequence = null;
-            yield break;
-        }
-
-        if (dialogueRunner == null)
-        {
-            Debug.LogError("[BossEncounterDirector] dialogueRunner is missing.", this);
+            Debug.LogError(resolvedCameraDirector == null
+                ? "[BossEncounterDirector] cameraDirector is missing."
+                : "[BossEncounterDirector] dialogueRunner is missing.", this);
             ReleaseTransitionPlayerLock();
             ReleaseEncounterInputBlock();
             shouldHoldPlayerLock = false;

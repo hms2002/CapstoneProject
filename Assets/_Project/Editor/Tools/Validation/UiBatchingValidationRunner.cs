@@ -220,7 +220,7 @@ public static class UiBatchingValidationRunner
         }
     }
 
-    static ProfilerRecorder StartTimingRecorder(Report report)
+    internal static ProfilerRecorder StartTimingRecorder(Report report)
     {
         var handles = new List<ProfilerRecorderHandle>(); ProfilerRecorderHandle.GetAvailable(handles);
         ProfilerRecorder result = default;
@@ -236,7 +236,7 @@ public static class UiBatchingValidationRunner
         return result;
     }
 
-    static void SnapshotGraphics(GameObject fixture, Graphic[] graphics, Report report)
+    internal static void SnapshotGraphics(GameObject fixture, Graphic[] graphics, Report report)
     {
         report.totalGraphics = graphics.Length;
         var activeCanvases = new HashSet<Canvas>();
@@ -327,7 +327,7 @@ public static class UiBatchingValidationRunner
         finally { (property as IDisposable)?.Dispose(); }
     }
 
-    static void CaptureProfilerPixels(Type propertyType, CanvasInfo preview, Report report, string outputPath)
+    internal static void CaptureProfilerPixels(Type propertyType, CanvasInfo preview, Report report, string outputPath)
     {
         Texture2D texture = null;
         try

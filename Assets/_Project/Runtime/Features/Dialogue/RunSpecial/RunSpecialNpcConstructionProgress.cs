@@ -42,7 +42,7 @@ public static class RunSpecialNpcConstructionProgress
         if (string.IsNullOrWhiteSpace(constructionId) || HasStarted(constructionId))
             return false;
 
-        if (IsRunActive())
+        if (RunSessionStore.IsRunActive)
         {
             RunSessionStore.AddPendingRunSpecialNpcConstructionStart(
                 constructionId,
@@ -85,7 +85,7 @@ public static class RunSpecialNpcConstructionProgress
             return true;
         }
 
-        if (IsRunActive() &&
+        if (RunSessionStore.IsRunActive &&
             RunSessionStore.TryGetPendingRunSpecialNpcConstructionStart(
                 constructionId,
                 out int pendingStartedClearCount))
@@ -134,10 +134,5 @@ public static class RunSpecialNpcConstructionProgress
         int required = Mathf.Max(0, requiredRunCompletions);
         int completedRuns = GetCurrentClearCount() - Mathf.Max(0, startedClearCount);
         return completedRuns >= required;
-    }
-
-    private static bool IsRunActive()
-    {
-        return RunSessionStore.IsRunActive;
     }
 }

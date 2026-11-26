@@ -48,7 +48,7 @@ public class WizardScatterShotRunner : MonoBehaviour, IMobPatternRunner
 
     private void OnDisable()
     {
-        HideTelegraph();
+        Cancel();
     }
 
     /// <summary>마법사의 산탄 발사를 한 번 실행합니다.</summary>

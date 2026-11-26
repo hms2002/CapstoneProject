@@ -1162,26 +1162,8 @@ public sealed class DemonKingAnimationClipVisual : MonoBehaviour
         if (prefab == null)
             return null;
 
-        GameObject visualObject = Instantiate(prefab);
-        visualObject.name = string.IsNullOrWhiteSpace(name) ? prefab.name : name;
-        if (parent != null)
-        {
-            visualObject.transform.SetParent(parent, false);
-            visualObject.transform.localPosition = position;
-            visualObject.transform.localRotation = Quaternion.Euler(0f, 0f, rotationDeg);
-        }
-        else
-        {
-            visualObject.transform.position = position;
-            visualObject.transform.rotation = Quaternion.Euler(0f, 0f, rotationDeg);
-        }
-
-        DemonKingAnimationClipVisual visual = visualObject.GetComponent<DemonKingAnimationClipVisual>();
-        if (visual == null)
-            visual = visualObject.AddComponent<DemonKingAnimationClipVisual>();
-
-        visual.CacheRuntimeReferences();
-        visual.ApplySorting(sortingOrder);
+        DemonKingAnimationClipVisual visual = InstantiateVisual(
+            prefab, parent, position, rotationDeg, name, sortingOrder);
         visual.sourceResourcePath = resourcePath;
         return visual;
     }

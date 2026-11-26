@@ -226,19 +226,6 @@ public sealed class BossHealthBarUI : MonoBehaviour, IDefaultHudVisibilityTarget
         slider.value = ratio;
     }
 
-    /// <summary>RectTransform을 부모 영역 전체에 맞춥니다.</summary>
-    private void StretchToParent(RectTransform targetTransform)
-    {
-        if (targetTransform == null)
-            return;
-
-        targetTransform.anchorMin = Vector2.zero;
-        targetTransform.anchorMax = Vector2.one;
-        targetTransform.offsetMin = Vector2.zero;
-        targetTransform.offsetMax = Vector2.zero;
-        targetTransform.pivot = new Vector2(0.5f, 0.5f);
-    }
-
     /// <summary>분리형 보스 체력 표시 오브젝트 활성 상태를 반영합니다.</summary>
     private void ApplySplitPresentationVisible(bool visible)
     {

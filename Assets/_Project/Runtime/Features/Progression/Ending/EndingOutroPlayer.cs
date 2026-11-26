@@ -528,11 +528,6 @@ public sealed class EndingOutroPlayer : MonoBehaviour
         onCompleted?.Invoke();
     }
 
-    private bool HasLiveView()
-    {
-        return View != null;
-    }
-
     private void HideViewIfAlive()
     {
         IEndingOutroView resolvedView = View;

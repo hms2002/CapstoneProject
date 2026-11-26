@@ -1014,13 +1014,6 @@ public sealed class SlimeQueenP2Long : SlimeQueenPhaseTwoBase, ISlimeQueenRandom
             causer: gameObject);
     }
 
-    /// <summary>현재 타겟 방향과 벽 충돌을 기준으로 물대포 선분을 만듭니다.</summary>
-    private bool TryBuildWaterCannonLine(GameObject explicitTarget, out WaterCannonLine line)
-    {
-        Vector2 direction = ResolveWaterCannonDirection(explicitTarget);
-        return TryBuildWaterCannonLine(direction, out line);
-    }
-
     /// <summary>지정된 방향과 벽 충돌을 기준으로 물대포 선분을 만듭니다.</summary>
     private bool TryBuildWaterCannonLine(Vector2 direction, out WaterCannonLine line)
     {
@@ -1342,7 +1335,7 @@ public sealed class SlimeQueenP2Long : SlimeQueenPhaseTwoBase, ISlimeQueenRandom
     }
 
     /// <summary>생성된 물대포 막대기 비주얼을 제거합니다.</summary>
-    private void ClearWaterCannonBeamVisual(bool resetAim = true)
+    private void ClearWaterCannonBeamVisual()
     {
         if (waterCannonBeamVisual != null)
             Destroy(waterCannonBeamVisual.gameObject);
@@ -1364,11 +1357,8 @@ public sealed class SlimeQueenP2Long : SlimeQueenPhaseTwoBase, ISlimeQueenRandom
         waterCannonLaserVfxViews.Clear();
         waterCannonWallHitEffectViews.Clear();
         waterCannonBeamVisual = null;
-        if (resetAim)
-        {
-            waterCannonLockedBeamDirection = Vector2.zero;
-            waterCannonHasLockedBeamDirection = false;
-        }
+        waterCannonLockedBeamDirection = Vector2.zero;
+        waterCannonHasLockedBeamDirection = false;
     }
 
     /// <summary>생성된 단일 텔레그래프 뷰를 제거합니다.</summary>

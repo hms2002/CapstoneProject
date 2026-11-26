@@ -43,7 +43,6 @@ public sealed class WorldInteractionPromptController : MonoBehaviour, IWorldInte
 
     private Canvas runtimeCanvas;
     private RectTransform runtimeCanvasRect;
-    private RectTransform runtimeContentRect;
     private Image runtimePromptIconImage;
     private LayoutElement runtimeIconLayoutElement;
     private TextMeshProUGUI runtimeDescriptionText;
@@ -359,7 +358,6 @@ public sealed class WorldInteractionPromptController : MonoBehaviour, IWorldInte
         runtimePromptIconImage = promptIconImage;
         runtimeIconLayoutElement = promptIconImage != null ? promptIconImage.GetComponent<LayoutElement>() : null;
         runtimeDescriptionText = descriptionText as TextMeshProUGUI;
-        runtimeContentRect = runtimeDescriptionText != null ? runtimeDescriptionText.transform.parent as RectTransform : null;
 
         if (runtimeCanvas == null || runtimeCanvasRect == null || runtimePromptIconImage == null || runtimeDescriptionText == null)
         {
@@ -368,7 +366,6 @@ public sealed class WorldInteractionPromptController : MonoBehaviour, IWorldInte
             runtimePromptIconImage = null;
             runtimeIconLayoutElement = null;
             runtimeDescriptionText = null;
-            runtimeContentRect = null;
             return;
         }
 
@@ -381,14 +378,6 @@ public sealed class WorldInteractionPromptController : MonoBehaviour, IWorldInte
         if (promptIconSpriteRenderer != null)
             promptIconSpriteRenderer.enabled = false;
 
-        if (descriptionText != null && runtimeDescriptionText == null)
-        {
-            descriptionText.enabled = false;
-
-            Renderer descriptionRenderer = descriptionText.GetComponent<Renderer>();
-            if (descriptionRenderer != null)
-                descriptionRenderer.enabled = false;
-        }
     }
 
     private void SyncCanvasCamera()

@@ -161,28 +161,16 @@ namespace UnityGAS
 
             RemoveCues(whileActivePhase.EnumerateCues(), p);
 
-            if (cancelled)
-            {
-                GameplayPresentationPhase cancelledPhase = def.GetExecutionCancelledPhase();
-                WorldPresentationPlayback.PlayMerged(
-                    cancelledPhase.Presentation,
-                    cancelledPhase.Sound,
-                    cancelledPhase.CameraShake,
-                    BuildWorldPresentationContext(p));
+            GameplayPresentationPhase endPhase = cancelled
+                ? def.GetExecutionCancelledPhase()
+                : def.GetEndPhase();
+            WorldPresentationPlayback.PlayMerged(
+                endPhase.Presentation,
+                endPhase.Sound,
+                endPhase.CameraShake,
+                BuildWorldPresentationContext(p));
 
-                ExecuteCues(cancelledPhase.EnumerateCues(), p);
-            }
-            else
-            {
-                GameplayPresentationPhase endPhase = def.GetEndPhase();
-                WorldPresentationPlayback.PlayMerged(
-                    endPhase.Presentation,
-                    endPhase.Sound,
-                    endPhase.CameraShake,
-                    BuildWorldPresentationContext(p));
-
-                ExecuteCues(endPhase.EnumerateCues(), p);
-            }
+            ExecuteCues(endPhase.EnumerateCues(), p);
         }
 
         public GameplayCueParams BuildCueParamsForAbility(AbilityDefinition def, GameObject target)

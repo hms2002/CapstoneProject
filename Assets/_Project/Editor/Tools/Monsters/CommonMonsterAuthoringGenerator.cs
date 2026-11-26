@@ -51,7 +51,7 @@ public static class CommonMonsterAuthoringGenerator
         EnsureFolder(SpawnDataFolder);
 
         GE_Damage_Spec damageEffect = LoadRequired<GE_Damage_Spec>(DamageEffectPath);
-        GE_Knockback_Spec knockbackEffect = LoadOptional<GE_Knockback_Spec>(KnockbackEffectPath);
+        GE_Knockback_Spec knockbackEffect = AssetDatabase.LoadAssetAtPath<GE_Knockback_Spec>(KnockbackEffectPath);
         GameObject projectilePrefab = LoadRequired<GameObject>(LightBeadPrefabPath);
         GameObject templatePrefab = LoadRequired<GameObject>(TemplatePrefabPath);
         Material flashMaterial = LoadRequired<Material>(FlashMaterialPath);
@@ -296,16 +296,16 @@ public static class CommonMonsterAuthoringGenerator
         CapsuleCollider2D bodyCollider = CreateBodyCollisionChild(instance);
         CapsuleCollider2D hurtboxCollider = CreateHurtboxChild(instance);
 
-        CopyTemplateComponent(templatePrefab, instance, instance.AddComponent<Rigidbody2D>());
+        CopyTemplateComponent(templatePrefab, instance.AddComponent<Rigidbody2D>());
 
         EntityCollisionProfile2D collisionProfile = instance.AddComponent<EntityCollisionProfile2D>();
-        CopyTemplateComponent(templatePrefab, instance, collisionProfile);
+        CopyTemplateComponent(templatePrefab, collisionProfile);
 
         AttackTelegraphService telegraphService = instance.AddComponent<AttackTelegraphService>();
-        CopyTemplateComponent(templatePrefab, instance, telegraphService);
+        CopyTemplateComponent(templatePrefab, telegraphService);
 
         EnemyChaseIntent2D chaseIntent = instance.AddComponent<EnemyChaseIntent2D>();
-        CopyTemplateComponent(templatePrefab, instance, chaseIntent);
+        CopyTemplateComponent(templatePrefab, chaseIntent);
 
         EnsureCoreEnemyComponents(instance);
         CopyTemplateCoreComponents(templatePrefab, instance);
@@ -482,19 +482,19 @@ public static class CommonMonsterAuthoringGenerator
 
     private static void CopyTemplateCoreComponents(GameObject templatePrefab, GameObject instance)
     {
-        CopyTemplateComponent(templatePrefab, instance, instance.GetComponent<AbilitySystem>());
-        CopyTemplateComponent(templatePrefab, instance, instance.GetComponent<AttributeSet>());
-        CopyTemplateComponent(templatePrefab, instance, instance.GetComponent<GameplayEffectRunner>());
-        CopyTemplateComponent(templatePrefab, instance, instance.GetComponent<TagSystem>());
-        CopyTemplateComponent(templatePrefab, instance, instance.GetComponent<MovementMotor2D>());
-        CopyTemplateComponent(templatePrefab, instance, instance.GetComponent<AttributeStatSource>());
-        CopyTemplateComponent(templatePrefab, instance, instance.GetComponent<AbilityMotionController2D>());
-        CopyTemplateComponent(templatePrefab, instance, instance.GetComponent<ExternalMovementController2D>());
-        CopyTemplateComponent(templatePrefab, instance, instance.GetComponent<KnockbackReceiver2D>());
-        CopyTemplateComponent(templatePrefab, instance, instance.GetComponent<MonsterDifficultyReceiver>());
-        CopyTemplateComponent(templatePrefab, instance, instance.GetComponent<GroggyOverheadEffectPresenter2D>());
-        CopyTemplateComponent(templatePrefab, instance, instance.GetComponent<ElementGaugeSystem>());
-        CopyTemplateComponent(templatePrefab, instance, instance.GetComponent<MonsterElementGaugeViewInstaller>());
+        CopyTemplateComponent(templatePrefab, instance.GetComponent<AbilitySystem>());
+        CopyTemplateComponent(templatePrefab, instance.GetComponent<AttributeSet>());
+        CopyTemplateComponent(templatePrefab, instance.GetComponent<GameplayEffectRunner>());
+        CopyTemplateComponent(templatePrefab, instance.GetComponent<TagSystem>());
+        CopyTemplateComponent(templatePrefab, instance.GetComponent<MovementMotor2D>());
+        CopyTemplateComponent(templatePrefab, instance.GetComponent<AttributeStatSource>());
+        CopyTemplateComponent(templatePrefab, instance.GetComponent<AbilityMotionController2D>());
+        CopyTemplateComponent(templatePrefab, instance.GetComponent<ExternalMovementController2D>());
+        CopyTemplateComponent(templatePrefab, instance.GetComponent<KnockbackReceiver2D>());
+        CopyTemplateComponent(templatePrefab, instance.GetComponent<MonsterDifficultyReceiver>());
+        CopyTemplateComponent(templatePrefab, instance.GetComponent<GroggyOverheadEffectPresenter2D>());
+        CopyTemplateComponent(templatePrefab, instance.GetComponent<ElementGaugeSystem>());
+        CopyTemplateComponent(templatePrefab, instance.GetComponent<MonsterElementGaugeViewInstaller>());
     }
 
     private static void ConfigureCoreReferences(
@@ -516,12 +516,12 @@ public static class CommonMonsterAuthoringGenerator
         SetObject(movement, "statProviderBehaviour", statSource);
         SetObject(movement, "externalMovement", externalMovement);
         SetObject(movement, "motionController", motionController);
-        SetLayerMask(movement, "wallCollisionLayers", LayerMask.GetMask("Wall"));
+        SetInt(movement, "wallCollisionLayers", LayerMask.GetMask("Wall"));
         movement.ApplyModifiedPropertiesWithoutUndo();
 
         SerializedObject profile = new SerializedObject(collisionProfile);
         SetObjectArray(profile, "bodyColliders", new UnityEngine.Object[] { bodyCollider });
-        SetLayerMask(profile, "actorLayers", ResolveLayerMask(EnemyLayerNames));
+        SetInt(profile, "actorLayers", ResolveLayerMask(EnemyLayerNames));
         SetInt(profile, "defaultMode", (int)EntityCollisionProfile2D.BodyCollisionMode.PassThroughActors);
         profile.ApplyModifiedPropertiesWithoutUndo();
 
@@ -619,7 +619,7 @@ public static class CommonMonsterAuthoringGenerator
             mask |= 1 << layer;
     }
 
-    private static void CopyTemplateComponent<T>(GameObject templatePrefab, GameObject instance, T target)
+    private static void CopyTemplateComponent<T>(GameObject templatePrefab, T target)
         where T : Component
     {
         T source = templatePrefab.GetComponent<T>();
@@ -680,8 +680,8 @@ public static class CommonMonsterAuthoringGenerator
         SetObject(serialized, "damageEffect", damageEffect);
         SetObject(serialized, "knockbackEffect", knockbackEffect);
         SetObject(serialized, "projectilePrefab", projectilePrefab);
-        SetLayerMask(serialized, "targetLayers", LayerMask.GetMask("Player"));
-        SetLayerMask(serialized, "wallLayers", LayerMask.GetMask("Wall"));
+        SetInt(serialized, "targetLayers", LayerMask.GetMask("Player"));
+        SetInt(serialized, "wallLayers", LayerMask.GetMask("Wall"));
         serialized.ApplyModifiedPropertiesWithoutUndo();
         EditorUtility.SetDirty(monster);
     }
@@ -769,11 +769,6 @@ public static class CommonMonsterAuthoringGenerator
         return asset;
     }
 
-    private static T LoadOptional<T>(string path) where T : UnityEngine.Object
-    {
-        return AssetDatabase.LoadAssetAtPath<T>(path);
-    }
-
     private static T LoadByGuid<T>(string guid) where T : UnityEngine.Object
     {
         string path = AssetDatabase.GUIDToAssetPath(guid);
@@ -854,13 +849,6 @@ public static class CommonMonsterAuthoringGenerator
         SerializedProperty property = serialized.FindProperty(propertyName);
         if (property != null)
             property.colorValue = value;
-    }
-
-    private static void SetLayerMask(SerializedObject serialized, string propertyName, int value)
-    {
-        SerializedProperty property = serialized.FindProperty(propertyName);
-        if (property != null)
-            property.intValue = value;
     }
 
     /// <summary>

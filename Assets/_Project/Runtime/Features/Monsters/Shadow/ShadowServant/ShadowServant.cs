@@ -99,11 +99,6 @@ public class ShadowServant : Mob, IMobAttackDecisionSource
         Gizmos.DrawWireSphere(transform.position, attackRadius);
     }
 
-    protected override void OnDestroy()
-    {
-        base.OnDestroy();
-    }
-
     public bool CanTryAttack(GameObject explicitTarget = null)
     {
         if (isDead)

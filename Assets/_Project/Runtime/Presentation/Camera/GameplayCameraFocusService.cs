@@ -36,6 +36,25 @@ public sealed class GameplayCameraFocusService :
         return new GameplayCameraMapZoomSession();
     }
 
+    private static float GetCameraOrthographicSize(CinemachineCamera camera, float fallbackOrthographicSize)
+    {
+        if (camera == null)
+            return Mathf.Max(0.01f, fallbackOrthographicSize);
+
+        LensSettings lens = camera.Lens;
+        return Mathf.Max(0.01f, lens.OrthographicSize);
+    }
+
+    private static void SetCameraOrthographicSize(CinemachineCamera camera, float orthographicSize)
+    {
+        if (camera == null)
+            return;
+
+        LensSettings lens = camera.Lens;
+        lens.OrthographicSize = Mathf.Max(0.01f, orthographicSize);
+        camera.Lens = lens;
+    }
+
     /// <summary>
     /// 책임 : 한 컷씬 동안 gameplay camera의 Follow/LookAt/priority/lens/legacy-follow/brain 상태를 보관하고 복구한다.
     /// </summary>
@@ -165,25 +184,6 @@ public sealed class GameplayCameraFocusService :
             if (cameraBrain != null)
                 cameraBrain.IgnoreTimeScale = cachedBrainIgnoreTimeScale;
         }
-
-        private static float GetCameraOrthographicSize(CinemachineCamera camera, float fallbackOrthographicSize)
-        {
-            if (camera == null)
-                return Mathf.Max(0.01f, fallbackOrthographicSize);
-
-            LensSettings lens = camera.Lens;
-            return Mathf.Max(0.01f, lens.OrthographicSize);
-        }
-
-        private static void SetCameraOrthographicSize(CinemachineCamera camera, float orthographicSize)
-        {
-            if (camera == null)
-                return;
-
-            LensSettings lens = camera.Lens;
-            lens.OrthographicSize = Mathf.Max(0.01f, orthographicSize);
-            camera.Lens = lens;
-        }
     }
 
     /// <summary>
@@ -301,25 +301,6 @@ public sealed class GameplayCameraFocusService :
             restorePosition.x = restoreCenter.x;
             restorePosition.y = restoreCenter.y;
             gameplayCamera.ForceCameraPosition(restorePosition, cachedRotation);
-        }
-
-        private static float GetCameraOrthographicSize(CinemachineCamera camera, float fallbackOrthographicSize)
-        {
-            if (camera == null)
-                return Mathf.Max(0.01f, fallbackOrthographicSize);
-
-            LensSettings lens = camera.Lens;
-            return Mathf.Max(0.01f, lens.OrthographicSize);
-        }
-
-        private static void SetCameraOrthographicSize(CinemachineCamera camera, float orthographicSize)
-        {
-            if (camera == null)
-                return;
-
-            LensSettings lens = camera.Lens;
-            lens.OrthographicSize = Mathf.Max(0.01f, orthographicSize);
-            camera.Lens = lens;
         }
     }
 }

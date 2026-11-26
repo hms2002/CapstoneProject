@@ -228,7 +228,7 @@ public static class UiBatchingStructuralScenarios
             Graphic[] graphics = HudGraphics(actors);
             Canvas gameplayHud = GlobalUIRoot.GetCanvas(GlobalCanvasLayer.GameplayHUD);
             if (gameplayHud == null) throw new InvalidOperationException("The authored GameplayHUD canary is unavailable.");
-            timing = (ProfilerRecorder)Runner("StartTimingRecorder", ui);
+            timing = UiBatchingValidationRunner.StartTimingRecorder(ui);
             drawCalls = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Draw Calls Count", 1);
             if (timing.Valid)
             {
@@ -291,7 +291,7 @@ public static class UiBatchingStructuralScenarios
             if (result.meshProjectionActors + result.legacyProjectionActors != count ||
                 (overlap && result.legacyProjectionActors != count))
                 throw new InvalidOperationException("Every visible actor must use exactly one measured HP projection; overlap must retain the original Canvas sorting path.");
-            Runner("SnapshotGraphics", gameplayHud.gameObject, graphics, ui);
+            UiBatchingValidationRunner.SnapshotGraphics(gameplayHud.gameObject, graphics, ui);
             CaptureNativeSet(graphics, ui, Path.Combine(output, label + ".json"));
             ui.status = ui.nativeUiDataAvailable ? "captured" : "unavailable";
             Directory.CreateDirectory(output);
@@ -403,13 +403,12 @@ public static class UiBatchingStructuralScenarios
             report.nativeUiDataAvailable = !anySubmittedHudGraphic || (report.canvases.Count > 0 && report.nativeSelectedBatches > 0);
             report.reason = report.nativeUiDataAvailable ? "One native frame; batches selected once by actual HUD graphic membership, mixed batches marked. Zero-actor scenario has an explicitly empty HUD set." : "Native details exist but no actual HUD memberships matched; crowd batches unavailable.";
             if (!report.nativeUiDataAvailable) { report.nativeSelectedBatches = -1; report.nativeMixedBatches = -1; }
-            if (preview != null && preview.renderDataCount > 0) Runner("CaptureProfilerPixels", type, preview, report, output);
+            if (preview != null && preview.renderDataCount > 0) UiBatchingValidationRunner.CaptureProfilerPixels(type, preview, report, output);
         }
         catch (Exception exception) { report.nativeUiDataAvailable = false; report.nativeSelectedBatches = -1; report.reason = "Native UI details unavailable: " + exception.GetBaseException().Message; }
         finally { (property as IDisposable)?.Dispose(); }
     }
 
-    static object Runner(string method, params object[] arguments) => (typeof(UiBatchingValidationRunner).GetMethod(method, Members) ?? throw new MissingMethodException(method)).Invoke(null, arguments);
     static object ReadField(object target, string name) => target.GetType().GetField(name, Fields)?.GetValue(target);
     static object Read(object target, params string[] names)
     { foreach (string name in names) { FieldInfo field = target.GetType().GetField(name, Members); if (field != null) return field.GetValue(target); } return null; }

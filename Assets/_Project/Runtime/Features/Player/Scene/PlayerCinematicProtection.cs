@@ -105,6 +105,9 @@ public sealed class PlayerCinematicProtection : MonoBehaviour
     /// </summary>
     public void ForceReleaseAll()
     {
+        if (activeOwners.Count == 0)
+            return;
+
         activeOwners.Clear();
         RestoreProtection();
     }

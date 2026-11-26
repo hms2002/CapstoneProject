@@ -5,7 +5,7 @@ using UnityEngine;
 /// <summary>
 /// 책임 :
 /// - 경고 팝업의 텍스트 표시와 간단한 표시/숨김 수명을 담당하는 실제 UI 뷰다.
-/// - WarningPopupService가 전달한 메시지를 받아 화면에 잠시 보여주고 닫힘 시점을 다시 서비스에 알린다.
+/// - WarningPopupService가 전달한 메시지를 받아 화면에 잠시 보여준다.
 /// </summary>
 [DisallowMultipleComponent]
 public sealed class WarningPopupUI : MonoBehaviour
@@ -33,16 +33,6 @@ public sealed class WarningPopupUI : MonoBehaviour
             root = canvasGroup != null ? canvasGroup.gameObject : gameObject;
 
         HideImmediate();
-    }
-
-    /// <summary>
-    /// 책임 :
-    /// - WarningPopupService와의 연결 지점을 유지해 향후 제어 주체를 바꾸더라도 동일한 authoring 규칙을 쓸 수 있게 한다.
-    /// - 현재 덮어쓰기 모델에선 별도 상태 동기화 없이 서비스와 뷰의 결합만 명시한다.
-    /// </summary>
-    public void BindService(WarningPopupService service)
-    {
-        // 현재는 overwrite 모델이라 추가 상태 저장이 필요 없다.
     }
 
     /// <summary>

@@ -157,13 +157,10 @@ public sealed class GamePresentationController : MonoBehaviour
         if (letterboxRoot == null)
             return;
 
-        SetLetterboxBar(topLetterboxBar, Vector2.zero, Vector2.zero, !useFullScreen && viewportRect.y > 0f);
-        SetLetterboxBar(bottomLetterboxBar, Vector2.zero, Vector2.zero, !useFullScreen && viewportRect.y > 0f);
-        SetLetterboxBar(leftLetterboxBar, Vector2.zero, Vector2.zero, !useFullScreen && viewportRect.x > 0f);
-        SetLetterboxBar(rightLetterboxBar, Vector2.zero, Vector2.zero, !useFullScreen && viewportRect.x > 0f);
-
-        if (useFullScreen)
-            return;
+        SetLetterboxBar(topLetterboxBar, Vector2.zero, Vector2.zero, viewportRect.y > 0f);
+        SetLetterboxBar(bottomLetterboxBar, Vector2.zero, Vector2.zero, viewportRect.y > 0f);
+        SetLetterboxBar(leftLetterboxBar, Vector2.zero, Vector2.zero, viewportRect.x > 0f);
+        SetLetterboxBar(rightLetterboxBar, Vector2.zero, Vector2.zero, viewportRect.x > 0f);
 
         if (viewportRect.y > 0f)
         {

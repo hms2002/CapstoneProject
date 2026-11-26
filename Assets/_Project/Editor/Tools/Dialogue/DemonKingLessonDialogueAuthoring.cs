@@ -26,6 +26,9 @@ internal static class DemonKingLessonDialogueAuthoring
     [MenuItem("Tools/Dialogue/Apply Demon King Lesson Dialogue")]
     public static void Apply()
     {
+        if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+            return;
+
         CompileInk();
         LinkSelectorToBossScene();
         LocalizationSheetSetup.Import();

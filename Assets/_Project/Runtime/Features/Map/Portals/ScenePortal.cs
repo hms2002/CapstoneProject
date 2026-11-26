@@ -84,7 +84,7 @@ public sealed class ScenePortal : InteractableBase
 
     private void OnDisable()
     {
-        CleanupEntrancePresentation(restoreSnapshot: true);
+        CleanupEntrancePresentation();
     }
 
     private void Reset()
@@ -174,6 +174,7 @@ public sealed class ScenePortal : InteractableBase
         {
             PlayEnterSound();
             acceptedTravel = true;
+            entranceRoutine = StartCoroutine(RestoreIfTravelFails(player));
         }
     }
 
@@ -306,6 +307,14 @@ public sealed class ScenePortal : InteractableBase
         return targetPosition;
     }
 
+    private IEnumerator RestoreIfTravelFails(IPlayerInteractor player)
+    {
+        PortalEntranceSnapshot snapshot = PortalEntranceSnapshot.Capture(player);
+        yield return WaitForAcceptedTransitionToFinish();
+        RestoreFailedTravel(player, snapshot);
+        entranceRoutine = null;
+    }
+
     private IEnumerator WaitForAcceptedTransitionToFinish()
     {
         ISceneTransitionHandle coordinator = SceneTransitionPlayback.Instance;
@@ -378,7 +387,7 @@ public sealed class ScenePortal : InteractableBase
         lockedPlayerProtection = null;
     }
 
-    private void CleanupEntrancePresentation(bool restoreSnapshot)
+    private void CleanupEntrancePresentation()
     {
         if (entranceRoutine != null)
         {
@@ -386,7 +395,7 @@ public sealed class ScenePortal : InteractableBase
             entranceRoutine = null;
         }
 
-        if (restoreSnapshot && hasActiveEntranceSnapshot)
+        if (hasActiveEntranceSnapshot)
         {
             if (acceptedTravel)
                 activeEntranceSnapshot.RestorePresentationOnly();

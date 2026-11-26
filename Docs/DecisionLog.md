@@ -3734,3 +3734,13 @@ Core의 `CombatHitPrevention`은 대상 소유의 disposable 등록만 보관하
 ## 2026-11-05 — 홍련의 한계선 기본·잔불 추격 마법진
 
 기본 ‘점화!’는 원 하나, 잔불 추격은 원 세 개로 착탄 범위를 표시한다. 중앙은 비워 두고 연꽃 테두리 장식만 각 착탄점 주위에서 초당 24°로 회전한다. 이웃 원의 중심을 지날 때에도 범위선을 이어 그리고 장식의 불투명도를 유지한다. [무기 구조](StructureMemory/ScriptSystems/BurnStatusAndCrimsonBoundaryWeapon.md#ember-pursuit-2026-11-05) · [작업 기록](SessionLogs/2026-11-05-nadoman354-crimson-ember-pursuit.md)
+
+## 2026-11-06 — Grand Hall return preserves missing health
+
+사용자는 Grand Hall 복귀 시 영구 최대 체력 강화와 유물 효과를 포함한 최대 체력을 먼저 복원하고, 복귀 직전 잃은 체력의 절대량을 유지하도록 확정했다. 기존 스냅샷의 `최대 체력 - 현재 체력`을 손실량으로 계산한 뒤, 복원된 최종 최대 체력에서 그 손실량을 뺀다. 예를 들어 기본 6 + 영구 강화 2 + 유물 3으로 최대 11, 현재 8이면 복귀 후에도 8/11이다. 비율 보존이나 전부 회복으로 해석하지 않는다.
+
+최초 적용 범위는 활성 런의 Grand Hall 플레이어 복원이다. 영구 강화 재적용은 기존 현재 체력을 보존하며 구매 회복을 다시 지급하지 않는다. 실제 Hub의 초기/프로필 로드 회복 정책과 저장 스키마는 그대로 유지한다. [구조](StructureMemory/ScriptSystems/SceneRuntimeSaveStructure.md) · [구현 및 검증](SessionLogs/2026-11-06-nadoman354-grand-hall-health-restore.md)
+
+## 2026-11-06 — Boss entry also preserves missing health
+
+사용자는 같은 복원 정책을 보스방 진입에도 확대하도록 승인했다. 활성 런에서 보스방으로 이동할 때 영구 강화와 유물 효과를 먼저 복원하고, 진입 직전 스냅샷의 최대·현재 체력 차이를 최종 최대 체력에서 뺀다. 네 보스방의 기존 상태 보존 이동과 legacy `CorridorToBoss` 경로가 같은 복원 단계를 사용한다. 다른 복도 이동이나 실제 Hub 회복 정책까지 적용 범위를 넓히지는 않는다. [후속 작업 기록](SessionLogs/2026-11-06-nadoman354-grand-hall-health-restore.md#2026-11-06-follow-up--boss-entry)

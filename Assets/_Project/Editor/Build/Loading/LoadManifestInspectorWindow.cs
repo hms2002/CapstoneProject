@@ -636,50 +636,15 @@ public sealed class LoadManifestInspectorWindow : EditorWindow
 
     private static void OpenPrewarmRecommendationsWindow()
     {
-        Type windowType = Type.GetType("PrewarmRecommendationWindow")
-            ?? AppDomain.CurrentDomain.GetAssemblies()
-                .Select(assembly => assembly.GetType("PrewarmRecommendationWindow"))
-                .FirstOrDefault(type => type != null);
-
-        if (windowType == null)
+        PrewarmRecommendationWindow.ShowWindow();
+        EditorApplication.delayCall += () =>
         {
-            EditorUtility.DisplayDialog(
-                "Prewarm Recommendations",
-                "PrewarmRecommendationWindow type was not found. Check for editor compile errors.",
-                "OK");
-            return;
-        }
-
-        var showWindowMethod = windowType.GetMethod(
-            "ShowWindow",
-            System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static);
-
-        if (showWindowMethod != null)
-        {
-            showWindowMethod.Invoke(null, null);
-            EditorApplication.delayCall += () =>
+            EditorWindow window = EditorWindow.GetWindow<PrewarmRecommendationWindow>(false, "Prewarm Recommendations");
+            if (window != null)
             {
-                EditorWindow window = EditorWindow.GetWindow(windowType, false, "Prewarm Recommendations");
-                if (window != null)
-                {
-                    window.Show();
-                    window.Focus();
-                }
-            };
-            return;
-        }
-
-        EditorWindow fallbackWindow = EditorWindow.GetWindow(windowType, false, "Prewarm Recommendations");
-        if (fallbackWindow != null)
-        {
-            fallbackWindow.Show();
-            fallbackWindow.Focus();
-            return;
-        }
-
-        EditorUtility.DisplayDialog(
-            "Prewarm Recommendations",
-            "The window type was found, but Unity did not open the editor window.",
-            "OK");
+                window.Show();
+                window.Focus();
+            }
+        };
     }
 }

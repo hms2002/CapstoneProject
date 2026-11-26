@@ -300,7 +300,7 @@ public sealed class PlayerHubSpawnPresentation2D : MonoBehaviour
         transform.rotation = Quaternion.identity;
         ApplyShadowScale(0f);
         if (!externalCameraControl) ApplyCameraPresentationMode(landingPosition);
-        presentationRuntime?.Start(gameplayPresentation, BuildPresentationParams(startPosition, hasExplicitPosition: true));
+        presentationRuntime?.Start(gameplayPresentation, BuildPresentationParams(startPosition));
 
         float elapsed = 0f;
         float directionSign = Mathf.Approximately(spinDirection, 0f) ? 1f : Mathf.Sign(spinDirection);
@@ -326,12 +326,12 @@ public sealed class PlayerHubSpawnPresentation2D : MonoBehaviour
         transform.rotation = Quaternion.Euler(0f, 0f, landingRotationZ);
         ApplyShadowScale(1f);
         ApplyLyingShadowPresentation();
-        presentationRuntime?.Stop(gameplayPresentation, BuildPresentationParams(landingPosition, hasExplicitPosition: true), playRemove: true);
+        presentationRuntime?.Stop(gameplayPresentation, BuildPresentationParams(landingPosition), playRemove: true);
 
         RestorePhysicsParticipation();
         movementMotor?.StopAllMotion();
         ZeroAllRigidbodies();
-        if (!externalCameraControl) RestoreCameraBindingToPlayer();
+        if (!externalCameraControl) BindCameraToPlayer();
 
         onLanded?.Invoke();
         bool completedWake = false;
@@ -400,7 +400,7 @@ public sealed class PlayerHubSpawnPresentation2D : MonoBehaviour
         portalArrivalOwner = null;
         externalCameraControl = false;
         if (!isPortalArrival && !isDeathReturn)
-            InvokePresentationCompleted();
+            PresentationCompleted?.Invoke(this);
     }
 
     private IEnumerator WaitForWakeInputOrAutoWakeRoutine(float recoveryTimeScale)
@@ -461,7 +461,7 @@ public sealed class PlayerHubSpawnPresentation2D : MonoBehaviour
         if (allowHierarchyMutation)
         {
             ReattachShadow();
-            if (!externalCameraControl) RestoreCameraBindingToPlayer();
+            if (!externalCameraControl) BindCameraToPlayer();
             CleanupCameraAnchor();
             ReleaseCameraFocusSession();
         }
@@ -469,7 +469,7 @@ public sealed class PlayerHubSpawnPresentation2D : MonoBehaviour
         RestoreGameplayControl();
         SetFadeTransitionUnlockBlocked(false);
         ZeroAllRigidbodies();
-        presentationRuntime?.Stop(gameplayPresentation, BuildPresentationParams(landingPosition, hasExplicitPosition: true), playRemove: false);
+        presentationRuntime?.Stop(gameplayPresentation, BuildPresentationParams(landingPosition), playRemove: false);
         ReleaseInputBlocker();
 
         presentationPrepared = false;
@@ -773,7 +773,7 @@ public sealed class PlayerHubSpawnPresentation2D : MonoBehaviour
         ApplyAwakeIdleSprite();
         transform.rotation = Quaternion.identity;
         ReattachShadow();
-        if (!externalCameraControl) RestoreCameraBindingToPlayer();
+        if (!externalCameraControl) BindCameraToPlayer();
         RestoreGameplayControl();
         SetFadeTransitionUnlockBlocked(false);
         CleanupCameraAnchor();
@@ -845,15 +845,14 @@ public sealed class PlayerHubSpawnPresentation2D : MonoBehaviour
         cameraFocusSession?.SnapToTarget(cameraAnchor);
     }
 
-    private void BindCameraToPlayer(bool snap)
+    private void BindCameraToPlayer()
     {
         CleanupCameraAnchor();
 
         EnsureCameraFocusSession();
         cameraFocusSession?.SetTarget(transform);
 
-        if (snap)
-            cameraFocusSession?.SnapToTarget(transform);
+        cameraFocusSession?.SnapToTarget(transform);
     }
 
     private void ApplyCameraPresentationMode(Vector3 targetPosition)
@@ -861,7 +860,7 @@ public sealed class PlayerHubSpawnPresentation2D : MonoBehaviour
         switch (cameraMode)
         {
             case HubSpawnCameraMode.FollowFallingPlayer:
-                BindCameraToPlayer(true);
+                BindCameraToPlayer();
                 break;
 
             case HubSpawnCameraMode.LockToLandingPoint:
@@ -869,11 +868,6 @@ public sealed class PlayerHubSpawnPresentation2D : MonoBehaviour
                 BindCameraToLandingAnchor(targetPosition);
                 break;
         }
-    }
-
-    private void RestoreCameraBindingToPlayer()
-    {
-        BindCameraToPlayer(true);
     }
 
     private void CleanupCameraAnchor()
@@ -940,18 +934,13 @@ public sealed class PlayerHubSpawnPresentation2D : MonoBehaviour
         };
     }
 
-    private void InvokePresentationCompleted()
-    {
-        PresentationCompleted?.Invoke(this);
-    }
-
-    private GameplayCueParams BuildPresentationParams(Vector3 position, bool hasExplicitPosition)
+    private GameplayCueParams BuildPresentationParams(Vector3 position)
     {
         return presentationRuntime.BuildParams(
             target: gameObject,
             sourceObject: this,
             explicitPosition: position,
-            hasExplicitPosition: hasExplicitPosition);
+            hasExplicitPosition: true);
     }
 
     private static float EvaluateCurve(AnimationCurve curve, float time)

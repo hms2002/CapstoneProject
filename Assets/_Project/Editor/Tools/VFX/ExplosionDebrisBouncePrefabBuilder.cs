@@ -136,7 +136,7 @@ internal static class ExplosionDebrisBouncePrefabBuilder
     [MenuItem("Tools/VFX/Rebuild Explosion Debris Bounce Prefabs")]
     private static void RebuildFromMenu()
     {
-        RebuildAll(log: true);
+        RebuildAll();
     }
 
     private static void AutoBuildIfMissing()
@@ -151,10 +151,10 @@ internal static class ExplosionDebrisBouncePrefabBuilder
             return;
         }
 
-        CreateMissingPrefabs(log: true);
+        CreateMissingPrefabs();
     }
 
-    private static void RebuildAll(bool log)
+    private static void RebuildAll()
     {
         EnsureOutputFolder();
         Material particleMaterial = ResolveParticleMaterial();
@@ -165,11 +165,10 @@ internal static class ExplosionDebrisBouncePrefabBuilder
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
 
-        if (log)
-            Debug.Log($"Explosion debris bounce prefabs rebuilt in {OutputFolder}.");
+        Debug.Log($"Explosion debris bounce prefabs rebuilt in {OutputFolder}.");
     }
 
-    private static void CreateMissingPrefabs(bool log)
+    private static void CreateMissingPrefabs()
     {
         EnsureOutputFolder();
         Material particleMaterial = ResolveParticleMaterial();
@@ -191,8 +190,7 @@ internal static class ExplosionDebrisBouncePrefabBuilder
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
 
-        if (log)
-            Debug.Log($"Explosion debris bounce builder created {createdCount} missing prefab asset(s). Existing prefab settings were left unchanged.");
+        Debug.Log($"Explosion debris bounce builder created {createdCount} missing prefab asset(s). Existing prefab settings were left unchanged.");
     }
 
     private static void CreateOrUpdatePrefab(PrefabSpec spec, string prefabPath, Material particleMaterial)

@@ -47,7 +47,6 @@ public sealed class DialogueTextAnimationTunerWindow : EditorWindow
     private RectTransform previewContainerRect;
     private TextMeshProUGUI previewText;
     private Vector2 inspectorScrollPosition;
-    private Vector2 previewSettingsScrollPosition;
     private int previewTextureWidth;
     private int previewTextureHeight;
     private bool layoutPrefsLoaded;
@@ -278,10 +277,10 @@ public sealed class DialogueTextAnimationTunerWindow : EditorWindow
 
     private void ClampMainPaneSizes(Rect contentRect)
     {
-        float maxBottomHeight = Mathf.Max(BottomPaneMinHeight(), contentRect.height - TopMinHeight - SplitterSize);
+        float maxBottomHeight = Mathf.Max(PreviewSettingsMinHeight, contentRect.height - TopMinHeight - SplitterSize);
         bottomPaneHeight = Mathf.Clamp(
             bottomPaneHeight > 0f ? bottomPaneHeight : PreviewSettingsMaxHeight,
-            BottomPaneMinHeight(),
+            PreviewSettingsMinHeight,
             maxBottomHeight);
 
         ClampTopPaneSizes(contentRect.width);
@@ -319,11 +318,6 @@ public sealed class DialogueTextAnimationTunerWindow : EditorWindow
             tagPresetPaneWidth > 0f ? tagPresetPaneWidth : TagPresetPaneMaxWidth,
             TagPresetPaneMinWidth,
             maxTagWidth);
-    }
-
-    private static float BottomPaneMinHeight()
-    {
-        return PreviewSettingsMinHeight < 160f ? 160f : PreviewSettingsMinHeight;
     }
 
     private void DrawInspectorPane()
@@ -445,78 +439,6 @@ public sealed class DialogueTextAnimationTunerWindow : EditorWindow
 
         EditorGUILayout.LabelField("Settings", EditorStyles.boldLabel);
         profileEditor.OnInspectorGUI();
-    }
-
-    private void DrawPreviewControls()
-    {
-        EditorGUILayout.LabelField("Preview Text Settings", EditorStyles.boldLabel);
-        if (DrawPreviewSettingsLayout())
-            return;
-
-        sampleText = EditorGUILayout.TextArea(sampleText, GUILayout.MinHeight(58f));
-        DrawPreviewSourceField();
-        DrawPreviewFontField();
-
-        using (new EditorGUILayout.HorizontalScope())
-        {
-            DrawInsertButton("[shake]", "[shake]강조[/shake]");
-            DrawInsertButton("[tremble]", "[tremble]불안[/tremble]");
-            DrawInsertButton("[punch]", "[punch]타격[/punch]");
-            DrawInsertButton("[wave]", "[wave]흐름[/wave]");
-        }
-
-        using (new EditorGUILayout.HorizontalScope())
-        {
-            DrawInsertButton("[float]", "[float]여운[/float]");
-            DrawInsertButton("[slowshake]", "[slowshake]느린 흔들림[/slowshake]");
-            DrawInsertButton("[rand_size]", "[rand_size=95,110]크기 흔들림[/rand_size]");
-        }
-
-        using (new EditorGUILayout.HorizontalScope())
-        {
-            cameraShakePreset = (DialogueCameraShakePreset)EditorGUILayout.EnumPopup(
-                "CameraShake Preview",
-                cameraShakePreset);
-
-            if (GUILayout.Button(isPlaying ? "Pause" : "Play", GUILayout.Width(72f)))
-            {
-                isPlaying = !isPlaying;
-                if (isPlaying && !loopPreviewTime && previewTime >= PreviewTimeMax)
-                    previewTime = 0f;
-                if (isPlaying && typewriterLoop && visibleRatio >= 1f)
-                    typewriterTime = 0f;
-                lastEditorTime = EditorApplication.timeSinceStartup;
-            }
-
-            if (GUILayout.Button("Restart", GUILayout.Width(72f)))
-                previewTime = 0f;
-        }
-
-        visibleRatio = EditorGUILayout.Slider("Visible Characters", visibleRatio, 0f, 1f);
-        using (new EditorGUI.DisabledScope(isPlaying))
-        {
-            previewTime = EditorGUILayout.Slider("Preview Time", previewTime, 0f, 5f);
-        }
-    }
-
-    private bool DrawPreviewSettingsLayout()
-    {
-        float tagPresetWidth = Mathf.Clamp(position.width * 0.18f, TagPresetPaneMinWidth, TagPresetPaneMaxWidth);
-
-        using (new EditorGUILayout.HorizontalScope())
-        {
-            using (new EditorGUILayout.VerticalScope(GUILayout.ExpandWidth(true)))
-            {
-                DrawPreviewInputControls();
-            }
-
-            using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox, GUILayout.Width(tagPresetWidth)))
-            {
-                DrawTagPresetPane();
-            }
-        }
-
-        return true;
     }
 
     private void DrawPreviewInputControls()
@@ -820,33 +742,9 @@ public sealed class DialogueTextAnimationTunerWindow : EditorWindow
         if (!GUILayout.Button(label, GUILayout.Height(22f)))
             return;
 
-        string resolvedText = ResolveInsertSample(label, textToAppend);
         sampleText = string.IsNullOrWhiteSpace(sampleText)
-            ? resolvedText
-            : $"{sampleText} {resolvedText}";
-    }
-
-    private static string ResolveInsertSample(string label, string fallback)
-    {
-        switch (label)
-        {
-            case "[shake]":
-                return "[shake]shake[/shake]";
-            case "[tremble]":
-                return "[tremble]tremble[/tremble]";
-            case "[punch]":
-                return "[punch]punch[/punch]";
-            case "[wave]":
-                return "[wave]wave[/wave]";
-            case "[float]":
-                return "[float]float[/float]";
-            case "[slowshake]":
-                return "[slowshake]slow shake[/slowshake]";
-            case "[rand_size]":
-                return "[rand_size=95,110]random size[/rand_size]";
-            default:
-                return fallback;
-        }
+            ? textToAppend
+            : $"{sampleText} {textToAppend}";
     }
 
     private void TickPreview()

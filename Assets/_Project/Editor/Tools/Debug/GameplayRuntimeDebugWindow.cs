@@ -593,23 +593,6 @@ public class GameplayRuntimeDebugWindow : EditorWindow
         return Mathf.Clamp(index, 0, count - 1);
     }
 
-    private static T[] ToSortedNonNullArray<T>(IEnumerable<T> source, System.Func<T, string> sortKeySelector)
-        where T : ScriptableObject
-    {
-        if (source == null)
-            return System.Array.Empty<T>();
-
-        List<T> result = new List<T>();
-        foreach (T item in source)
-        {
-            if (item != null)
-                result.Add(item);
-        }
-
-        result.Sort((a, b) => string.Compare(sortKeySelector(a), sortKeySelector(b), System.StringComparison.Ordinal));
-        return result.ToArray();
-    }
-
     private static T[] ToSortedGrantAssetArray<T>(IEnumerable<T> databaseEntries, System.Func<T, string> sortKeySelector)
         where T : ScriptableObject
     {

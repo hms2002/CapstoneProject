@@ -34,6 +34,20 @@ internal sealed class UpgradeRuntimeEffectService
         TryApplyHubTargetStates(player);
     }
 
+    public bool TryReapplyPlayerEffectsForRestore(PlayerInteractor2D player)
+    {
+        if (player == null || !GameDataStore.IsAvailable || progressService?.GetAllUpgrades() == null || effectApplier == null)
+            return false;
+
+        var purchasedIds = GameDataStore.Data?.upgradeData?.purchasedIDs;
+        if (purchasedIds == null)
+            return false;
+
+        SyncAppliedPlayer(player);
+        effectApplier.ReapplyPurchasedEffects(purchasedIds, progressService, player, appliedPlayerEffectNodeIds);
+        return true;
+    }
+
     public bool TryApplyRunStartEffects(UpgradeRunStartEffectRequest request)
     {
         var timingResult = UpgradeRunStartEffectPolicy.Evaluate(request);

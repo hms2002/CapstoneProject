@@ -107,7 +107,7 @@ public class AffectionManager : MonoBehaviour
             return false;
         }
 
-        bool isRunActive = IsRunActive();
+        bool isRunActive = RunSessionStore.IsRunActive;
         AffectionChangeResult change = progressStore.AddAffection(
             GameDataStore.Data,
             data.id,
@@ -118,7 +118,7 @@ public class AffectionManager : MonoBehaviour
 
         if (change.NewAmount != change.PreviousAmount)
         {
-            PlayAffectionChangeSound(change.Delta);
+            AffectionFeedbackSoundPlayer.PlayChange(change.Delta);
 
             if (isRunActive)
                 RunSessionStore.AddPendingAffectionDelta(data.id, change.Delta);
@@ -139,11 +139,11 @@ public class AffectionManager : MonoBehaviour
     public void SetAffection(int npcId, int value)
     {
         int previousValue = progressStore.GetAffection(npcId);
-        bool isRunActive = IsRunActive();
+        bool isRunActive = RunSessionStore.IsRunActive;
         progressStore.SetAffection(GameDataStore.Data, npcId, value, syncToGameData: !isRunActive);
         if (previousValue != value)
         {
-            PlayAffectionChangeSound(value - previousValue);
+            AffectionFeedbackSoundPlayer.PlayChange(value - previousValue);
 
             if (isRunActive)
                 RunSessionStore.AddPendingAffectionDelta(npcId, value - previousValue);
@@ -155,15 +155,6 @@ public class AffectionManager : MonoBehaviour
 
             OnAffectionChanged?.Invoke(npcId, value);
         }
-    }
-
-    /// <summary>호감도 증감 방향에 맞는 UI 피드백 사운드를 재생합니다.</summary>
-    private static void PlayAffectionChangeSound(int delta)
-    {
-        if (delta == 0)
-            return;
-
-        AffectionFeedbackSoundPlayer.PlayChange(delta);
     }
 
     private void LoadAffectionData()
@@ -226,10 +217,5 @@ public class AffectionManager : MonoBehaviour
     private void OnApplicationQuit()
     {
         s_isQuitting = true;
-    }
-
-    private static bool IsRunActive()
-    {
-        return RunSessionStore.IsRunActive;
     }
 }

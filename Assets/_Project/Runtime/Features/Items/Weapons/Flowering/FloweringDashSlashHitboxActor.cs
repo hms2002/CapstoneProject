@@ -142,16 +142,4 @@ public sealed class FloweringDashSlashHitboxActor : AttackBase
         return hit.collider == null;
     }
 
-    private bool IsIgnoredTarget(GameObject targetRoot)
-    {
-        if (targetRoot == null || IgnoreTarget == null)
-            return false;
-
-        if (targetRoot == IgnoreTarget)
-            return true;
-
-        Transform targetTransform = targetRoot.transform;
-        Transform ignoreTransform = IgnoreTarget.transform;
-        return targetTransform.IsChildOf(ignoreTransform) || ignoreTransform.IsChildOf(targetTransform);
-    }
 }

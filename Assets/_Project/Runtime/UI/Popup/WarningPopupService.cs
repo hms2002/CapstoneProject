@@ -15,7 +15,6 @@ public sealed class WarningPopupService : MonoBehaviour
     {
         if (currentView != null)
         {
-            currentView.BindService(this);
             currentView.HideImmediate();
         }
     }

@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 [DisallowMultipleComponent]
 // 책임: 런 시간 제한 종료 이벤트를 허브 복귀 씬 전환으로 연결한다.
@@ -93,15 +92,17 @@ public sealed class RunTimeOverReturnToHub : MonoBehaviour
         UiCommandPlayback.HideHoverImmediate();
         UiCommandPlayback.HideWorldPrompt();
 
-        RunSessionStore.EndRun(RunEndReason.TimeOver);
-
-        if (useFadeTransitionService)
+        void RestoreFailedReturn()
         {
-            ISceneTransitionHandle transitionCoordinator = SceneTransitionPlayback.Instance;
-            if (transitionCoordinator != null && transitionCoordinator.TryLoadScene(hubSceneName))
-                return;
+            isHandlingTransition = false;
+            WarningPopupPlayback.ShowMessage(GameText.Get("code.sceneconnectiontravelservice.35842031b3", "지금은 이동할 수 없습니다."));
         }
 
-        SceneManager.LoadScene(hubSceneName);
+        if (!SceneTransitionPlayback.TryLoadScene(
+                hubSceneName,
+                useFadeTransitionService,
+                () => RunSessionStore.EndRun(RunEndReason.TimeOver),
+                RestoreFailedReturn))
+            RestoreFailedReturn();
     }
 }

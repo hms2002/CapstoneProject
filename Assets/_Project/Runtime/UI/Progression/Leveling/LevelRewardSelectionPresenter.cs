@@ -198,7 +198,7 @@ public sealed class LevelRewardSelectionPresenter : MonoBehaviour, IStackableUI,
         UnsubscribeSession();
         closeButton?.onClick.RemoveListener(RequestClose);
         rerollButton?.onClick.RemoveListener(RequestReroll);
-        StopTransition(resetVisuals: true);
+        StopTransition();
         keyboardNavigation?.Reset();
     }
 
@@ -255,7 +255,7 @@ public sealed class LevelRewardSelectionPresenter : MonoBehaviour, IStackableUI,
             return;
         }
 
-        StopTransition(resetVisuals: true);
+        StopTransition();
         isClosing = false;
         bypassCloseRequest = false;
         panelRoot.SetActive(true);
@@ -270,7 +270,7 @@ public sealed class LevelRewardSelectionPresenter : MonoBehaviour, IStackableUI,
     public void CloseUI()
     {
         keyboardNavigation?.Reset();
-        StopTransition(resetVisuals: true);
+        StopTransition();
         ClearCards();
         ClearFeedback();
 
@@ -357,19 +357,8 @@ public sealed class LevelRewardSelectionPresenter : MonoBehaviour, IStackableUI,
         if (isClosing)
             return;
 
-        StopTransition(resetVisuals: true);
-        bypassCloseRequest = true;
-        if (UIManager.Instance != null && IsActive)
-        {
-            UIManager.Instance.PopUI(this);
-            if (IsActive)
-                CloseUI();
-        }
-        else
-        {
-            bypassCloseRequest = false;
-            CloseUI();
-        }
+        StopTransition();
+        CompleteAnimatedClose();
     }
 
     private bool CanPresentCurrentCandidates(out string failureReason)
@@ -916,7 +905,7 @@ public sealed class LevelRewardSelectionPresenter : MonoBehaviour, IStackableUI,
         transitionRoutine = StartCoroutine(routine);
     }
 
-    private void StopTransition(bool resetVisuals)
+    private void StopTransition()
     {
         if (transitionRoutine != null)
         {
@@ -925,8 +914,7 @@ public sealed class LevelRewardSelectionPresenter : MonoBehaviour, IStackableUI,
         }
 
         isTransitioning = false;
-        if (resetVisuals)
-            ResetWindowVisuals();
+        ResetWindowVisuals();
     }
 
     private static float EaseInCubic(float value)

@@ -34,13 +34,6 @@ namespace UnityGAS
 
         public override PuddleElementType ElementType => PuddleElementType.Alcohol;
 
-        protected override void Awake()
-        {
-            base.Awake();
-            // Blob visual + outline은 Noita풍 particle field 전환 테스트 동안 비활성화한다.
-            // BlobVisual?.SetColor(alcoholColor);
-        }
-
         private void Update()
         {
             RefreshPlayerContacts();
@@ -92,9 +85,6 @@ namespace UnityGAS
             float t = Mathf.Clamp01(normalizedProgress);
             ShaderVisual?.SetIgnitionProgress(t);
             ParticleVisual?.SetIgnitionProgress(t);
-            Color color = Color.Lerp(alcoholColor, fireColor, t);
-            // Blob visual + outline은 Noita풍 particle field 전환 테스트 동안 비활성화한다.
-            // BlobVisual?.SetColor(color);
         }
 
         public void CompleteIgnitionToFire()

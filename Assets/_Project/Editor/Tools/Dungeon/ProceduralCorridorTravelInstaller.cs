@@ -109,6 +109,9 @@ public static class ProceduralCorridorTravelInstaller
     [MenuItem("Tools/Dungeon/Install Procedural Corridor Travel Configuration")]
     public static void Install()
     {
+        if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+            return;
+
         EnsureFolder(ConnectionFolder);
         EnsureFolder(TravelProfileFolder);
         EnsureFolder("Assets/_Project/Prefabs/Map/Procedural");
@@ -155,6 +158,9 @@ public static class ProceduralCorridorTravelInstaller
     [MenuItem("Tools/Dungeon/Remove Deprecated Corridor Pipe Travel")]
     public static void RemoveDeprecatedCorridorPipeTravel()
     {
+        if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+            return;
+
         CorridorTravelSpec[] specs = CreateSpecs();
         CorridorLinkSpec[] corridorLinks = CreateCorridorLinkSpecs(specs);
         UnregisterDeprecatedCorridorLinkRooms(corridorLinks);
@@ -172,6 +178,9 @@ public static class ProceduralCorridorTravelInstaller
     [MenuItem("Tools/Dungeon/Migrate Normal Boss Exit Portals To Grand Hall")]
     public static void InstallNormalBossHubReturns()
     {
+        if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+            return;
+
         EnsureFolder(ConnectionFolder);
         SceneTravelPresentationProfileSO lobbyTravelProfile =
             CreateOrUpdateLobbyToCorridorPresentationProfile();
@@ -221,6 +230,9 @@ public static class ProceduralCorridorTravelInstaller
     [MenuItem("Tools/Dungeon/Install Lobby Procedural Corridor Gate Staging Objects")]
     public static void InstallLobbyGateStagingObjects()
     {
+        if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+            return;
+
         RequireSceneAsset(LobbyScenePath);
         Scene scene = EditorSceneManager.OpenScene(LobbyScenePath, OpenSceneMode.Single);
         GameObject travelRoot = FindRoot(scene, BossSceneTravelRootName);
@@ -1583,7 +1595,7 @@ public static class ProceduralCorridorTravelInstaller
             bossConnection,
             SceneConnectionEndpointSide.B);
 
-        BossEncounterEndDirector director = FindBossEncounterEndDirector(scene);
+        BossEncounterEndDirector director = FindComponentInScene<BossEncounterEndDirector>(scene);
         if (director == null)
             throw new InvalidOperationException($"Boss scene has no BossEncounterEndDirector: {scenePath}");
 
@@ -1683,23 +1695,6 @@ public static class ProceduralCorridorTravelInstaller
         EditorUtility.SetDirty(endpoint);
         EditorUtility.SetDirty(interactable);
         EditorUtility.SetDirty(portalObject);
-    }
-
-    /// <summary>
-    /// 책임 : 지정 씬에 존재하는 단일 보스 종료 디렉터를 찾아 반환한다.
-    /// </summary>
-    private static BossEncounterEndDirector FindBossEncounterEndDirector(Scene scene)
-    {
-        GameObject[] roots = scene.GetRootGameObjects();
-        for (int rootIndex = 0; rootIndex < roots.Length; rootIndex++)
-        {
-            BossEncounterEndDirector director =
-                roots[rootIndex].GetComponentInChildren<BossEncounterEndDirector>(true);
-            if (director != null)
-                return director;
-        }
-
-        return null;
     }
 
     private static PlayerSpawnPoint ResolveSpawnPoint(Scene scene, string entryPointId)
@@ -1901,7 +1896,7 @@ public static class ProceduralCorridorTravelInstaller
 
         try
         {
-            BossEncounterEndDirector director = FindBossEncounterEndDirector(scene);
+            BossEncounterEndDirector director = FindComponentInScene<BossEncounterEndDirector>(scene);
             SerializedObject serializedDirector = director != null ? new SerializedObject(director) : null;
             GameObject portalObject = serializedDirector != null
                 ? serializedDirector.FindProperty("exitPortal").objectReferenceValue as GameObject

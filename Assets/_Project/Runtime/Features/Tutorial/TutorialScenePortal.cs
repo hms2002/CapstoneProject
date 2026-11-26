@@ -39,6 +39,7 @@ public sealed class TutorialScenePortal : InteractableBase
     private bool acceptedTravel;
     private bool hasActiveEntranceSnapshot;
     private Coroutine entranceRoutine;
+    private Action cancelPreparedTravel;
     private TutorialPortalEntranceSnapshot activeEntranceSnapshot;
     private PlayerCinematicProtection lockedPlayerProtection;
     private GameFlowInputBlocker entranceInputBlocker;
@@ -103,6 +104,7 @@ public sealed class TutorialScenePortal : InteractableBase
     public override bool CanInteract(IPlayerInteractor player)
     {
         return !isTransitioning &&
+               !SceneTransitionPlayback.IsTransitionActive &&
                player != null &&
                player.CurrentState == InteractState.Idle &&
                !string.IsNullOrWhiteSpace(targetSceneName);
@@ -124,12 +126,24 @@ public sealed class TutorialScenePortal : InteractableBase
             return;
         }
 
-        if (!TryLoadTargetScene(player))
+        bool restoredTravel = false;
+        void RestoreFailedTravel()
         {
+            if (restoredTravel)
+                return;
+
+            restoredTravel = true;
+            cancelPreparedTravel = null;
             preparedTravel.RestorePendingRuntimeState();
             isTransitioning = false;
             player.SetInteractState(InteractState.Idle);
         }
+
+        cancelPreparedTravel = RestoreFailedTravel;
+        if (!TryLoadTargetScene(player, RestoreFailedTravel))
+            RestoreFailedTravel();
+        else
+            cancelPreparedTravel = null;
     }
 
     public override InteractState GetInteractType() => InteractState.Idle;
@@ -165,12 +179,25 @@ public sealed class TutorialScenePortal : InteractableBase
         activeEntranceSnapshot = snapshot;
         hasActiveEntranceSnapshot = snapshot.IsValid;
 
-        AcquireInputBlocker();
-        AcquirePlayerCinematicProtection(snapshot.PlayerTransform);
-
         bool travelStarted = false;
+        bool loadFailed = false;
+        void RestoreFailedTravel()
+        {
+            if (loadFailed)
+                return;
+
+            loadFailed = true;
+            cancelPreparedTravel = null;
+            preparedTravel.RestorePendingRuntimeState();
+            RestoreFailedEntranceTravel(player, snapshot);
+        }
+
+        cancelPreparedTravel = RestoreFailedTravel;
         try
         {
+            AcquireInputBlocker();
+            AcquirePlayerCinematicProtection(snapshot.PlayerTransform);
+
             if (snapshot.IsValid)
             {
                 snapshot.StopPhysicsForPresentation();
@@ -181,18 +208,23 @@ public sealed class TutorialScenePortal : InteractableBase
             ReleasePlayerCinematicProtection();
             ReleaseInputBlocker();
 
-            travelStarted = TryLoadTargetScene(player);
+            travelStarted = TryLoadTargetScene(player, RestoreFailedTravel);
             if (!travelStarted)
             {
-                preparedTravel.RestorePendingRuntimeState();
-                RestoreFailedEntranceTravel(player, snapshot);
+                RestoreFailedTravel();
                 yield break;
             }
 
+            if (loadFailed)
+                yield break;
+
             acceptedTravel = true;
+            // The accepted transition continues even if this portal is disabled.
+            cancelPreparedTravel = null;
             yield return WaitForAcceptedTransitionToFinish();
 
-            RestoreAcceptedEntranceTravel(snapshot);
+            if (!loadFailed)
+                RestoreAcceptedEntranceTravel(snapshot);
         }
         finally
         {
@@ -201,7 +233,7 @@ public sealed class TutorialScenePortal : InteractableBase
             entranceRoutine = null;
 
             if (!travelStarted)
-                isTransitioning = false;
+                RestoreFailedTravel();
         }
     }
 
@@ -263,7 +295,7 @@ public sealed class TutorialScenePortal : InteractableBase
         hasActiveEntranceSnapshot = false;
     }
 
-    private bool TryLoadTargetScene(IPlayerInteractor player)
+    private bool TryLoadTargetScene(IPlayerInteractor player, Action onLoadFailed)
     {
         if (string.IsNullOrWhiteSpace(targetSceneName))
         {
@@ -277,31 +309,9 @@ public sealed class TutorialScenePortal : InteractableBase
 
         ISceneTransitionHandle transitionCoordinator = SceneTransitionPlayback.EnsureInstance();
         if (transitionCoordinator != null)
-        {
-            if (transitionCoordinator.TryLoadScene(targetSceneName))
-                return true;
+            return transitionCoordinator.TryLoadScene(targetSceneName, null, onLoadFailed);
 
-            if (transitionCoordinator.IsTransitionActive)
-            {
-                CapstoneDiagnostics.EditorOnlyLog.LogWarning(
-                    $"[TutorialScenePortal] Scene transition is already active. target={targetSceneName}",
-                    this);
-                return false;
-            }
-        }
-
-        try
-        {
-            SceneManager.LoadScene(targetSceneName, LoadSceneMode.Single);
-            return true;
-        }
-        catch (System.Exception ex)
-        {
-            Debug.LogError(
-                $"[TutorialScenePortal] Failed to load scene '{targetSceneName}': {ex.Message}",
-                this);
-            return false;
-        }
+        return SceneTransitionPlayback.TryLoadScene(targetSceneName, false, null, onLoadFailed);
     }
 
     private void AcquireInputBlocker()
@@ -338,6 +348,11 @@ public sealed class TutorialScenePortal : InteractableBase
 
     private void CleanupEntrancePresentation(bool restoreSnapshot)
     {
+        Action cancelTravel = cancelPreparedTravel;
+        cancelPreparedTravel = null;
+        if (!acceptedTravel)
+            cancelTravel?.Invoke();
+
         if (entranceRoutine != null)
         {
             StopCoroutine(entranceRoutine);

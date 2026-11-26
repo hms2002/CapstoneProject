@@ -499,11 +499,6 @@ public static class WeaponSkillHudSlotPresenter
             : Vector3.one * scale;
     }
 
-    private static bool TryApplyReadyFlashMaterial(WeaponSkillHUD2D.SkillSlotUI ui, float amount)
-    {
-        return TryApplyReadyFlashMaterialCore(ui, amount, useSharedIdleMaterial: true);
-    }
-
     private static bool TryApplyReadyFlashMaterialCore(WeaponSkillHUD2D.SkillSlotUI ui, float amount, bool useSharedIdleMaterial)
     {
         if (ui == null || ui.icon == null)

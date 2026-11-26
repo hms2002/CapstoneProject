@@ -144,11 +144,6 @@ public class MonsterDifficultyReceiver : MonoBehaviour, IMonsterDifficultyReceiv
             float newHealth = newMax * Mathf.Clamp01(ratio);
             attributeSet.TrySetBaseValue(healthAttribute, newHealth, this);
         }
-        else
-        {
-            // Current HP를 그대로 두되, Max 변경으로 인해 clamp는 AttributeSet 재계산에 맡긴다.
-            // 필요 시 여기서 명시적으로 Clamp를 넣어도 된다.
-        }
     }
 
     /// <summary>
@@ -264,13 +259,4 @@ public class MonsterDifficultyReceiver : MonoBehaviour, IMonsterDifficultyReceiv
         }
     }
 
-#if UNITY_EDITOR
-    private void OnValidate()
-    {
-        if (refillHealthToFullAfterScaling && !scaleCurrentHealthWithMaxHealth)
-        {
-            // 풀피 회복이 우선이라면 ratio 유지 옵션은 사실상 의미가 없다.
-        }
-    }
-#endif
 }

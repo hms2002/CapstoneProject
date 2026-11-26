@@ -67,15 +67,13 @@ public sealed class ChoiceFailureBrokenHeartItem : MonoBehaviour
         float breakTime = Mathf.Clamp01(breakTimeRatio) * duration;
         float remainingDuration = Mathf.Max(0.05f, duration - breakTime);
         Vector2 endPosition = startPosition + new Vector2(horizontalDrift, -fallDistance);
-        Color visibleColor = heartColor;
-        visibleColor.a = heartColor.a;
 
         activeSequence = DOTween.Sequence();
         activeSequence.SetTarget(gameObject);
         activeSequence.SetUpdate(true);
         activeSequence.AppendInterval(delay);
-        activeSequence.Append(leftImage.DOFade(visibleColor.a, 0.12f).SetEase(Ease.OutSine).SetUpdate(true));
-        activeSequence.Join(rightImage.DOFade(visibleColor.a, 0.12f).SetEase(Ease.OutSine).SetUpdate(true));
+        activeSequence.Append(leftImage.DOFade(heartColor.a, 0.12f).SetEase(Ease.OutSine).SetUpdate(true));
+        activeSequence.Join(rightImage.DOFade(heartColor.a, 0.12f).SetEase(Ease.OutSine).SetUpdate(true));
         activeSequence.Join(root.DOAnchorPos(endPosition, duration).SetEase(Ease.InQuad).SetUpdate(true));
 
         float splitAt = delay + breakTime;

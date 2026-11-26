@@ -1,0 +1,521 @@
+{
+  "review_started": "2026-11-08",
+  "completed": "2026-11-10",
+  "baseline_files": 1612,
+  "baseline_lines": 378805,
+  "classifications": {
+    "keep": 1515,
+    "delete": 32,
+    "hold": 14,
+    "merge": 51
+  },
+  "changed_retained_cs": 117,
+  "deleted_cs": 32,
+  "current_cs": 1580,
+  "lines_added": 429,
+  "lines_removed": 5333,
+  "initial_scan": {
+    "scanned_text_files": 11806,
+    "binary_files_not_text_decoded": [],
+    "extensions": [
+      ".anim",
+      ".asmdef",
+      ".asmref",
+      ".asset",
+      ".bat",
+      ".cginc",
+      ".compute",
+      ".controller",
+      ".cs",
+      ".hlsl",
+      ".ink",
+      ".inputactions",
+      ".json",
+      ".mat",
+      ".md",
+      ".overridecontroller",
+      ".playable",
+      ".prefab",
+      ".ps1",
+      ".py",
+      ".sh",
+      ".shader",
+      ".txt",
+      ".unity",
+      ".uss",
+      ".uxml",
+      ".xml",
+      ".yaml",
+      ".yml"
+    ],
+    "source_count": 1612
+  },
+  "additional_scan": {
+    "scanned": {
+      ".ahk": 1,
+      ".meta": 14261,
+      ".csv": 4,
+      ".tsv": 1,
+      ".shadergraph": 6,
+      ".lighting": 3,
+      ".plist": 1,
+      ".scenetemplate": 1,
+      ".spriteatlasv2": 4,
+      ".spritelib": 7,
+      "": 1,
+      ".physicsmaterial2d": 1,
+      ".lua": 3,
+      ".preset": 1,
+      ".url": 1
+    },
+    "unreadable_or_binary": [],
+    "excluded_media_suffixes": [
+      ".aseprite",
+      ".dll",
+      ".dylib",
+      ".flac",
+      ".gif",
+      ".jpg",
+      ".mp3",
+      ".ogg",
+      ".otf",
+      ".pdf",
+      ".png",
+      ".psd",
+      ".so",
+      ".ttf",
+      ".wav",
+      ".zip"
+    ],
+    "serialization_mode": 2,
+    "datasheets_files": [
+      "DataSheets/Balance/GoldEconomy.csv",
+      "DataSheets/Balance/LevelExperience.csv",
+      "DataSheets/Balance/README.md",
+      "DataSheets/Balance/StageHealth.csv",
+      "DataSheets/Localization/AssetInventory.json",
+      "DataSheets/Localization/CommonTranslations.tsv",
+      "DataSheets/Localization/FlowAssetAudit.json",
+      "DataSheets/Localization/FlowFixedTranslations.json",
+      "DataSheets/Localization/FlowNewAssetFields.json",
+      "DataSheets/Localization/FlowSourceAudit.json",
+      "DataSheets/Localization/FlowTranslations.json",
+      "DataSheets/Localization/GameText.csv",
+      "DataSheets/Localization/InkInventory.json",
+      "DataSheets/Localization/Inventory.json",
+      "DataSheets/Localization/README.md",
+      "DataSheets/Localization/SourceAudit.json",
+      "DataSheets/Localization/StaticUiBindings.json",
+      "DataSheets/Localization/UntranslatedAssets.json",
+      "DataSheets/Localization/UntranslatedInk.json"
+    ]
+  },
+  "deletion_guid_proof": {
+    "roots": [
+      "Assets",
+      "Packages",
+      "ProjectSettings",
+      "Tools",
+      "DataSheets"
+    ],
+    "no_ignore": true,
+    "matches": [
+      {
+        "path": "Assets/_Project/Editor/Tools/Abilities/GASGraphWindow.cs.meta",
+        "line": 2
+      },
+      {
+        "path": "Assets/_Project/Editor/Tools/Abilities/GameplayEffectEditor.cs.meta",
+        "line": 2
+      },
+      {
+        "path": "Assets/_Project/Editor/Tools/Abilities/AttributeSetEditor.cs.meta",
+        "line": 2
+      },
+      {
+        "path": "Assets/_Project/Editor/Tools/Abilities/AttributeDefinitionEditor.cs.meta",
+        "line": 2
+      },
+      {
+        "path": "Assets/_Project/Editor/Tools/Abilities/AbilitySystemEditor.cs.meta",
+        "line": 2
+      },
+      {
+        "path": "Assets/_Project/Editor/Tools/Abilities/AbilityDefinitionEditor.cs.meta",
+        "line": 2
+      },
+      {
+        "path": "Assets/_Project/Editor/Tools/Encyclopedia/EncyclopediaBookAssetPostprocessor.cs.meta",
+        "line": 2
+      },
+      {
+        "path": "Assets/_Project/Runtime/UI/Debug/UiRaycastDebugProbe.cs.meta",
+        "line": 2
+      },
+      {
+        "path": "Assets/_Project/Runtime/Presentation/VFX/Cues/GameplayCue_GroggyPresentation.cs.meta",
+        "line": 2
+      },
+      {
+        "path": "Assets/_Project/Runtime/Presentation/VFX/Afterimages/SpriteAfterimageEmitter2D.cs.meta",
+        "line": 2
+      },
+      {
+        "path": "Assets/_Project/Runtime/Presentation/VFX/Afterimages/AfterimageSnapshotFade2D.cs.meta",
+        "line": 2
+      },
+      {
+        "path": "Assets/_Project/Runtime/Presentation/VFX/AbilityPresentation/ParticleRendererRuntimeGuard2D.cs.meta",
+        "line": 2
+      },
+      {
+        "path": "Assets/_Project/Runtime/Presentation/Camera/CinemachineHitImpulseEmitter2D.cs.meta",
+        "line": 2
+      },
+      {
+        "path": "Assets/_Project/Runtime/UI/Inventory/Common/InventorySlideFadePresentation.cs.meta",
+        "line": 2
+      },
+      {
+        "path": "Assets/_Project/Runtime/Infrastructure/Rendering/Lighting/SpriteGlowPulse.cs.meta",
+        "line": 2
+      },
+      {
+        "path": "Assets/_Project/Runtime/UI/HUD/Status/SunMoonStatusHudBootstrap.cs.meta",
+        "line": 2
+      },
+      {
+        "path": "Assets/_Project/Runtime/UI/HUD/Status/PlayerStatusHudBootstrap.cs.meta",
+        "line": 2
+      },
+      {
+        "path": "Assets/_Project/Runtime/Infrastructure/Loading/PresentationAsyncAssetProviderProbe.cs.meta",
+        "line": 2
+      },
+      {
+        "path": "Assets/_Project/Runtime/Infrastructure/Loading/LoadingBootstrapConfigResolver.cs.meta",
+        "line": 2
+      },
+      {
+        "path": "Assets/_Project/Runtime/Features/Dialogue/DialogueVariables.cs.meta",
+        "line": 2
+      },
+      {
+        "path": "Assets/_Project/Runtime/Features/Bosses/ShadowBoss/WitchBasicAttack2RingTelegraph.cs.meta",
+        "line": 2
+      },
+      {
+        "path": "Assets/_Project/Runtime/Features/Bosses/ShadowBoss/States/WitchExtinguishState.cs.meta",
+        "line": 2
+      },
+      {
+        "path": "Assets/_Project/Runtime/Features/Bosses/ShadowBoss/RingTelegraphView.cs.meta",
+        "line": 2
+      },
+      {
+        "path": "Assets/_Project/Runtime/Features/Bosses/Common/FSM/Core/BossGroggyPresentation.cs.meta",
+        "line": 2
+      },
+      {
+        "path": "Assets/_Project/Runtime/Features/Monsters/Common/EnemyFacing2D.cs.meta",
+        "line": 2
+      },
+      {
+        "path": "Assets/_Project/Runtime/Core/Save/BossClearProgressStore.cs.meta",
+        "line": 2
+      },
+      {
+        "path": "Assets/_Project/Runtime/Features/Map/Shortcuts/AffectionShortcut.cs.meta",
+        "line": 2
+      },
+      {
+        "path": "Assets/_Project/Runtime/Features/Map/Puddles/PuddleIgnitionSource2D.cs.meta",
+        "line": 2
+      },
+      {
+        "path": "Assets/_Project/Runtime/Core/Cues/GameplayCueTagBridge.cs.meta",
+        "line": 2
+      },
+      {
+        "path": "Assets/_Project/Runtime/Core/Abilities/IAbilityCleanup.cs.meta",
+        "line": 2
+      },
+      {
+        "path": "Assets/_Project/Runtime/Features/Map/Events/RunMapEventInstanceBinder.cs.meta",
+        "line": 2
+      },
+      {
+        "path": "Assets/_Project/Runtime/Features/Loot/MonsterDrop.cs.meta",
+        "line": 2
+      }
+    ],
+    "incoming_references": []
+  },
+  "deleted_files": [
+    {
+      "path": "Assets/_Project/Runtime/Features/Bosses/Common/FSM/Core/BossGroggyPresentation.cs",
+      "guid": "82f8ce0711751d44c9109f5c3042e2f5",
+      "sha256": "419328d763fdf2fe2b53352eed99f76e8d4d19c64d3b69c977a00c17fed8f484",
+      "reason": "Uninstantiated legacy groggy tint/pulse component whose sole code consumer is the independently uninstantiated GameplayCue_GroggyPresentation; pair is a deletion candidate pending root decision."
+    },
+    {
+      "path": "Assets/_Project/Runtime/Features/Bosses/ShadowBoss/RingTelegraphView.cs",
+      "guid": "009ea0079fbc0404b9d95707a96d2270",
+      "sha256": "daa6ee8d44d4ef00b365f324565ef8bb1afb1ebd79e50a087d205bf44bba120e",
+      "reason": "Legacy self-created ring renderer is superseded and has no construction, field or asset roots."
+    },
+    {
+      "path": "Assets/_Project/Runtime/Features/Bosses/ShadowBoss/States/WitchExtinguishState.cs",
+      "guid": "b9fe4e1fc24347f8919127907e3bc070",
+      "sha256": "9cc3c166d63c33d083edaf030513ddbc68671a4fb11423643e16682f5df49685",
+      "reason": "Old extinguish state is not constructed and is superseded by WitchExtinguishPatternState."
+    },
+    {
+      "path": "Assets/_Project/Runtime/Features/Bosses/ShadowBoss/WitchBasicAttack2RingTelegraph.cs",
+      "guid": "d961c201283d8b6499731fc42ca4b0ed",
+      "sha256": "9d4174152f18019b5fdb506b64e7ef994fe750d2be3dc4e8905adf98b2702f98",
+      "reason": "Second legacy ring renderer has no roots and current annulus attack uses common telegraph presentation."
+    },
+    {
+      "path": "Assets/_Project/Runtime/Features/Map/Events/RunMapEventInstanceBinder.cs",
+      "guid": "ed8b85ffe8144ad583cd04f724d17825",
+      "sha256": "d357c775145f3d2873c98bf163b559e771cda4c10b4c0042d4852b89d15efc92",
+      "reason": "Unused generic inspector-event bridge; concrete AlarmBell, Parcel and Buffy interactables call RunMapEventProgress directly."
+    },
+    {
+      "path": "Assets/_Project/Runtime/Features/Map/Puddles/PuddleIgnitionSource2D.cs",
+      "guid": "9dfcb855039d2fd44b18a41363135a4f",
+      "sha256": "5fe852427c9bc054dd15e4eea3eba705ee15dce7b70c612679e1f5bcbcc88e7b",
+      "reason": "Unreferenced ignition trigger wrapper; live fire/candlestick components perform ignition themselves."
+    },
+    {
+      "path": "Assets/_Project/Runtime/Features/Map/Shortcuts/AffectionShortcut.cs",
+      "guid": "7f329b8241c413142a42a2b596bebc10",
+      "sha256": "d6ddf9dafc8245cdd8c611cc9c9bbbcbc00eed918788f81543630a594199e6b2",
+      "reason": "Legacy separate affection shortcut has no authored instance or creation root; current DoorObject already owns affection-locked door behavior."
+    },
+    {
+      "path": "Assets/_Project/Runtime/Features/Monsters/Common/EnemyFacing2D.cs",
+      "guid": "1f66be008db92864ea43213f26b6ff24",
+      "sha256": "3c9acd2988ecbbb4c31bfdb5f88418c09ba50eb791889faf47ff5a4b70956724",
+      "reason": "Unconnected facing MonoBehaviour has no named code, GUID or asset roots in full index."
+    },
+    {
+      "path": "Assets/_Project/Editor/Tools/Encyclopedia/EncyclopediaBookAssetPostprocessor.cs",
+      "guid": "32cac2ec091066645b0a93f033570969",
+      "sha256": "0feccdb96c6a3071656c9c4204cc1fa45767bf47b9e48b3fc4ce32a714a140f7",
+      "reason": "Empty AssetPostprocessor has no import callbacks or members; no behavior to retain."
+    },
+    {
+      "path": "Assets/_Project/Editor/Tools/Abilities/AttributeDefinitionEditor.cs",
+      "guid": "a165c02a7cd202844baffcf85932659c",
+      "sha256": "88dee144163c3e657bfe1eab53b97727271a70641605943c017997e15b0ad244",
+      "reason": "Custom inspector only delegates to the default Editor inspector; no authored UI or state."
+    },
+    {
+      "path": "Assets/_Project/Editor/Tools/Abilities/GameplayEffectEditor.cs",
+      "guid": "88c64dc3da6c19c479ab6b94bd330155",
+      "sha256": "302bf1e38d64aed56e8b35bc67c010339e90a8771c9e83114e3e155e7a544cc7",
+      "reason": "Registered custom inspector contains only a commented-out obsolete implementation."
+    },
+    {
+      "path": "Assets/_Project/Editor/Tools/Abilities/AttributeSetEditor.cs",
+      "guid": "7df72ce373b10bb4e8f82eb20536072d",
+      "sha256": "ee7ecc22b6154fcd5c73dba4dfab1f0c1be9e74eff11df6154a3fbdb744a05f1",
+      "reason": "Active inspector delegates only to base; private reflection helper is used only by commented code."
+    },
+    {
+      "path": "Assets/_Project/Editor/Tools/Abilities/AbilitySystemEditor.cs",
+      "guid": "e8be0fe7a1e099a4482560a1d6dd272d",
+      "sha256": "ec12fffededc06ce308506e5b4abcb160cfc6fc15c458d96817c906f3dd57477",
+      "reason": "Entire custom editor type is commented out; compilation unit only contains unused imports and an empty namespace."
+    },
+    {
+      "path": "Assets/_Project/Editor/Tools/Abilities/AbilityDefinitionEditor.cs",
+      "guid": "f0813b63b9fc8ee40b91d375a84a32f3",
+      "sha256": "88bf4d4dc2f4b55aa5cb066da45398a71bd55879e972450db52b5299dfeb9f5e",
+      "reason": "Only base.OnInspectorGUI executes; preceding custom inspector implementation is entirely commented out."
+    },
+    {
+      "path": "Assets/_Project/Editor/Tools/Abilities/GASGraphWindow.cs",
+      "guid": "32433f905ace93146a1c3b912b854233",
+      "sha256": "623067116d9c8e40e95f15978c63997a18353251c2e69ceb26c14c88a8f7ddb5",
+      "reason": "Entire 207-line graph window is commented out, so it defines no compiled type, menu or behavior."
+    },
+    {
+      "path": "Assets/_Project/Runtime/Core/Abilities/IAbilityCleanup.cs",
+      "guid": "9ea432e6d4a91734abd7a9a469ce0c92",
+      "sha256": "48b86599a09ebc0a5e1ba5998c87edfa12bfe16bfaa6c1b30272b2a31c514c19",
+      "reason": "Seven-line IAbilityCleanup interface has no implementations, casts, calls or registration roots in current repository source/text search."
+    },
+    {
+      "path": "Assets/_Project/Runtime/Core/Cues/GameplayCueTagBridge.cs",
+      "guid": "6d4807fbc99a2f14ba7eaaba8f4ff304",
+      "sha256": "c44764bef73b5ac6e2da3d868cab9b0bca6a84c95d698c1bc3b7410e4a4bdd22",
+      "reason": "Tag-to-cue MonoBehaviour has no observed attached asset, constructor/AddComponent caller or type/string consumer in repository."
+    },
+    {
+      "path": "Assets/_Project/Runtime/Core/Save/BossClearProgressStore.cs",
+      "guid": "7c7e73c78a5a40d4897296a7e739f820",
+      "sha256": "47ea0f5a16abb5bf54ed602091ec04dfbc976dd9d0a2110d985408a0d5bf0862",
+      "reason": "Boss-clear facade has no repository caller or dynamic/asset root; underlying BossClearProgressSaveData remains separately used schema."
+    },
+    {
+      "path": "Assets/_Project/Runtime/Presentation/VFX/Cues/GameplayCue_GroggyPresentation.cs",
+      "guid": "067dd9e183d2190468b161a1cd84d921",
+      "sha256": "2f0e98534af2132be30cb189cf5988364bd20d3f8089ab70607323fb35628a5d",
+      "reason": "Unrooted legacy adapter only forwards cue callbacks to unrooted BossGroggyPresentation; propose whole-file removal to root."
+    },
+    {
+      "path": "Assets/_Project/Runtime/Features/Dialogue/DialogueVariables.cs",
+      "guid": "44e23f6e2b2316c4d92f641988888b46",
+      "sha256": "e0d581fccc8acd7920e4dd6672b9c4c6604b671635ca4ca3d1098513525fd82c",
+      "reason": "Unreferenced legacy Ink global-variable synchronizer with empty SaveVariables placeholder."
+    },
+    {
+      "path": "Assets/_Project/Runtime/Presentation/Camera/CinemachineHitImpulseEmitter2D.cs",
+      "guid": "4daf1bb0fea9be64abbf7bccc586622a",
+      "sha256": "321d467dd1f953cda58969e1b98fe7d31463ea850738328106d33bd0a1ccc287",
+      "reason": "Unrooted legacy hit-shake adapter has no source or serialized consumer."
+    },
+    {
+      "path": "Assets/_Project/Runtime/Presentation/VFX/Afterimages/AfterimageSnapshotFade2D.cs",
+      "guid": "89b707a67f114c6418e676a9fda59909",
+      "sha256": "c279462e9e01679403a850344fe47902555792991e48cf11e892208fd996fd96",
+      "reason": "Empty three-line comment-only compatibility stub defines no runtime type and has no GUID incoming reference."
+    },
+    {
+      "path": "Assets/_Project/Runtime/Presentation/VFX/Afterimages/SpriteAfterimageEmitter2D.cs",
+      "guid": "4fc1650fda3d8cb41b82c9ad4d5b00c9",
+      "sha256": "7c2828850f6626d372de7e18fb192a84b960919901d19764f4412417e32a4a46",
+      "reason": "Empty three-line compatibility stub after implementation consolidation; active same-named implementation is in AbilityPresentation folder."
+    },
+    {
+      "path": "Assets/_Project/Runtime/Presentation/VFX/AbilityPresentation/ParticleRendererRuntimeGuard2D.cs",
+      "guid": "05017741b1c62b7459a5545ffbd569de",
+      "sha256": "e995c98b0a91354d032434f77c6a0b0a42fbf3c4a73625e202aaf138f4be82a1",
+      "reason": "Uninstantiated diagnostic MonoBehaviour: no authored component, factory registration, direct caller or dynamic type-string root found."
+    },
+    {
+      "path": "Assets/_Project/Runtime/UI/Debug/UiRaycastDebugProbe.cs",
+      "guid": "0b8298c0f7e940b08a8f21b4480f7f39",
+      "sha256": "439bad9f38558af6318ba7ecd385f509bbb7912eba1feecfd16776530602f987",
+      "reason": "Dormant manual F8 raycast diagnostic has no authored attachment, source creator, menu or runtime registration."
+    },
+    {
+      "path": "Assets/_Project/Runtime/UI/Inventory/Common/InventorySlideFadePresentation.cs",
+      "guid": "5a6fb47445fc49809ec8028a84e6c009",
+      "sha256": "40392df559e624e798b8ee1929084f8d06fb3a908e5597de0634fe3cbd8e1592",
+      "reason": "Empty compatibility subclass has no incoming code, GUID attachment or symbol/name reference, unlike dialogue counterpart."
+    },
+    {
+      "path": "Assets/_Project/Runtime/UI/HUD/Status/PlayerStatusHudBootstrap.cs",
+      "guid": "3eb459a90623dfd48b2bcabe0da1bae0",
+      "sha256": "c478f6c8da2940d82505522f5bd15e352780895ee2feb0ce9e29164cb03a01ea",
+      "reason": "Empty compatibility shell explicitly no longer initializes status sources; no existing consumer needs type compatibility."
+    },
+    {
+      "path": "Assets/_Project/Runtime/UI/HUD/Status/SunMoonStatusHudBootstrap.cs",
+      "guid": "e43d1f85a3484207b2ad661521948fb4",
+      "sha256": "8401a529b1f7fabc04e797b32aff27b1923b442f635880a41b67e1deaf50bc0e",
+      "reason": "Empty compatibility shell explicitly replaced by weapon inventory-owned status source attachment."
+    },
+    {
+      "path": "Assets/_Project/Runtime/Features/Loot/MonsterDrop.cs",
+      "guid": "623d1a7874689e94ab8842f63f75a75e",
+      "sha256": "272b4e828bf3ca7032703dc9bb098c9ecd121b2bb000523c89850cb098e0f036",
+      "reason": "Unattached legacy monster-death event adapter has no creation, animation-event, method, or GUID roots. LootManager only subscribes to an event that nothing can raise."
+    },
+    {
+      "path": "Assets/_Project/Runtime/Infrastructure/Rendering/Lighting/SpriteGlowPulse.cs",
+      "guid": "bed689a8074907246b933941cffa35c5",
+      "sha256": "e6ba7867cd21aa4f2e058ae105d7bd8d9b05164c6bc384332857c6d8084921ca",
+      "reason": "호출·에셋 연결이 없는 glow 시각 컴포넌트"
+    },
+    {
+      "path": "Assets/_Project/Runtime/Infrastructure/Loading/LoadingBootstrapConfigResolver.cs",
+      "guid": "5a3f2c72dcb146e1b1276516f544764a",
+      "sha256": "5f06be7f604d020c6b85f1e67cdf7586f6d239cbb7308a3ab3bec736dae4e0e0",
+      "reason": "미사용 bootstrap config 조회 facade"
+    },
+    {
+      "path": "Assets/_Project/Runtime/Infrastructure/Loading/PresentationAsyncAssetProviderProbe.cs",
+      "guid": "e4f9384e8ba94be194831810219f2b64",
+      "sha256": "ff3e1064c4af25396f6ca0df9e64f14c49d2d370f64cd0085b7c91010bab0534",
+      "reason": "연결되지 않은 지연 provider 실험 컴포넌트"
+    }
+  ],
+  "verification": {
+    "body_rows": 1612,
+    "unique_paths": 1612,
+    "missing_paths": 0,
+    "baseline_sha_mismatches": 0,
+    "unity_editor": "6000.4.2f1",
+    "unity_import_exit_code": 0,
+    "unity_cs_errors": 0,
+    "msbuild_editor_exit_code": 0,
+    "msbuild_retained_changed_coverage": 117,
+    "active_build_graph_deleted_references": 0,
+    "changed_retained_metas": 0,
+    "asset_settings_changes_during_import": [],
+    "automated_tests": "not run",
+    "play_mode": "not run",
+    "binary_assets_and_external_assemblies": "not inspected internally",
+    "msbuild_final_warnings": 401,
+    "markdown_local_links_checked": 1735,
+    "markdown_broken_links": 0,
+    "git_diff_check_exit_code": 0,
+    "current_source_sha_mismatches": 0
+  },
+  "doc_impact": {
+    "categories": [
+      "SessionLog",
+      "StructureMemory",
+      "RefactorBacklog",
+      "Presentation HTML stale candidate"
+    ],
+    "error_log_updated": false,
+    "decision_log_updated": false,
+    "presentation_html_modified": false,
+    "presentation_html_stale_candidate": "Docs/Presentation/refactor-board.html: BossDrop compatibility restoration omitted; ask nadoman354 for approval."
+  },
+  "initial_classifications": {
+    "delete": 32,
+    "merge": 35,
+    "keep": 1314,
+    "hold": 231
+  },
+  "classification_as_of": "2026-11-11",
+  "reclassification": {
+    "date": "2026-11-11",
+    "scope": "previous hold rows only",
+    "previous_hold": 231,
+    "to_keep": 201,
+    "to_merge": 16,
+    "still_hold": 14,
+    "decision_groups": 9,
+    "unique_reviewed_paths": 231,
+    "source_state_checked": 1612,
+    "source_state_drift": 0,
+    "source_asset_meta_edits": 0,
+    "previous_evidence_and_risks_preserved": true,
+    "build_tests_unity_run": "not rerun; documentation-only",
+    "report": "reclassification-2026-11-11.md",
+    "verification": {
+      "total_paths": 1612,
+      "unique_paths": 1612,
+      "reclassified_original_hold_rows": 231,
+      "unrelated_rows_unchanged": 1381,
+      "old_evidence_asset_review_risk_preserved": 231,
+      "source_sha_or_deleted_state_unchanged": 1612,
+      "remaining_hold_with_question_and_exit": 14,
+      "decision_groups": 9,
+      "new_merge_with_target_and_prerequisites": 16,
+      "area_markdown_totals_match": true,
+      "markdown_local_links_checked": 2006,
+      "broken_links": 0,
+      "git_diff_check_exit_code": 0,
+      "tests_build_unity": "not run"
+    }
+  }
+}

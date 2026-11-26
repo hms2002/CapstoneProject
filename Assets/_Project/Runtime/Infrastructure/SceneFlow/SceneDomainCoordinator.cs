@@ -217,7 +217,8 @@ public sealed class SceneDomainCoordinator : MonoBehaviour
             FindFirstObjectByType<GameDataManager>(FindObjectsInactive.Include);
         if (gameDataManager != null)
         {
-            gameDataManager.LoadSlot(SceneDomainDevelopmentStartPolicy.DevelopmentDefaultSlotIndex);
+            if (!gameDataManager.LoadSlot(SceneDomainDevelopmentStartPolicy.DevelopmentDefaultSlotIndex))
+                return;
             gameDataManager.EnsureData().hasInitializedProfile = true;
         }
 

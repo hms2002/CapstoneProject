@@ -261,6 +261,8 @@ Fast context map for runtime relic work. Source-of-truth rules still live in `Do
 
 ## Ownership And Lifecycle
 
+- `RelicInventory.RestoreShellState` snapshots old entry/token contexts before resizing or replacing slots, detaches their restore hooks, unregisters token-owned procs and destroys the old tokens. Repeating restore on the same player therefore does not silently orphan the previous hooks.
+- Each old entry loses its token immediately before its detach callback; entries whose token was replaced by a callback are skipped. Cleanup uses finally for the current token. A throwing proc Dispose can still interrupt the manager's remaining unregister loop; this is not a general restore transaction or a blanket modifier reset.
 - Equip and restore paths call the relic logic with a `RelicContext`; modifier sources should be scoped to `ctx.token` unless a temporary buff needs an independent runtime token.
 - Unequip must remove all permanent modifiers sourced by `ctx.token` and unregister any proc objects registered through `RelicProcManager`.
 - Event-driven relics should use `RelicProcManager` instead of adding new long-lived managers or scene objects.

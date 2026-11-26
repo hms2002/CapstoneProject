@@ -105,7 +105,6 @@ public sealed class FragmentBladeRuntimeData : WeaponRuntimeData
     {
         maxShardCount = loadout != null ? loadout.MaxShardCount : 6;
         maxShardCount = Mathf.Max(1, maxShardCount);
-        EnsureShardCapacity(maxShardCount);
         RebindAllShards();
     }
 

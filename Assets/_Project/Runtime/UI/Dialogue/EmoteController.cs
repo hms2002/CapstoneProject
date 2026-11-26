@@ -52,8 +52,11 @@ public class EmoteController : MonoBehaviour
         emoteSequence.OnComplete(() => gameObject.SetActive(false));
     }
 
-    private void OnDestroy()
+    private void OnDisable()
     {
         if (emoteSequence != null) emoteSequence.Kill();
+        emoteSequence = null;
+        // A disabled parent must also return this emote to the inactive pool.
+        gameObject.SetActive(false);
     }
 }

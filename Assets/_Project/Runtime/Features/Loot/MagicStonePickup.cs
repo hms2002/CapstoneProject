@@ -50,7 +50,9 @@ public class MagicStonePickup : MonoBehaviour
 
     public bool TryCollectForTravel(Transform player)
     {
-        if (collected || targetPlayer == null || targetPlayer != player) return true;
+        if (collected || !isActiveAndEnabled || player == null) return true;
+        if (targetPlayer == null) targetPlayer = PlayerRuntimeRegistry.GetPlayerTransform();
+        if (targetPlayer != player) return true;
         Collect();
         return collected;
     }

@@ -921,7 +921,6 @@ public sealed class DemonKingController : BossControllerBase
             return null;
         }
 
-        StripCopiedBossBehaviours(swordObject);
         egoSword = swordObject.GetComponent<EgoSwordActor>();
         if (egoSword == null)
         {
@@ -1666,34 +1665,4 @@ public sealed class DemonKingController : BossControllerBase
         TryFaceTargetX(CurrentTarget.position.x, AutoFaceTargetDeadZone);
     }
 
-    private static void StripCopiedBossBehaviours(GameObject swordObject)
-    {
-        if (swordObject == null)
-            return;
-
-        MonoBehaviour[] behaviours = swordObject.GetComponents<MonoBehaviour>();
-        for (int i = 0; i < behaviours.Length; i++)
-        {
-            MonoBehaviour behaviour = behaviours[i];
-            if (behaviour == null || behaviour is EgoSwordActor)
-                continue;
-
-            string typeName = behaviour.GetType().Name;
-            bool isCopiedBossBehaviour =
-                behaviour is BossControllerBase ||
-                typeName.StartsWith("Witch") ||
-                typeName.Contains("Boss");
-
-            if (isCopiedBossBehaviour)
-                UnityEngine.Object.Destroy(behaviour);
-        }
-
-        AbilitySystem copiedAbilitySystem = swordObject.GetComponent<AbilitySystem>();
-        if (copiedAbilitySystem != null)
-            UnityEngine.Object.Destroy(copiedAbilitySystem);
-
-        EntityCollisionProfile2D collisionProfile = swordObject.GetComponent<EntityCollisionProfile2D>();
-        if (collisionProfile != null)
-            collisionProfile.SetBodyCollisionMode(EntityCollisionProfile2D.BodyCollisionMode.Disabled);
-    }
 }

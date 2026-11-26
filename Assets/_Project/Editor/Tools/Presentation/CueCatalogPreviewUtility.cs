@@ -77,26 +77,7 @@ namespace CapstonePresentation.EditorTools
             if (cue == null || !cue.HasAnyContent)
                 return false;
 
-            StopPreview();
-            currentCue = cue;
-            currentOwner = cue;
-            currentPreviewLabel = cue.name;
-
-            WorldPresentationHook presentation = cue.Presentation;
-            PreviewPose pose = ResolvePreviewPose();
-            bool playedAny = false;
-
-            playedAny |= AddWorldPresentation(presentation);
-
-            if (!playedAny)
-            {
-                currentCue = null;
-                currentOwner = null;
-                currentPreviewLabel = null;
-            }
-
-            UnityEditorInternal.InternalEditorUtility.RepaintAllViews();
-            return playedAny;
+            return PlayWorldPresentation(cue.Presentation, cue, cue.name);
         }
 
         public static bool PlayWorldPresentation(
@@ -248,7 +229,8 @@ namespace CapstonePresentation.EditorTools
                 return;
             }
 
-            DrawRenderedPreview(rect, cue);
+            DrawRenderedPreview(rect);
+            DrawPreviewOverlay(rect, cue);
         }
 
         public static void DrawPreview(Rect rect, UnityEngine.Object owner, string idleMessage)
@@ -361,7 +343,7 @@ namespace CapstonePresentation.EditorTools
             UnityEditorInternal.InternalEditorUtility.RepaintAllViews();
         }
 
-        private static void DrawRenderedPreview(Rect rect, PresentationCueSO cue)
+        private static void DrawRenderedPreview(Rect rect)
         {
             Bounds bounds = CalculatePreviewBounds();
             float aspect = Mathf.Max(1f, rect.width / Mathf.Max(1f, rect.height));
@@ -395,43 +377,11 @@ namespace CapstonePresentation.EditorTools
             Texture previewTexture = previewUtility.EndPreview();
             GUI.DrawTexture(rect, previewTexture, ScaleMode.StretchToFill, false);
             DrawPreviewBorder(rect);
-            DrawPreviewOverlay(rect, cue);
         }
 
         private static void DrawRenderedPreview(Rect rect, string overlay)
         {
-            Bounds bounds = CalculatePreviewBounds();
-            float aspect = Mathf.Max(1f, rect.width / Mathf.Max(1f, rect.height));
-            Vector3 center = bounds.center;
-
-            Vector3 shakeOffset = CalculateShakeOffset(bounds.extents.magnitude);
-
-            previewUtility.BeginPreview(rect, GUIStyle.none);
-
-            Camera previewCamera = previewUtility.camera;
-            previewCamera.clearFlags = CameraClearFlags.Color;
-            previewCamera.backgroundColor = new Color(0.12f, 0.12f, 0.14f, 1f);
-            previewCamera.orthographic = true;
-            previewCamera.nearClipPlane = 0.01f;
-            previewCamera.farClipPlane = 100f;
-
-            float orthoSize = Mathf.Max(
-                1.25f,
-                Mathf.Max(bounds.extents.y * 1.25f, bounds.extents.x * 1.25f / aspect));
-
-            previewCamera.orthographicSize = orthoSize;
-            previewCamera.transform.position = center + shakeOffset + new Vector3(0f, 0f, -10f);
-            previewCamera.transform.rotation = Quaternion.identity;
-
-            previewUtility.lights[0].intensity = 1.1f;
-            previewUtility.lights[0].transform.rotation = Quaternion.Euler(30f, 30f, 0f);
-            previewUtility.lights[1].intensity = 1.1f;
-
-            previewCamera.Render();
-
-            Texture previewTexture = previewUtility.EndPreview();
-            GUI.DrawTexture(rect, previewTexture, ScaleMode.StretchToFill, false);
-            DrawPreviewBorder(rect);
+            DrawRenderedPreview(rect);
 
             GUI.Label(
                 new Rect(rect.x + 8f, rect.y + 6f, rect.width - 16f, 20f),

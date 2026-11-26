@@ -370,7 +370,7 @@ public sealed class EgoSwordActor : MonoBehaviour
         wallMask = newWallMask;
         useCrossPatternNext = false;
         state = SwordState.Flying;
-        PlayAuraStartAnimation(playIdleAfterStart: true);
+        PlayAuraStartAnimation();
         StartSwordSpinEffect();
         BeginAfterimage();
         StartThrowLoopSound(throwLoopSound);
@@ -1057,7 +1057,7 @@ public sealed class EgoSwordActor : MonoBehaviour
         if (IsSubPatternCancelled(spec))
             yield break;
 
-        yield return RunLaserPair(Vector2.right, Vector2.up, spec, laserFireSound, playFireSound: true);
+        yield return RunLaserPair(Vector2.right, Vector2.up, spec, laserFireSound);
         if (IsSubPatternCancelled(spec))
             yield break;
 
@@ -1065,16 +1065,14 @@ public sealed class EgoSwordActor : MonoBehaviour
             new Vector2(1f, 1f).normalized,
             new Vector2(1f, -1f).normalized,
             spec,
-            laserFireSound,
-            playFireSound: true);
+            laserFireSound);
     }
 
     private IEnumerator RunLaserPair(
         Vector2 firstDirection,
         Vector2 secondDirection,
         AbilitySpec spec,
-        SoundRef laserFireSound,
-        bool playFireSound)
+        SoundRef laserFireSound)
     {
         if (IsSubPatternCancelled(spec))
             yield break;
@@ -1092,7 +1090,7 @@ public sealed class EgoSwordActor : MonoBehaviour
         telegraph?.SpawnDetachedView(CreateLaserSpec(firstWarningLine, warningSeconds));
         telegraph?.SpawnDetachedView(CreateLaserSpec(secondWarningLine, warningSeconds));
         if (shouldSyncAuraWithLaser)
-            PlayAuraStartAnimation(playIdleAfterStart: true);
+            PlayAuraStartAnimation();
 
         float warningElapsed = 0f;
         while (warningElapsed < warningSeconds)
@@ -1110,8 +1108,7 @@ public sealed class EgoSwordActor : MonoBehaviour
             PlayAuraIdleAnimation();
         }
 
-        if (playFireSound)
-            PlayActorSound(laserFireSound, laserOrigin);
+        PlayActorSound(laserFireSound, laserOrigin);
 
         DemonKingEgoLaserVfx[] firstLaserVfx = SpawnLaserLineVfx(firstAttackLine, attackSeconds);
         DemonKingEgoLaserVfx[] secondLaserVfx = SpawnLaserLineVfx(secondAttackLine, attackSeconds);
@@ -1763,17 +1760,16 @@ public sealed class EgoSwordActor : MonoBehaviour
 
     private void PlayVerticalAuraAnimation()
     {
-        PlayAuraStartAnimation(playIdleAfterStart: true);
+        PlayAuraStartAnimation();
     }
 
-    private void PlayAuraStartAnimation(bool playIdleAfterStart)
+    private void PlayAuraStartAnimation()
     {
         StopVerticalAuraAnimation();
         if (!PlayAuraStartState(out float startLength))
             return;
 
-        if (playIdleAfterStart)
-            verticalAuraAnimationRoutine = StartCoroutine(CoPlayAuraIdleAfterStart(startLength));
+        verticalAuraAnimationRoutine = StartCoroutine(CoPlayAuraIdleAfterStart(startLength));
     }
 
     private void PlayRecallAuraStartup()
