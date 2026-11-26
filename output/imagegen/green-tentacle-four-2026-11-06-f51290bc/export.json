@@ -1,0 +1,96 @@
+[
+  {
+    "key": "01-hook-f51290bc",
+    "name": "갈고리형",
+    "native": "01-hook-f51290bc-32x32.png",
+    "source": "C:\\Users\\user\\Desktop\\CapstoneProject\\output\\imagegen\\green-tentacle-four-2026-11-06-f51290bc\\01-hook-f51290bc-source.png",
+    "sourceMaterialBounds": [
+      119,
+      109,
+      1133,
+      1186
+    ],
+    "materialSize": [
+      23,
+      24
+    ],
+    "samplingPhaseY": 0.5,
+    "palette": [
+      "#363232",
+      "#56774A",
+      "#5DA16E",
+      "#B1D368"
+    ]
+  },
+  {
+    "key": "02-spiral-f51290bc",
+    "name": "나선형",
+    "native": "02-spiral-f51290bc-32x32.png",
+    "source": "C:\\Users\\user\\Desktop\\CapstoneProject\\output\\imagegen\\green-tentacle-four-2026-11-06-f51290bc\\02-spiral-f51290bc-source.png",
+    "sourceMaterialBounds": [
+      120,
+      179,
+      1119,
+      1148
+    ],
+    "materialSize": [
+      24,
+      23
+    ],
+    "samplingPhaseY": 0.5,
+    "palette": [
+      "#363232",
+      "#56774A",
+      "#5DA16E",
+      "#B1D368"
+    ]
+  },
+  {
+    "key": "03-twin-f51290bc",
+    "name": "두 갈래형",
+    "native": "03-twin-f51290bc-32x32.png",
+    "source": "C:\\Users\\user\\Desktop\\CapstoneProject\\output\\imagegen\\green-tentacle-four-2026-11-06-f51290bc\\03-twin-f51290bc-source.png",
+    "sourceMaterialBounds": [
+      101,
+      101,
+      1178,
+      1187
+    ],
+    "materialSize": [
+      24,
+      24
+    ],
+    "samplingPhaseY": 0.5,
+    "palette": [
+      "#363232",
+      "#56774A",
+      "#5DA16E",
+      "#B1D368"
+    ]
+  },
+  {
+    "key": "04-crystal-f51290bc",
+    "name": "수정에 감긴 촉수",
+    "native": "04-crystal-f51290bc-32x32.png",
+    "source": "C:\\Users\\user\\Desktop\\CapstoneProject\\output\\imagegen\\green-tentacle-four-2026-11-06-f51290bc\\04-crystal-f51290bc-source.png",
+    "sourceMaterialBounds": [
+      144,
+      152,
+      1110,
+      1173
+    ],
+    "materialSize": [
+      23,
+      24
+    ],
+    "samplingPhaseY": 0.5,
+    "palette": [
+      "#363232",
+      "#56774A",
+      "#5DA16E",
+      "#B1D368",
+      "#9D5789",
+      "#BE8EC1"
+    ]
+  }
+]

@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6591e5c22257414ab0e679bbf7b06ba6, type: 3}
+  m_Name: BuffyTrainingReward
+  m_EditorClassIdentifier: Gameplay::InfoOnlyAffectionEffect
+  rewardText: "\uB2E4\uC74C \uB7F0\uBD80\uD130 \uBC84\uD53C\uC758 \uBC14\uC704 \uD6C8\uB828\uC774
+    \uD574\uAE08\uB429\uB2C8\uB2E4."
+  rewardIcon: {fileID: 7068155585920527583, guid: 97bb9d1d22da5f8428d064b00b901f4b, type: 3}

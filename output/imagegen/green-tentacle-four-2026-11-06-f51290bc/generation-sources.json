@@ -1,0 +1,190 @@
+[
+  {
+    "key": "01-hook-f51290bc",
+    "name": "갈고리형",
+    "source": "C:\\Users\\user\\Desktop\\CapstoneProject\\output\\imagegen\\green-tentacle-four-2026-11-06-f51290bc\\01-hook-f51290bc-source.png",
+    "palette": [
+      "#363232",
+      "#56774A",
+      "#5DA16E",
+      "#B1D368"
+    ],
+    "material_bbox": [
+      119,
+      109,
+      1133,
+      1186
+    ],
+    "preserve_alpha_holes": []
+  },
+  {
+    "key": "02-spiral-f51290bc",
+    "name": "나선형",
+    "source": "C:\\Users\\user\\Desktop\\CapstoneProject\\output\\imagegen\\green-tentacle-four-2026-11-06-f51290bc\\02-spiral-f51290bc-source.png",
+    "palette": [
+      "#363232",
+      "#56774A",
+      "#5DA16E",
+      "#B1D368"
+    ],
+    "material_bbox": [
+      120,
+      179,
+      1119,
+      1148
+    ],
+    "preserve_alpha_holes": [
+      [
+        15,
+        11
+      ],
+      [
+        16,
+        11
+      ],
+      [
+        17,
+        11
+      ],
+      [
+        18,
+        11
+      ],
+      [
+        16,
+        12
+      ],
+      [
+        17,
+        12
+      ],
+      [
+        18,
+        12
+      ],
+      [
+        17,
+        13
+      ],
+      [
+        18,
+        13
+      ],
+      [
+        16,
+        14
+      ],
+      [
+        17,
+        14
+      ],
+      [
+        18,
+        14
+      ],
+      [
+        12,
+        15
+      ],
+      [
+        13,
+        15
+      ],
+      [
+        14,
+        15
+      ],
+      [
+        15,
+        15
+      ],
+      [
+        16,
+        15
+      ],
+      [
+        17,
+        15
+      ],
+      [
+        15,
+        16
+      ],
+      [
+        16,
+        16
+      ]
+    ]
+  },
+  {
+    "key": "03-twin-f51290bc",
+    "name": "두 갈래형",
+    "source": "C:\\Users\\user\\Desktop\\CapstoneProject\\output\\imagegen\\green-tentacle-four-2026-11-06-f51290bc\\03-twin-f51290bc-source.png",
+    "palette": [
+      "#363232",
+      "#56774A",
+      "#5DA16E",
+      "#B1D368"
+    ],
+    "material_bbox": [
+      101,
+      101,
+      1178,
+      1187
+    ],
+    "preserve_alpha_holes": []
+  },
+  {
+    "key": "04-crystal-f51290bc",
+    "name": "수정에 감긴 촉수",
+    "source": "C:\\Users\\user\\Desktop\\CapstoneProject\\output\\imagegen\\green-tentacle-four-2026-11-06-f51290bc\\04-crystal-f51290bc-source.png",
+    "palette": [
+      "#363232",
+      "#56774A",
+      "#5DA16E",
+      "#B1D368",
+      "#9D5789",
+      "#BE8EC1"
+    ],
+    "material_bbox": [
+      144,
+      152,
+      1110,
+      1173
+    ],
+    "preserve_alpha_holes": [
+      [
+        18,
+        10
+      ],
+      [
+        19,
+        10
+      ],
+      [
+        20,
+        10
+      ],
+      [
+        19,
+        11
+      ],
+      [
+        20,
+        11
+      ],
+      [
+        19,
+        12
+      ],
+      [
+        20,
+        12
+      ],
+      [
+        19,
+        13
+      ]
+    ]
+  }
+]

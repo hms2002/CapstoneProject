@@ -1,0 +1,56 @@
+[
+  {
+    "key": "01-hook-f51290bc",
+    "name": "갈고리형",
+    "subject": "One wide upward-curving J-hook tentacle. Start with a plump base in the lower right, curve upward toward the left and end in one short rounded inward hook. Show three prominent suction cups along the inner edge. Simple classic thick octopus silhouette, with one generous open notch within the curl.",
+    "palette": [
+      "#363232",
+      "#56774A",
+      "#5DA16E",
+      "#B1D368"
+    ],
+    "prompt": "Use case: stylized-concept. Generate one single GREEN OCTOPUS TENTACLE relic inventory icon for a fantasy top-down roguelike. The fleshy sculptural object is cute and chunky, with a thick base tapering to a rounded curled tip and two to four clearly readable suction cups on the visible inner plane. Cups should be simple pale-green little oval pads with a dark green middle or lower edge, at most 3–4 logical pixels wide, evenly spaced, no intricate ring texture. Green clearly dominates. The tentacle has no face, eyes, head, leaves, red cut flesh, droplets, tiny external pieces, decoration or VFX.\nVisual style: hand-placed retro Aseprite pixel illustration on a logical 32 by 32 grid. Like a chunky old RPG icon of a bandage, broken gold crown, or purple cracked stone: one compact bold silhouette, broad flat color planes, a single broad shadow plane per material, no thin bits, no dithering, no gradients, no subpixels, no noise or specular trim. Charcoal #363232 exterior outline about two logical pixels wide, with softly stepped outside corners. Two fully transparent logical pixel margins on all edges. Fit the art within a 28x28 occupied region including outline. Actual transparent background, no cast shadow, no text, one object cluster only, no spritesheet. The distinctive tentacle curves and big suction cups should read at the 32px game size.\nVariant composition: One wide upward-curving J-hook tentacle. Start with a plump base in the lower right, curve upward toward the left and end in one short rounded inward hook. Show three prominent suction cups along the inner edge. Simple classic thick octopus silhouette, with one generous open notch within the curl.\nExclusive palette: #363232, #56774A, #5DA16E, #B1D368. Use this exact limited palette.",
+    "source": "C:/Users/user/.codex/generated_images/01a17b9a-dd0d-7952-934c-baa8ac291ab7/exec-48c92eab-04b0-4ba4-8660-fd3644286136.png"
+  },
+  {
+    "key": "02-spiral-f51290bc",
+    "name": "나선형",
+    "subject": "One fat tentacle coiled inward like a broad irregular spiral, lying at a slight three-quarter angle. Chunky sweeping coil with one small visible transparent opening in the curl, its rounded tip turned back toward the thick outer base. Three or four clearly visible suction cups run along the near-facing lower arc. Avoid regular spring or perfect circle, make it fleshy and organic.",
+    "palette": [
+      "#363232",
+      "#56774A",
+      "#5DA16E",
+      "#B1D368"
+    ],
+    "prompt": "Use case: stylized-concept. Generate one single GREEN OCTOPUS TENTACLE relic inventory icon for a fantasy top-down roguelike. The fleshy sculptural object is cute and chunky, with a thick base tapering to a rounded curled tip and two to four clearly readable suction cups on the visible inner plane. Cups should be simple pale-green little oval pads with a dark green middle or lower edge, at most 3–4 logical pixels wide, evenly spaced, no intricate ring texture. Green clearly dominates. The tentacle has no face, eyes, head, leaves, red cut flesh, droplets, tiny external pieces, decoration or VFX.\nVisual style: hand-placed retro Aseprite pixel illustration on a logical 32 by 32 grid. Like a chunky old RPG icon of a bandage, broken gold crown, or purple cracked stone: one compact bold silhouette, broad flat color planes, a single broad shadow plane per material, no thin bits, no dithering, no gradients, no subpixels, no noise or specular trim. Charcoal #363232 exterior outline about two logical pixels wide, with softly stepped outside corners. Two fully transparent logical pixel margins on all edges. Fit the art within a 28x28 occupied region including outline. Actual transparent background, no cast shadow, no text, one object cluster only, no spritesheet. The distinctive tentacle curves and big suction cups should read at the 32px game size.\nVariant composition: One fat tentacle coiled inward like a broad irregular spiral, lying at a slight three-quarter angle. Chunky sweeping coil with one small visible transparent opening in the curl, its rounded tip turned back toward the thick outer base. Three or four clearly visible suction cups run along the near-facing lower arc. Avoid regular spring or perfect circle, make it fleshy and organic.\nExclusive palette: #363232, #56774A, #5DA16E, #B1D368. Use this exact limited palette.",
+    "source": "C:/Users/user/.codex/generated_images/01a17b9a-dd0d-7952-934c-baa8ac291ab7/exec-cbe1e534-a47b-4f27-8f47-d0ab5a823bf9.png"
+  },
+  {
+    "key": "03-twin-f51290bc",
+    "name": "두 갈래형",
+    "subject": "Two stout green tentacles emerging from the same small rounded dark-green mass. Broad tall arm curls inward to the left, shorter distinct arm curls outward to the right, with a readable V-shaped space separating the tips. Show two large simple suction cups on the tall arm and one on the short arm. Compact asymmetry, organic silhouette, no fine tapering or plant-like leaves.",
+    "palette": [
+      "#363232",
+      "#56774A",
+      "#5DA16E",
+      "#B1D368"
+    ],
+    "prompt": "Use case: stylized-concept. Generate one single GREEN OCTOPUS TENTACLE relic inventory icon for a fantasy top-down roguelike. The fleshy sculptural object is cute and chunky, with a thick base tapering to a rounded curled tip and two to four clearly readable suction cups on the visible inner plane. Cups should be simple pale-green little oval pads with a dark green middle or lower edge, at most 3–4 logical pixels wide, evenly spaced, no intricate ring texture. Green clearly dominates. The tentacle has no face, eyes, head, leaves, red cut flesh, droplets, tiny external pieces, decoration or VFX.\nVisual style: hand-placed retro Aseprite pixel illustration on a logical 32 by 32 grid. Like a chunky old RPG icon of a bandage, broken gold crown, or purple cracked stone: one compact bold silhouette, broad flat color planes, a single broad shadow plane per material, no thin bits, no dithering, no gradients, no subpixels, no noise or specular trim. Charcoal #363232 exterior outline about two logical pixels wide, with softly stepped outside corners. Two fully transparent logical pixel margins on all edges. Fit the art within a 28x28 occupied region including outline. Actual transparent background, no cast shadow, no text, one object cluster only, no spritesheet. The distinctive tentacle curves and big suction cups should read at the 32px game size.\nVariant composition: Two stout green tentacles emerging from the same small rounded dark-green mass. Broad tall arm curls inward to the left, shorter distinct arm curls outward to the right, with a readable V-shaped space separating the tips. Show two large simple suction cups on the tall arm and one on the short arm. Compact asymmetry, organic silhouette, no fine tapering or plant-like leaves.\nExclusive palette: #363232, #56774A, #5DA16E, #B1D368. Use this exact limited palette.",
+    "source": "C:/Users/user/.codex/generated_images/01a17b9a-dd0d-7952-934c-baa8ac291ab7/exec-08f2c10e-97ac-4ae4-a4e9-976022cf3717.png"
+  },
+  {
+    "key": "04-crystal-f51290bc",
+    "name": "수정에 감긴 촉수",
+    "subject": "One thick green tentacle wraps diagonally around the lower half of a short, chunky muted-purple crystal. The crystal is a small prop that anchors the relic, and only its faceted top and a sliver near the bottom are visible. The green tentacle occupies most of the image, with three simple pale green cups visible across the front and a rounded upturned tip. One cohesive physical object, avoid decorative effects.",
+    "palette": [
+      "#363232",
+      "#56774A",
+      "#5DA16E",
+      "#B1D368",
+      "#9D5789",
+      "#BE8EC1"
+    ],
+    "prompt": "Use case: stylized-concept. Generate one single GREEN OCTOPUS TENTACLE relic inventory icon for a fantasy top-down roguelike. The fleshy sculptural object is cute and chunky, with a thick base tapering to a rounded curled tip and two to four clearly readable suction cups on the visible inner plane. Cups should be simple pale-green little oval pads with a dark green middle or lower edge, at most 3–4 logical pixels wide, evenly spaced, no intricate ring texture. Green clearly dominates. The tentacle has no face, eyes, head, leaves, red cut flesh, droplets, tiny external pieces, decoration or VFX.\nVisual style: hand-placed retro Aseprite pixel illustration on a logical 32 by 32 grid. Like a chunky old RPG icon of a bandage, broken gold crown, or purple cracked stone: one compact bold silhouette, broad flat color planes, a single broad shadow plane per material, no thin bits, no dithering, no gradients, no subpixels, no noise or specular trim. Charcoal #363232 exterior outline about two logical pixels wide, with softly stepped outside corners. Two fully transparent logical pixel margins on all edges. Fit the art within a 28x28 occupied region including outline. Actual transparent background, no cast shadow, no text, one object cluster only, no spritesheet. The distinctive tentacle curves and big suction cups should read at the 32px game size.\nVariant composition: One thick green tentacle wraps diagonally around the lower half of a short, chunky muted-purple crystal. The crystal is a small prop that anchors the relic, and only its faceted top and a sliver near the bottom are visible. The green tentacle occupies most of the image, with three simple pale green cups visible across the front and a rounded upturned tip. One cohesive physical object, avoid decorative effects.\nExclusive palette: #363232, #56774A, #5DA16E, #B1D368, #9D5789, #BE8EC1. Use this exact limited palette.",
+    "source": "C:/Users/user/.codex/generated_images/01a17b9a-dd0d-7952-934c-baa8ac291ab7/exec-30f34d7d-3177-4ff5-bd6b-73d532d4792b.png"
+  }
+]

@@ -65,6 +65,7 @@ public sealed class ProceduralRoomRuntimeContext
     public RoomTemplateSO RoomTemplate { get; }
     public MonsterSpawnRoomGroup RoomGroup { get; }
     public MonsterRoomArea2D RoomArea { get; }
+    public Vector3? WorldCenter { get; }
     public IReadOnlyList<RoomSocketDirection> ConnectedSocketDirections =>
         connectedSocketDirections;
     public bool HasRoomEncounter => RoomGroup != null && RoomArea != null;
@@ -76,7 +77,8 @@ public sealed class ProceduralRoomRuntimeContext
         IReadOnlyDictionary<string, Transform> dungeonAnchors,
         IReadOnlyList<RoomSocketDirection> connectedSocketDirections = null,
         MonsterSpawnRoomGroup roomGroup = null,
-        MonsterRoomArea2D roomArea = null)
+        MonsterRoomArea2D roomArea = null,
+        Vector3? worldCenter = null)
     {
         RoomPlacementId = roomPlacementId;
         RoomTemplate = roomTemplate;
@@ -89,6 +91,7 @@ public sealed class ProceduralRoomRuntimeContext
             Array.Empty<RoomSocketDirection>();
         RoomGroup = roomGroup;
         RoomArea = roomArea;
+        WorldCenter = worldCenter;
     }
 
     public bool IsConnected(RoomSocketDirection direction)

@@ -24,20 +24,33 @@ public class DialogueTrigger : InteractableBase, INpcRoomIntroductionSource
 
     private NPCFeatureController featureController;
     private int dialogueGeneration;
+    private string roomDialogueStartPath;
+    private System.Func<IPlayerInteractor, System.Action<bool>, bool> roomIntroduction;
 
     public NPCData NpcData => npcData;
     public bool CanOfferAffectionDialogue => NpcAffectionDialogue.CanOffer(npcData);
     // Run affection conversations begin through player interaction, not the profile-once room intro.
-    public string IntroductionKey => npcData != null && !npcData.isBoss && !npcData.UsesRunAffectionDialogue ? $"npc:{npcData.id}" : null;
-    public bool HandlesIntroductionCamera => false;
+    public string IntroductionKey => npcData != null && !npcData.isBoss && !npcData.UsesRunAffectionDialogue
+        ? string.IsNullOrEmpty(roomDialogueStartPath) ? $"npc:{npcData.id}" : $"npc:{npcData.id}:{roomDialogueStartPath}"
+        : null;
+    public bool HandlesIntroductionCamera => roomIntroduction != null;
+
+    public void SetRoomDialogueStartPath(string startPath, System.Func<IPlayerInteractor, System.Action<bool>, bool> introduction = null)
+    {
+        roomDialogueStartPath = startPath;
+        roomIntroduction = introduction;
+    }
 
     public bool TryStartIntroduction(IPlayerInteractor player, System.Action<bool> onEnded)
     {
         if ((npcData != null && npcData.UsesRunAffectionDialogue) || !CanInteract(player))
             return false;
 
+        if (roomIntroduction != null)
+            return roomIntroduction(player, onEnded);
+
         return DialoguePlayback.TryStartDialogueSequence(
-            new[] { new DialogueStorySegment(ResolveInk()) },
+            new[] { new DialogueStorySegment(ResolveInk(), roomDialogueStartPath) },
             new List<NPCData> { npcData }, featureController,
             new DialoguePresentationOptions(onEnded: onEnded));
     }
@@ -141,7 +154,10 @@ public class DialogueTrigger : InteractableBase, INpcRoomIntroductionSource
                 }));
             return;
         }
-        DialoguePlayback.TryStartDialogue(dialogueInk, participants, featureController);
+        if (string.IsNullOrEmpty(roomDialogueStartPath))
+            DialoguePlayback.TryStartDialogue(dialogueInk, participants, featureController);
+        else
+            DialoguePlayback.TryStartDialogue(dialogueInk, participants, roomDialogueStartPath, featureController);
     }
 
     public override InteractState GetInteractType() => InteractState.Talking;

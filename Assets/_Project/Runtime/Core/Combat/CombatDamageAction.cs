@@ -3,6 +3,12 @@ using CapstoneAudio;
 using UnityEngine;
 using UnityGAS;
 
+/// <summary>A target that consumes physical attack contacts without running enemy damage effects.</summary>
+public interface ICombatTrainingTarget
+{
+    bool TryReceiveAttackContact(AbilitySystem source, AbilitySpec spec, HitStopActivation activation, Vector3 position);
+}
+
 /// <summary>
 /// 책임 :
 /// - 생성 시점에 확정된 피해 payload를 대상에게 적용하는 중앙 유틸리티다.
@@ -233,6 +239,14 @@ public static class CombatDamageAction
     {
         if (!Validate(system, damageEffect, target))
             return;
+
+        if (target.TryGetComponent(out ICombatTrainingTarget trainingTarget))
+        {
+            if (!isDamageOverTime &&
+                trainingTarget.TryReceiveAttackContact(system, spec, hitStopGroup ?? spec?.HitStopGroup, hitWorldPosition))
+                CombatHitAudioPlayback.PlayImpact(system, spec, damageEffect, target, causer);
+            return;
+        }
 
         if (CombatInvulnerabilityUtil.IsDamageSuppressed(target, damageEffect as GE_Damage_Spec))
         {

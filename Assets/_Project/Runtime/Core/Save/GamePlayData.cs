@@ -140,6 +140,7 @@ public sealed class DungeonRunStateData
 [System.Serializable]
 public sealed class GamePlayData
 {
+    [System.NonSerialized] public BuffyTrainingRunState buffyTraining;
     public bool isRunActive;
     public bool weaponSwapHintUnlocked;
     public bool weaponSwapHintCompleted;
@@ -175,4 +176,26 @@ public sealed class GamePlayData
     public System.Collections.Generic.List<string> completedRunMapEventIds = new System.Collections.Generic.List<string>();
     public System.Collections.Generic.List<PendingRunMapEventPlacement> pendingRunMapEventPlacements = new System.Collections.Generic.List<PendingRunMapEventPlacement>();
     public System.Collections.Generic.List<MerchantRuntimeState> merchantStates = new System.Collections.Generic.List<MerchantRuntimeState>();
+}
+
+/// <summary>Owns the Buffy room variant and progress for the current run only.</summary>
+public sealed class BuffyTrainingRunState
+{
+    // Set to false to restore the three original machines on new runs.
+    public const bool EnableBreakableTraining = true;
+    public const int BuffyNpcId = 4102;
+    public const string EventId = "buffy_health_time";
+    public const int HitsPerStage = 3;
+
+    public readonly bool Enabled;
+    public readonly bool UsesRock;
+    public readonly System.Collections.Generic.HashSet<UnityGAS.HitStopActivation> CountedAttacks = new();
+    public int Hits { get; set; }
+    public bool DialogueCompleted { get; set; }
+
+    public BuffyTrainingRunState(bool enabled, bool usesRock)
+    {
+        Enabled = enabled;
+        UsesRock = usesRock;
+    }
 }

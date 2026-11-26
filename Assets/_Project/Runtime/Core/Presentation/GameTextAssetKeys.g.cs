@@ -790,6 +790,7 @@ internal static class GameTextAssetKeys
         { "MerchantAffectionRewardEffect/SashaBetterRelics/rewardText", "asset.05a8fc8c3d1883a45bc96ff32322dbdb.rewardText" },
         { "UnlockItemAffectionEffect/SpiriRelicUnlockReward/rewardText", "asset.bbc1e85ba3984d0a955c674de8aaf6b5.rewardText" },
         { "InfoOnlyAffectionEffect/DemonKingPatienceReward/rewardText", "asset.3e6c202c0a464c3b93ade1aca60e7948.rewardText" },
+        { "InfoOnlyAffectionEffect/BuffyTrainingReward/rewardText", "asset.7957e5adf7b47b744a0ebefec72a3cc8.rewardText" },
         { "InfoOnlyAffectionEffect/MeltaRegionalDiscountReward/rewardText", "asset.1d1e3da61e754a4c927dee88e53855ab.rewardText" },
         { "InfoOnlyAffectionEffect/ChloeVisionReward/rewardText", "asset.c0cba4733e4b45d193fd0b751f2491dc.rewardText" },
         { "UnlockItemAffectionEffect/MeltaRelicUnlockReward/rewardText", "asset.d1ec2d394ab443e0856cafd9cc93a61e.rewardText" },

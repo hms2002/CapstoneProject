@@ -30,6 +30,10 @@ internal static class RunSessionLifecycleService
         data.dungeonRunStates ??= new List<DungeonRunStateData>();
         data.dungeonRunStates.Clear();
         RunSessionStateService.ClearRunMapEventState(data);
+        var affection = GameDataStore.Data?.affectionData?.affectionRecords;
+        bool usesRock = affection?.Exists(record =>
+            record != null && record.npcId == BuffyTrainingRunState.BuffyNpcId && record.amount >= 1) == true;
+        data.buffyTraining = new BuffyTrainingRunState(BuffyTrainingRunState.EnableBreakableTraining, usesRock);
     }
 
     public static void EndRun(
@@ -51,6 +55,7 @@ internal static class RunSessionLifecycleService
         }
 
         data.isRunActive = false;
+        data.buffyTraining = null;
         data.runRemainingSeconds = 0f;
         data.runGold = 0;
         data.weaponSwapHintUnlocked = false;
@@ -512,6 +517,7 @@ internal static class RunSessionStateService
             return;
 
         data.isRunActive = false;
+        data.buffyTraining = null;
         data.affectionGainNpcIds?.Clear();
         data.runElapsedSeconds = 0f;
         data.runRemainingSeconds = 0f;
