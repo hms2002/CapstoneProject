@@ -9223,6 +9223,120 @@ MonoBehaviour:
       enemies in the displayed area once"
     m_Metadata:
       m_Items: []
+  - m_Id: 12848571599798272
+    m_Localized: Ha! That last hit was pretty good. You saw it through!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12848571717238784
+    m_Localized: So, how does it feel to really put those muscles to work?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12848571717238785
+    m_Localized: "I'm worn out\u2026 but I want to go again!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12848571717238786
+    m_Localized: Ha ha! You're still out of breath and already asking for another
+      round!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12848571717238787
+    m_Localized: That's the spirit! I'll have something tougher ready next time.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12848571717238788
+    m_Localized: "I'm dying here\u2026 Give me a second to catch my breath."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12848571717238789
+    m_Localized: Ha! You've still got enough breath to talk.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12848571717238790
+    m_Localized: All right, that's enough for today. Catch your breath, then see
+      if your legs still listen to you!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12848571717238791
+    m_Localized: See that thing in the middle? Give it everything you've got until
+      it breaks!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12848571717238792
+    m_Localized: Attack Power
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12848571717238793
+    m_Localized: Attack Speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12848571717238794
+    m_Localized: Movement Speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12848571717238795
+    m_Localized: Basic Attack Damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12848571717238796
+    m_Localized: Skill Damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12848571717238797
+    m_Localized: Critical Chance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12848571717238798
+    m_Localized: Critical Damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12848571717238799
+    m_Localized: Evasion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12848571717238800
+    m_Localized: Max HP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12848571717238801
+    m_Localized: '{0} +{1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12848571717238802
+    m_Localized: '{0} +{1}%'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12848571717238803
+    m_Localized: Ha! That last hit was pretty good!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12848571717238804
+    m_Localized: Buffy's boulder training unlocks from the next run.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12857439688048640
+    m_Localized: Are you the hero? What's with that scrawny body! You dare challenge
+      His Majesty like that?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12857439763546112
+    m_Localized: Still, I like that absurdly lofty goal! The higher you aim, the
+      stronger you'll have to become!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12857439763546113
+    m_Localized: See that thing in the middle? That's your training partner today.
+      Hit it as hard as you can!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12857439771934720
+    m_Localized: Keep swinging when it starts to crack. Smash it to pieces!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12857439771934721
+    m_Localized: All right, get moving. Go!
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

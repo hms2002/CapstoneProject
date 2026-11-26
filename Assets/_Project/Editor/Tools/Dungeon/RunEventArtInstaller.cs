@@ -78,6 +78,7 @@ public static class RunEventArtInstaller
 
         BuffyHealthTimeEventInstaller.ConfigureCompositePoseSlots(root);
         ConfigureBuffyPresentation(root);
+        BuffyTrainingAuthoring.ConfigureModule(root);
     }
 
     [MenuItem("Tools/Dungeon/Run Events/Apply Buffy Workout Presentation")]

@@ -6217,6 +6217,14 @@
       "text": "마왕의 인내심이 2분 늘어납니다."
     },
     {
+      "key": "asset.7957e5adf7b47b744a0ebefec72a3cc8.rewardText",
+      "path": "Assets/_Project/Data/Dialogue/Affection/BuffyTrainingReward.asset",
+      "type": "InfoOnlyAffectionEffect",
+      "owner": "BuffyTrainingReward",
+      "field": "rewardText",
+      "text": "다음 런부터 버피의 바위 훈련이 해금됩니다."
+    },
+    {
       "key": "asset.ddf04bff7fe8b144580e25eb7b52a207.displayName",
       "path": "Assets/_Project/Data/Items/Relics/Definitions/RD_ChloeLantern.asset",
       "type": "RelicDefinition",

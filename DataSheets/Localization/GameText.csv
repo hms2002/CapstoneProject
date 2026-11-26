@@ -1874,6 +1874,32 @@ dialogue.tutorialdarklordscript2.c744c7efea,그럼. 다음 만남을 기대하�
 dialogue.buffyeventdialogue.f5d6de8be6,"너는 용사인가? 뭐냐, 그 빈약한 몸은! 그 몸으로 감히 마왕님께 덤비겠다고? 기합은 가상하다만, 단련이 한참 부족하군!","Are you the hero? What's with that scrawny body! You dare challenge His Majesty like that? Admirable spirit, but you need a lot more training!",お前が勇者か？なんだ、その貧弱な体は！それで魔王様に挑むだと？気合いは立派だが、鍛錬が足りん！,你是勇者？那瘦弱的身体算什么！就凭这身板也敢挑战魔王？勇气可嘉，但锻炼还差得远！,你是勇者？那瘦弱的身體算什麼！就憑這身板也敢挑戰魔王？勇氣可嘉，但鍛鍊還差得遠！
 dialogue.buffyeventdialogue.e91a89c18d,마왕님을 때려눕히겠다고? 그 터무니없이 높은 목표는 마음에 드는군! 목표가 높을수록 몸도 더 높은 곳까지 올라가는 법이니까!,"You want to knock His Majesty down? I like that absurdly lofty goal! The higher your sights, the higher your body can climb!",魔王様を倒すだと？その途方もない目標、気に入った！目標が高いほど、体も高みへ登れるものだ！,想打倒魔王？这高得离谱的目标，我喜欢！目标越高，身体也能攀得越高！,想打倒魔王？這高得離譜的目標，我喜歡！目標越高，身體也能攀得越高！
 dialogue.buffyeventdialogue.9b761efb02,좋다! 이 버피가 직접 단련시켜 주마! 옆의 훈련 기구 셋 중 하나를 골라 당장 몸부터 움직여! 실시!,Good! Buffy will train you personally! Pick one of the three machines beside me and get moving! Go!,よし！このバフィーが直々に鍛えてやる！隣の3つの器具から1つ選び、今すぐ体を動かせ！始め！,好！就由我巴菲亲自训练你！从旁边三台训练器械中选一台，立刻动起来！开始！,好！就由我巴菲親自訓練你！從旁邊三台訓練器械中選一台，立刻動起來！開始！
+dialogue.buffyeventdialogue.training_complete.praise,허! 마지막 한 방은 제법이더군. 끝까지 해냈어!,Ha! That last hit was pretty good. You saw it through!,ほう！最後の一撃はなかなかだったな。よくやり切った！,嚯！最后那一下挺像样的。你坚持到了最后！,嚯！最後那一下挺像樣的。你堅持到了最後！
+dialogue.buffyeventdialogue.training_complete.question,"그래, 실컷 몸을 써 보니 기분이 어떠냐?","So, how does it feel to really put those muscles to work?",さあ、思い切り体を動かした気分はどうだ？,怎么样，痛痛快快练了一场，感觉如何？,怎麼樣，痛痛快快練了一場，感覺如何？
+dialogue.buffyeventdialogue.training_complete.eager_choice,힘들긴 한데… 한 번 더 해보고 싶어!,I'm worn out… but I want to go again!,きつかったけど……もう一回やってみたい！,是挺累的……不过我还想再来一次！,是挺累的……不過我還想再來一次！
+dialogue.buffyeventdialogue.training_complete.eager_reply,하하! 숨이 턱까지 찼는데 벌써 다음 훈련을 찾는군!,Ha ha! You're still out of breath and already asking for another round!,ハハッ！息も切れてるのに、もう次の訓練か！,哈哈！气还没喘匀，就惦记下一轮了！,哈哈！氣還沒喘勻，就惦記下一輪了！
+dialogue.buffyeventdialogue.training_complete.eager_close,"좋아, 그 기합 마음에 든다! 다음엔 좀 더 센 걸 준비해 두마.",That's the spirit! I'll have something tougher ready next time.,いいぞ、その気合いは気に入った！次はもっと手ごわいものを用意しておくぞ。,好！我喜欢这股劲儿！下次给你准备个更结实的。,好！我喜歡這股勁兒！下次給你準備個更結實的。
+dialogue.buffyeventdialogue.training_complete.tired_choice,죽겠다… 잠깐만 숨 좀 돌릴래.,I'm dying here… Give me a second to catch my breath.,死にそう……ちょっと息を整えさせて。,累死了……让我先喘口气。,累死了……讓我先喘口氣。
+dialogue.buffyeventdialogue.training_complete.tired_reply,허! 말할 숨은 아직 남았군.,Ha! You've still got enough breath to talk.,ほう！しゃべる息はまだ残ってるな。,嚯！你还有力气说话嘛。,嚯！你還有力氣說話嘛。
+dialogue.buffyeventdialogue.training_complete.tired_close,"그래, 오늘은 여기까지다. 숨 돌리고 나면 다리가 네 말을 듣는지도 확인해 봐라!","All right, that's enough for today. Catch your breath, then see if your legs still listen to you!",よし、今日はここまでだ。息が整ったら、脚がまだ言うことを聞くか確かめてみろ！,好，今天就到这儿。喘匀了气，再看看你的腿还听不听使唤！,好，今天就到這兒。喘勻了氣，再看看你的腿還聽不聽使喚！
+dialogue.buffyeventdialogue.training_intro.instructions,가운데 저거 보이냐? 끝까지 힘껏 두들겨 패!,See that thing in the middle? Give it everything you've got until it breaks!,真ん中のあれが見えるか？壊れるまで力いっぱいぶっ叩け！,看见中间那个了吗？使劲揍，直到砸碎为止！,看見中間那個了嗎？使勁揍，直到砸碎為止！
+dialogue.buffyeventdialogue.training_first_intro.greeting,"너는 용사인가? 뭐냐, 그 빈약한 몸은! 그 몸으로 감히 마왕님께 덤비겠다고?",Are you the hero? What's with that scrawny body! You dare challenge His Majesty like that?,お前が勇者か？なんだ、その貧弱な体は！それで魔王様に挑むだと？,你是勇者？那瘦弱的身体算什么！就凭这身板也敢挑战魔王？,你是勇者？那瘦弱的身體算什麼！就憑這身板也敢挑戰魔王？
+dialogue.buffyeventdialogue.training_first_intro.challenge,그래도 그 터무니없이 높은 목표는 마음에 드는군! 목표가 높을수록 몸도 더 높은 곳까지 올라가는 법이니까!,"Still, I like that absurdly lofty goal! The higher you aim, the stronger you'll have to become!",だが、その途方もない目標は気に入った！目標が高いほど、体も高みへ登れるものだ！,不过这高得离谱的目标，我喜欢！目标越高，身体也得练得越强！,不過這高得離譜的目標，我喜歡！目標越高，身體也得練得越強！
+dialogue.buffyeventdialogue.training_first_intro.target,가운데 저거 보이냐? 오늘 네 훈련 상대다. 힘껏 두들겨 패!,See that thing in the middle? That's your training partner today. Hit it as hard as you can!,真ん中のあれが見えるか？今日のお前の練習相手だ。力いっぱいぶっ叩け！,看见中间那个了吗？那就是你今天的陪练。给我使劲揍！,看見中間那個了嗎？那就是你今天的陪練。給我使勁揍！
+dialogue.buffyeventdialogue.training_first_intro.break,금이 가도 멈추지 마라. 끝까지 박살 내는 거다!,Keep swinging when it starts to crack. Smash it to pieces!,ひびが入っても手を止めるな。最後まで叩き壊すんだ！,裂了也别停。给我彻底砸碎！,裂了也別停。給我徹底砸碎！
+dialogue.buffyeventdialogue.training_first_intro.start,"자, 당장 몸부터 움직여. 실시!","All right, get moving. Go!",さあ、今すぐ体を動かせ。始め！,好，立刻动起来。开始！,好，立刻動起來。開始！
+buffy.training.stat.attack,공격력,Attack Power,攻撃力,攻击力,攻擊力
+buffy.training.stat.attack_speed,공격 속도,Attack Speed,攻撃速度,攻击速度,攻擊速度
+buffy.training.stat.move_speed,이동 속도,Movement Speed,移動速度,移动速度,移動速度
+buffy.training.stat.normal_damage,기본 공격 피해,Basic Attack Damage,通常攻撃ダメージ,普通攻击伤害,普通攻擊傷害
+buffy.training.stat.skill_damage,스킬 피해,Skill Damage,スキルダメージ,技能伤害,技能傷害
+buffy.training.stat.crit_chance,치명타 확률,Critical Chance,クリティカル率,暴击率,暴擊率
+buffy.training.stat.crit_damage,치명타 피해,Critical Damage,クリティカルダメージ,暴击伤害,暴擊傷害
+buffy.training.stat.evasion,회피율,Evasion,回避率,闪避率,閃避率
+buffy.training.stat.max_health,최대 체력,Max HP,最大HP,生命值上限,生命值上限
+buffy.training.reward_flat,{0} {1} 상승,{0} +{1},{0}が{1}上昇,{0}提升{1},{0}提升{1}
+buffy.training.reward_percent,{0} {1}% 상승,{0} +{1}%,{0}が{1}%上昇,{0}提升{1}%,{0}提升{1}%
+buffy.training.rock_complete,허! 마지막 한 방은 제법이더군!,Ha! That last hit was pretty good!,ほう！最後の一撃はなかなかだったな！,嚯！最后那一下挺像样的！,嚯！最後那一下挺像樣的！
 dialogue.demonkingintrodialogue_animated.ce94cdee5f,"드디어 왔군. 용사. [pause=0.25]후후, 참 [punch]느려 빠졌네[/punch].","At last, hero. [pause=0.25]Hehe, you sure [punch]took your time[/punch].",やっと来たね、勇者。[pause=0.25]ふふ、本当に[punch]遅かったね[/punch]。,终于来了，勇者。[pause=0.25]呵呵，真是[punch]慢死了[/punch]。,終於來了，勇者。[pause=0.25]呵呵，真是[punch]慢死了[/punch]。
 dialogue.demonkingintrodialogue_animated.1560532b2b,"자, 어때? 네 오랜 소꿉친구가 [punch]마왕[/punch]이 되어있는데.","So, what do you think? Your oldest childhood friend is the [punch]Demon King[/punch] now.",どう？昔からの幼なじみが[punch]魔王[/punch]になってるんだけど。,怎么样？你从小一起长大的朋友现在成了[punch]魔王[/punch]。,怎麼樣？你從小一起長大的朋友現在成了[punch]魔王[/punch]。
 dialogue.demonkingintrodialogue_animated.b111fd4809,그게 무슨...! 세뇌라도 당한거냐!,What the...! Were you brainwashed or something?!,どういうことだ……！洗脳でもされたのか！,这是什么……！你被洗脑了吗！,這是什麼……！你被洗腦了嗎！
@@ -3083,3 +3109,4 @@ relic.shadow_echo.effect,"● 대시 출발점에 잔향을 남기고 {{val:{0:0
 ● 水平半径{{val:{1:0.##}}} · 对显示范围内的敌人攻击一次","● 在衝刺起點留下殘影，{{val:{0:0.##}秒}}後造成範圍爆炸
 ● 造成生成時攻擊力{{val:100%}}的傷害 · 無暴擊或屬性效果
 ● 水平半徑{{val:{1:0.##}}} · 對顯示範圍內的敵人攻擊一次"
+asset.7957e5adf7b47b744a0ebefec72a3cc8.rewardText,다음 런부터 버피의 바위 훈련이 해금됩니다.,Buffy's boulder training unlocks from the next run.,次のランからバフィーの岩砕き訓練が解放されます。,下次冒险起，解锁巴菲的碎岩训练。,下次冒險起，解鎖巴菲的碎岩訓練。

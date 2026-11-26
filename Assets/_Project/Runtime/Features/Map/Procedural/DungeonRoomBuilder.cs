@@ -1585,6 +1585,9 @@ public sealed partial class DungeonRoomBuilder : MonoBehaviour
                 out MonsterSpawnRoomGroup roomGroup,
                 out MonsterRoomArea2D roomArea);
 
+            RectInt bounds = roomPlacement.WorldBounds;
+            Vector3 minimum = floorTilemap.CellToWorld(new Vector3Int(bounds.xMin, bounds.yMin, 0));
+            Vector3 maximum = floorTilemap.CellToWorld(new Vector3Int(bounds.xMax, bounds.yMax, 0));
             var context = new ProceduralRoomRuntimeContext(
                 roomPlacement.PlacementId,
                 roomPlacement.Template,
@@ -1592,7 +1595,8 @@ public sealed partial class DungeonRoomBuilder : MonoBehaviour
                 dungeonAnchors,
                 CollectConnectedSocketDirections(layout, roomPlacement),
                 roomGroup,
-                roomArea);
+                roomArea,
+                (minimum + maximum) * 0.5f);
             for (int objectIndex = 0; objectIndex < roomObjects.Count; objectIndex++)
             {
                 GameObject roomObject = roomObjects[objectIndex];

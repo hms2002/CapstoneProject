@@ -1,0 +1,79 @@
+{
+  "date": "2026-11-06",
+  "sprites": [
+    {
+      "number": 1,
+      "name": "갈고리형",
+      "png": "01-hook-f51290bc-32x32.png",
+      "colors": [
+        "#363232",
+        "#56774A",
+        "#5DA16E",
+        "#B1D368"
+      ],
+      "margins_ltrb": [
+        2,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "number": 2,
+      "name": "나선형",
+      "png": "02-spiral-f51290bc-32x32.png",
+      "colors": [
+        "#363232",
+        "#56774A",
+        "#5DA16E",
+        "#B1D368"
+      ],
+      "margins_ltrb": [
+        2,
+        2,
+        2,
+        3
+      ]
+    },
+    {
+      "number": 3,
+      "name": "두 갈래형",
+      "png": "03-twin-f51290bc-32x32.png",
+      "colors": [
+        "#363232",
+        "#56774A",
+        "#5DA16E",
+        "#B1D368"
+      ],
+      "margins_ltrb": [
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "number": 4,
+      "name": "수정에 감긴 촉수",
+      "png": "04-crystal-f51290bc-32x32.png",
+      "colors": [
+        "#363232",
+        "#56774A",
+        "#5DA16E",
+        "#9D5789",
+        "#B1D368",
+        "#BE8EC1"
+      ],
+      "margins_ltrb": [
+        2,
+        2,
+        3,
+        2
+      ]
+    }
+  ],
+  "native_preview_pixel_match": true,
+  "game_assets": "not modified",
+  "unity_tests": "not executed",
+  "doc_impact": "no project document update needed"
+}
