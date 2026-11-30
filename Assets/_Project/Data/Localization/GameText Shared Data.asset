@@ -8783,6 +8783,18 @@ MonoBehaviour:
     m_Key: asset.98bab4e87b4e423483f4b55d17eee8b5.rewardText
     m_Metadata:
       m_Items: []
+  - m_Id: 20419912255389696
+    m_Key: merchant.success.good_choice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20419912339275776
+    m_Key: merchant.success.good_eye
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20419912339275777
+    m_Key: hub.intro.opening_speech
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

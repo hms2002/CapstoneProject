@@ -18,9 +18,9 @@ code.prototypetutorialupgrade.9384b6cd9f,상자를 열고 아이템 선택 후 �
 code.prototypetutorialupgrade.8ebae1fe1a,인벤토리를 열어 획득한 아이템 확인하기,Open your inventory to view the collected item.,所持品を開いて受け取ったアイテムを確認しよう。,打开物品栏，查看获得的物品。,打開物品欄，查看獲得的物品。
 code.prototypetutorialupgrade.6efad512d7,1번 소모품 슬롯의 포션 사용하기,Use the potion in consumable slot 1.,消耗品スロット1のポーションを使おう。,使用消耗品栏1中的药水。,使用消耗品欄1中的藥水。
 code.prototypetutorialupgrade.788c4eb3fc,위쪽 포탈로 이동하기,Head to the portal above.,上のポータルへ向かおう。,前往上方传送门。,前往上方傳送門。
-code.tutorialbossencountersequence.93df8f92c4,마왕,Demon King,魔王,魔王,魔王
-code.tutorialbossencountersequence.5664f327bd,처치자 마왕,"Demon King, the Slayer",討伐者・魔王,杀戮者魔王,殺戮者魔王
-code.tutorialbossencountersequence.b96353069a,마왕의 알현실,Demon King's Audience Chamber,魔王の謁見室,魔王谒见厅,魔王謁見廳
+code.tutorialbossencountersequence.93df8f92c4,마왕,Demon Lord,魔王,魔王,魔王
+code.tutorialbossencountersequence.5664f327bd,처치자 마왕,"Demon Lord, the Slayer",討伐者・魔王,杀戮者魔王,殺戮者魔王
+code.tutorialbossencountersequence.b96353069a,마왕의 알현실,Demon Lord's Audience Chamber,魔王の謁見の間,魔王谒见厅,魔王謁見廳
 code.inputbindingservice.0de1511afe,위로 이동,Move Up,上に移動,向上移动,向上移動
 code.inputbindingservice.763e79eea6,아래로 이동,Move Down,下に移動,向下移动,向下移動
 code.inputbindingservice.6ed8cea6ab,왼쪽으로 이동,Move Left,左に移動,向左移动,向左移動
@@ -94,19 +94,19 @@ code.encyclopediaitemtab.8c4dac1fcc,무기,Weapon,武器,武器,武器
 code.encyclopediaitemtab.9359c3227e,등록된 항목이 없습니다.,No entries available.,登録された項目がありません。,暂无条目。,暫無項目。
 code.encyclopediaitemtab.c173fe0e1b,표시할 슬롯이 없습니다.,No slots to display.,表示できるスロットがありません。,没有可显示的槽位。,沒有可顯示的欄位。
 code.gameoverpresentationcontroller.f3dc48dae2,남은 시간  {0},Time Remaining  {0},残り時間  {0},剩余时间  {0},剩餘時間  {0}
-code.gameoverpresentationcontroller.929a05b016,마왕의 인내심이 한계에 도달했습니다.,The Demon King's patience has run out.,魔王の我慢が限界に達しました。,魔王的耐心耗尽了。,魔王的耐心耗盡了。
+code.gameoverpresentationcontroller.929a05b016,마왕의 인내심이 한계에 도달했습니다.,The Demon Lord's patience has run out.,魔王の我慢が限界に達しました。,魔王的耐心耗尽了。,魔王的耐心耗盡了。
 code.gameoverpresentationcontroller.9bc5e20aaf,구덩이,Pit,落とし穴,深坑,深坑
 code.gameoverpresentationcontroller.a620953d2a,{0}에 빠져 속절없이 추락했습니다.,You fell helplessly into {0}.,{0}に落ち、なすすべなく墜落しました。,你落入{0}，无助地坠落。,你落入{0}，無助地墜落。
 code.gameoverpresentationcontroller.b151220e53,알 수 없는 적,Unknown Enemy,不明な敵,未知敌人,未知敵人
 code.questhudview.d94daf5df2,마왕성 간부를 찾아 토벌하자 ({0}/3),Find and defeat the castle commanders ({0}/3),魔王城の幹部を見つけて倒そう（{0}/3）,寻找并讨伐魔王城干部（{0}/3）,尋找並討伐魔王城幹部（{0}/3）
 code.questhudview.fe42ecc073, · 완료, · Complete, · 完了, · 完成, · 完成
-code.questhudview.bb4fac2637,마왕을 토벌하기 위해 전진하자.,Advance to defeat the Demon King.,魔王を倒すために進もう。,继续前进，讨伐魔王。,繼續前進，討伐魔王。
+code.questhudview.bb4fac2637,마왕을 토벌하기 위해 전진하자.,Advance to defeat the Demon Lord.,魔王を倒すために進もう。,继续前进，讨伐魔王。,繼續前進，討伐魔王。
 code.questhudview.e4390bf572,마왕성 공략 준비를 마치고 위 쪽의 포탈로 이동하자.,"Prepare for the assault, then head to the portal above.",魔王城攻略の準備を終えて、上のポータルへ向かおう。,做好进攻魔王城的准备，前往上方传送门。,做好進攻魔王城的準備，前往上方傳送門。
-code.questhudview.bd18757c85,마왕을 토벌하기 위해 포탈로 이동하자.,Head to the portal to confront the Demon King.,魔王を倒すためにポータルへ向かおう。,前往传送门，讨伐魔王。,前往傳送門，討伐魔王。
+code.questhudview.bd18757c85,마왕을 토벌하기 위해 포탈로 이동하자.,Head to the portal to confront the Demon Lord.,魔王を倒すためにポータルへ向かおう。,前往传送门，讨伐魔王。,前往傳送門，討伐魔王。
 code.questhudview.893d22ee62,마지막 포탈로 이동하자.,Head to the final portal.,最後のポータルへ向かおう。,前往最后的传送门。,前往最後的傳送門。
 code.questhudview.d73cdda0f0,둘 중 하나의 포탈을 선택해 이동하자.,Choose one of the two portals.,2つのポータルから1つを選んで進もう。,选择两扇传送门中的一扇。,選擇兩扇傳送門中的一扇。
 code.questhudview.f7c49e8542,셋 중 하나의 포탈을 선택해 이동하자.,Choose one of the three portals.,3つのポータルから1つを選んで進もう。,选择三扇传送门中的一扇。,選擇三扇傳送門中的一扇。
-code.questhudview.6b0006d214,마왕을 토벌하자.,Defeat the Demon King.,魔王を倒そう。,讨伐魔王。,討伐魔王。
+code.questhudview.6b0006d214,마왕을 토벌하자.,Defeat the Demon Lord.,魔王を倒そう。,讨伐魔王。,討伐魔王。
 code.questhudview.a26bbc8df5,간부를 토벌하자.,Defeat a commander.,幹部を倒そう。,讨伐干部。,討伐幹部。
 code.questhudview.25cbaec60a,포탈을 찾아 간부를 토벌하자.,Find the portal and defeat a commander.,ポータルを見つけて幹部を倒そう。,找到传送门，讨伐干部。,找到傳送門，討伐幹部。
 code.questhudview.a55f0abca1,다음 구역에 소포를 배달하자,Deliver the parcel in the next area.,次のエリアに小包を届けよう。,将包裹送到下一区域。,將包裹送到下一區域。
@@ -218,7 +218,7 @@ That was faster than I expected.","初めての勝利ですね。
 code.grandhallscribesequence.9b8537e232,"이제 마지막 간부입니다.
 마왕님께서 기다리고 계십니다.
 서두르시길.","Only the final commander remains.
-The Demon King awaits you.
+The Demon Lord awaits you.
 Do hurry.","残るは最後の幹部です。
 魔王様がお待ちです。
 お急ぎください。","只剩最后一位干部了。
@@ -346,11 +346,11 @@ Burn Kills: {1}/{2}","直接ダメージ-{0:0.#}%
 火傷で倒した数：{1}/{2}","直接伤害-{0:0.#}%
 灼烧击杀：{1}/{2}","直接傷害-{0:0.#}%
 灼燒擊殺：{1}/{2}"
-asset.5bfb0f027496f5545a2bd2e1144dd343.bossEntries.Array.data[3].displayName,마왕,Demon King,魔王,魔王,魔王
-asset.5bfb0f027496f5545a2bd2e1144dd343.bossEntries.Array.data[3].stageText,마왕의 알현실,Demon King's Audience Chamber,魔王の謁見室,魔王谒见厅,魔王謁見廳
+asset.5bfb0f027496f5545a2bd2e1144dd343.bossEntries.Array.data[3].displayName,마왕,Demon Lord,魔王,魔王,魔王
+asset.5bfb0f027496f5545a2bd2e1144dd343.bossEntries.Array.data[3].stageText,마왕의 알현실,Demon Lord's Audience Chamber,魔王の謁見の間,魔王谒见厅,魔王謁見廳
 asset.dadc84cd2fffcae45905741575af20c3.abilityName,대시,Dash,ダッシュ,冲刺,衝刺
-asset.4290d464953142ffb00a0c0946a5eb3a.abilityName,뇌창 돌격,Thunder Spear Rush,雷槍突撃,雷枪突袭,雷槍突襲
-asset.47d475aabd71d0245a47a8fa56c6546a.npcName,마왕,Demon King,魔王,魔王,魔王
+asset.4290d464953142ffb00a0c0946a5eb3a.abilityName,뇌창 돌격,Thunder Spear Rush,雷槍の突進,雷枪突击,雷槍突擊
+asset.47d475aabd71d0245a47a8fa56c6546a.npcName,마왕,Demon Lord,魔王,魔王,魔王
 asset.b7ac0f2e281a44768c35210163fd6aba.description,포션의 회복량이 1에서 2로 증가,Potion healing increases from 1 to 2.,ポーションの回復量が1から2に増加,药水恢复量从1提高至2,藥水恢復量從1提高至2
 asset.b7ac0f2e281a44768c35210163fd6ab9.effectTemplate,포션의 회복량이 1에서 2로 증가,Potion healing increases from 1 to 2.,ポーションの回復量が1から2に増加,药水恢复量从1提高至2,藥水恢復量從1提高至2
 asset.aa9f6fae912883847a3c95403c6183ee.npcName,버피,Buffy,バフィー,巴菲,巴菲
@@ -608,7 +608,7 @@ ui.59d1bdee5588c7a479498050c355140e.911709170000000043,확정,Confirm,確定,确
 ui.5e15651ae66572d459df089d6e5dc0b4.725739894526856456,레벨업 가능,Level Up Available,レベルアップ可能,可以升级,可以升級
 ui.5e15651ae66572d459df089d6e5dc0b4.980919000000000010,무기 교체,Swap Weapon,武器交換,切换武器,切換武器
 ui.5e15651ae66572d459df089d6e5dc0b4.6652912847072605710,메인 퀘스트,Main Quest,メインクエスト,主线任务,主線任務
-ui.5e15651ae66572d459df089d6e5dc0b4.910913000000000013,마왕을 토벌하기 위해 전진하자.,Advance to defeat the Demon King.,魔王を討伐するために進もう。,向前推进，讨伐魔王。,向前推進，討伐魔王。
+ui.5e15651ae66572d459df089d6e5dc0b4.910913000000000013,마왕을 토벌하기 위해 전진하자.,Advance to defeat the Demon Lord.,魔王を討伐するために進もう。,向前推进，讨伐魔王。,向前推進，討伐魔王。
 ui.5e15651ae66572d459df089d6e5dc0b4.910913000000000023,서브 퀘스트,Side Quests,サブクエスト,支线任务,支線任務
 ui.5e15651ae66572d459df089d6e5dc0b4.8620687982883683713,일시정지,Paused,一時停止,暂停,暫停
 ui.5e15651ae66572d459df089d6e5dc0b4.5370726716884883298,계속하기,Resume,再開,继续,繼續
@@ -695,7 +695,7 @@ ui.cd86442ed1495fd4d8436f3c23100177.865514220,아니오,No,いいえ,否,否
 ui.80fd395adba94d2694477ce9b1c821d1.725739894526856456,레벨업 가능,Level Up Available,レベルアップ可能,可以升级,可以升級
 ui.80fd395adba94d2694477ce9b1c821d1.980919000000000010,무기 교체,Swap Weapon,武器交換,切换武器,切換武器
 ui.80fd395adba94d2694477ce9b1c821d1.6652912847072605710,메인 퀘스트,Main Quest,メインクエスト,主线任务,主線任務
-ui.80fd395adba94d2694477ce9b1c821d1.910913000000000013,마왕을 토벌하기 위해 전진하자.,Advance to defeat the Demon King.,魔王を討伐するために進もう。,向前推进，讨伐魔王。,向前推進，討伐魔王。
+ui.80fd395adba94d2694477ce9b1c821d1.910913000000000013,마왕을 토벌하기 위해 전진하자.,Advance to defeat the Demon Lord.,魔王を討伐するために進もう。,向前推进，讨伐魔王。,向前推進，討伐魔王。
 ui.80fd395adba94d2694477ce9b1c821d1.910913000000000023,서브 퀘스트,Side Quests,サブクエスト,支线任务,支線任務
 ui.80fd395adba94d2694477ce9b1c821d1.8620687982883683713,일시정지,Paused,一時停止,暂停,暫停
 ui.80fd395adba94d2694477ce9b1c821d1.5370726716884883298,계속하기,Resume,再開,继续,繼續
@@ -736,7 +736,7 @@ ui.80fd395adba94d2694477ce9b1c821d1.8200000148,보스 전투 구역,Boss Battle 
 ui.8a047dbd44c874140b290b75337e2214.725739894526856456,레벨업 가능,Level Up Available,レベルアップ可能,可以升级,可以升級
 ui.8a047dbd44c874140b290b75337e2214.980919000000000010,무기 교체,Swap Weapon,武器交換,切换武器,切換武器
 ui.8a047dbd44c874140b290b75337e2214.6652912847072605710,메인 퀘스트,Main Quest,メインクエスト,主线任务,主線任務
-ui.8a047dbd44c874140b290b75337e2214.910913000000000013,마왕을 토벌하기 위해 전진하자.,Advance to defeat the Demon King.,魔王を討伐するために進もう。,向前推进，讨伐魔王。,向前推進，討伐魔王。
+ui.8a047dbd44c874140b290b75337e2214.910913000000000013,마왕을 토벌하기 위해 전진하자.,Advance to defeat the Demon Lord.,魔王を討伐するために進もう。,向前推进，讨伐魔王。,向前推進，討伐魔王。
 ui.8a047dbd44c874140b290b75337e2214.910913000000000023,서브 퀘스트,Side Quests,サブクエスト,支线任务,支線任務
 ui.8a047dbd44c874140b290b75337e2214.8620687982883683713,일시정지,Paused,一時停止,暂停,暫停
 ui.8a047dbd44c874140b290b75337e2214.5370726716884883298,계속하기,Resume,再開,继续,繼續
@@ -769,7 +769,7 @@ ui.8a047dbd44c874140b290b75337e2214.9700000000001093,인벤토리 확인,View In
 ui.1885b7f69a4ac174784d9d21fa889aa6.725739894526856456,레벨업 가능,Level Up Available,レベルアップ可能,可以升级,可以升級
 ui.1885b7f69a4ac174784d9d21fa889aa6.980919000000000010,무기 교체,Swap Weapon,武器交換,切换武器,切換武器
 ui.1885b7f69a4ac174784d9d21fa889aa6.6652912847072605710,메인 퀘스트,Main Quest,メインクエスト,主线任务,主線任務
-ui.1885b7f69a4ac174784d9d21fa889aa6.910913000000000013,마왕을 토벌하기 위해 전진하자.,Advance to defeat the Demon King.,魔王を討伐するために進もう。,向前推进，讨伐魔王。,向前推進，討伐魔王。
+ui.1885b7f69a4ac174784d9d21fa889aa6.910913000000000013,마왕을 토벌하기 위해 전진하자.,Advance to defeat the Demon Lord.,魔王を討伐するために進もう。,向前推进，讨伐魔王。,向前推進，討伐魔王。
 ui.1885b7f69a4ac174784d9d21fa889aa6.910913000000000023,서브 퀘스트,Side Quests,サブクエスト,支线任务,支線任務
 ui.1885b7f69a4ac174784d9d21fa889aa6.8620687982883683713,일시정지,Paused,一時停止,暂停,暫停
 ui.1885b7f69a4ac174784d9d21fa889aa6.5370726716884883298,계속하기,Resume,再開,继续,繼續
@@ -802,7 +802,7 @@ ui.1885b7f69a4ac174784d9d21fa889aa6.9700000000001093,인벤토리 확인,View In
 ui.f24251656cc0b71449518198fb0423b0.725739894526856456,레벨업 가능,Level Up Available,レベルアップ可能,可以升级,可以升級
 ui.f24251656cc0b71449518198fb0423b0.980919000000000010,무기 교체,Swap Weapon,武器交換,切换武器,切換武器
 ui.f24251656cc0b71449518198fb0423b0.6652912847072605710,메인 퀘스트,Main Quest,メインクエスト,主线任务,主線任務
-ui.f24251656cc0b71449518198fb0423b0.910913000000000013,마왕을 토벌하기 위해 전진하자.,Advance to defeat the Demon King.,魔王を討伐するために進もう。,向前推进，讨伐魔王。,向前推進，討伐魔王。
+ui.f24251656cc0b71449518198fb0423b0.910913000000000013,마왕을 토벌하기 위해 전진하자.,Advance to defeat the Demon Lord.,魔王を討伐するために進もう。,向前推进，讨伐魔王。,向前推進，討伐魔王。
 ui.f24251656cc0b71449518198fb0423b0.910913000000000023,서브 퀘스트,Side Quests,サブクエスト,支线任务,支線任務
 ui.f24251656cc0b71449518198fb0423b0.8620687982883683713,일시정지,Paused,一時停止,暂停,暫停
 ui.f24251656cc0b71449518198fb0423b0.5370726716884883298,계속하기,Resume,再開,继续,繼續
@@ -835,7 +835,7 @@ ui.f24251656cc0b71449518198fb0423b0.9700000000001093,인벤토리 확인,View In
 ui.a12f8757a34e86041902dbfa6e583af7.725739894526856456,레벨업 가능,Level Up Available,レベルアップ可能,可以升级,可以升級
 ui.a12f8757a34e86041902dbfa6e583af7.980919000000000010,무기 교체,Swap Weapon,武器交換,切换武器,切換武器
 ui.a12f8757a34e86041902dbfa6e583af7.6652912847072605710,메인 퀘스트,Main Quest,メインクエスト,主线任务,主線任務
-ui.a12f8757a34e86041902dbfa6e583af7.910913000000000013,마왕을 토벌하기 위해 전진하자.,Advance to defeat the Demon King.,魔王を討伐するために進もう。,向前推进，讨伐魔王。,向前推進，討伐魔王。
+ui.a12f8757a34e86041902dbfa6e583af7.910913000000000013,마왕을 토벌하기 위해 전진하자.,Advance to defeat the Demon Lord.,魔王を討伐するために進もう。,向前推进，讨伐魔王。,向前推進，討伐魔王。
 ui.a12f8757a34e86041902dbfa6e583af7.910913000000000023,서브 퀘스트,Side Quests,サブクエスト,支线任务,支線任務
 ui.a12f8757a34e86041902dbfa6e583af7.8620687982883683713,일시정지,Paused,一時停止,暂停,暫停
 ui.a12f8757a34e86041902dbfa6e583af7.5370726716884883298,계속하기,Resume,再開,继续,繼續
@@ -868,7 +868,7 @@ ui.a12f8757a34e86041902dbfa6e583af7.9700000000001093,인벤토리 확인,View In
 ui.9fda7339af9c20946807655a94cfc671.725739894526856456,레벨업 가능,Level Up Available,レベルアップ可能,可以升级,可以升級
 ui.9fda7339af9c20946807655a94cfc671.980919000000000010,무기 교체,Swap Weapon,武器交換,切换武器,切換武器
 ui.9fda7339af9c20946807655a94cfc671.6652912847072605710,메인 퀘스트,Main Quest,メインクエスト,主线任务,主線任務
-ui.9fda7339af9c20946807655a94cfc671.910913000000000013,마왕을 토벌하기 위해 전진하자.,Advance to defeat the Demon King.,魔王を討伐するために進もう。,向前推进，讨伐魔王。,向前推進，討伐魔王。
+ui.9fda7339af9c20946807655a94cfc671.910913000000000013,마왕을 토벌하기 위해 전진하자.,Advance to defeat the Demon Lord.,魔王を討伐するために進もう。,向前推进，讨伐魔王。,向前推進，討伐魔王。
 ui.9fda7339af9c20946807655a94cfc671.910913000000000023,서브 퀘스트,Side Quests,サブクエスト,支线任务,支線任務
 ui.9fda7339af9c20946807655a94cfc671.8620687982883683713,일시정지,Paused,一時停止,暂停,暫停
 ui.9fda7339af9c20946807655a94cfc671.5370726716884883298,계속하기,Resume,再開,继续,繼續
@@ -901,7 +901,7 @@ ui.9fda7339af9c20946807655a94cfc671.9700000000001093,인벤토리 확인,View In
 ui.2b9ae993eb2d68a4bac3df3d12e7e164.725739894526856456,레벨업 가능,Level Up Available,レベルアップ可能,可以升级,可以升級
 ui.2b9ae993eb2d68a4bac3df3d12e7e164.980919000000000010,무기 교체,Swap Weapon,武器交換,切换武器,切換武器
 ui.2b9ae993eb2d68a4bac3df3d12e7e164.6652912847072605710,메인 퀘스트,Main Quest,メインクエスト,主线任务,主線任務
-ui.2b9ae993eb2d68a4bac3df3d12e7e164.910913000000000013,마왕을 토벌하기 위해 전진하자.,Advance to defeat the Demon King.,魔王を討伐するために進もう。,向前推进，讨伐魔王。,向前推進，討伐魔王。
+ui.2b9ae993eb2d68a4bac3df3d12e7e164.910913000000000013,마왕을 토벌하기 위해 전진하자.,Advance to defeat the Demon Lord.,魔王を討伐するために進もう。,向前推进，讨伐魔王。,向前推進，討伐魔王。
 ui.2b9ae993eb2d68a4bac3df3d12e7e164.910913000000000023,서브 퀘스트,Side Quests,サブクエスト,支线任务,支線任務
 ui.2b9ae993eb2d68a4bac3df3d12e7e164.8620687982883683713,일시정지,Paused,一時停止,暂停,暫停
 ui.2b9ae993eb2d68a4bac3df3d12e7e164.5370726716884883298,계속하기,Resume,再開,继续,繼續
@@ -934,7 +934,7 @@ ui.2b9ae993eb2d68a4bac3df3d12e7e164.9700000000001093,인벤토리 확인,View In
 ui.0c24345d0b1badb4981f9aa3e94f0faa.725739894526856456,레벨업 가능,Level Up Available,レベルアップ可能,可以升级,可以升級
 ui.0c24345d0b1badb4981f9aa3e94f0faa.980919000000000010,무기 교체,Swap Weapon,武器交換,切换武器,切換武器
 ui.0c24345d0b1badb4981f9aa3e94f0faa.6652912847072605710,메인 퀘스트,Main Quest,メインクエスト,主线任务,主線任務
-ui.0c24345d0b1badb4981f9aa3e94f0faa.910913000000000013,마왕을 토벌하기 위해 전진하자.,Advance to defeat the Demon King.,魔王を討伐するために進もう。,向前推进，讨伐魔王。,向前推進，討伐魔王。
+ui.0c24345d0b1badb4981f9aa3e94f0faa.910913000000000013,마왕을 토벌하기 위해 전진하자.,Advance to defeat the Demon Lord.,魔王を討伐するために進もう。,向前推进，讨伐魔王。,向前推進，討伐魔王。
 ui.0c24345d0b1badb4981f9aa3e94f0faa.910913000000000023,서브 퀘스트,Side Quests,サブクエスト,支线任务,支線任務
 ui.0c24345d0b1badb4981f9aa3e94f0faa.8620687982883683713,일시정지,Paused,一時停止,暂停,暫停
 ui.0c24345d0b1badb4981f9aa3e94f0faa.5370726716884883298,계속하기,Resume,再開,继续,繼續
@@ -967,7 +967,7 @@ ui.0c24345d0b1badb4981f9aa3e94f0faa.9700000000001093,인벤토리 확인,View In
 ui.fb1addfa612992d459befe9a5dffd9b0.725739894526856456,레벨업 가능,Level Up Available,レベルアップ可能,可以升级,可以升級
 ui.fb1addfa612992d459befe9a5dffd9b0.980919000000000010,무기 교체,Swap Weapon,武器交換,切换武器,切換武器
 ui.fb1addfa612992d459befe9a5dffd9b0.6652912847072605710,메인 퀘스트,Main Quest,メインクエスト,主线任务,主線任務
-ui.fb1addfa612992d459befe9a5dffd9b0.910913000000000013,마왕을 토벌하기 위해 전진하자.,Advance to defeat the Demon King.,魔王を討伐するために進もう。,向前推进，讨伐魔王。,向前推進，討伐魔王。
+ui.fb1addfa612992d459befe9a5dffd9b0.910913000000000013,마왕을 토벌하기 위해 전진하자.,Advance to defeat the Demon Lord.,魔王を討伐するために進もう。,向前推进，讨伐魔王。,向前推進，討伐魔王。
 ui.fb1addfa612992d459befe9a5dffd9b0.910913000000000023,서브 퀘스트,Side Quests,サブクエスト,支线任务,支線任務
 ui.fb1addfa612992d459befe9a5dffd9b0.8620687982883683713,일시정지,Paused,一時停止,暂停,暫停
 ui.fb1addfa612992d459befe9a5dffd9b0.5370726716884883298,계속하기,Resume,再開,继续,繼續
@@ -1000,7 +1000,7 @@ ui.fb1addfa612992d459befe9a5dffd9b0.9700000000001093,인벤토리 확인,View In
 ui.aaaa20fefbfca1840a91d25166fc3310.725739894526856456,레벨업 가능,Level Up Available,レベルアップ可能,可以升级,可以升級
 ui.aaaa20fefbfca1840a91d25166fc3310.980919000000000010,무기 교체,Swap Weapon,武器交換,切换武器,切換武器
 ui.aaaa20fefbfca1840a91d25166fc3310.6652912847072605710,메인 퀘스트,Main Quest,メインクエスト,主线任务,主線任務
-ui.aaaa20fefbfca1840a91d25166fc3310.910913000000000013,마왕을 토벌하기 위해 전진하자.,Advance to defeat the Demon King.,魔王を討伐するために進もう。,向前推进，讨伐魔王。,向前推進，討伐魔王。
+ui.aaaa20fefbfca1840a91d25166fc3310.910913000000000013,마왕을 토벌하기 위해 전진하자.,Advance to defeat the Demon Lord.,魔王を討伐するために進もう。,向前推进，讨伐魔王。,向前推進，討伐魔王。
 ui.aaaa20fefbfca1840a91d25166fc3310.910913000000000023,서브 퀘스트,Side Quests,サブクエスト,支线任务,支線任務
 ui.aaaa20fefbfca1840a91d25166fc3310.8620687982883683713,일시정지,Paused,一時停止,暂停,暫停
 ui.aaaa20fefbfca1840a91d25166fc3310.5370726716884883298,계속하기,Resume,再開,继续,繼續
@@ -1033,7 +1033,7 @@ ui.aaaa20fefbfca1840a91d25166fc3310.9700000000001093,인벤토리 확인,View In
 ui.536c9b2d2a7730f43b03e02a1e449fab.725739894526856456,레벨업 가능,Level Up Available,レベルアップ可能,可以升级,可以升級
 ui.536c9b2d2a7730f43b03e02a1e449fab.980919000000000010,무기 교체,Swap Weapon,武器交換,切换武器,切換武器
 ui.536c9b2d2a7730f43b03e02a1e449fab.6652912847072605710,메인 퀘스트,Main Quest,メインクエスト,主线任务,主線任務
-ui.536c9b2d2a7730f43b03e02a1e449fab.910913000000000013,마왕을 토벌하기 위해 전진하자.,Advance to defeat the Demon King.,魔王を討伐するために進もう。,向前推进，讨伐魔王。,向前推進，討伐魔王。
+ui.536c9b2d2a7730f43b03e02a1e449fab.910913000000000013,마왕을 토벌하기 위해 전진하자.,Advance to defeat the Demon Lord.,魔王を討伐するために進もう。,向前推进，讨伐魔王。,向前推進，討伐魔王。
 ui.536c9b2d2a7730f43b03e02a1e449fab.910913000000000023,서브 퀘스트,Side Quests,サブクエスト,支线任务,支線任務
 ui.536c9b2d2a7730f43b03e02a1e449fab.8620687982883683713,일시정지,Paused,一時停止,暂停,暫停
 ui.536c9b2d2a7730f43b03e02a1e449fab.5370726716884883298,계속하기,Resume,再開,继续,繼續
@@ -1066,7 +1066,7 @@ ui.536c9b2d2a7730f43b03e02a1e449fab.9700000000001093,인벤토리 확인,View In
 ui.97ed3d74416c7a644b3688edb6a106da.725739894526856456,레벨업 가능,Level Up Available,レベルアップ可能,可以升级,可以升級
 ui.97ed3d74416c7a644b3688edb6a106da.980919000000000010,무기 교체,Swap Weapon,武器交換,切换武器,切換武器
 ui.97ed3d74416c7a644b3688edb6a106da.6652912847072605710,메인 퀘스트,Main Quest,メインクエスト,主线任务,主線任務
-ui.97ed3d74416c7a644b3688edb6a106da.910913000000000013,마왕을 토벌하기 위해 전진하자.,Advance to defeat the Demon King.,魔王を討伐するために進もう。,向前推进，讨伐魔王。,向前推進，討伐魔王。
+ui.97ed3d74416c7a644b3688edb6a106da.910913000000000013,마왕을 토벌하기 위해 전진하자.,Advance to defeat the Demon Lord.,魔王を討伐するために進もう。,向前推进，讨伐魔王。,向前推進，討伐魔王。
 ui.97ed3d74416c7a644b3688edb6a106da.910913000000000023,서브 퀘스트,Side Quests,サブクエスト,支线任务,支線任務
 ui.97ed3d74416c7a644b3688edb6a106da.8620687982883683713,일시정지,Paused,一時停止,暂停,暫停
 ui.97ed3d74416c7a644b3688edb6a106da.5370726716884883298,계속하기,Resume,再開,继续,繼續
@@ -1168,7 +1168,7 @@ asset.5bfb0f027496f5545a2bd2e1144dd343.bossEntries.Array.data[2].attackStyle,돌
 asset.5bfb0f027496f5545a2bd2e1144dd343.bossEntries.Array.data[2].stageText,스피리의 방,Spiri's Chamber,スピリの部屋,斯皮莉的房间,斯皮莉的房間
 asset.5bfb0f027496f5545a2bd2e1144dd343.bossEntries.Array.data[2].storyText,술기운을 두른 드래곤 보스입니다.,A dragon boss wreathed in alcohol fumes.,酒気をまとったドラゴンのボス。,周身环绕酒气的巨龙首领。,周身環繞酒氣的巨龍首領。
 asset.5bfb0f027496f5545a2bd2e1144dd343.bossEntries.Array.data[3].attackStyle,검격/투사체/광역 패턴,Sword Strikes / Projectiles / Area Attacks,剣撃／飛翔体／範囲攻撃,剑击／投射物／范围招式,劍擊／投射物／範圍招式
-asset.5bfb0f027496f5545a2bd2e1144dd343.bossEntries.Array.data[3].storyText,최종 루트의 마왕 보스입니다.,The Demon King boss of the final route.,最終ルートの魔王ボス。,最终路线的魔王首领。,最終路線的魔王首領。
+asset.5bfb0f027496f5545a2bd2e1144dd343.bossEntries.Array.data[3].storyText,최종 루트의 마왕 보스입니다.,The Demon Lord boss of the final route.,最終ルートの魔王ボス。,最终路线的魔王首领。,最終路線的魔王首領。
 asset.4a2fd65cb07d41d2b4925014a094b1fe.npcName,클로에,Chloe,クロエ,克洛伊,克洛伊
 asset.15f8359a0ca04b7c83f148b0c75cab86.abilityName,견습 연속 베기,Apprentice Slash Combo,見習いの連続斬り,见习连斩,見習連斬
 asset.010cc44b39804e8cb732b3fc8d1b3ea6.abilityName,회전베기,Spinning Slash,回転斬り,旋转斩,旋轉斬
@@ -1569,12 +1569,12 @@ asset.4290d464953142ffb00a0c0946a5eb3a.simpleDescription,[[낙뢰 표식]]으로
 asset.4290d464953142ffb00a0c0946a5eb3a.description,"● 커서 주변에 [[낙뢰 표식]]이 있으면 {em:뇌창 돌격}으로 전환
 ● 표식이 없으면 {em:뇌창 휩쓸기}로 전방 공격
 ● 표식 돌격 성공 시 {pos:뇌창 돌격 재사용 대기시간 초기화}
-● {em:회수 창} {val:1개} 획득","● With a [[낙뢰 표식]] near the cursor, becomes {em:Thunder Spear Charge}
+● {em:회수 창} {val:1개} 획득","● With a [[낙뢰 표식]] near the cursor, becomes {em:Thunder Spear Rush}
 ● Without a mark, attacks ahead with {em:Thunder Spear Sweep}
-● A successful mark charge {pos:resets Thunder Spear Charge cooldown}
-● Gain {val:1} {em:Recovered Spear}","● カーソル付近に[[낙뢰 표식]]があると{em:雷槍突撃}に変化
+● A successful mark charge {pos:resets Thunder Spear Rush cooldown}
+● Gain {val:1} {em:Recovered Spear}","● カーソル付近に[[낙뢰 표식]]があると{em:雷槍の突進}に変化
 ● 標がなければ{em:雷槍薙ぎ払い}で前方を攻撃
-● 標への突撃成功時、{pos:雷槍突撃のクールダウンをリセット}
+● 標への突撃成功時、{pos:「雷槍の突進」のクールダウンをリセット}
 ● {em:回収した槍}を{val:1本}獲得","● 光标附近有[[낙뢰 표식]]时变为{em:雷枪突击}
 ● 没有标记时以{em:雷枪横扫}攻击前方
 ● 成功冲向标记后{pos:重置雷枪突击冷却时间}
@@ -1582,14 +1582,14 @@ asset.4290d464953142ffb00a0c0946a5eb3a.description,"● 커서 주변에 [[낙�
 ● 沒有標記時以{em:雷槍橫掃}攻擊前方
 ● 成功衝向標記後{pos:重設雷槍突擊冷卻時間}
 ● 獲得{val:1把}{em:回收槍}"
-asset.178b0d121243485ea74ea0b937c51928.simpleDescription,주변에 번개 창을 떨어뜨려 피해를 주고 [[낙뢰 표식]]을 남깁니다. 표식은 {em:뇌창 돌격}의 목표가 됩니다.,Drops lightning spears nearby to deal damage and leave [[낙뢰 표식]]s. Marks serve as targets for {em:Thunder Spear Charge}.,周囲に雷の槍を落としてダメージを与え、[[낙뢰 표식]]を残す。標は{em:雷槍突撃}の対象になる。,在周围落下雷枪造成伤害并留下[[낙뢰 표식]]。标记可作为{em:雷枪突击}的目标。,在周圍落下雷槍造成傷害並留下[[낙뢰 표식]]。標記可作為{em:雷槍突擊}的目標。
+asset.178b0d121243485ea74ea0b937c51928.simpleDescription,주변에 번개 창을 떨어뜨려 피해를 주고 [[낙뢰 표식]]을 남깁니다. 표식은 {em:뇌창 돌격}의 목표가 됩니다.,Drops lightning spears nearby to deal damage and leave [[낙뢰 표식]]s. Marks serve as targets for {em:Thunder Spear Rush}.,周囲に雷の槍を落としてダメージを与え、[[낙뢰 표식]]を残す。標は{em:雷槍の突進}の対象になる。,在周围落下雷枪造成伤害并留下[[낙뢰 표식]]。标记可作为{em:雷枪突击}的目标。,在周圍落下雷槍造成傷害並留下[[낙뢰 표식]]。標記可作為{em:雷槍突擊}的目標。
 asset.178b0d121243485ea74ea0b937c51928.description,"● 플레이어 주변 전투 구역에 [[낙뢰 표식]] {val:6개} 생성
 ● 창이 꽂힐 때 약한 착지 피해를 주고 표식은 {val:7초} 유지
 ● 생성된 표식은 {em:뇌창 돌격} 대상으로 사용","● Create {val:6} [[낙뢰 표식]]s in the combat area around you
 ● Spears deal light landing damage; marks last {val:7 seconds}
-● Use the marks as {em:Thunder Spear Charge} targets","● プレイヤー周辺の戦闘区域に[[낙뢰 표식]]を{val:6個}生成
+● Use the marks as {em:Thunder Spear Rush} targets","● プレイヤー周辺の戦闘区域に[[낙뢰 표식]]を{val:6個}生成
 ● 槍が刺さると軽い着地ダメージを与え、標は{val:7秒}残る
-● 標は{em:雷槍突撃}の対象に使える","● 在玩家周围战斗区域生成{val:6个}[[낙뢰 표식]]
+● 標は{em:雷槍の突進}の対象に使える","● 在玩家周围战斗区域生成{val:6个}[[낙뢰 표식]]
 ● 枪落地时造成少量伤害，标记持续{val:7秒}
 ● 标记可作为{em:雷枪突击}目标","● 在玩家周圍戰鬥區域生成{val:6個}[[낙뢰 표식]]
 ● 槍落地時造成少量傷害，標記持續{val:7秒}
@@ -1843,36 +1843,36 @@ asset.897b88fc1f3a40baa3b72a4269743a84.description,"● {em:기묘한 쇠덩이}
 ● 裝填後再次輸入即可射擊
 ● 遺物等級代表剩餘裝填次數
 ● 等級為{val:0}時{neg:遺物消失}"
-dialogue.grandhallscribe.e1f6850490,"어서 오십시오, 용사님. 마왕님의 알현실은 이 앞입니다.","Welcome, hero. The Demon King's audience chamber is just ahead.",ようこそ、勇者様。魔王様の謁見の間はこの先です。,欢迎，勇者大人。魔王的觐见厅就在前方。,歡迎，勇者大人。魔王的覲見廳就在前方。
-dialogue.grandhallscribe.942fc8a6d3,다만 현재는 알현 접수가 어렵습니다. 마왕님께서 밀린 업무를 처리 중이시라서요.,"Unfortunately, audiences are unavailable at present. His Majesty is catching up on paperwork.",ただ、現在は謁見を受け付けられません。魔王様は溜まった仕事を片付けておられます。,不过现在无法受理觐见。魔王正在处理积压的事务。,不過現在無法受理覲見。魔王正在處理積壓的事務。
+dialogue.grandhallscribe.e1f6850490,"어서 오십시오, 용사님. 마왕님의 알현실은 이 앞입니다.","Welcome, hero. The Demon Lord's audience chamber is just ahead.",ようこそ、勇者様。魔王様の謁見の間はこの先です。,欢迎，勇者大人。魔王的觐见厅就在前方。,歡迎，勇者大人。魔王的覲見廳就在前方。
+dialogue.grandhallscribe.942fc8a6d3,다만 현재는 알현 접수가 어렵습니다. 마왕님께서 밀린 업무를 처리 중이시라서요.,"Unfortunately, audiences are unavailable at present. Her Majesty is catching up on paperwork.",ただ、現在は謁見を受け付けられません。魔王様は溜まった仕事を片付けておられます。,不过现在无法受理觐见。魔王正在处理积压的事务。,不過現在無法受理覲見。魔王正在處理積壓的事務。
 dialogue.grandhallscribe.21acc89667,정확히는… 아주 많이 밀려 있습니다.,To be precise... a great deal of paperwork.,正確には……かなり溜まっております。,准确地说……积压了非常多。,準確地說……積壓了非常多。
-dialogue.grandhallscribe.9ee7085546,마왕님께서는 용사님께 이렇게 전하라 하셨습니다.,His Majesty asked me to give you this message.,魔王様から、勇者様にこう伝えるよう仰せつかっております。,魔王让我向您转达如下口信。,魔王讓我向您轉達如下口信。
+dialogue.grandhallscribe.9ee7085546,마왕님께서는 용사님께 이렇게 전하라 하셨습니다.,Her Majesty asked me to give you this message.,魔王様から、勇者様にこう伝えるよう仰せつかっております。,魔王让我向您转达如下口信。,魔王讓我向您轉達如下口信。
 dialogue.grandhallscribe.c743a734f2,"‘아직은 이르다. 성 안을 더 둘러보고, 간부들의 인정을 받아 오도록.’",“It is too soon. Explore the castle further and earn the officers' recognition.”,「まだ早い。城内をさらに巡り、幹部たちの認めを得てくるがよい。」,“还为时尚早。再探索一下城堡，得到干部们的认可再来。”,「還為時尚早。再探索一下城堡，得到幹部們的認可再來。」
 dialogue.grandhallscribe.831ca4e4bc,세 구역에 각각 간부님들이 계십니다.,Our officers can be found in each of the three regions.,3つの区域に、それぞれ幹部の方々がおられます。,三个区域各有干部驻守。,三個區域各有幹部駐守。
 dialogue.grandhallscribe.9ad91a85bd,"그분들 중 세 분께 인정을 받으신다면, 이 문은 용사님을 위해 열릴 것입니다.","Earn recognition from three of them, and this door will open for you.",そのうち3名から認められれば、この扉は勇者様のために開かれます。,若能得到其中三位的认可，这扇门就会为您打开。,若能得到其中三位的認可，這扇門就會為您打開。
 dialogue.grandhallscribe.0d539cb8e9,물론… 자리에 계신다는 보장은 없습니다. 마왕성은 생각보다 자유로운 직장이라서요.,Of course... I cannot guarantee they are at their posts. This castle is a surprisingly flexible workplace.,もちろん……席におられる保証はありません。魔王城は思ったより自由な職場ですので。,当然……不能保证他们都在岗位上。魔王城可是比想象中更自由的工作场所。,當然……不能保證他們都在崗位上。魔王城可是比想像中更自由的工作場所。
 dialogue.grandhallscribe.e26347c658,그럼 행운을 빌겠습니다.,Then I wish you good luck.,それでは、ご武運をお祈りします。,那么，祝您好运。,那麼，祝您好運。
 dialogue.grandhallscribe.e9eced4b14,조건이 충족되었습니다.,The requirements have been met.,条件が満たされました。,条件已满足。,條件已滿足。
-dialogue.grandhallscribe.016c9a5d5b,이제 마왕님을 알현하시길.,You may now have your audience with the Demon King.,どうぞ、魔王様に謁見なさってください。,现在请去觐见魔王吧。,現在請去覲見魔王吧。
+dialogue.grandhallscribe.016c9a5d5b,이제 마왕님을 알현하시길.,You may now have your audience with the Demon Lord.,どうぞ、魔王様に謁見なさってください。,现在请去觐见魔王吧。,現在請去覲見魔王吧。
 dialogue.tutorialdarklordscript1.63a797f3e5,마침내 문이 열렸군. 영겁과 같은 시간 동안 지루하던 참이었는데 말이지.,"At last, the door opens. I was growing bored through what felt like an eternity.",ようやく扉が開いたか。永劫にも思える時間、退屈していたところだ。,门终于开了。漫长得仿佛永恒的时光里，我正觉得无聊呢。,門終於開了。漫長得彷彿永恆的時光裡，我正覺得無聊呢。
 dialogue.tutorialdarklordscript1.2aab7ea467,여기까지 오다니 우선 칭찬해주지.,"First, allow me to commend you for coming this far.",ここまで来たことは、まず褒めてやろう。,能来到这里，先夸奖你一下吧。,能來到這裡，先誇獎你一下吧。
-dialogue.tutorialdarklordscript1.725e918480,네가 마왕인가.,Are you the Demon King?,お前が魔王か。,你就是魔王吗？,你就是魔王嗎？
+dialogue.tutorialdarklordscript1.725e918480,네가 마왕인가.,Are you the Demon Lord?,お前が魔王か。,你就是魔王吗？,你就是魔王嗎？
 dialogue.tutorialdarklordscript1.7ca2bdf16d,먼저 온 나의 친우를 어떻게 했지?,What did you do to my dear friend who came before me?,先に来た私の親友をどうした？,你把先来的挚友怎么样了？,你把先來的摯友怎麼樣了？
 dialogue.tutorialdarklordscript1.4afe771eb4,친구. 용사를 말하는 건가. 이 얼마나 진부한 말인가... 그녀는... 음...,Your friend. You mean the hero? How painfully trite... She is... well...,友。勇者のことか。なんと陳腐な言葉だ……彼女は……その……,朋友。你指勇者吗？多么陈腐的说法……她……嗯……,朋友。你指勇者嗎？多麼陳腐的說法……她……嗯……
 dialogue.tutorialdarklordscript1.9e307f47fc,<color=purple>푸하하하하하하--!</color>,<color=purple>Bwahahahahaha--!</color>,<color=purple>フハハハハハハー！</color>,<color=purple>噗哈哈哈哈哈哈——！</color>,<color=purple>噗哈哈哈哈哈哈——！</color>
 dialogue.tutorialdarklordscript1.44c582df70,...?,...?,……？,……？,……？
 dialogue.tutorialdarklordscript1.6b2f3a167a,뭔가 기묘한 웃음 소리네.,That's a rather strange laugh.,なんだか妙な笑い声だね。,这笑声真奇怪。,這笑聲真奇怪。
 dialogue.tutorialdarklordscript1.79ef7f87b4,....,....,……,……,……
-dialogue.tutorialdarklordscript1.b5f533c56a,"(마왕은 스스로의 검을 질책하듯 주먹으로 가볍게 두드렸고, 검은 부르르 떨렸다.)","(The Demon King lightly tapped the sword with a fist, as if scolding it. The sword shuddered.)",（魔王は剣を叱るように拳で軽く叩き、剣はぶるりと震えた。）,（魔王像训斥自己的剑一样，用拳头轻敲剑身，剑颤抖了一下。）,（魔王像訓斥自己的劍一樣，用拳頭輕敲劍身，劍顫抖了一下。）
+dialogue.tutorialdarklordscript1.b5f533c56a,"(마왕은 스스로의 검을 질책하듯 주먹으로 가볍게 두드렸고, 검은 부르르 떨렸다.)","(The Demon Lord lightly tapped the sword with a fist, as if scolding it. The sword shuddered.)",（魔王は剣を叱るように拳で軽く叩き、剣はぶるりと震えた。）,（魔王像训斥自己的剑一样，用拳头轻敲剑身，剑颤抖了一下。）,（魔王像訓斥自己的劍一樣，用拳頭輕敲劍身，劍顫抖了一下。）
 dialogue.tutorialdarklordscript1.29a9b9f34b,크흠. 어쨌든. 너는 그녀를 찾기에는 너무 나약하다.,"Ahem. In any case, you are far too weak to find her.",こほん。ともかく、彼女を探すにはお前は弱すぎる。,咳。总之，你太弱了，根本找不到她。,咳。總之，你太弱了，根本找不到她。
 dialogue.tutorialdarklordscript1.9c1b4eb321,힘의 차이를 보여주지.,Let me show you the difference in our strength.,力の差を見せてやろう。,让我展示一下力量的差距。,讓我展示一下力量的差距。
 dialogue.tutorialdarklordscript2.9187ef0a2c,"보시다시피, 너는 한없이 나약하고 초라하다. 이 옥좌에 닿기엔 턱없이 부족해.","As you can see, you are pitifully weak. You fall far short of reaching this throne.",見てのとおり、お前はひどく弱く惨めだ。この玉座に届くにはあまりに足りない。,如你所见，你无比弱小又可怜。想触及这个王座，还远远不够。,如你所見，你無比弱小又可憐。想觸及這個王座，還遠遠不夠。
-dialogue.tutorialdarklordscript2.b8c5eeb562,"하지만 나는 너그러운 마왕. 꺾인 날개로 발버둥 치는 새를 지켜보는 것 또한 나의 아량이니, 저 아득한 구덩이로 너를 던져주마.",But I am a generous Demon King. Watching a bird struggle with broken wings is another act of my mercy. I shall cast you into that distant pit.,だが私は寛大な魔王だ。折れた翼でもがく鳥を見守るのも我が慈悲。あの遥かな穴へ落としてやろう。,但我是宽宏的魔王。看着折翼之鸟挣扎，也是我的仁慈。就把你扔进那深不见底的坑吧。,但我是寬宏的魔王。看著折翼之鳥掙扎，也是我的仁慈。就把你扔進那深不見底的坑吧。
+dialogue.tutorialdarklordscript2.b8c5eeb562,"하지만 나는 너그러운 마왕. 꺾인 날개로 발버둥 치는 새를 지켜보는 것 또한 나의 아량이니, 저 아득한 구덩이로 너를 던져주마.",But I am a generous Demon Lord. Watching a bird struggle with broken wings is another act of my mercy. I shall cast you into that distant pit.,だが私は寛大な魔王だ。折れた翼でもがく鳥を見守るのも我が慈悲。あの遥かな穴へ落としてやろう。,但我是宽宏的魔王。看着折翼之鸟挣扎，也是我的仁慈。就把你扔进那深不见底的坑吧。,但我是寬宏的魔王。看著折翼之鳥掙扎，也是我的仁慈。就把你扔進那深不見底的坑吧。
 dialogue.tutorialdarklordscript2.a8f5e37d74,저 깊고 어두운 구덩이 속에서 다시 기어 올라와 보거라. 내 수하들을 지나 다시 나에게 닿을 수 있다면 몇번이고 상대해주지.,"Claw your way back from that deep, dark pit. If you pass my servants and reach me again, I will face you as many times as you wish.",その深く暗い穴から這い上がってみせよ。我が配下を越えて再び私に届くなら、何度でも相手をしてやる。,从那深邃黑暗的坑里再爬上来吧。若能越过我的部下再次来到我面前，我会一次又一次奉陪。,從那深邃黑暗的坑裡再爬上來吧。若能越過我的部下再次來到我面前，我會一次又一次奉陪。
 dialogue.tutorialdarklordscript2.bae63fb63e,"단, 내 인내심은 바닥을 향해 떨어지는 모래알과 같다. 정확히 15분이다. 그 안에 내 앞까지 도달할 투지를 보여라.",But my patience is like sand falling to the bottom of an hourglass. Exactly 15 minutes. Show me the resolve to reach me before it runs out.,ただし、私の忍耐は底へ落ちる砂粒のようなもの。ちょうど15分だ。その間にここへ辿り着く闘志を見せよ。,不过，我的耐心就像落向底部的沙粒。整整15分钟。在此之前，展现出抵达我面前的斗志吧。,不過，我的耐心就像落向底部的沙粒。整整15分鐘。在此之前，展現出抵達我面前的鬥志吧。
 dialogue.tutorialdarklordscript2.c744c7efea,그럼. 다음 만남을 기대하지.,Then I look forward to our next meeting.,では、次の出会いを楽しみにしているぞ。,那么，期待下次相见。,那麼，期待下次相見。
-dialogue.buffyeventdialogue.f5d6de8be6,"너는 용사인가? 뭐냐, 그 빈약한 몸은! 그 몸으로 감히 마왕님께 덤비겠다고? 기합은 가상하다만, 단련이 한참 부족하군!","Are you the hero? What's with that scrawny body! You dare challenge His Majesty like that? Admirable spirit, but you need a lot more training!",お前が勇者か？なんだ、その貧弱な体は！それで魔王様に挑むだと？気合いは立派だが、鍛錬が足りん！,你是勇者？那瘦弱的身体算什么！就凭这身板也敢挑战魔王？勇气可嘉，但锻炼还差得远！,你是勇者？那瘦弱的身體算什麼！就憑這身板也敢挑戰魔王？勇氣可嘉，但鍛鍊還差得遠！
-dialogue.buffyeventdialogue.e91a89c18d,마왕님을 때려눕히겠다고? 그 터무니없이 높은 목표는 마음에 드는군! 목표가 높을수록 몸도 더 높은 곳까지 올라가는 법이니까!,"You want to knock His Majesty down? I like that absurdly lofty goal! The higher your sights, the higher your body can climb!",魔王様を倒すだと？その途方もない目標、気に入った！目標が高いほど、体も高みへ登れるものだ！,想打倒魔王？这高得离谱的目标，我喜欢！目标越高，身体也能攀得越高！,想打倒魔王？這高得離譜的目標，我喜歡！目標越高，身體也能攀得越高！
+dialogue.buffyeventdialogue.f5d6de8be6,"너는 용사인가? 뭐냐, 그 빈약한 몸은! 그 몸으로 감히 마왕님께 덤비겠다고? 기합은 가상하다만, 단련이 한참 부족하군!","Are you the hero? What's with that scrawny body! You dare challenge Her Majesty like that? Admirable spirit, but you need a lot more training!",お前が勇者か？なんだ、その貧弱な体は！それで魔王様に挑むだと？気合いは立派だが、鍛錬が足りん！,你是勇者？那瘦弱的身体算什么！就凭这身板也敢挑战魔王？勇气可嘉，但锻炼还差得远！,你是勇者？那瘦弱的身體算什麼！就憑這身板也敢挑戰魔王？勇氣可嘉，但鍛鍊還差得遠！
+dialogue.buffyeventdialogue.e91a89c18d,마왕님을 때려눕히겠다고? 그 터무니없이 높은 목표는 마음에 드는군! 목표가 높을수록 몸도 더 높은 곳까지 올라가는 법이니까!,"You want to knock Her Majesty down? I like that absurdly lofty goal! The higher your sights, the higher your body can climb!",魔王様を倒すだと？その途方もない目標、気に入った！目標が高いほど、体も高みへ登れるものだ！,想打倒魔王？这高得离谱的目标，我喜欢！目标越高，身体也能攀得越高！,想打倒魔王？這高得離譜的目標，我喜歡！目標越高，身體也能攀得越高！
 dialogue.buffyeventdialogue.9b761efb02,좋다! 이 버피가 직접 단련시켜 주마! 옆의 훈련 기구 셋 중 하나를 골라 당장 몸부터 움직여! 실시!,Good! Buffy will train you personally! Pick one of the three machines beside me and get moving! Go!,よし！このバフィーが直々に鍛えてやる！隣の3つの器具から1つ選び、今すぐ体を動かせ！始め！,好！就由我巴菲亲自训练你！从旁边三台训练器械中选一台，立刻动起来！开始！,好！就由我巴菲親自訓練你！從旁邊三台訓練器械中選一台，立刻動起來！開始！
 dialogue.buffyeventdialogue.training_complete.praise,허! 마지막 한 방은 제법이더군. 끝까지 해냈어!,Ha! That last hit was pretty good. You saw it through!,ほう！最後の一撃はなかなかだったな。よくやり切った！,嚯！最后那一下挺像样的。你坚持到了最后！,嚯！最後那一下挺像樣的。你堅持到了最後！
 dialogue.buffyeventdialogue.training_complete.question,"그래, 실컷 몸을 써 보니 기분이 어떠냐?","So, how does it feel to really put those muscles to work?",さあ、思い切り体を動かした気分はどうだ？,怎么样，痛痛快快练了一场，感觉如何？,怎麼樣，痛痛快快練了一場，感覺如何？
@@ -1883,7 +1883,7 @@ dialogue.buffyeventdialogue.training_complete.tired_choice,죽겠다… 잠깐�
 dialogue.buffyeventdialogue.training_complete.tired_reply,허! 말할 숨은 아직 남았군.,Ha! You've still got enough breath to talk.,ほう！しゃべる息はまだ残ってるな。,嚯！你还有力气说话嘛。,嚯！你還有力氣說話嘛。
 dialogue.buffyeventdialogue.training_complete.tired_close,"그래, 오늘은 여기까지다. 숨 돌리고 나면 다리가 네 말을 듣는지도 확인해 봐라!","All right, that's enough for today. Catch your breath, then see if your legs still listen to you!",よし、今日はここまでだ。息が整ったら、脚がまだ言うことを聞くか確かめてみろ！,好，今天就到这儿。喘匀了气，再看看你的腿还听不听使唤！,好，今天就到這兒。喘勻了氣，再看看你的腿還聽不聽使喚！
 dialogue.buffyeventdialogue.training_intro.instructions,가운데 저거 보이냐? 끝까지 힘껏 두들겨 패!,See that thing in the middle? Give it everything you've got until it breaks!,真ん中のあれが見えるか？壊れるまで力いっぱいぶっ叩け！,看见中间那个了吗？使劲揍，直到砸碎为止！,看見中間那個了嗎？使勁揍，直到砸碎為止！
-dialogue.buffyeventdialogue.training_first_intro.greeting,"너는 용사인가? 뭐냐, 그 빈약한 몸은! 그 몸으로 감히 마왕님께 덤비겠다고?",Are you the hero? What's with that scrawny body! You dare challenge His Majesty like that?,お前が勇者か？なんだ、その貧弱な体は！それで魔王様に挑むだと？,你是勇者？那瘦弱的身体算什么！就凭这身板也敢挑战魔王？,你是勇者？那瘦弱的身體算什麼！就憑這身板也敢挑戰魔王？
+dialogue.buffyeventdialogue.training_first_intro.greeting,"너는 용사인가? 뭐냐, 그 빈약한 몸은! 그 몸으로 감히 마왕님께 덤비겠다고?",Are you the hero? What's with that scrawny body! You dare challenge Her Majesty like that?,お前が勇者か？なんだ、その貧弱な体は！それで魔王様に挑むだと？,你是勇者？那瘦弱的身体算什么！就凭这身板也敢挑战魔王？,你是勇者？那瘦弱的身體算什麼！就憑這身板也敢挑戰魔王？
 dialogue.buffyeventdialogue.training_first_intro.challenge,그래도 그 터무니없이 높은 목표는 마음에 드는군! 목표가 높을수록 몸도 더 높은 곳까지 올라가는 법이니까!,"Still, I like that absurdly lofty goal! The higher you aim, the stronger you'll have to become!",だが、その途方もない目標は気に入った！目標が高いほど、体も高みへ登れるものだ！,不过这高得离谱的目标，我喜欢！目标越高，身体也得练得越强！,不過這高得離譜的目標，我喜歡！目標越高，身體也得練得越強！
 dialogue.buffyeventdialogue.training_first_intro.target,가운데 저거 보이냐? 오늘 네 훈련 상대다. 힘껏 두들겨 패!,See that thing in the middle? That's your training partner today. Hit it as hard as you can!,真ん中のあれが見えるか？今日のお前の練習相手だ。力いっぱいぶっ叩け！,看见中间那个了吗？那就是你今天的陪练。给我使劲揍！,看見中間那個了嗎？那就是你今天的陪練。給我使勁揍！
 dialogue.buffyeventdialogue.training_first_intro.break,금이 가도 멈추지 마라. 끝까지 박살 내는 거다!,Keep swinging when it starts to crack. Smash it to pieces!,ひびが入っても手を止めるな。最後まで叩き壊すんだ！,裂了也别停。给我彻底砸碎！,裂了也別停。給我徹底砸碎！
@@ -1901,14 +1901,14 @@ buffy.training.reward_flat,{0} {1} 상승,{0} +{1},{0}が{1}上昇,{0}提升{1},
 buffy.training.reward_percent,{0} {1}% 상승,{0} +{1}%,{0}が{1}%上昇,{0}提升{1}%,{0}提升{1}%
 buffy.training.rock_complete,허! 마지막 한 방은 제법이더군!,Ha! That last hit was pretty good!,ほう！最後の一撃はなかなかだったな！,嚯！最后那一下挺像样的！,嚯！最後那一下挺像樣的！
 dialogue.demonkingintrodialogue_animated.ce94cdee5f,"드디어 왔군. 용사. [pause=0.25]후후, 참 [punch]느려 빠졌네[/punch].","At last, hero. [pause=0.25]Hehe, you sure [punch]took your time[/punch].",やっと来たね、勇者。[pause=0.25]ふふ、本当に[punch]遅かったね[/punch]。,终于来了，勇者。[pause=0.25]呵呵，真是[punch]慢死了[/punch]。,終於來了，勇者。[pause=0.25]呵呵，真是[punch]慢死了[/punch]。
-dialogue.demonkingintrodialogue_animated.1560532b2b,"자, 어때? 네 오랜 소꿉친구가 [punch]마왕[/punch]이 되어있는데.","So, what do you think? Your oldest childhood friend is the [punch]Demon King[/punch] now.",どう？昔からの幼なじみが[punch]魔王[/punch]になってるんだけど。,怎么样？你从小一起长大的朋友现在成了[punch]魔王[/punch]。,怎麼樣？你從小一起長大的朋友現在成了[punch]魔王[/punch]。
+dialogue.demonkingintrodialogue_animated.1560532b2b,"자, 어때? 네 오랜 소꿉친구가 [punch]마왕[/punch]이 되어있는데.","So, what do you think? Your oldest childhood friend is the [punch]Demon Lord[/punch] now.",どう？昔からの幼なじみが[punch]魔王[/punch]になってるんだけど。,怎么样？你从小一起长大的朋友现在成了[punch]魔王[/punch]。,怎麼樣？你從小一起長大的朋友現在成了[punch]魔王[/punch]。
 dialogue.demonkingintrodialogue_animated.b111fd4809,그게 무슨...! 세뇌라도 당한거냐!,What the...! Were you brainwashed or something?!,どういうことだ……！洗脳でもされたのか！,这是什么……！你被洗脑了吗！,這是什麼……！你被洗腦了嗎！
 dialogue.demonkingintrodialogue_animated.d9f43bf549,... 너 그 옷 진짜 안 어울려...,...That outfit really doesn't suit you...,……その服、本当に似合ってないね……,……你那身衣服真的不适合你……,……你那身衣服真的不適合你……
 dialogue.demonkingintrodialogue_animated.a80d35a5fc,"역시 좋은 반응이네~ [pause=0.2]뭐, 세뇌 같은 건 아니니까 안심하라고.","Now that's the reaction I wanted~ [pause=0.2]Relax, nobody brainwashed me.",やっぱりいい反応だね～。[pause=0.2]まあ、洗脳とかじゃないから安心して。,果然反应不错呢～[pause=0.2]放心吧，不是被洗脑了。,果然反應不錯呢～[pause=0.2]放心吧，不是被洗腦了。
 dialogue.demonkingintrodialogue_animated.67e99dc731,"뭐, 이쪽도 나름 사정이 있거든. [pause=0.25]아직 말해줄 수 없지만.","Well, I have my reasons too. [pause=0.25]I just can't tell you yet.",こっちにも事情があるんだよ。[pause=0.25]まだ話せないけど。,我这边也有自己的苦衷。[pause=0.25]不过现在还不能告诉你。,我這邊也有自己的苦衷。[pause=0.25]不過現在還不能告訴你。
 dialogue.demonkingintrodialogue_animated.19b85f0a98,[shake]하아!?![/shake] 그게 무슨 반응이야!?,[shake]Whaaat!?![/shake] What kind of reaction is that?!,[shake]はあ！？[/shake]なに、その反応！？,[shake]哈！？！[/shake]你这是什么反应！？,[shake]哈！？！[/shake]你這是什麼反應！？
 dialogue.demonkingintrodialogue_animated.2287eb5beb,기껏 열심히 골랐는데 조금은 [punch]칭찬하라고[/punch]!,I spent ages picking it out! At least [punch]give me a compliment[/punch]!,せっかく一生懸命選んだんだから、少しは[punch]褒めてよ[/punch]！,我可是认真挑了好久，好歹[punch]夸我一下[/punch]啊！,我可是認真挑了好久，好歹[punch]誇我一下[/punch]啊！
-dialogue.demonkingintrodialogue_animated.874f5a98a7,"…어쨌든... [pause=0.35]봐주지 않을 거야. 나도 일단은 마왕이니까. [pause=0.2]자, [punch]춤춰보자고[/punch], 용사!","...Anyway... [pause=0.35]I won't go easy on you. I am the Demon King, after all. [pause=0.2]Come on, [punch]let's dance[/punch], hero!",……とにかく……[pause=0.35]手加減はしないよ。一応、魔王だからね。[pause=0.2]さあ、[punch]踊ろうよ[/punch]、勇者！,……总之……[pause=0.35]我不会手下留情。毕竟我也算是魔王。[pause=0.2]来吧，[punch]一起起舞吧[/punch]，勇者！,……總之……[pause=0.35]我不會手下留情。畢竟我也算是魔王。[pause=0.2]來吧，[punch]一起起舞吧[/punch]，勇者！
+dialogue.demonkingintrodialogue_animated.874f5a98a7,"…어쨌든... [pause=0.35]봐주지 않을 거야. 나도 일단은 마왕이니까. [pause=0.2]자, [punch]춤춰보자고[/punch], 용사!","...Anyway... [pause=0.35]I won't go easy on you. I am the Demon Lord, after all. [pause=0.2]Come on, [punch]let's dance[/punch], hero!",……とにかく……[pause=0.35]手加減はしないよ。一応、魔王だからね。[pause=0.2]さあ、[punch]踊ろうよ[/punch]、勇者！,……总之……[pause=0.35]我不会手下留情。毕竟我也算是魔王。[pause=0.2]来吧，[punch]一起起舞吧[/punch]，勇者！,……總之……[pause=0.35]我不會手下留情。畢竟我也算是魔王。[pause=0.2]來吧，[punch]一起起舞吧[/punch]，勇者！
 dialogue.dragonbossintrodialogue_spirinotion_animated.9d356ac5a4,...네가 용사인가. 나는 스피리다. 붉은 재앙의 용... [pause=0.25]스피리.,...Are you the hero? I am Spiri. The dragon of crimson calamity... [pause=0.25]Spiri.,……お前が勇者か。 我はスピリ。赤き災厄の竜……[pause=0.25]スピリだ。,……你就是勇者吗？ 我是斯皮莉。赤色灾厄之龙……[pause=0.25]斯皮莉。,……你就是勇者嗎？ 我是斯皮莉。赤色災厄之龍……[pause=0.25]斯皮莉。
 dialogue.dragonbossintrodialogue_spirinotion_animated.3fc54fff56,나는 스피리다. 붉은 재앙의 용... [pause=0.25]스피리.,I am Spiri. The dragon of crimson calamity... [pause=0.25]Spiri.,我はスピリ。赤き災厄の竜……[pause=0.25]スピリだ。,我是斯皮莉。赤色灾厄之龙……[pause=0.25]斯皮莉。,我是斯皮莉。赤色災厄之龍……[pause=0.25]斯皮莉。
 dialogue.dragonbossintrodialogue_spirinotion_animated.4adb1425bb,이유를 모르겠군. 네놈에게선... [pause=0.35]아무 냄새도 나지 않아.,I do not understand. From you... [pause=0.35]I smell nothing.,理由が分からぬ。お前からは……[pause=0.35]何の匂いもしない。,我不明白。你身上……[pause=0.35]什么气息都没有。,我不明白。你身上……[pause=0.35]什麼氣息都沒有。
@@ -1936,7 +1936,7 @@ dialogue.dragonbossintrodialogue_spirinotion_animated.9ee2fcbd71,"자, 몸도 [r
 dialogue.dragonbossintrodialogue_spirinotion_animated.3acddd1614,"[rand_size=95,106]술 깨기 전에[/rand_size] 끝내야 하거든. [pause=0.2]너무 오래 끌진 말자고.","We need to finish [rand_size=95,106]before I sober up[/rand_size]. [pause=0.2]Let's not drag this out.","[rand_size=95,106]酔いが覚める前に[/rand_size]終わらせないとな。[pause=0.2]長引かせないでくれよ。","得在[rand_size=95,106]酒醒之前[/rand_size]结束。[pause=0.2]别拖太久哦。","得在[rand_size=95,106]酒醒之前[/rand_size]結束。[pause=0.2]別拖太久哦。"
 dialogue.dragonbossintrodialogue_spirinotion_animated.a3aae538f4,"안 그러면, 주변이 좀 [slowshake][rand_size=95,110]위험해져서[/rand_size][/slowshake] 말이야!","Otherwise, things around here get a little [slowshake][rand_size=95,110]dangerous[/rand_size][/slowshake]!","でないと、周りがちょっと[slowshake][rand_size=95,110]危なくなる[/rand_size][/slowshake]んだ！","不然，周围会变得有点[slowshake][rand_size=95,110]危险[/rand_size][/slowshake]哦！","不然，周圍會變得有點[slowshake][rand_size=95,110]危險[/rand_size][/slowshake]哦！"
 dialogue.merchantdialogue_animated.95e636eb88,"무기부터 유물까지 없는 것 빼고 다 있어! 어디서 구했는지는 묻지 말고, 헤헤!","Weapons, relics, I've got everything you could want! Just don't ask where I got it, hehe!",武器から遺物まで、ないもの以外は何でもあるよ！どこで手に入れたかは聞かないでね、へへ！,从武器到遗物，应有尽有！别问我从哪儿弄来的，嘿嘿！,從武器到遺物，應有盡有！別問我從哪兒弄來的，嘿嘿！
-dialogue.merchantdialogue_animated.470dbb5cba,"오오, 역시 보는 눈이 있네! 전부 마왕성에서 엄선한 귀한 물건들이야!","Ooh, you've got a good eye! These are treasures carefully selected from the Demon King's castle!",おお、見る目があるね！全部、魔王城で厳選した貴重な品だよ！,哦哦，果然有眼光！全是从魔王城精挑细选的珍贵物品！,哦哦，果然有眼光！全是從魔王城精挑細選的珍貴物品！
+dialogue.merchantdialogue_animated.470dbb5cba,"오오, 역시 보는 눈이 있네! 전부 마왕성에서 엄선한 귀한 물건들이야!","Ooh, you've got a good eye! These are treasures carefully selected from the Demon Lord's castle!",おお、見る目があるね！全部、魔王城で厳選した貴重な品だよ！,哦哦，果然有眼光！全是从魔王城精挑细选的珍贵物品！,哦哦，果然有眼光！全是從魔王城精挑細選的珍貴物品！
 dialogue.merchantdialogue_animated.5526e51532,조금 전까지 누구 물건이었는지는 중요하지 않잖아? 지금은 내 거니까!,"Who owned them a moment ago doesn't matter, right? They're mine now!",さっきまで誰のものだったかは関係ないよね？今は私のものなんだから！,刚才还是谁的东西不重要吧？现在是我的了！,剛才還是誰的東西不重要吧？現在是我的了！
 dialogue.merchantdialogue_animated.ca8d0de524,"뭐어?! 진짜 그냥 가게?! 자, 잠깐만! 구경은 공짜니까 조금만 더 보고 가!","Whaaat?! You're really leaving?! W-wait! Looking is free, so stay a little longer!",ええっ！？本当に帰るの！？ちょ、待って！見るだけならタダだから、もう少し見ていって！,什么？！真就这么走了？！等、等等！看看又不要钱，再看一会儿嘛！,什麼？！真就這麼走了？！等、等等！看看又不要錢，再看一會兒嘛！
 dialogue.merchantdialogue_animated.9098a11458,보다 보면 분명 사고 싶어질 거라구!,Keep looking and you'll definitely find something you want!,見ていれば、きっと買いたくなるって！,多看看肯定就想买了！,多看看肯定就想買了！
@@ -1947,12 +1947,12 @@ dialogue.parceleventdialogue.f3c1952833,가방에 들어갈 만큼만 챙겨. �
 dialogue.parceleventdialogue.824344b7e6,"대신 가져간 건 끝까지 부탁해. 누군가는 목 빠지게 기다리는 물건이니까, 길에 버리고 가면 안 돼.","But see each one through to delivery. Someone's waiting eagerly for it, so don't abandon it on the road.",その代わり、持っていった分は最後まで頼むよ。誰かが首を長くして待ってる品だから、道に捨てないでね。,不过拿走的就请送到底。有人正翘首以盼，可不能丢在路上。,不過拿走的就請送到底。有人正翹首以盼，可不能丟在路上。
 dialogue.parceleventdialogue.5364b178db,빈손으로 부탁하는 건 아니야. 소포 하나마다 꽤 귀한 물건으로 사례할게. 그 정도면 해 볼 만하지?,"I'm not asking for free. I'll give you something valuable for each parcel. Worth a try, right?",タダで頼むわけじゃない。小包1個ごとに、結構貴重な品でお礼するよ。やってみる価値はあるでしょ？,不会让你白干。每送一个包裹，我都会用挺珍贵的东西答谢。值得试试吧？,不會讓你白做。每送一個包裹，我都會用挺珍貴的東西答謝。值得試試吧？
 dialogue.parceleventdialogue.cf33432b0c,"난 여기서 남은 것 좀 정리할 테니까, 준비되면 챙겨 가.",I'll sort out the rest here. Take them when you're ready.,私はここで残りを整理してるから、準備できたら持っていって。,我在这儿整理剩下的，准备好就带走吧。,我在這兒整理剩下的，準備好就帶走吧。
-dialogue.shadowbossintrodialogue_animated.e10650e11c,"...마왕군 소속... 침묵의 간수장... 아, 그림자 정령 클로에예요. ...여긴, 들어오시면 안 돼요.","...A member of the Demon King's army... Silent Warden... Ah, I'm Chloe, a shadow spirit. ...You can't come in here.",……魔王軍所属……沈黙の看守長……あ、影の精霊クロエです。……ここには、入らないでください。,……隶属魔王军……沉默典狱长……啊，我是暗影精灵克洛伊。……这里，不能进来。,……隸屬魔王軍……沉默典獄長……啊，我是暗影精靈克洛伊。……這裡，不能進來。
+dialogue.shadowbossintrodialogue_animated.e10650e11c,"...마왕군 소속... 침묵의 간수장... 아, 그림자 정령 클로에예요. ...여긴, 들어오시면 안 돼요.","...A member of the Demon Lord's army... Silent Warden... Ah, I'm Chloe, a shadow spirit. ...You can't come in here.",……魔王軍所属……沈黙の看守長……あ、影の精霊クロエです。……ここには、入らないでください。,……隶属魔王军……沉默典狱长……啊，我是暗影精灵克洛伊。……这里，不能进来。,……隸屬魔王軍……沉默典獄長……啊，我是暗影精靈克洛伊。……這裡，不能進來。
 dialogue.shadowbossintrodialogue_animated.eb6633da17,...지금은 아무도 갇혀 있지 않지만요. 그래도... 제가 지켜야 하는 곳이니까요.,...No one's locked up here right now. Still... it's a place I'm meant to guard.,……今は誰も閉じ込められていませんけど。それでも……私が守る場所なので。,……现在这里没有被关着的人。不过……这里是该由我守着的地方。,……現在這裡沒有被關著的人。不過……這裡是該由我守著的地方。
 dialogue.shadowbossintrodialogue_animated.d409e4c3f2,간수장님께 출입 허가를 받아야 하나?,Do I need the Warden's permission to enter?,看守長さんに、入る許可をもらえばいいのか？,要得到典狱长的入内许可吗？,要得到典獄長的入內許可嗎？
 dialogue.shadowbossintrodialogue_animated.47d02ebb8f,아무도 없는 감옥을 지킬 이유가 있나?,Why guard a prison with no one in it?,誰もいない牢を守る理由があるのか？,守着一座没有人的监狱，有什么理由吗？,守著一座沒有人的監獄，有什麼理由嗎？
 dialogue.shadowbossintrodialogue_animated.89503ca9fb,"...허가를요? 아... 그런 건, 생각해 본 적 없었어요.",...Permission? Ah... I've never thought about something like that.,……許可ですか？ あ……そんなこと、考えたことありませんでした。,……许可吗？啊……我从没想过那种事。,……許可嗎？啊……我從沒想過那種事。
-dialogue.shadowbossintrodialogue_animated.b9996f5b44,하지만... 마왕님께서 용사님을 막으라고 하셔서요. 허가해 드릴 수는 없어요.,"But... the Demon King told me to stop you, Hero. I can't let you in.",でも……魔王様が勇者様を止めるようにと。許可することはできません。,但是……魔王大人命令我阻止勇者大人。我不能允许您进去。,但是……魔王大人命令我阻止勇者大人。我不能允許您進去。
+dialogue.shadowbossintrodialogue_animated.b9996f5b44,하지만... 마왕님께서 용사님을 막으라고 하셔서요. 허가해 드릴 수는 없어요.,"But... the Demon Lord told me to stop you, Hero. I can't let you in.",でも……魔王様が勇者様を止めるようにと。許可することはできません。,但是……魔王大人命令我阻止勇者大人。我不能允许您进去。,但是……魔王大人命令我阻止勇者大人。我不能允許您進去。
 dialogue.shadowbossintrodialogue_animated.190cbce2d5,"...아무도 없다고, 아무나 들어오셔도 되는 건 아니에요.",...Just because no one's here doesn't mean anyone may come in.,……誰もいないからって、誰でも入っていいわけじゃありません。,……就算这里没人，也不代表谁都能进来。,……就算這裡沒人，也不代表誰都能進來。
 dialogue.shadowbossintrodialogue_animated.ed53b8a839,저는... 간수장이니까요. 여기서 비켜 드릴 수는 없어요.,I'm... the Warden. I can't step aside here.,私は……看守長ですから。ここで道を譲ることはできません。,我……是典狱长。所以不能在这里让路。,我……是典獄長。所以不能在這裡讓路。
 dialogue.shadowbossintrodialogue_animated.1c8cf83064,"...그러니까, 발밑은 조심해 주세요. 제 그림자는... 어두울수록 깊어지니까요.",...So please watch your step. My shadows... grow deeper the darker it gets.,……だから、足元に気をつけてください。私の影は……暗いほど深くなるので。,……所以，请小心脚下。我的影子……越暗就越深。,……所以，請小心腳下。我的影子……越暗就越深。
@@ -2002,7 +2002,7 @@ dialogue.slimequeenintrodialogue_meltanotion_animated.1a2dbbe798,"움직이고, 
 dialogue.slimequeenintrodialogue_meltanotion_animated.4da8631afa,근무 교대표까지 작성하는 당당한 백성이니라!,They are proud citizens who even draw up their own shift schedules!,勤務のシフト表まで作る、誇り高き民なのだ！,是连轮班表都会编写的堂堂子民！,是連輪班表都會編寫的堂堂子民！
 dialogue.slimequeenintrodialogue_meltanotion_animated.8f8d6ed284,좋다. 네놈은 특별히 예절 교육부터 받아야겠구나.,Very well. You shall receive a special lesson in etiquette first.,よかろう。 そなたには、まず特別な礼儀作法の教育が必要だな。,好吧。 看来得先特别教教你礼仪。,好吧。 看來得先特別教教你禮儀。
 dialogue.slimequeenintrodialogue_meltanotion_animated.3a62cfc8bb,네놈은 특별히 예절 교육부터 받아야겠구나.,You shall receive a special lesson in etiquette first.,そなたには、まず特別な礼儀作法の教育が必要だな。,看来得先特别教教你礼仪。,看來得先特別教教你禮儀。
-dialogue.slimequeenintrodialogue_meltanotion_animated.8d8839faf3,"마왕님께서 네놈을 적당히 봐주라 명하셨으니, 짐도 그 뜻은 따르겠다.","His Majesty ordered us to show you some mercy, and I shall respect his wishes.",魔王様が適度に手加減せよと命じられたゆえ、余もその意に従おう。,魔王命我适当放你一马，本王也会遵从旨意。,魔王命我適當放你一馬，本王也會遵從旨意。
+dialogue.slimequeenintrodialogue_meltanotion_animated.8d8839faf3,"마왕님께서 네놈을 적당히 봐주라 명하셨으니, 짐도 그 뜻은 따르겠다.","Her Majesty ordered us to show you some mercy, and I shall respect her wishes.",魔王様が適度に手加減せよと命じられたゆえ、余もその意に従おう。,魔王命我适当放你一马，本王也会遵从旨意。,魔王命我適當放你一馬，本王也會遵從旨意。
 dialogue.slimequeenintrodialogue_meltanotion_animated.565efc5a1c,"허나 이곳은 짐의 왕국. 여왕의 앞을 지나가려면, 그만한 자격을 보이거라.","But this is my kingdom. If you wish to pass your queen, prove yourself worthy.",だが、ここは余の王国。 女王の前を通りたければ、それに相応しい資格を示せ。,但这里是本王的王国。 想从女王面前通过，就证明你有相应的资格。,但這裡是本王的王國。 想從女王面前通過，就證明你有相應的資格。
 dialogue.slimequeenintrodialogue_meltanotion_animated.da2fc1f539,"여왕의 앞을 지나가려면, 그만한 자격을 보이거라.","If you wish to pass your queen, prove yourself worthy.",女王の前を通りたければ、それに相応しい資格を示せ。,想从女王面前通过，就证明你有相应的资格。,想從女王面前通過，就證明你有相應的資格。
 dialogue.slimequeenintrodialogue_meltanotion_animated.2c7189b080,"자, 나의 귀여운 [slowshake][rand_size=98,106]백성들이여[/rand_size][/slowshake]!","Now, my adorable [slowshake][rand_size=98,106]subjects[/rand_size][/slowshake]!","さあ、我が愛らしい[slowshake][rand_size=98,106]民たちよ[/rand_size][/slowshake]！","来吧，我可爱的[slowshake][rand_size=98,106]子民们[/rand_size][/slowshake]！","來吧，我可愛的[slowshake][rand_size=98,106]子民們[/rand_size][/slowshake]！"
@@ -2257,7 +2257,7 @@ asset.2327e9837a564ed58b0ae70d7c8e00b1.6475138671717524079.enemyName,폰 슬라�
 asset.4a7ea9f5e4df4e39877c3818b6700007.6475138671717524079.enemyName,룩 슬라임,Rook Slime,ルークスライム,战车史莱姆,戰車史萊姆
 asset.d18966565254432a82dc5a7b4acdb6cb.700000.enemyName,마법사 슬라임,Wizard Slime,魔法使いスライム,法师史莱姆,法師史萊姆
 asset.47229d8a0d124e00b991425e8e86546e.6475138671717524079.enemyName,보물 미믹,Treasure Mimic,宝物ミミック,宝藏拟态怪,寶藏擬態怪
-asset.32f275022c9e0be42acfa2b0d53eaa5d.7247288422270410577.enemyName,마왕,Demon King,魔王,魔王,魔王
+asset.32f275022c9e0be42acfa2b0d53eaa5d.7247288422270410577.enemyName,마왕,Demon Lord,魔王,魔王,魔王
 asset.69f361477ab13cb469045903bed6a96e.5708815224463359826.enemyName,취룡 스피리,"Spiri, the Drunken Dragon",酔竜スピリ,醉龙斯皮莉,醉龍斯皮莉
 asset.900e8eeac487b5b41b95ccbd78628ce3.669182791067580952.enemyName,그림자 정령 클로에,"Chloe, the Shadow Spirit",影の精霊クロエ,暗影精灵克洛伊,暗影精靈克洛伊
 asset.d84fb7a441404cf4ba049fe22336cdb3.1006000.enemyName,슬라임 퀸 멜타,"Melta, the Slime Queen",スライムクイーン・メルタ,史莱姆女王梅尔塔,史萊姆女王梅爾塔
@@ -2564,17 +2564,17 @@ asset.2e94bab546cea6b47a40fcf9034d64be.entries.Array.data[11].lines.Array.data[0
 asset.b1f6e8fa2c2b48cc925e3f5ac1ffd2cb.entries.Array.data[2].lines.Array.data[0],네가 다치지 않아서 다행이야..,I'm glad you weren't hurt...,あなたが無事でよかった…,你没受伤，真是太好了……,你沒受傷，真是太好了……
 asset.b1f6e8fa2c2b48cc925e3f5ac1ffd2cb.entries.Array.data[4].lines.Array.data[0],...이건 좀 아플거야,...This might hurt a little.,…これは少し痛いぞ。,……这下会有点疼。,……這下會有點疼。
 asset.498d0a1f691de2b4d94db6e1220f433c.slides.Array.data[0].text,오래전. 인간과 이종족의 갈등이 점차 격해져 마침내 최고조에 달했다.,"Long ago, tensions between humans and the other races grew until they finally reached a breaking point.",遠い昔。人間と異種族の対立は次第に激しくなり、ついに頂点に達した。,很久以前，人类与异族之间的矛盾日益激化，终于达到顶点。,很久以前，人類與異族之間的矛盾日益激化，終於達到頂點。
-asset.498d0a1f691de2b4d94db6e1220f433c.slides.Array.data[1].text,"당장이라도 큰 싸움이 벌어질 듯했던 그때. 홀연히 나타난 '마왕'이 이종족을 규합해 거대한 세력을 세우니, 사람들은 이를 마왕군이라 불렀다.","Just as a great war seemed inevitable, a mysterious Demon King appeared and united the other races into a mighty force. People called it the Demon King's army.",大きな戦が今にも始まりそうなその時、突如現れた「魔王」が異種族をまとめ、巨大な勢力を築いた。人々はそれを魔王軍と呼んだ。,就在大战一触即发之时，突然现身的“魔王”集结异族，建立了庞大的势力。人们称其为魔王军。,就在大戰一觸即發之時，突然現身的「魔王」集結異族，建立了龐大的勢力。人們稱其為魔王軍。
-asset.498d0a1f691de2b4d94db6e1220f433c.slides.Array.data[2].text,"불안에 빠진 인간들은 당신의 소꿉친구를 용사로 발탁했다. 하지만 마왕군의 위협을 조기에 막고자 홀로 마왕성으로 향했던 친구는, 그곳에서 감감무소식으로 실종되고 말았다.","The frightened humans chose your childhood friend as their hero. Hoping to stop the threat before it grew, your friend set out alone for the Demon King's castle, only to vanish without a trace.",不安に包まれた人間たちは、あなたの幼なじみを勇者に選んだ。しかし、魔王軍の脅威を早く食い止めようと一人で魔王城に向かった友は、そこで消息を絶ってしまった。,陷入不安的人类选中了你的青梅竹马作为勇者。然而，为了尽早阻止魔王军的威胁，独自前往魔王城的朋友却在那里杳无音讯，就此失踪。,陷入不安的人類選中了你的青梅竹馬作為勇者。然而，為了儘早阻止魔王軍的威脅，獨自前往魔王城的朋友卻在那裡杳無音訊，就此失蹤。
-asset.498d0a1f691de2b4d94db6e1220f433c.slides.Array.data[3].text,"그리고 현재. 사라진 소꿉친구의 흔적을 쫓아, 당신 또한 마왕성의 입구에 도달하며 이야기는 시작된다.","Now, following the trail of your missing childhood friend, you too arrive at the gates of the Demon King's castle. And so your story begins.",そして現在。姿を消した幼なじみの足跡を追い、あなたも魔王城の入り口にたどり着く。ここから物語が始まる。,如今，追寻失踪的青梅竹马留下的踪迹，你也来到了魔王城的入口。故事由此开始。,如今，追尋失蹤的青梅竹馬留下的蹤跡，你也來到了魔王城的入口。故事由此開始。
-asset.54e5f53ed338f354db8ebcec3fdda0bc.slides.Array.data[0].text,마왕은 쓰러졌다.,The Demon King fell.,魔王は倒れた。,魔王倒下了。,魔王倒下了。
-asset.54e5f53ed338f354db8ebcec3fdda0bc.slides.Array.data[1].text,왕국을 위협하던 이종족은 마왕의 부재로 뿔뿔이 흩어졌다. 흩어진 이종족이 각지에서 문제를 일으킨다는 소식도 들려왔다.,"Without the Demon King, the other races that threatened the kingdom scattered. Reports soon arrived of the scattered groups causing trouble across the land.",王国を脅かしていた異種族は、魔王を失い、散り散りになった。各地で騒ぎを起こしているという知らせも届いた。,威胁王国的异族因魔王的消失而四散。不久，各地又传来了这些异族引发事端的消息。,威脅王國的異族因魔王的消失而四散。不久，各地又傳來了這些異族引發事端的消息。
-asset.54e5f53ed338f354db8ebcec3fdda0bc.slides.Array.data[2].text,"당신의 친구가 어째서 마왕을 자처했는지 아직 모르지만, 어쨌거나 왕국은 귀환한 당신을 환영했다.","You still do not know why your friend claimed to be the Demon King. Nevertheless, the kingdom welcomed you home.",友がなぜ魔王を名乗ったのかはまだ分からない。それでも、王国は帰還したあなたを歓迎した。,你仍不知道朋友为何自称魔王。无论如何，王国欢迎了归来的你。,你仍不知道朋友為何自稱魔王。無論如何，王國歡迎了歸來的你。
+asset.498d0a1f691de2b4d94db6e1220f433c.slides.Array.data[1].text,"당장이라도 큰 싸움이 벌어질 듯했던 그때. 홀연히 나타난 '마왕'이 이종족을 규합해 거대한 세력을 세우니, 사람들은 이를 마왕군이라 불렀다.","Just as a great war seemed inevitable, a mysterious Demon Lord appeared and united the other races into a mighty force. People called it the Demon Lord's army.",大きな戦が今にも始まりそうなその時、突如現れた「魔王」が異種族をまとめ、巨大な勢力を築いた。人々はそれを魔王軍と呼んだ。,就在大战一触即发之时，突然现身的“魔王”集结异族，建立了庞大的势力。人们称其为魔王军。,就在大戰一觸即發之時，突然現身的「魔王」集結異族，建立了龐大的勢力。人們稱其為魔王軍。
+asset.498d0a1f691de2b4d94db6e1220f433c.slides.Array.data[2].text,"불안에 빠진 인간들은 당신의 소꿉친구를 용사로 발탁했다. 하지만 마왕군의 위협을 조기에 막고자 홀로 마왕성으로 향했던 친구는, 그곳에서 감감무소식으로 실종되고 말았다.","The frightened humans chose your childhood friend as their hero. Hoping to stop the threat before it grew, your friend set out alone for the Demon Lord's castle, only to vanish without a trace.",不安に包まれた人間たちは、あなたの幼なじみを勇者に選んだ。しかし、魔王軍の脅威を早く食い止めようと一人で魔王城に向かった友は、そこで消息を絶ってしまった。,陷入不安的人类选中了你的青梅竹马作为勇者。然而，为了尽早阻止魔王军的威胁，独自前往魔王城的朋友却在那里杳无音讯，就此失踪。,陷入不安的人類選中了你的青梅竹馬作為勇者。然而，為了儘早阻止魔王軍的威脅，獨自前往魔王城的朋友卻在那裡杳無音訊，就此失蹤。
+asset.498d0a1f691de2b4d94db6e1220f433c.slides.Array.data[3].text,"그리고 현재. 사라진 소꿉친구의 흔적을 쫓아, 당신 또한 마왕성의 입구에 도달하며 이야기는 시작된다.","Now, following the trail of your missing childhood friend, you too arrive at the gates of the Demon Lord's castle. And so your story begins.",そして現在。姿を消した幼なじみの足跡を追い、あなたも魔王城の入り口にたどり着く。ここから物語が始まる。,如今，追寻失踪的青梅竹马留下的踪迹，你也来到了魔王城的入口。故事由此开始。,如今，追尋失蹤的青梅竹馬留下的蹤跡，你也來到了魔王城的入口。故事由此開始。
+asset.54e5f53ed338f354db8ebcec3fdda0bc.slides.Array.data[0].text,마왕은 쓰러졌다.,The Demon Lord fell.,魔王は倒れた。,魔王倒下了。,魔王倒下了。
+asset.54e5f53ed338f354db8ebcec3fdda0bc.slides.Array.data[1].text,왕국을 위협하던 이종족은 마왕의 부재로 뿔뿔이 흩어졌다. 흩어진 이종족이 각지에서 문제를 일으킨다는 소식도 들려왔다.,"Without the Demon Lord, the other races that threatened the kingdom scattered. Reports soon arrived of the scattered groups causing trouble across the land.",王国を脅かしていた異種族は、魔王を失い、散り散りになった。各地で騒ぎを起こしているという知らせも届いた。,威胁王国的异族因魔王的消失而四散。不久，各地又传来了这些异族引发事端的消息。,威脅王國的異族因魔王的消失而四散。不久，各地又傳來了這些異族引發事端的消息。
+asset.54e5f53ed338f354db8ebcec3fdda0bc.slides.Array.data[2].text,"당신의 친구가 어째서 마왕을 자처했는지 아직 모르지만, 어쨌거나 왕국은 귀환한 당신을 환영했다.","You still do not know why your friend claimed to be the Demon Lord. Nevertheless, the kingdom welcomed you home.",友がなぜ魔王を名乗ったのかはまだ分からない。それでも、王国は帰還したあなたを歓迎した。,你仍不知道朋友为何自称魔王。无论如何，王国欢迎了归来的你。,你仍不知道朋友為何自稱魔王。無論如何，王國歡迎了歸來的你。
 asset.54e5f53ed338f354db8ebcec3fdda0bc.slides.Array.data[3].text,하지만... 정말 이것으로 된 걸까?,But... was this truly enough?,でも…本当にこれでよかったのだろうか？,但是……这样真的就够了吗？,但是……這樣真的就夠了嗎？
-asset.e51505379253cd7418eede840755f707.corridorLocationName,마왕의 알현실 입구,Entrance to the Demon King's Audience Chamber,魔王の謁見の間の入口,魔王谒见厅入口,魔王謁見廳入口
-asset.e51505379253cd7418eede840755f707.bossLocationName,마왕의 알현실,The Demon King's Audience Chamber,魔王の謁見の間,魔王谒见厅,魔王謁見廳
+asset.e51505379253cd7418eede840755f707.corridorLocationName,마왕의 알현실 입구,Entrance to the Demon Lord's Audience Chamber,魔王の謁見の間の入口,魔王谒见厅入口,魔王謁見廳入口
+asset.e51505379253cd7418eede840755f707.bossLocationName,마왕의 알현실,The Demon Lord's Audience Chamber,魔王の謁見の間,魔王谒见厅,魔王謁見廳
 asset.946aaf6b94713064e9f547584fa3e2e3.corridorLocationName,보물창고,Treasure Vault,宝物庫,宝库,寶庫
-asset.946aaf6b94713064e9f547584fa3e2e3.bossLocationName,스피리의 방,Spiri's Room,スピリの部屋,斯皮里的房间,斯皮里的房間
+asset.946aaf6b94713064e9f547584fa3e2e3.bossLocationName,스피리의 방,Spiri's Room,スピリの部屋,斯皮莉的房间,斯皮莉的房間
 asset.d35e3630a31b6ef42a9a2b03d2afa4e3.corridorLocationName,그림자 감옥,Shadow Prison,影の牢獄,暗影牢狱,暗影牢獄
 asset.d35e3630a31b6ef42a9a2b03d2afa4e3.bossLocationName,클로에의 방,Chloe's Room,クロエの部屋,克洛伊的房间,克洛伊的房間
 asset.ac129d8bcfb6e3c4da2f9c2e3e4ead07.corridorLocationName,슬라임 왕국,Slime Kingdom,スライム王国,史莱姆王国,史萊姆王國
@@ -2587,9 +2587,9 @@ ui.level_reward.combat_blocked,전투가 끝난 뒤 할 수 있어,You can do th
 ui.loading,불러오는 중,Loading,ロード中,加载中,載入中
 gameover.victory.title,승리?,Victory?,勝利？,胜利？,勝利？
 gameover.victory.message,"승리하였지만, 이것으로 충분했을까?","You won, but was that enough?",勝利した。でも、これで十分だったのだろうか？,虽然获胜了，但这样就够了吗？,雖然獲勝了，但這樣就夠了嗎？
-gameover.time_over_cause,마왕의 인내심,The Demon King's Patience,魔王の忍耐,魔王的耐心,魔王的耐心
+gameover.time_over_cause,마왕의 인내심,The Demon Lord's Patience,魔王の忍耐,魔王的耐心,魔王的耐心
 location.unknown,알 수 없는 장소,Unknown Location,不明な場所,未知地点,未知地點
-location.demon_king,마왕의 알현실,The Demon King's Audience Chamber,魔王の謁見の間,魔王谒见厅,魔王謁見廳
+location.demon_king,마왕의 알현실,The Demon Lord's Audience Chamber,魔王の謁見の間,魔王谒见厅,魔王謁見廳
 location.dragon_boss,드래곤의 방,The Dragon's Room,ドラゴンの部屋,龙的房间,龍的房間
 location.dragon_corridor,보물창고,Treasure Vault,宝物庫,宝库,寶庫
 location.shadow_boss,클로에의 방,Chloe's Room,クロエの部屋,克洛伊的房间,克洛伊的房間
@@ -2757,8 +2757,8 @@ dialogue.demonkingintrodialogue_animated.lesson.clear_throat,크흠. …아무�
 dialogue.demonkingintrodialogue_animated.lesson.dignified_line,"용사여! 네 발밑의 그림자조차, 내 허락 없이는 움직이지 못한다!",Hero! Even the shadow beneath your feet cannot move without my permission!,勇者よ！お前の足元の影でさえ、私の許しなくしては動けない！,勇者！就连你脚下的影子，没有我的允许也无法移动！,勇者！就連你腳下的影子，沒有我的允許也無法移動！
 dialogue.demonkingintrodialogue_animated.lesson.sword_pose,손을 조금 더 높이.,Raise your hand a little higher.,手をもう少し高く。,手再抬高一点。,手再抬高一點。
 dialogue.demonkingintrodialogue_animated.lesson.check_pose,…이 정도면 됐지?,…This is enough right?,……これでいいんだよね？,……这样就行了吧？,……這樣就行了吧？
-dialogue.demonkingintrodialogue_animated.lesson.choice_praise,멋지다. 정말 마왕 같아.,Impressive. You really look like a Demon King.,格好いい。本当に魔王らしい。,很帅，真的很像魔王。,很帥，真的很像魔王。
-dialogue.demonkingintrodialogue_animated.lesson.praise_reply,"그렇지? …아니, 당연하지. 나는 마왕이니까.","Right? …No, of course it is. I am the Demon King after all.",でしょ？……いや、当然だよ。私は魔王なんだから。,对吧？……不，当然了。我本来就是魔王。,對吧？……不，當然了。我本來就是魔王。
+dialogue.demonkingintrodialogue_animated.lesson.choice_praise,멋지다. 정말 마왕 같아.,Impressive. You really look like a Demon Lord.,格好いい。本当に魔王らしい。,很帅，真的很像魔王。,很帥，真的很像魔王。
+dialogue.demonkingintrodialogue_animated.lesson.praise_reply,"그렇지? …아니, 당연하지. 나는 마왕이니까.","Right? …No, of course it is. I am the Demon Lord after all.",でしょ？……いや、当然だよ。私は魔王なんだから。,对吧？……不，当然了。我本来就是魔王。,對吧？……不，當然了。我本來就是魔王。
 dialogue.demonkingintrodialogue_animated.lesson.sword_tease,칭찬을 들으니 자세가 흐트러졌는데.,Your posture slipped as soon as you received praise.,褒められた途端、姿勢が崩れているが。,一被夸姿势就松懈了。,一被誇姿勢就鬆懈了。
 dialogue.demonkingintrodialogue_animated.lesson.praise_end,"시끄러워. 그래도 용사는 알아보는군. 좋아, 이제 제대로 상대해 주마!","Quiet. At least the hero recognizes it. Good, now I'll face you properly!",うるさい。でも勇者は分かってくれるんだね。よし、今度こそきちんと相手をしてあげる！,闭嘴。至少勇者看得出来。好，这次我会认真对付你！,閉嘴。至少勇者看得出來。好，這次我會認真對付你！
 dialogue.demonkingintrodialogue_animated.lesson.choice_weird,그거 좀 이상한데…,Something about that is weird…,なんだか変じゃないか……,这是不是有点奇怪……,這是不是有點奇怪……
@@ -2770,7 +2770,7 @@ dialogue.demonkingintrodialogue_animated.repair_cost.estimate,"복도 벽, 석�
 dialogue.demonkingintrodialogue_animated.repair_cost.sword_nostalgic,"아아, 감회가 새롭네!","Ah, brings back memories!",ああ、懐かしいね！,啊啊，真令人怀念啊！,啊啊，真令人懷念啊！
 dialogue.demonkingintrodialogue_animated.repair_cost.sword_reminder,"예전에는 성문을 부수고 기둥을 뽑아 놓고, “길이 막혔으니 어쩔 수 없었다”고 했지!","You once smashed through the gate and pulled out a pillar, then said, “The way was blocked, so it couldn't be helped”!",昔は城門を壊して柱を引っこ抜いて、「道が塞がっていたから仕方なかった」なんて言ってたよね！,以前你砸坏城门又拔掉柱子，还说“路被堵住了，没办法嘛”！,以前你砸壞城門又拔掉柱子，還說「路被堵住了，沒辦法嘛」！
 dialogue.demonkingintrodialogue_animated.repair_cost.protest,그 얘기는 왜 하는데!,Why bring that up?!,その話をなんで今するの！？,为什么要提那件事啊？！,為什麼要提那件事啊？！
-dialogue.demonkingintrodialogue_animated.repair_cost.request,"…아무튼, 너는 마왕성을 너무 엉망으로 만들지 말아줘. 서류는 내가 처리해야 하니까.","…Anyway, don't make too much of a mess of the Demon Castle. I'm the one who has to do the paperwork.",……とにかく、魔王城をあまりめちゃくちゃにしないで。書類を片付けるのは私なんだから。,……总之，别把魔王城弄得太乱。处理文书的可是我。,……總之，別把魔王城弄得太亂。處理文書的可是我。
+dialogue.demonkingintrodialogue_animated.repair_cost.request,"…아무튼, 너는 마왕성을 너무 엉망으로 만들지 말아줘. 서류는 내가 처리해야 하니까.","…Anyway, don't make too much of a mess of the Demon Lord's castle. I'm the one who has to do the paperwork.",……とにかく、魔王城をあまりめちゃくちゃにしないで。書類を片付けるのは私なんだから。,……总之，别把魔王城弄得太乱。处理文书的可是我。,……總之，別把魔王城弄得太亂。處理文書的可是我。
 dialogue.demonkingintrodialogue_animated.repair_cost.choice_careful,가능한 조심할게.,I'll be as careful as I can.,できるだけ気をつけるよ。,我会尽量小心的。,我會盡量小心的。
 dialogue.demonkingintrodialogue_animated.repair_cost.careful_hope,그래? 그럼 언젠가는 수리 장부 없이 잠드는 날도 오겠네.,Really? Then maybe someday I'll get to sleep without a repair ledger.,そう？　じゃあいつか、修繕台帳なしで眠れる日も来るかな。,是吗？那总有一天我也能不用看维修账本就睡觉了吧。,是嗎？那總有一天我也能不用看修繕帳本就睡覺了吧。
 dialogue.demonkingintrodialogue_animated.repair_cost.sword_hope_tease,두 장만 와도 밤새던 네가 그런 꿈을 다 꾸고.,"Even two of them keep you up all night, and you're dreaming like that.",二枚来ただけで徹夜する君が、そんな夢を見るなんて。,才来两张你就熬夜，还做起这种梦了。,才來兩張你就熬夜，還做起這種夢了。
@@ -2819,10 +2819,10 @@ dialogue.dragonbossintrodialogue_spirinotion_animated.slime_snack_negative_end,�
 dialogue.dragonbossintrodialogue_spirinotion_animated.slime_snack_choice_real_snack,다음엔 내가 진짜 안주를 가져다줄게.,Next time I'll bring you real snacks.,次は本物のおつまみを持ってきてあげる。,下次我给你带真正的下酒菜。,下次我給你帶真正的下酒菜。
 dialogue.dragonbossintrodialogue_spirinotion_animated.slime_snack_positive_delight,"진짜로? 와아, 그거 좋다아!","Really? Woaah, I love that!",ほんとに？ わあ、それいいねえ！,真的？哇啊，那太好了！,真的？哇啊，那太好了！
 dialogue.dragonbossintrodialogue_spirinotion_animated.slime_snack_positive_end,"좋아! 그럼 얼른 널 쓰러뜨려야, 다음엔 안주 들고 다시 찾아오겠네~! 간다아아아!",Great! I'd better knock you down quick so you'll come back with snacks next time~! Here I cooome!,よし！ じゃあさっさと倒せば、次はおつまみを持ってまた来てくれるね〜！ いっくぞおおお！,好！那我得赶紧把你打倒，下次你才会带着下酒菜再来嘛～！我来啦啊啊啊！,好！那我得趕緊把你打倒，下次你才會帶著下酒菜再來嘛～！我來啦啊啊啊！
-dialogue.dragonbossintrodialogue_spirinotion_animated.empty_keg_intro,"아, 맞다. 마왕님 심부름 중이야~. 빈 술통은 전부 치우라고 하셨거든!","Oh, right. I'm running an errand for the Demon King~. They told me to clear away every empty keg!",あ、そうだ。今、魔王様のお使い中なんだ〜。空の酒樽は全部片づけろって言われたんだ！,啊，对了。我正在替魔王跑腿呢～。魔王说要把所有空酒桶都收走！,啊，對了。我正在替魔王跑腿呢～。魔王說要把所有空酒桶都收走！
+dialogue.dragonbossintrodialogue_spirinotion_animated.empty_keg_intro,"아, 맞다. 마왕님 심부름 중이야~. 빈 술통은 전부 치우라고 하셨거든!","Oh, right. I'm running an errand for the Demon Lord~. They told me to clear away every empty keg!",あ、そうだ。今、魔王様のお使い中なんだ〜。空の酒樽は全部片づけろって言われたんだ！,啊，对了。我正在替魔王跑腿呢～。魔王说要把所有空酒桶都收走！,啊，對了。我正在替魔王跑腿呢～。魔王說要把所有空酒桶都收走！
 dialogue.dragonbossintrodialogue_spirinotion_animated.empty_keg_order,빈 술통은 전부 치우라고 하셨거든!,They told me to clear away every empty keg!,空の酒樽は全部片づけろって言われたんだ！,魔王说要把所有空酒桶都收走！,魔王說要把所有空酒桶都收走！
-dialogue.dragonbossintrodialogue_spirinotion_animated.empty_keg_usual,원래는 널브러진 채로 뒀겠지만~. 마왕님 부탁이니까!,Normally I'd leave them lying all over the place~. But it's the Demon King's request!,本当なら、そのへんに転がしたままにするけど〜。魔王様の頼みだからね！,本来我会让它们就这么到处躺着～。但这是魔王的请求嘛！,本來我會讓它們就這麼到處躺著～。但這是魔王的請求嘛！
-dialogue.dragonbossintrodialogue_spirinotion_animated.empty_keg_request,마왕님 부탁이잖아!,But it's the Demon King's request!,魔王様の頼みだからね！,但这是魔王的请求嘛！,但這是魔王的請求嘛！
+dialogue.dragonbossintrodialogue_spirinotion_animated.empty_keg_usual,원래는 널브러진 채로 뒀겠지만~. 마왕님 부탁이니까!,Normally I'd leave them lying all over the place~. But it's the Demon Lord's request!,本当なら、そのへんに転がしたままにするけど〜。魔王様の頼みだからね！,本来我会让它们就这么到处躺着～。但这是魔王的请求嘛！,本來我會讓它們就這麼到處躺著～。但這是魔王的請求嘛！
+dialogue.dragonbossintrodialogue_spirinotion_animated.empty_keg_request,마왕님 부탁이잖아!,But it's the Demon Lord's request!,魔王様の頼みだからね！,但这是魔王的请求嘛！,但這是魔王的請求嘛！
 dialogue.dragonbossintrodialogue_spirinotion_animated.empty_keg_empty_first,근데 비어야 치우지! 그러니까 같이 비우자아~!,But they have to be empty before I can clear them! So let's empty them together~!,でも、空にしてからじゃないと片づけられないでしょ！ だから一緒に空にしようよ〜！,可得先空了才能收走呀！所以一起把它们喝空吧～！,可得先空了才能收走呀！所以一起把它們喝空吧～！
 dialogue.dragonbossintrodialogue_spirinotion_animated.empty_keg_invite,그러니까 같이 비우자아~!,So let's empty them together~!,だから一緒に空にしようよ〜！,所以一起把它们喝空吧～！,所以一起把它們喝空吧～！
 dialogue.dragonbossintrodialogue_spirinotion_animated.empty_keg_choice_reason,빈 술통을 만들라는 뜻은 아니잖아?,That can't mean we should make empty kegs right?,空の酒樽を作れって意味じゃないだろ？,这意思又不是让我们造空酒桶吧？,這意思又不是讓我們造空酒桶吧？
@@ -2834,7 +2834,7 @@ dialogue.dragonbossintrodialogue_spirinotion_animated.empty_keg_positive_hero,"�
 dialogue.dragonbossintrodialogue_spirinotion_animated.empty_keg_positive_catch,"자, 받아라아!","Here, catch!",ほら、受け取れえ！,来，接着！,來，接著！
 dialogue.dragonbossintrodialogue_spirinotion_animated.empty_keg_positive_first,빈 술통 만들기 1호다아~!,Empty Keg Number One~!,空の酒樽作り一号だあ〜！,空酒桶制造一号来啦～！,空酒桶製造一號來啦～！
 dialogue.dragonbossintrodialogue_spirinotion_animated.empty_keg_throw,(스피리가 맥주통을 던졌다.),(Spiri threw a beer keg.),（スピリがビール樽を投げた。）,（斯皮莉扔出了一个啤酒桶。）,（斯皮莉扔出了一個啤酒桶。）
-dialogue.shadowbossrepeatencounterdialogue_animated.time_low,"아, 오셨군요— 잠깐만요! 시간이 거의 없어요. 마왕의 인내심도... 이제 바닥일 텐데요.","Ah, you're here—wait! There's almost no time left. The Demon King's patience must be... nearly spent by now.",あ、いらしたんですね――待ってください！ もう時間がありません。魔王様のご辛抱も……もう限界のはずです。,啊，您来了——请等一下！时间几乎没有了。魔王大人的耐心也……应该快到底了。,啊，您來了——請等一下！時間幾乎沒有了。魔王大人的耐心也……應該快到底了。
+dialogue.shadowbossrepeatencounterdialogue_animated.time_low,"아, 오셨군요— 잠깐만요! 시간이 거의 없어요. 마왕의 인내심도... 이제 바닥일 텐데요.","Ah, you're here—wait! There's almost no time left. The Demon Lord's patience must be... nearly spent by now.",あ、いらしたんですね――待ってください！ もう時間がありません。魔王様のご辛抱も……もう限界のはずです。,啊，您来了——请等一下！时间几乎没有了。魔王大人的耐心也……应该快到底了。,啊，您來了——請等一下！時間幾乎沒有了。魔王大人的耐心也……應該快到底了。
 dialogue.shadowbossrepeatencounterdialogue_animated.low_health,"아, 그림자가 먼저 닿았는데... 용사님?! 많이 다치셨네요. 어두운 곳에서 굴러오신 건 아니죠?","Ah, my shadow reached you first... Hero?! You're badly hurt. You didn't tumble around somewhere dark, did you?",あ、影が先に触れたんですけど……勇者様！？ ひどくお怪我をされていますね。暗いところで転がって来られたわけでは、ないですよね？,啊，我的影子先碰到您了……勇者大人？！您伤得很重。不是在黑暗的地方滚过来的吧？,啊，我的影子先碰到您了……勇者大人？！您傷得很重。不是在黑暗的地方滾過來的吧？
 dialogue.shadowbossrepeatencounterdialogue_animated.previous_player_defeat,이 발자국 소리는... 역시 용사님이군요. 지난번에는 다른 분들과 용사님을 입구까지 옮겼는데요. 이번에는 혼자 걸어가실 수 있게 할게요.,"That sound of footsteps... it is you after all, Hero. Last time, the others and I carried you to the entrance. This time, I'll make sure you can walk there on your own.",この足音は……やはり勇者様ですね。前回は皆さんと一緒に勇者様を入口まで運びましたけど。今回は、ご自分で歩いて帰れるようにしますね。,这脚步声……果然是勇者大人。上次我和其他人一起把您搬到了入口。这次，我会让您能自己走回去的。,這腳步聲……果然是勇者大人。上次我和其他人一起把您搬到了入口。這次，我會讓您能自己走回去的。
 dialogue.shadowbossrepeatencounterdialogue_animated.previous_player_victory,아... 문 앞의 그림자가 먼저 알려 줬어요. 용사님이 다시 오셨다고요. 지난번에는... 용사님이 이기셨죠.,"Ah... The shadow by the door told me first. It said you had come again, Hero. Last time... you won, didn't you?",あ……扉の前の影が先に教えてくれたんです。勇者様がまた来られたって。前回は……勇者様が勝ったんですよね。,啊……门前的影子先告诉我了。它说勇者大人又来了。上次……是勇者大人赢了，对吧？,啊……門前的影子先告訴我了。它說勇者大人又來了。上次……是勇者大人贏了，對吧？
@@ -2955,11 +2955,11 @@ dialogue.slimequeenintrodialogue_meltanotion_animated.382acf40a6,술안주 허�
 dialogue.slimequeenintrodialogue_meltanotion_animated.e54547855a,스피리에게서 술을 전부 빼앗자!,Take all of Spiri's alcohol away!,スピリから酒を全部取り上げよう！,把斯皮莉的酒全没收！,把斯皮莉的酒全沒收！
 dialogue.slimequeenintrodialogue_meltanotion_animated.0234737204,호오… 술안주 허가제라.,Oh… a permit system for drinking snacks.,ほう……酒のつまみを許可制に、か。,哦……下酒菜许可制。,哦……下酒菜許可制。
 dialogue.slimequeenintrodialogue_meltanotion_animated.0b27058d3d,"백성의 선택도, 여왕의 관리 책임도 지키는 훌륭한 슬권 행정이구나!",Splendid slime-rights governance! It upholds both my citizens' freedom of choice and their queen's duty of care!,民の選択も、女王の管理責任も守る、見事なスライム権行政ではないか！,既保障子民的选择，又尽到女王的管理责任，真是出色的史莱姆权利行政！,既保障子民的選擇，又盡到女王的管理責任，真是出色的史萊姆權利行政！
-dialogue.slimequeenintrodialogue_meltanotion_animated.b233f9ae6b,"무, 무슨 소리냐! 그럼 스피리가 깨어나면 어쩌려고! 그거야말로 마왕성의 종말이다!",W-what are you saying?! What if Spiri wakes up?! That would spell the end of the Demon King's castle!,な、何を言う！ スピリが目を覚ましたらどうするのだ！ それこそ魔王城の終わりだぞ！,你、你说什么！要是斯皮莉醒过来了怎么办！那才是魔王城的末日！,你、你說什麼！要是斯皮莉醒過來了怎麼辦！那才是魔王城的末日！
+dialogue.slimequeenintrodialogue_meltanotion_animated.b233f9ae6b,"무, 무슨 소리냐! 그럼 스피리가 깨어나면 어쩌려고! 그거야말로 마왕성의 종말이다!",W-what are you saying?! What if Spiri wakes up?! That would spell the end of the Demon Lord's castle!,な、何を言う！ スピリが目を覚ましたらどうするのだ！ それこそ魔王城の終わりだぞ！,你、你说什么！要是斯皮莉醒过来了怎么办！那才是魔王城的末日！,你、你說什麼！要是斯皮莉醒過來了怎麼辦！那才是魔王城的末日！
 dialogue.slimequeenintrodialogue_meltanotion_animated.a6ed2b7bb8,…짐은 방금 아무 말도 하지 않았다.,…I said nothing just now.,……余は今、何も言っておらぬ。,……朕刚才什么也没说。,……朕剛才什麼也沒說。
 dialogue.slimequeenintrodialogue_meltanotion_animated.2b0dceac49,좋다. 할 일이 많군.,Very well. There is much to be done.,よし。やることが山積みだな。,好。要做的事还真不少。,好。要做的事還真不少。
 dialogue.slimequeenintrodialogue_meltanotion_animated.d2cd8de590,"우선 네놈부터 처리하고, 그다음 스피리 문제도 정리하겠노라!","I shall deal with you first, then settle this business with Spiri!",まずは貴様を片づけ、その後でスピリの問題も収めるとしよう！,先收拾你，再去处理斯皮莉的问题！,先收拾你，再去處理斯皮莉的問題！
-dialogue.slimequeenbossintro.c1ca046453,"용사여, 왔구나! 마왕님의 인내심이 바닥을 긁고 있다. 서두르지 않으면 짐에게 덤벼 볼 기회도 없이 끝나겠구나!","You have arrived, Hero! The Demon King's patience is scraping the bottom. Dally any longer, and this will end before you even get to challenge me!",来たか、勇者よ！ 魔王様のご辛抱が底をこすっておる。急がねば、余に挑む機会さえなく終わってしまうぞ！,勇者，你来了！魔王大人的耐心都快刮到底了。再不抓紧，你连挑战朕的机会都没有就要结束了！,勇者，你來了！魔王大人的耐心都快刮到底了。再不抓緊，你連挑戰朕的機會都沒有就要結束了！
+dialogue.slimequeenbossintro.c1ca046453,"용사여, 왔구나! 마왕님의 인내심이 바닥을 긁고 있다. 서두르지 않으면 짐에게 덤벼 볼 기회도 없이 끝나겠구나!","You have arrived, Hero! The Demon Lord's patience is nearly spent. Dally any longer, and this will end before you even get to challenge me!",来たか、勇者よ！ 魔王様のご辛抱も限界に近い。急がねば、余に挑む機会さえなく終わってしまうぞ！,勇者，你来了！魔王大人的耐心快耗尽了。再不抓紧，你连挑战朕的机会都没有就要结束了！,勇者，你來了！魔王大人的耐心快耗盡了。再不抓緊，你連挑戰朕的機會都沒有就要結束了！
 dialogue.slimequeenbossintro.dbab11dbbf,"용사여, 왔구나! 오호호! 짐의 백성들이 너를 아주 정성껏 말랑하게 만들어 뒀구나. 거의 완성품이다!","You have arrived, Hero! Ohoho! My citizens have tenderized you with exquisite care. You are nearly ready to serve!",来たか、勇者よ！ おほほ！ 余の民が実に丁寧にお前をぷにぷににしておいたようだな。ほぼ完成品ではないか！,勇者，你来了！哦呵呵！朕的子民可真是精心把你揉得软乎乎的。都快成品了！,勇者，你來了！哦呵呵！朕的子民可真是精心把你揉得軟乎乎的。都快成品了！
 dialogue.slimequeenbossintro.c42ae1de75,드디어 왔— 크윽! 그 번쩍이는 창은 물기 많은 짐의 백성들에게 몹시 불친절하다! 그건 무기가 아니라 젤리 퇴치기다!,"At last you arri— Gah! That flashing spear is most unfriendly to my water-rich citizens! That is no weapon, it is a jelly exterminator!",ようやく来たか――くっ！ そのまばゆい槍は、水気の多い余の民にあまりにも不親切だ！ それは武器ではなく、ゼリー駆除器ではないか！,终于来——可恶！那杆闪闪发光的长枪，对朕水分充足的子民实在太不友好了！那哪是武器，分明是果冻灭除器！,終於來——可惡！那桿閃閃發光的長槍，對朕水分充足的子民實在太不友好了！那哪是武器，分明是果凍滅除器！
 dialogue.slimequeenbossintro.004fa72148,"다시 왔구나, 용사! 지난번 패배 기록은 열두 장짜리 보고서로 정리해 뒀다. 반성문만 일곱 장이다!","You return, Hero! I have compiled a twelve-page report on my last defeat. Seven pages are self-reproach alone!",また来たか、勇者！ 前回の敗北は十二枚の報告書にまとめておいた。反省文だけで七枚だ！,又来了，勇者！上次的败北记录，朕已整理成十二页的报告。光检讨书就占了七页！,又來了，勇者！上次的敗北紀錄，朕已整理成十二頁的報告。光檢討書就占了七頁！
@@ -2971,7 +2971,7 @@ dialogue.slimequeenbossintro.eb4488caa2,"용사여, 왔구나. 발은 씻고 들
 dialogue.demonkingbossencounter.time_low,이제야 모습을 보이네? 내 인내심이 바닥나기 직전이었어. 늦은 만큼 이번엔 얄짤없이 간다.,"So you finally show yourself? My patience was just about to run out. Since you're late, I won't be holding back.",やっと姿を見せたね？ 私の我慢も限界寸前だったんだけど。遅れた分、今回は容赦しないから。,总算露面了？我的耐心都快耗尽了。既然迟到了，这回可不会手下留情。,總算露面了？我的耐心都快耗盡了。既然遲到了，這回可不會手下留情。
 dialogue.demonkingbossencounter.low_health,"잠깐, 그 꼴로 여기까지 온 거야? 또 부하들한테 널 입구까지 나르라고 할 생각은 아니지? …봐주겠다는 뜻은 아니야.","Wait, you made it all the way here in that state? You're not expecting my people to carry you back to the entrance again, are you? …That doesn't mean I'll go easy on you.",ちょっと、その状態でここまで来たの？ また部下たちに入口まで運ばせるつもりじゃないよね？ ……手加減するって意味じゃないから。,等等，你就这副样子一路过来的？不会又想让手下们把你抬回入口吧？……可不是说我会让着你。,等等，你就這副樣子一路過來的？不會又想讓手下們把你抬回入口吧？……可不是說我會讓著你。
 dialogue.demonkingbossencounter.previous_player_defeat,다시 여기까지 왔구나. 지난번엔 네가 쓰러져서 부하들까지 움직였잖아. 이번엔 적당히 버텨. …봐주겠다는 뜻은 아니고.,"You made it back here. Last time you collapsed, even my people had to get involved. Try to last a little longer this time. …I'm not saying I'll go easy on you.",またここまで来たんだ。前は倒れたせいで、部下たちまで動くことになったでしょ。今回はもう少し持ちこたえてよ。……手加減するって意味じゃなくて。,又走到这里了啊。上回你一倒下，连手下们都得出动。这次好歹多撑一会儿。……不是说我会让着你。,又走到這裡了啊。上回你一倒下，連手下們都得出動。這次好歹多撐一會兒。……不是說我會讓著你。
-dialogue.demonkingbossencounter.previous_player_victory,이번에도 찾아왔네. 저번에 네가 이긴 뒤로 왕좌실 정리만 몇 시간 했는지 알아? 이번엔 진짜 마왕답게 해낼 거야.,"Back again, huh? Do you know how many hours I spent tidying the throne room after you won last time? This time, I'll act like a proper Demon King.",今回も来たんだね。この前勝って帰った後、玉座の間を何時間片づけたと思ってるの？ 今度こそ、本物の魔王らしくやってみせるから。,这次也来了啊。上回你赢了以后，知道我花了多少小时收拾王座厅吗？这次我一定会拿出真正魔王的样子。,這次也來了啊。上回你贏了以後，知道我花了多少小時收拾王座廳嗎？這次我一定會拿出真正魔王的樣子。
+dialogue.demonkingbossencounter.previous_player_victory,이번에도 찾아왔네. 저번에 네가 이긴 뒤로 왕좌실 정리만 몇 시간 했는지 알아? 이번엔 진짜 마왕답게 해낼 거야.,"Back again, huh? Do you know how many hours I spent tidying the throne room after you won last time? This time, I'll act like a proper Demon Lord.",今回も来たんだね。この前勝って帰った後、玉座の間を何時間片づけたと思ってるの？ 今度こそ、本物の魔王らしくやってみせるから。,这次也来了啊。上回你赢了以后，知道我花了多少小时收拾王座厅吗？这次我一定会拿出真正魔王的样子。,這次也來了啊。上回你贏了以後，知道我花了多少小時收拾王座廳嗎？這次我一定會拿出真正魔王的樣子。
 dialogue.demonkingbossencounter.last_run_time_over,이번엔 제시간에 모습을 보이네? 지난번엔 내 인내심이 먼저 끝났잖아. 꽤 좋아졌어.,"On time this time? Last time, my patience ran out first. That's an improvement.",今回は時間どおりに来たんだね？ 前は私の我慢が先に切れたでしょ。なかなかよくなったじゃない。,这回倒是准时露面了？上回可是我的耐心先耗光了。有进步嘛。,這回倒是準時露面了？上回可是我的耐心先耗光了。有進步嘛。
 dialogue.demonkingbossencounter.time_early,"벌써 왔다고?! …아니, 기쁘다고. 네가 빨리 오면 내가 서류랑 덜 오래 같이 있어도 되잖아.","You're here already?! …I mean, I'm glad. When you get here early, I don't have to spend as much time alone with the paperwork.",もう来たの？！ ……いや、うれしいってば。早く来てくれたら、書類と二人きりの時間が短くなるでしょ。,这就来了？！……我是说，挺高兴的。你来得早，我就能少陪那些文书待一会儿了。,這就來了？！……我是說，挺高興的。你來得早，我就能少陪那些文書待一會兒了。
 dialogue.demonkingbossencounter.melta_citizenship,"멜타가 네 얘길 하던 참이었는데, 타이밍 좋게 나타났네. 보기보다 얘기가 통한다고 하더라. …내가 칭찬한 건 아니야.","Melta was just talking about you. Good timing. Apparently, you're easier to talk to than you look. …I'm not the one complimenting you.",メルタがちょうどあなたの話をしてたところ。いいタイミングで現れたね。見かけによらず話が通じるんだって。……私が褒めたわけじゃないから。,梅尔塔正说起你呢，来得真巧。她说你比看起来好沟通。……可不是我在夸你。,梅爾塔正說起你呢，來得真巧。她說你比看起來好溝通。……可不是我在誇你。
@@ -3032,7 +3032,7 @@ You can now find them in chests and shops.","火竜の牙、太陽の欠片、�
 宝箱やショップで見つけられるようになります。","已解锁火龙之牙、太阳碎片和烈酒一杯。
 现在可以在宝箱和商店中发现它们。","已解鎖火龍之牙、太陽碎片和烈酒一杯。
 現在可以在寶箱和商店中發現它們。"
-asset.3e6c202c0a464c3b93ade1aca60e7948.rewardText,마왕의 인내심이 2분 늘어납니다.,The Demon King's patience lasts 2 minutes longer.,魔王の忍耐が2分延びます。,魔王的耐心延长2分钟。,魔王的耐心延長2分鐘。
+asset.3e6c202c0a464c3b93ade1aca60e7948.rewardText,마왕의 인내심이 2분 늘어납니다.,The Demon Lord's patience lasts 2 minutes longer.,魔王の忍耐が2分延びます。,魔王的耐心延长2分钟。,魔王的耐心延長2分鐘。
 asset.ddf04bff7fe8b144580e25eb7b52a207.displayName,클로에의 등불,Chloe's Lantern,クロエのランタン,克洛艾的提灯,克洛艾的提燈
 asset.ddf04bff7fe8b144580e25eb7b52a207.description,주위를 공전하는 소환수가 적에게 강한 유도탄을 발사합니다.,An orbiting familiar fires strongly homing projectiles at enemies.,周囲を公転する使い魔が、敵に強力な追尾弾を放ちます。,环绕身边的召唤物会向敌人发射强力追踪弹。,環繞身邊的召喚物會向敵人發射強力追蹤彈。
 relic.chloe_lantern.effect,"● 소환수가 주위를 공전하며 {{val:{0:0.##}초}}마다 시야 안의 적에게 유도탄 발사
@@ -3110,3 +3110,6 @@ relic.shadow_echo.effect,"● 대시 출발점에 잔향을 남기고 {{val:{0:0
 ● 造成生成時攻擊力{{val:100%}}的傷害 · 無暴擊或屬性效果
 ● 水平半徑{{val:{1:0.##}}} · 對顯示範圍內的敵人攻擊一次"
 asset.7957e5adf7b47b744a0ebefec72a3cc8.rewardText,다음 런부터 버피의 바위 훈련이 해금됩니다.,Buffy's boulder training unlocks from the next run.,次のランからバフィーの岩砕き訓練が解放されます。,下次冒险起，解锁巴菲的碎岩训练。,下次冒險起，解鎖巴菲的碎岩訓練。
+merchant.success.good_choice,"헤헤, 잘 골랐어!","Hehe, good choice!",へへ、いいものを選んだね！,嘿嘿，选得好！,嘿嘿，選得好！
+merchant.success.good_eye,보는 눈 있네!,You've got a good eye!,見る目があるね！,你真有眼光！,你真有眼光！
+hub.intro.opening_speech,"거기, 바닥이 마음에 들더라도 슬슬 일어나. 아직 죽은 건 아니잖아?","Hey, comfy as that floor might be, it's time to get up. You're not dead yet, are you?",おい、床が気に入ったとしても、そろそろ起きろ。まだ死んでないだろう？,喂，就算你再喜欢地板，也该起来了。你还没死呢，不是吗？,喂，就算你再喜歡地板，也該起來了。你還沒死呢，不是嗎？

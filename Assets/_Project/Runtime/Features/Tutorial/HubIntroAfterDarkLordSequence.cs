@@ -365,13 +365,14 @@ public sealed class HubIntroAfterDarkLordSequence : MonoBehaviour
         if (bubblePlayback == null)
             return;
 
+        string line = GameText.Get("hub.intro.opening_speech", openingSpeechText);
         if (preSizeOpeningSpeechBubbleBeforeTyping)
         {
             float minWidth = Mathf.Max(1f, openingSpeechBubbleMinTextWidth);
             float maxWidth = Mathf.Max(minWidth, openingSpeechBubbleMaxTextWidth);
             float minHeight = Mathf.Max(1f, openingSpeechBubbleMinTextHeight);
             bubblePlayback.SpeakWithPreSizedLayout(
-                openingSpeechText,
+                line,
                 duration,
                 openingSpeechTheme,
                 onHidden,
@@ -381,7 +382,7 @@ public sealed class HubIntroAfterDarkLordSequence : MonoBehaviour
             return;
         }
 
-        bubblePlayback.Speak(openingSpeechText, duration, openingSpeechTheme, onHidden);
+        bubblePlayback.Speak(line, duration, openingSpeechTheme, onHidden);
     }
 
     private IEnumerator PlayLetterboxInRoutine()

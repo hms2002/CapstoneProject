@@ -11,10 +11,10 @@ using UnityEngine;
 public sealed class MerchantNPC : MonoBehaviour
 {
     private static readonly SoundRef PurchaseSound = SoundRef.FromKey("ui.shop.purchase");
-    private static readonly string[] PurchaseSuccessSpeeches =
+    private static readonly (string Key, string Fallback)[] PurchaseSuccessSpeeches =
     {
-        "헤헤, 잘 골랐어!",
-        "보는 눈 있네!"
+        ("merchant.success.good_choice", "헤헤, 잘 골랐어!"),
+        ("merchant.success.good_eye", "보는 눈 있네!")
     };
 
     [Serializable]
@@ -656,9 +656,10 @@ public sealed class MerchantNPC : MonoBehaviour
         if (PurchaseSuccessSpeeches.Length == 0)
             return;
 
-        string line = PurchaseSuccessSpeeches[nextPurchaseSuccessSpeechIndex % PurchaseSuccessSpeeches.Length];
+        var speech = PurchaseSuccessSpeeches[nextPurchaseSuccessSpeechIndex % PurchaseSuccessSpeeches.Length];
         nextPurchaseSuccessSpeechIndex++;
 
+        string line = GameText.Get(speech.Key, speech.Fallback);
         ISpeechBubblePlayback bubblePlayback = ResolveSpeechBubble();
         if (!string.IsNullOrWhiteSpace(line) && bubblePlayback != null)
             bubblePlayback.Speak(line);

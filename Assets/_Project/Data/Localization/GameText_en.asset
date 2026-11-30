@@ -97,15 +97,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 46294662811656
-    m_Localized: Demon King
+    m_Localized: Demon Lord
     m_Metadata:
       m_Items: []
   - m_Id: 46294662811657
-    m_Localized: Demon King, the Slayer
+    m_Localized: Demon Lord, the Slayer
     m_Metadata:
       m_Items: []
   - m_Id: 46294662811658
-    m_Localized: Demon King's Audience Chamber
+    m_Localized: Demon Lord's Audience Chamber
     m_Metadata:
       m_Items: []
   - m_Id: 46294662811659
@@ -383,7 +383,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 46294671200281
-    m_Localized: The Demon King's patience has run out.
+    m_Localized: The Demon Lord's patience has run out.
     m_Metadata:
       m_Items: []
   - m_Id: 46294671200282
@@ -407,7 +407,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 46294671200287
-    m_Localized: Advance to defeat the Demon King.
+    m_Localized: Advance to defeat the Demon Lord.
     m_Metadata:
       m_Items: []
   - m_Id: 46294671200288
@@ -415,7 +415,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 46294671200289
-    m_Localized: Head to the portal to confront the Demon King.
+    m_Localized: Head to the portal to confront the Demon Lord.
     m_Metadata:
       m_Items: []
   - m_Id: 46294671200290
@@ -431,7 +431,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 46294671200293
-    m_Localized: Defeat the Demon King.
+    m_Localized: Defeat the Demon Lord.
     m_Metadata:
       m_Items: []
   - m_Id: 46294671200294
@@ -708,7 +708,7 @@ MonoBehaviour:
   - m_Id: 46294692171788
     m_Localized: 'Only the final commander remains.
 
-      The Demon King awaits
+      The Demon Lord awaits
       you.
 
       Do hurry.'
@@ -985,11 +985,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 46294704754708
-    m_Localized: Demon King
+    m_Localized: Demon Lord
     m_Metadata:
       m_Items: []
   - m_Id: 46294704754709
-    m_Localized: Demon King's Audience Chamber
+    m_Localized: Demon Lord's Audience Chamber
     m_Metadata:
       m_Items: []
   - m_Id: 46294704754710
@@ -1001,7 +1001,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 46294704754712
-    m_Localized: Demon King
+    m_Localized: Demon Lord
     m_Metadata:
       m_Items: []
   - m_Id: 46294704754713
@@ -2023,7 +2023,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 46294742503429
-    m_Localized: Advance to defeat the Demon King.
+    m_Localized: Advance to defeat the Demon Lord.
     m_Metadata:
       m_Items: []
   - m_Id: 46294742503430
@@ -2371,7 +2371,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 46294759280689
-    m_Localized: Advance to defeat the Demon King.
+    m_Localized: Advance to defeat the Demon Lord.
     m_Metadata:
       m_Items: []
   - m_Id: 46294759280690
@@ -2535,7 +2535,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 46294759280730
-    m_Localized: Advance to defeat the Demon King.
+    m_Localized: Advance to defeat the Demon Lord.
     m_Metadata:
       m_Items: []
   - m_Id: 46294763474944
@@ -2667,7 +2667,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 46294767669256
-    m_Localized: Advance to defeat the Demon King.
+    m_Localized: Advance to defeat the Demon Lord.
     m_Metadata:
       m_Items: []
   - m_Id: 46294767669257
@@ -2799,7 +2799,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 46294776057856
-    m_Localized: Advance to defeat the Demon King.
+    m_Localized: Advance to defeat the Demon Lord.
     m_Metadata:
       m_Items: []
   - m_Id: 46294776057857
@@ -2931,7 +2931,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 46294780252162
-    m_Localized: Advance to defeat the Demon King.
+    m_Localized: Advance to defeat the Demon Lord.
     m_Metadata:
       m_Items: []
   - m_Id: 46294780252163
@@ -3063,7 +3063,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 46294784446469
-    m_Localized: Advance to defeat the Demon King.
+    m_Localized: Advance to defeat the Demon Lord.
     m_Metadata:
       m_Items: []
   - m_Id: 46294784446470
@@ -3195,7 +3195,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 46294788640770
-    m_Localized: Advance to defeat the Demon King.
+    m_Localized: Advance to defeat the Demon Lord.
     m_Metadata:
       m_Items: []
   - m_Id: 46294788640771
@@ -3327,7 +3327,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 46294792835096
-    m_Localized: Advance to defeat the Demon King.
+    m_Localized: Advance to defeat the Demon Lord.
     m_Metadata:
       m_Items: []
   - m_Id: 46294792835097
@@ -3459,7 +3459,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 46294797029402
-    m_Localized: Advance to defeat the Demon King.
+    m_Localized: Advance to defeat the Demon Lord.
     m_Metadata:
       m_Items: []
   - m_Id: 46294797029403
@@ -3591,7 +3591,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 46294809612290
-    m_Localized: Advance to defeat the Demon King.
+    m_Localized: Advance to defeat the Demon Lord.
     m_Metadata:
       m_Items: []
   - m_Id: 46294809612291
@@ -3723,7 +3723,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 46294813806617
-    m_Localized: Advance to defeat the Demon King.
+    m_Localized: Advance to defeat the Demon Lord.
     m_Metadata:
       m_Items: []
   - m_Id: 46294813806618
@@ -3855,7 +3855,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 46294834778115
-    m_Localized: Advance to defeat the Demon King.
+    m_Localized: Advance to defeat the Demon Lord.
     m_Metadata:
       m_Items: []
   - m_Id: 46294834778116
@@ -4264,7 +4264,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 50606277300254
-    m_Localized: The Demon King boss of the final route.
+    m_Localized: The Demon Lord boss of the final route.
     m_Metadata:
       m_Items: []
   - m_Id: 50606277300255
@@ -4976,20 +4976,20 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 50606289883162
     m_Localized: "\u25CF With a [[\uB099\uB8B0 \uD45C\uC2DD]] near the cursor, becomes
-      {em:Thunder Spear Charge}\r\n\u25CF Without a mark, attacks ahead with {em:Thunder
-      Spear Sweep}\r\n\u25CF A successful mark charge {pos:resets Thunder Spear Charge
+      {em:Thunder Spear Rush}\r\n\u25CF Without a mark, attacks ahead with {em:Thunder
+      Spear Sweep}\r\n\u25CF A successful mark charge {pos:resets Thunder Spear Rush
       cooldown}\r\n\u25CF Gain {val:1} {em:Recovered Spear}"
     m_Metadata:
       m_Items: []
   - m_Id: 50606289883163
     m_Localized: "Drops lightning spears nearby to deal damage and leave [[\uB099\uB8B0
-      \uD45C\uC2DD]]s. Marks serve as targets for {em:Thunder Spear Charge}."
+      \uD45C\uC2DD]]s. Marks serve as targets for {em:Thunder Spear Rush}."
     m_Metadata:
       m_Items: []
   - m_Id: 50606289883164
     m_Localized: "\u25CF Create {val:6} [[\uB099\uB8B0 \uD45C\uC2DD]]s in the combat
       area around you\r\n\u25CF Spears deal light landing damage; marks last {val:7
-      seconds}\r\n\u25CF Use the marks as {em:Thunder Spear Charge} targets"
+      seconds}\r\n\u25CF Use the marks as {em:Thunder Spear Rush} targets"
     m_Metadata:
       m_Items: []
   - m_Id: 50606289883165
@@ -5234,11 +5234,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 53708166434816
-    m_Localized: Welcome, hero. The Demon King's audience chamber is just ahead.
+    m_Localized: Welcome, hero. The Demon Lord's audience chamber is just ahead.
     m_Metadata:
       m_Items: []
   - m_Id: 53708296458240
-    m_Localized: Unfortunately, audiences are unavailable at present. His Majesty
+    m_Localized: Unfortunately, audiences are unavailable at present. Her Majesty
       is catching up on paperwork.
     m_Metadata:
       m_Items: []
@@ -5247,7 +5247,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 53708296458242
-    m_Localized: His Majesty asked me to give you this message.
+    m_Localized: Her Majesty asked me to give you this message.
     m_Metadata:
       m_Items: []
   - m_Id: 53708296458243
@@ -5278,7 +5278,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 53708296458249
-    m_Localized: You may now have your audience with the Demon King.
+    m_Localized: You may now have your audience with the Demon Lord.
     m_Metadata:
       m_Items: []
   - m_Id: 53708296458250
@@ -5291,7 +5291,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 53708296458252
-    m_Localized: Are you the Demon King?
+    m_Localized: Are you the Demon Lord?
     m_Metadata:
       m_Items: []
   - m_Id: 53708296458253
@@ -5320,7 +5320,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 53708304846849
-    m_Localized: (The Demon King lightly tapped the sword with a fist, as if scolding
+    m_Localized: (The Demon Lord lightly tapped the sword with a fist, as if scolding
       it. The sword shuddered.)
     m_Metadata:
       m_Items: []
@@ -5338,7 +5338,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 53708304846853
-    m_Localized: But I am a generous Demon King. Watching a bird struggle with broken
+    m_Localized: But I am a generous Demon Lord. Watching a bird struggle with broken
       wings is another act of my mercy. I shall cast you into that distant pit.
     m_Metadata:
       m_Items: []
@@ -5358,11 +5358,11 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 53708304846857
     m_Localized: Are you the hero? What's with that scrawny body! You dare challenge
-      His Majesty like that? Admirable spirit, but you need a lot more training!
+      Her Majesty like that? Admirable spirit, but you need a lot more training!
     m_Metadata:
       m_Items: []
   - m_Id: 53708304846858
-    m_Localized: You want to knock His Majesty down? I like that absurdly lofty goal!
+    m_Localized: You want to knock Her Majesty down? I like that absurdly lofty goal!
       The higher your sights, the higher your body can climb!
     m_Metadata:
       m_Items: []
@@ -5377,7 +5377,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 53708304846861
     m_Localized: So, what do you think? Your oldest childhood friend is the [punch]Demon
-      King[/punch] now.
+      Lord[/punch] now.
     m_Metadata:
       m_Items: []
   - m_Id: 53708304846862
@@ -5407,7 +5407,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 53708304846868
     m_Localized: ...Anyway... [pause=0.35]I won't go easy on you. I am the Demon
-      King, after all. [pause=0.2]Come on, [punch]let's dance[/punch], hero!
+      Lord, after all. [pause=0.2]Come on, [punch]let's dance[/punch], hero!
     m_Metadata:
       m_Items: []
   - m_Id: 53708304846869
@@ -5534,7 +5534,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 53708309041178
     m_Localized: Ooh, you've got a good eye! These are treasures carefully selected
-      from the Demon King's castle!
+      from the Demon Lord's castle!
     m_Metadata:
       m_Items: []
   - m_Id: 53708321624064
@@ -5585,7 +5585,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 53708325818374
-    m_Localized: ...A member of the Demon King's army... Silent Warden... Ah, I'm
+    m_Localized: ...A member of the Demon Lord's army... Silent Warden... Ah, I'm
       Chloe, a shadow spirit. ...You can't come in here.
     m_Metadata:
       m_Items: []
@@ -5607,7 +5607,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 53708325818379
-    m_Localized: But... the Demon King told me to stop you, Hero. I can't let you
+    m_Localized: But... the Demon Lord told me to stop you, Hero. I can't let you
       in.
     m_Metadata:
       m_Items: []
@@ -5823,8 +5823,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 53708338401292
-    m_Localized: His Majesty ordered us to show you some mercy, and I shall respect
-      his wishes.
+    m_Localized: Her Majesty ordered us to show you some mercy, and I shall respect
+      her wishes.
     m_Metadata:
       m_Items: []
   - m_Id: 53708338401293
@@ -6454,7 +6454,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 57923743944740
-    m_Localized: Demon King
+    m_Localized: Demon Lord
     m_Metadata:
       m_Items: []
   - m_Id: 57923743944741
@@ -7483,34 +7483,34 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 192956148387890
-    m_Localized: Just as a great war seemed inevitable, a mysterious Demon King appeared
+    m_Localized: Just as a great war seemed inevitable, a mysterious Demon Lord appeared
       and united the other races into a mighty force. People called it the Demon
-      King's army.
+      Lord's army.
     m_Metadata:
       m_Items: []
   - m_Id: 192956148387891
     m_Localized: The frightened humans chose your childhood friend as their hero.
       Hoping to stop the threat before it grew, your friend set out alone for the
-      Demon King's castle, only to vanish without a trace.
+      Demon Lord's castle, only to vanish without a trace.
     m_Metadata:
       m_Items: []
   - m_Id: 192956148387892
     m_Localized: Now, following the trail of your missing childhood friend, you too
-      arrive at the gates of the Demon King's castle. And so your story begins.
+      arrive at the gates of the Demon Lord's castle. And so your story begins.
     m_Metadata:
       m_Items: []
   - m_Id: 192956148387893
-    m_Localized: The Demon King fell.
+    m_Localized: The Demon Lord fell.
     m_Metadata:
       m_Items: []
   - m_Id: 192956148387894
-    m_Localized: Without the Demon King, the other races that threatened the kingdom
+    m_Localized: Without the Demon Lord, the other races that threatened the kingdom
       scattered. Reports soon arrived of the scattered groups causing trouble across
       the land.
     m_Metadata:
       m_Items: []
   - m_Id: 192956148387895
-    m_Localized: You still do not know why your friend claimed to be the Demon King.
+    m_Localized: You still do not know why your friend claimed to be the Demon Lord.
       Nevertheless, the kingdom welcomed you home.
     m_Metadata:
       m_Items: []
@@ -7519,11 +7519,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 192956148387897
-    m_Localized: Entrance to the Demon King's Audience Chamber
+    m_Localized: Entrance to the Demon Lord's Audience Chamber
     m_Metadata:
       m_Items: []
   - m_Id: 192956148387898
-    m_Localized: The Demon King's Audience Chamber
+    m_Localized: The Demon Lord's Audience Chamber
     m_Metadata:
       m_Items: []
   - m_Id: 192956148387899
@@ -7583,7 +7583,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 192956156776461
-    m_Localized: The Demon King's Patience
+    m_Localized: The Demon Lord's Patience
     m_Metadata:
       m_Items: []
   - m_Id: 192956156776462
@@ -7591,7 +7591,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 192956156776463
-    m_Localized: The Demon King's Audience Chamber
+    m_Localized: The Demon Lord's Audience Chamber
     m_Metadata:
       m_Items: []
   - m_Id: 192956156776464
@@ -8124,7 +8124,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6714699656970240
-    m_Localized: Oh, right. I'm running an errand for the Demon King~. They told
+    m_Localized: Oh, right. I'm running an errand for the Demon Lord~. They told
       me to clear away every empty keg!
     m_Metadata:
       m_Items: []
@@ -8134,11 +8134,11 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6714699740856321
     m_Localized: Normally I'd leave them lying all over the place~. But it's the
-      Demon King's request!
+      Demon Lord's request!
     m_Metadata:
       m_Items: []
   - m_Id: 6714699740856322
-    m_Localized: But it's the Demon King's request!
+    m_Localized: But it's the Demon Lord's request!
     m_Metadata:
       m_Items: []
   - m_Id: 6714699745050624
@@ -8205,11 +8205,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7030060625412099
-    m_Localized: Impressive. You really look like a Demon King.
+    m_Localized: Impressive. You really look like a Demon Lord.
     m_Metadata:
       m_Items: []
   - m_Id: 7030060625412100
-    m_Localized: "Right? \u2026No, of course it is. I am the Demon King after all."
+    m_Localized: "Right? \u2026No, of course it is. I am the Demon Lord after all."
     m_Metadata:
       m_Items: []
   - m_Id: 7030060625412101
@@ -8261,8 +8261,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7128358552059908
-    m_Localized: "\u2026Anyway, don't make too much of a mess of the Demon Castle.
-      I'm the one who has to do the paperwork."
+    m_Localized: "\u2026Anyway, don't make too much of a mess of the Demon Lord's
+      castle. I'm the one who has to do the paperwork."
     m_Metadata:
       m_Items: []
   - m_Id: 7128358552059909
@@ -8303,7 +8303,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 8430618481508352
     m_Localized: "Ah, you're here\u2014wait! There's almost no time left. The Demon
-      King's patience must be... nearly spent by now."
+      Lord's patience must be... nearly spent by now."
     m_Metadata:
       m_Items: []
   - m_Id: 8430618615726080
@@ -8822,7 +8822,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 9954071923638280
     m_Localized: W-what are you saying?! What if Spiri wakes up?! That would spell
-      the end of the Demon King's castle!
+      the end of the Demon Lord's castle!
     m_Metadata:
       m_Items: []
   - m_Id: 9954071923638281
@@ -8838,9 +8838,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9954071923638284
-    m_Localized: You have arrived, Hero! The Demon King's patience is scraping the
-      bottom. Dally any longer, and this will end before you even get to challenge
-      me!
+    m_Localized: You have arrived, Hero! The Demon Lord's patience is nearly spent.
+      Dally any longer, and this will end before you even get to challenge me!
     m_Metadata:
       m_Items: []
   - m_Id: 9954071923638285
@@ -8903,7 +8902,7 @@ MonoBehaviour:
   - m_Id: 9954071923638296
     m_Localized: Back again, huh? Do you know how many hours I spent tidying the
       throne room after you won last time? This time, I'll act like a proper Demon
-      King.
+      Lord.
     m_Metadata:
       m_Items: []
   - m_Id: 9954071923638297
@@ -9143,7 +9142,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 11823303972528128
-    m_Localized: "The Demon King's patience lasts 2 minutes longer."
+    m_Localized: The Demon Lord's patience lasts 2 minutes longer.
     m_Metadata:
       m_Items: []
   - m_Id: 11828984452202496
@@ -9316,7 +9315,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12857439688048640
     m_Localized: Are you the hero? What's with that scrawny body! You dare challenge
-      His Majesty like that?
+      Her Majesty like that?
     m_Metadata:
       m_Items: []
   - m_Id: 12857439763546112
@@ -9335,6 +9334,19 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12857439771934721
     m_Localized: All right, get moving. Go!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20419912255389696
+    m_Localized: Hehe, good choice!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20419912339275776
+    m_Localized: You've got a good eye!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20419912339275777
+    m_Localized: Hey, comfy as that floor might be, it's time to get up. You're not
+      dead yet, are you?
     m_Metadata:
       m_Items: []
   references:

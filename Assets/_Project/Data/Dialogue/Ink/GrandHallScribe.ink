@@ -24,5 +24,5 @@
 -> END
 
 === repeat ===
-그럼 행운을 빌겠습니다. # speaker: 1010
+그럼 행운을 빌겠습니다. # speaker: 1010 # loc:dialogue.grandhallscribe.e26347c658
 -> END
