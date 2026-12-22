@@ -393,6 +393,7 @@ MonoBehaviour:
     - localCell: {x: 10, y: 3}
       tile: {fileID: 11400000, guid: def7045062732a54db68c3d466fc6754, type: 2}
     overlayFxTiles: []
+    holeTiles: []
     objectPlacements:
     - monsterWaveId: 
       placementId: DragonBuffyHealthTimeEventModule
@@ -402,6 +403,18 @@ MonoBehaviour:
       monsterStageSet: {fileID: 0}
       localCell: {x: 5, y: 7}
       localOffset: {x: 0.34000015, y: 0.38999987}
+      localRotationDegrees: 0
+      localScale: {x: 1, y: 1, z: 1}
+      childPoseOverrides: []
+      linkedChestLockPlacementId: 
+    - monsterWaveId: 
+      placementId: ReturnPortal_Down
+      kind: 0
+      prefab: {fileID: 8423330298352614805, guid: 3b8537e0e81a54544978b5c2e8b51a3e, type: 3}
+      monsterSpawnRole: 0
+      monsterStageSet: {fileID: 0}
+      localCell: {x: 8, y: 4}
+      localOffset: {x: 0, y: 0}
       localRotationDegrees: 0
       localScale: {x: 1, y: 1, z: 1}
       childPoseOverrides: []

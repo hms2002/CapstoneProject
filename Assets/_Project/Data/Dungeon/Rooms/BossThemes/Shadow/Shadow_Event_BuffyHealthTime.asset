@@ -528,6 +528,18 @@ MonoBehaviour:
         overrideScale: 1
         localScale: {x: 1, y: 1, z: 1}
       linkedChestLockPlacementId: 
+    - monsterWaveId: ''
+      placementId: ReturnPortal_Down
+      kind: 0
+      prefab: {fileID: 8423330298352614805, guid: 3b8537e0e81a54544978b5c2e8b51a3e, type: 3}
+      monsterSpawnRole: 0
+      monsterStageSet: {fileID: 0}
+      localCell: {x: 7, y: 3}
+      localOffset: {x: 0, y: 0}
+      localRotationDegrees: 0
+      localScale: {x: 1, y: 1, z: 1}
+      childPoseOverrides: []
+      linkedChestLockPlacementId: ''
     monsterWaves:
     - id: wave_default
       displayName: Wave 1

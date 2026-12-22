@@ -1,12 +1,6 @@
 {
     "sessions": [
         {
-            "sessionId": "a5d0a699b0684cb4b36603591d428fb5",
-            "startedUtc": "2026-09-18T18:36:02.2124965Z",
-            "endedUtc": "2026-09-18T18:36:02.6343596Z",
-            "entries": []
-        },
-        {
             "sessionId": "d8aaa42e2a17422d94a65a8f54133205",
             "startedUtc": "2026-09-18T18:45:24.1108590Z",
             "endedUtc": "2026-09-18T18:45:25.2313042Z",
@@ -212,6 +206,23 @@
             "startedUtc": "2026-09-28T08:39:39.7348694Z",
             "endedUtc": "2026-09-28T08:39:40.7382376Z",
             "entries": []
+        },
+        {
+            "sessionId": "86678d8b82584693ae5efd26ff74675b",
+            "startedUtc": "2026-12-22T07:02:06.8205037Z",
+            "endedUtc": "2026-12-22T07:07:29.7690596Z",
+            "entries": [
+                {
+                    "prefabPath": "Assets/_Project/Prefabs/VFX/Element/ElectrocutedSparkParticle.prefab",
+                    "prefabName": "ElectrocutedSparkParticle",
+                    "totalSpawns": 7,
+                    "coldSpawns": 7,
+                    "firstSeenSeconds": 52.94441223144531,
+                    "lastSeenSeconds": 322.93218994140627,
+                    "firstSceneName": "ProceduralShadowCorridor",
+                    "lastSceneName": "ProceduralShadowCorridor"
+                }
+            ]
         }
     ]
 }
