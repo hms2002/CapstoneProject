@@ -61,6 +61,9 @@ public class SpeechBubble : MonoBehaviour
     private bool hasDefaultTextLocalScale;
     private bool hasDefaultBackgroundAnchoredPosition;
     private string currentFullText = string.Empty;
+    private Func<string> resolveLineText;
+    private bool refreshLocalizedLine;
+    private (bool preSize, float minWidth, float maxWidth, float minHeight) lineLayout;
     private bool isTyping;
     private bool isHiding;
     private bool hasCachedTextDefaults;
@@ -719,10 +722,59 @@ public class SpeechBubble : MonoBehaviour
             return;
 
         ApplyAnchorPose();
+        if (refreshLocalizedLine)
+        {
+            refreshLocalizedLine = false;
+            RefreshLocalizedLine();
+        }
+    }
+
+    internal void BindLocalizedLine(Func<string> resolveText, bool preSize, float minWidth, float maxWidth, float minHeight)
+    {
+        if (resolveLineText != null)
+            UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocaleChanged -= HandleLocaleChanged;
+
+        resolveLineText = resolveText;
+        refreshLocalizedLine = false;
+        lineLayout = (preSize, minWidth, maxWidth, minHeight);
+        if (resolveLineText != null)
+            UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocaleChanged += HandleLocaleChanged;
+    }
+
+    // Measure with the new font after the locale and TMP callbacks have run.
+    private void HandleLocaleChanged(UnityEngine.Localization.Locale locale) => refreshLocalizedLine = true;
+
+    private void RefreshLocalizedLine()
+    {
+        if (isHiding || bubbleText == null || resolveLineText == null)
+            return;
+
+        string text = resolveLineText();
+        if (string.IsNullOrWhiteSpace(text))
+            return;
+
+        // Finish only the old reveal. Keep the hide timer, anchor and completion callback.
+        StopTextEffectRoutine();
+        if (hasCurrentRevealPlan)
+        {
+            currentRevealPlan = DialogueTextRevealUtility.BuildPlan(text);
+            text = currentRevealPlan.DisplayText;
+        }
+
+        currentFullText = text;
+        PrepareLayoutForText(text, lineLayout.preSize, lineLayout.minWidth, lineLayout.maxWidth, lineLayout.minHeight);
+        if (hasCurrentRevealPlan)
+        {
+            bubbleText.text = text;
+            bubbleText.ForceMeshUpdate();
+            currentRevealVisibleCharacterCount = bubbleText.textInfo.characterCount;
+        }
+        CompleteTyping();
     }
 
     private void OnDisable()
     {
+        BindLocalizedLine(null, false, 0f, 0f, 0f);
         StopActiveTweens();
         target = null;
         targetPositionResolver = null;

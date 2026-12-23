@@ -7,6 +7,10 @@ last_reviewed: 2026-06-01
 
 # Decision Log
 
+## 2026-12-22 - 호감도 상한과 하트 수
+
+일반 NPC는 효과가 연결된 마지막 보상 단계까지 하트를 표시하고 상한이 0이면 호감도와 보상 영역을 숨긴다. 보스는 호감도 5 이상에서 열리는 재조우 대사를 유지하기 위해 보상 단계와 독립적으로 상한을 5로 둔다. 기존 상한 초과 저장값은 보존하고 추가 상승만 차단한다. [대화와 호감도 구조](StructureMemory/ScriptSystems/DialogueNpcAffectionStructure.md)
+
 ## 2026-11-04 - Keep session logs separate by author and task
 
 Independent branches repeatedly created different logs at the same date-only path. New logs use the author's GitHub login and task ID in the filename. Existing daily logs remain historical records. See the [session log naming rule](../AGENTS.md#sessionlogs).
@@ -3744,3 +3748,7 @@ Core의 `CombatHitPrevention`은 대상 소유의 disposable 등록만 보관하
 ## 2026-11-06 — Boss entry also preserves missing health
 
 사용자는 같은 복원 정책을 보스방 진입에도 확대하도록 승인했다. 활성 런에서 보스방으로 이동할 때 영구 강화와 유물 효과를 먼저 복원하고, 진입 직전 스냅샷의 최대·현재 체력 차이를 최종 최대 체력에서 뺀다. 네 보스방의 기존 상태 보존 이동과 legacy `CorridorToBoss` 경로가 같은 복원 단계를 사용한다. 다른 복도 이동이나 실제 Hub 회복 정책까지 적용 범위를 넓히지는 않는다. [후속 작업 기록](SessionLogs/2026-11-06-nadoman354-grand-hall-health-restore.md#2026-11-06-follow-up--boss-entry)
+
+## 2026-12-22 — 유물 최고 등급 표기
+
+사용자가 유물 `ItemRarity.Epic`의 표시명을 한국어 **영웅**, 영어 **Epic**, 일본어 **エピック**, 중국어 간체 **史诗**, 번체 **史詩**로 확정했다. 상세 정보와 상점 보상, 배송 안내에 같은 등급명을 쓴다. 등급 값과 순서, 드롭 확률은 그대로다. [작업 기록](SessionLogs/2026-12-22-CubeHood-full-game-localization.md)

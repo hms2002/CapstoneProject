@@ -33,7 +33,7 @@ public sealed class BossSpeechController : MonoBehaviour, IBossSpeechPlayback
 
     public bool TrySpeakSituation(BossSpeechSituationEnum situation, float duration, Action onBubbleHidden)
     {
-        if (!TryGetLine(situation, out string line))
+        if (!TryGetLine(situation, out SpeechBubbleLine line))
             return false;
 
         speechBubble.Speak(line, duration, speechData.BubbleTheme, onBubbleHidden);
@@ -56,7 +56,7 @@ public sealed class BossSpeechController : MonoBehaviour, IBossSpeechPlayback
         Transform anchor,
         Vector3 offsetDelta)
     {
-        if (anchor == null || !TryGetLine(situation, out string line))
+        if (anchor == null || !TryGetLine(situation, out SpeechBubbleLine line))
             return false;
 
         speechBubble.SpeakParallelAt(line, duration, speechData.BubbleTheme, onBubbleHidden, anchor, offsetDelta);
@@ -79,7 +79,7 @@ public sealed class BossSpeechController : MonoBehaviour, IBossSpeechPlayback
         Func<Vector3> anchorPositionResolver,
         Vector3 offsetDelta)
     {
-        if (anchorPositionResolver == null || !TryGetLine(situation, out string line))
+        if (anchorPositionResolver == null || !TryGetLine(situation, out SpeechBubbleLine line))
             return false;
 
         speechBubble.SpeakParallelAt(line, duration, speechData.BubbleTheme, onBubbleHidden, anchorPositionResolver, offsetDelta);
@@ -104,7 +104,7 @@ public sealed class BossSpeechController : MonoBehaviour, IBossSpeechPlayback
         Func<Quaternion> anchorRotationResolver,
         Vector3 offsetDelta)
     {
-        if (anchorPositionResolver == null || anchorRotationResolver == null || !TryGetLine(situation, out string line))
+        if (anchorPositionResolver == null || anchorRotationResolver == null || !TryGetLine(situation, out SpeechBubbleLine line))
             return false;
 
         speechBubble.SpeakParallelAt(
@@ -134,7 +134,7 @@ public sealed class BossSpeechController : MonoBehaviour, IBossSpeechPlayback
         Action onBubbleHidden,
         Func<string, string> lineFormatter)
     {
-        if (!TryGetLine(situation, out string line, lineFormatter))
+        if (!TryGetLine(situation, out SpeechBubbleLine line, lineFormatter))
             return false;
 
         speechBubble.SpeakAnimated(line, duration, speechData.BubbleTheme, onBubbleHidden, animType);
@@ -143,7 +143,7 @@ public sealed class BossSpeechController : MonoBehaviour, IBossSpeechPlayback
 
     private bool TryGetLine(
         BossSpeechSituationEnum situation,
-        out string line,
+        out SpeechBubbleLine line,
         Func<string, string> lineFormatter = null)
     {
         ResolveSpeechBubble();
@@ -155,11 +155,11 @@ public sealed class BossSpeechController : MonoBehaviour, IBossSpeechPlayback
             return false;
         }
 
-        line = speechData.GetLine(situation);
-        if (lineFormatter != null)
-            line = lineFormatter(line);
-
-        return !string.IsNullOrWhiteSpace(line);
+        SpeechBubbleLine selected = speechData.SelectLine(situation);
+        line = lineFormatter == null || selected.ResolveText == null
+            ? selected
+            : new SpeechBubbleLine(() => lineFormatter(selected.ResolveText()));
+        return !string.IsNullOrWhiteSpace(line.Text);
     }
 
     private void ResolveSpeechBubble()

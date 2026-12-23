@@ -14,6 +14,30 @@ TextureImporter:
   - first:
       213: 3616995039028617230
     second: BuffyTrainingRock_3
+  - first:
+      213: -7621772448596330372
+    second: BuffyTrainingRock_0_1
+  - first:
+      213: -2973523302928872614
+    second: BuffyTrainingRock_0_2
+  - first:
+      213: 8449808832242728580
+    second: BuffyTrainingRock_1_1
+  - first:
+      213: 1894926465937807938
+    second: BuffyTrainingRock_1_2
+  - first:
+      213: 1760346009644672256
+    second: BuffyTrainingRock_2_1
+  - first:
+      213: 6692079928111512689
+    second: BuffyTrainingRock_2_2
+  - first:
+      213: 7384132416976690337
+    second: BuffyTrainingRock_3_1
+  - first:
+      213: -8846497193970763062
+    second: BuffyTrainingRock_3_2
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -58,9 +82,9 @@ TextureImporter:
   spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 0
-  alignment: 0
+  alignment: 7
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 24
+  spritePixelsToUnits: 16
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -112,12 +136,12 @@ TextureImporter:
       name: BuffyTrainingRock_0
       rect:
         serializedVersion: 2
-        x: 5
-        y: 6
-        width: 64
-        height: 43
-      alignment: 9
-      pivot: {x: 0.5078125, y: 0}
+        x: 0
+        y: 0
+        width: 80
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -131,15 +155,59 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
+      name: BuffyTrainingRock_0_1
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 0
+        width: 80
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c787e8207560a3690800000000000000
+      internalID: -7621772448596330372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BuffyTrainingRock_0_2
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 0
+        width: 80
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5b04957f4cebb6d0800000000000000
+      internalID: -2973523302928872614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
       name: BuffyTrainingRock_1
       rect:
         serializedVersion: 2
-        x: 86
-        y: 6
-        width: 54
-        height: 39
-      alignment: 9
-      pivot: {x: 0.49074075, y: 0}
+        x: 240
+        y: 0
+        width: 80
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -153,15 +221,59 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
+      name: BuffyTrainingRock_1_1
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 80
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48e39c92d50c34570800000000000000
+      internalID: 8449808832242728580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BuffyTrainingRock_1_2
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 0
+        width: 80
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24a95bdb4912c4a10800000000000000
+      internalID: 1894926465937807938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
       name: BuffyTrainingRock_2
       rect:
         serializedVersion: 2
-        x: 165
-        y: 7
-        width: 42
-        height: 25
-      alignment: 9
-      pivot: {x: 0.53571427, y: 0}
+        x: 480
+        y: 0
+        width: 80
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -175,15 +287,59 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
+      name: BuffyTrainingRock_2_1
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 0
+        width: 80
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 005a5aa7e510e6810800000000000000
+      internalID: 1760346009644672256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BuffyTrainingRock_2_2
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 80
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17cbb9b0d3b0fdc50800000000000000
+      internalID: 6692079928111512689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
       name: BuffyTrainingRock_3
       rect:
         serializedVersion: 2
-        x: 250
-        y: 7
-        width: 24
-        height: 17
-      alignment: 9
-      pivot: {x: 0.5208333, y: 0}
+        x: 720
+        y: 0
+        width: 80
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -192,6 +348,50 @@ TextureImporter:
       bones: []
       spriteID: e00a6a703d5223230800000000000000
       internalID: 3616995039028617230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BuffyTrainingRock_3_1
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 0
+        width: 80
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ac97587f45b97660800000000000000
+      internalID: 7384132416976690337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BuffyTrainingRock_3_2
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 0
+        width: 80
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acaf1ee3cadea3580800000000000000
+      internalID: -8846497193970763062
       vertices: []
       indices: 
       edges: []
@@ -211,9 +411,17 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       BuffyTrainingRock_0: 7068155585920527583
+      BuffyTrainingRock_0_1: -7621772448596330372
+      BuffyTrainingRock_0_2: -2973523302928872614
       BuffyTrainingRock_1: -470608016954071843
+      BuffyTrainingRock_1_1: 8449808832242728580
+      BuffyTrainingRock_1_2: 1894926465937807938
       BuffyTrainingRock_2: -640843575141804410
+      BuffyTrainingRock_2_1: 1760346009644672256
+      BuffyTrainingRock_2_2: 6692079928111512689
       BuffyTrainingRock_3: 3616995039028617230
+      BuffyTrainingRock_3_1: 7384132416976690337
+      BuffyTrainingRock_3_2: -8846497193970763062
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

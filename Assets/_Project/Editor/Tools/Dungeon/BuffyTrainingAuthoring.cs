@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 using System.Text;
+using CapstonePresentation;
 using UnityEditor;
 using UnityEditor.Localization;
 using UnityEditor.Localization.Plugins.CSV;
@@ -15,6 +16,9 @@ internal static class BuffyTrainingAuthoring
     private const string ArtFolder = "Assets/_Project/Art/Sprites/Events/Buffy/";
     private const string CratePath = ArtFolder + "BuffyTrainingCrate.png";
     private const string RockPath = ArtFolder + "BuffyTrainingRock.png";
+    private const string ContactPath = ArtFolder + "BuffyTrainingContact.png";
+    private const string RockMaterialPath = ArtFolder + "BuffyTrainingRock.mat";
+    private const int RockFrameCount = 12;
     private const string FragmentPath = ArtFolder + "BuffyTrainingFragment.png";
     private const string MaterialPath = ArtFolder + "BuffyTrainingFragment.mat";
     private const string ModulePath = "Assets/_Project/Prefabs/Map/Procedural/Events/BuffyHealthTime/BuffyHealthTimeEventModule.prefab";
@@ -35,8 +39,22 @@ internal static class BuffyTrainingAuthoring
     public static void Apply()
     {
         ImportSheet(CratePath, new[] { new RectInt(10, 5, 54, 49), new RectInt(10, 23, 54, 31), new RectInt(19, 24, 35, 26) });
-        ImportSheet(RockPath, new[] { new RectInt(5, 8, 64, 43), new RectInt(11, 12, 54, 39), new RectInt(15, 25, 42, 25), new RectInt(25, 33, 24, 17) });
         AuthorFragmentMaterial();
+        ApplyRockPresentation();
+        ConfigureReward(Require<GameObject>(ModulePath).GetComponentInChildren<DialogueTrigger>(true).NpcData);
+        AssetDatabase.SaveAssets();
+    }
+
+    [MenuItem("Tools/Dungeon/Run Events/Apply Buffy Rock Presentation")]
+    public static void ApplyRockPresentation()
+    {
+        ImportRockArt(RockPath, true);
+        ImportRockArt(ContactPath, false);
+        Shader shader = Require<Shader>("Assets/_Project/Art/Shaders/BuffyTrainingRock.shader");
+        if (ShaderUtil.ShaderHasError(shader))
+            throw new InvalidOperationException("Buffy rock shader import failed.");
+        if (AssetDatabase.LoadAssetAtPath<Material>(RockMaterialPath) == null)
+            AssetDatabase.CreateAsset(new Material(shader), RockMaterialPath);
 
         GameObject module = PrefabUtility.LoadPrefabContents(ModulePath);
         try
@@ -44,13 +62,11 @@ internal static class BuffyTrainingAuthoring
             ConfigureModule(module);
             if (PrefabUtility.SaveAsPrefabAsset(module, ModulePath) == null)
                 throw new InvalidOperationException("Could not save the Buffy room module.");
-            ConfigureReward(module.GetComponentInChildren<DialogueTrigger>(true).NpcData);
         }
         finally
         {
             PrefabUtility.UnloadPrefabContents(module);
         }
-        AssetDatabase.SaveAssets();
     }
 
     public static void ApplyBatch()
@@ -87,7 +103,7 @@ internal static class BuffyTrainingAuthoring
     internal static void ConfigureModule(GameObject module)
     {
         Sprite[] crate = LoadStages(CratePath, 3);
-        Sprite[] rock = LoadStages(RockPath, 4);
+        Sprite[] rock = LoadStages(RockPath, RockFrameCount);
         DialogueTrigger guide = module.GetComponentInChildren<DialogueTrigger>(true);
         if (guide == null)
             throw new InvalidOperationException("Buffy's dialogue trigger is missing.");
@@ -122,6 +138,10 @@ internal static class BuffyTrainingAuthoring
         controller.FindProperty("body").objectReferenceValue = body;
         controller.FindProperty("hurtbox").objectReferenceValue = collider;
         controller.FindProperty("fragments").objectReferenceValue = ConfigureParticles(target.transform);
+        controller.FindProperty("rockBlocker").objectReferenceValue = ConfigureBlocker(target.transform);
+        controller.FindProperty("rockShadow").objectReferenceValue = ConfigureShadow(target.transform);
+        controller.FindProperty("rockMaterial").objectReferenceValue = Require<Material>(RockMaterialPath);
+        controller.FindProperty("rockDebris").objectReferenceValue = ConfigureRockDebris(target.transform);
         controller.FindProperty("guide").objectReferenceValue = guide;
         controller.FindProperty("guideSpeech").objectReferenceValue = guide.GetComponents<MonoBehaviour>()
             .FirstOrDefault(behaviour => behaviour is ISpeechBubblePlayback);
@@ -130,6 +150,121 @@ internal static class BuffyTrainingAuthoring
         SetArray(controller, "crateStages", crate);
         SetArray(controller, "rockStages", rock);
         controller.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    private static void ImportRockArt(string path, bool sheet)
+    {
+        var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+        if (importer == null) throw new InvalidOperationException("Missing rock art: " + path);
+        importer.textureType = TextureImporterType.Sprite;
+        importer.spriteImportMode = sheet ? SpriteImportMode.Multiple : SpriteImportMode.Single;
+        importer.spritePixelsPerUnit = 16;
+        importer.filterMode = FilterMode.Point;
+        importer.mipmapEnabled = false;
+        importer.textureCompression = TextureImporterCompression.Uncompressed;
+        var settings = new TextureImporterSettings();
+        importer.ReadTextureSettings(settings);
+        settings.spriteMeshType = SpriteMeshType.FullRect;
+        settings.spriteAlignment = (int)SpriteAlignment.BottomCenter;
+        importer.SetTextureSettings(settings);
+        if (sheet)
+        {
+            // Preserve the four original names and IDs at the three-hit boundaries.
+#pragma warning disable 618
+            importer.spritesheet = Enumerable.Range(0, RockFrameCount).Select(index => new SpriteMetaData
+            {
+                name = "BuffyTrainingRock_" + index / 3 + (index % 3 == 0 ? "" : "_" + index % 3),
+                rect = new Rect(index * 80, 0, 80, 64),
+                alignment = (int)SpriteAlignment.BottomCenter,
+                pivot = new Vector2(0.5f, 0f)
+            }).ToArray();
+#pragma warning restore 618
+        }
+        importer.SaveAndReimport();
+    }
+
+    private static Transform RockChild(Transform parent, string name)
+    {
+        Transform child = parent.Find(name);
+        if (child != null) return child;
+        child = new GameObject(name).transform;
+        child.SetParent(parent, false);
+        return child;
+    }
+
+    private static PolygonCollider2D ConfigureBlocker(Transform parent)
+    {
+        GameObject child = RockChild(parent, "RockFootprint").gameObject;
+        child.layer = LayerMask.NameToLayer("Wall");
+        var blocker = Ensure<PolygonCollider2D>(child);
+        blocker.isTrigger = false;
+        blocker.excludeLayers = ~LayerMask.GetMask("Player");
+        // 70 x 32 px, with a 10 px corner radius and a 4 px inset from the bottom of the cell.
+        var points = new Vector2[20];
+        for (int corner = 0; corner < 4; corner++)
+        {
+            Vector2 center = new(corner == 0 || corner == 3 ? 25f : -25f, corner < 2 ? 26f : 14f);
+            for (int i = 0; i <= 4; i++)
+            {
+                float angle = (corner + i / 4f) * Mathf.PI * 0.5f;
+                points[corner * 5 + i] = (center + 10f * new Vector2(Mathf.Cos(angle), Mathf.Sin(angle))) / 16f;
+            }
+        }
+        blocker.points = points;
+        blocker.enabled = false;
+        return blocker;
+    }
+
+    private static SpriteRenderer ConfigureShadow(Transform parent)
+    {
+        var shadow = Ensure<SpriteRenderer>(RockChild(parent, "RockContact").gameObject);
+        shadow.sprite = Require<Sprite>(ContactPath);
+        shadow.sortingLayerName = "Entity";
+        shadow.sortingOrder = -2;
+        shadow.enabled = false;
+        return shadow;
+    }
+
+    private static TopDownDebrisBounceEmitter2D ConfigureRockDebris(Transform parent)
+    {
+        GameObject holder = RockChild(parent, "RockDebris").gameObject;
+        var particles = Ensure<ParticleSystem>(holder);
+        particles.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
+        var main = particles.main;
+        main.playOnAwake = false;
+        main.loop = true;
+        main.simulationSpace = ParticleSystemSimulationSpace.Local;
+        main.useUnscaledTime = true;
+        main.startSize3D = true;
+        main.maxParticles = 128;
+        main.gravityModifier = 0f;
+        var emission = particles.emission;
+        emission.enabled = false;
+        var shape = particles.shape;
+        shape.enabled = false;
+        var renderer = holder.GetComponent<ParticleSystemRenderer>();
+        renderer.sharedMaterial = AssetDatabase.GetBuiltinExtraResource<Material>("Sprites-Default.mat");
+        renderer.sortingLayerName = "Entity";
+        renderer.sortingOrder = 2;
+        var emitter = Ensure<TopDownDebrisBounceEmitter2D>(holder);
+        emitter.ApplyEditorPreset(particles, null, new TopDownDebrisBounceEmitter2D.AuthoringPreset
+        {
+            MaxSimulationSeconds = 3.2f,
+            GroundSpreadScale = new Vector2(1.12f, 0.58f),
+            GroundFriction = 0.54f,
+            Gravity = 150f,
+            HeightScreenOffset = 0.18f,
+            HeightSizeBoost = 0.18f,
+            MaxBounces = 2,
+            BounceDamping = 0.5f,
+            MinBounceVelocity = 1.05f,
+            FragmentSpinDegreesRange = new Vector2(-480f, 480f)
+        });
+        var playback = new SerializedObject(emitter);
+        playback.FindProperty("playOnEnable").boolValue = false;
+        playback.FindProperty("useUnscaledTime").boolValue = true;
+        playback.ApplyModifiedPropertiesWithoutUndo();
+        return emitter;
     }
 
     private static void ImportSheet(string path, RectInt[] bounds)
@@ -164,7 +299,8 @@ internal static class BuffyTrainingAuthoring
 
     private static Sprite[] LoadStages(string path, int count)
     {
-        Sprite[] sprites = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().OrderBy(sprite => sprite.name).ToArray();
+        Sprite[] sprites = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>()
+            .OrderBy(sprite => sprite.name, StringComparer.Ordinal).ToArray();
         if (sprites.Length != count)
             throw new InvalidOperationException($"Expected {count} imported stages in {path}.");
         return sprites;
@@ -247,7 +383,7 @@ internal static class BuffyTrainingAuthoring
             AssetDatabase.CreateAsset(reward, RewardPath);
         }
         reward.rewardText = UnlockTexts[0];
-        reward.rewardIcon = LoadStages(RockPath, 4)[0];
+        reward.rewardIcon = LoadStages(RockPath, RockFrameCount)[0];
         buffy.affectionRewards ??= new();
         if (!buffy.affectionRewards.Any(entry => entry.effect == reward && entry.targetLevel == 1))
             buffy.affectionRewards.Add(new AffectionReward { targetLevel = 1, effect = reward });
@@ -269,7 +405,7 @@ internal static class BuffyTrainingAuthoring
         string[] scope = lines.Where(line => line.StartsWith("buffy.training.", StringComparison.Ordinal) ||
             line.StartsWith("dialogue.buffyeventdialogue.training_", StringComparison.Ordinal) ||
             line.StartsWith(rewardKey + ",", StringComparison.Ordinal)).ToArray();
-        ImportTextRows(lines[0], scope, 27);
+        ImportTextRows(lines[0], scope, 29);
     }
 
     private static void ImportTextRows(string header, string[] rows, int expectedCount)

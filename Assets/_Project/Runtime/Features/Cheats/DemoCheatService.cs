@@ -416,14 +416,19 @@ public sealed class DemoCheatService
             return Fail("호감도 치트 설정을 찾을 수 없습니다.");
 
         int npcId = settings.SlimeQueenMeltaNpcId;
-        int amount = settings.SlimeQueenMeltaAffectionIncreaseAmount;
+        int current = NpcAffectionDialogue.GetAffection(npcId);
+        if (current >= NpcAffectionDialogue.BossMaximumAffection)
+            return Fail("슬라임 퀸 멜타의 호감도가 이미 최대입니다.");
+
+        int amount = Math.Min(settings.SlimeQueenMeltaAffectionIncreaseAmount,
+            NpcAffectionDialogue.BossMaximumAffection - current);
         if (AffectionManager.Instance != null)
         {
-            int current = AffectionManager.Instance.GetAffection(npcId);
             NPCData npcData = NPCManager.Instance != null ? NPCManager.Instance.GetNPCData(npcId) : null;
             if (npcData != null)
             {
-                AffectionManager.Instance.AddAffection(npcData, amount);
+                if (!AffectionManager.Instance.AddAffection(npcData, amount))
+                    return Fail("이번 런에는 멜타의 호감도를 더 올릴 수 없습니다.");
             }
             else
             {

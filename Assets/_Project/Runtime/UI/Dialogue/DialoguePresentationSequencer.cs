@@ -67,7 +67,8 @@ public static class DialoguePresentationSequencer
                 {
                     onFramesOpened?.Invoke();
                     playPortraitIntro();
-                });
+                },
+                GetPrimaryParticipant(participants));
         };
 
         if (isBoss && !presentationOptions.SkipBossPrelude && !presentationOptions.ForceDialogueBoxOnly)

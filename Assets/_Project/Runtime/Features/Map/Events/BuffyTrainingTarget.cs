@@ -13,19 +13,25 @@ public sealed class BuffyTrainingTarget : MonoBehaviour, IProceduralRoomRuntimeF
     private const float GuideZoom = 0.86f;
     private const float TargetZoom = 0.65f;
     private const string CompletionPath = "training_complete";
+    private const string AfterTrainingPath = "training_after";
     private const float FlashSeconds = 0.064f;
     private const float CompletionBeat = 0.5f;
     private const float MaxHealthChance = 0.08f;
+    private const int RockStageCount = 4;
+    private const int CrateStageCount = 3;
+    private const float PixelsPerUnit = 16f;
+    private const float FootprintCenter = 20f / PixelsPerUnit;
 
     private static readonly int FlashAmount = Shader.PropertyToID("_FlashAmount");
     private static readonly int FlashMultiply = Shader.PropertyToID("_FlashMultiply");
+    private static readonly int Reveal = Shader.PropertyToID("_Reveal");
     private static readonly Color32[] WoodColors =
     {
         new(98, 73, 76, 255), new(171, 110, 124, 255), new(212, 156, 115, 255)
     };
     private static readonly Color32[] RockColors =
     {
-        new(81, 75, 101, 255), new(119, 112, 135, 255), new(164, 152, 175, 255)
+        new(42, 40, 51, 255), new(63, 69, 83, 255), new(172, 171, 179, 255), new(216, 210, 212, 255)
     };
 
     private static readonly Reward[] Rewards =
@@ -49,6 +55,10 @@ public sealed class BuffyTrainingTarget : MonoBehaviour, IProceduralRoomRuntimeF
     [SerializeField] private GameObject[] legacyEquipment;
     [SerializeField] private Sprite[] crateStages;
     [SerializeField] private Sprite[] rockStages;
+    [SerializeField] private PolygonCollider2D rockBlocker;
+    [SerializeField] private SpriteRenderer rockShadow;
+    [SerializeField] private Material rockMaterial;
+    [SerializeField] private MonoBehaviour rockDebris;
 
     private BuffyTrainingRunState progress;
     private Sprite[] stages;
@@ -64,6 +74,10 @@ public sealed class BuffyTrainingTarget : MonoBehaviour, IProceduralRoomRuntimeF
     private IGameplayCameraFocusSession cameraFocus;
     private PlayerCinematicProtection protection;
     private RunTimeLimitSystem pausedTimer;
+    private Vector4 reveal;
+
+    private int HitsToComplete => (progress.UsesRock ? RockStageCount : CrateStageCount) *
+        BuffyTrainingRunState.HitsPerStage;
 
     public string FeatureName => "buffy_training_camera";
 
@@ -77,7 +91,9 @@ public sealed class BuffyTrainingTarget : MonoBehaviour, IProceduralRoomRuntimeF
         stages = progress.UsesRock ? rockStages : crateStages;
         if (body == null || hurtbox == null || fragments == null || guide == null || inputBlocker == null ||
             legacyEquipment == null || legacyEquipment.Length != 3 ||
-            stages == null || stages.Length != (progress.UsesRock ? 4 : 3))
+            stages == null || stages.Length != (progress.UsesRock ? HitsToComplete : CrateStageCount) ||
+            rockBlocker == null || rockShadow == null ||
+            (progress.UsesRock && (rockMaterial == null || rockDebris is not IBouncingFragmentEmitter)))
         {
             failureReason = "Buffy training requires the authored target, guide, equipment and stage sprites.";
             return false;
@@ -86,20 +102,25 @@ public sealed class BuffyTrainingTarget : MonoBehaviour, IProceduralRoomRuntimeF
         if (context?.WorldCenter is Vector3 center)
             transform.position = new Vector3(center.x, center.y, transform.position.z);
 
+        // The rock and its shadow are at map resolution. Only the original crates use the 2x scale.
+        if (progress.UsesRock)
+        {
+            transform.localScale = Vector3.one;
+            body.sharedMaterial = rockMaterial;
+        }
+
         foreach (GameObject equipment in legacyEquipment)
             if (equipment != null) equipment.SetActive(false);
 
         introFeatures = GetComponent<NPCFeatureController>();
-        guide.SetRoomDialogueStartPath(IntroPath, introFeatures != null ? TryStartFirstIntroduction : null);
+        guide.SetRoomDialogueStartPath(IntroPath, introFeatures != null ? TryStartFirstIntroduction : null,
+            () => IsComplete ? AfterTrainingPath : IntroPath);
         gameObject.SetActive(true);
-        ApplyStage();
-        if (IsComplete)
-            TryStartCompletionDialogue();
         return true;
     }
 
     private bool IsComplete => progress != null &&
-        (progress.Hits >= stages.Length * BuffyTrainingRunState.HitsPerStage ||
+        (progress.Hits >= HitsToComplete ||
          RunMapEventProgress.IsEventCompleted(RunSessionStore.Data, BuffyTrainingRunState.EventId));
 
     private bool IsCurrentRun => RunSessionStore.IsRunActive &&
@@ -108,8 +129,9 @@ public sealed class BuffyTrainingTarget : MonoBehaviour, IProceduralRoomRuntimeF
     private void OnEnable()
     {
         RunSessionStore.OnRunEnded += HandleRunEnded;
-        if (stages != null && IsComplete)
-            TryStartCompletionDialogue();
+        if (stages == null) return;
+        ApplyStage();
+        if (IsComplete) TryStartCompletionDialogue();
     }
 
     private void OnDisable()
@@ -120,6 +142,12 @@ public sealed class BuffyTrainingTarget : MonoBehaviour, IProceduralRoomRuntimeF
         if (dialogueRoutine != null) StopCoroutine(dialogueRoutine);
         impactRoutine = null;
         dialogueRoutine = null;
+        reveal = default;
+        if (rockBlocker != null) rockBlocker.enabled = false;
+        if (rockShadow != null) rockShadow.enabled = false;
+        if (hurtbox != null) hurtbox.enabled = false;
+        if (body != null) body.enabled = false;
+        if (rockDebris != null && rockDebris is IBouncingFragmentEmitter emitter) emitter.Stop(clear: true);
         SetFlash(0f);
         if (fragments != null)
             fragments.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
@@ -298,10 +326,17 @@ public sealed class BuffyTrainingTarget : MonoBehaviour, IProceduralRoomRuntimeF
         if (stageChanged) ShowReward(player, reward.Key, reward.Fallback, amount, reward.IsPercent, 1f);
         if (maxHealthGranted) ShowReward(player, "max_health", "최대 체력", 1, false, 1.35f);
 
-        Vector2 direction = (transform.position - player.position).normalized;
+        Vector2 center = progress.UsesRock ? (Vector2)transform.position + Vector2.up * FootprintCenter : transform.position;
+        Vector2 direction = (center - (progress.UsesRock ? PlayerFeet(player) : (Vector2)player.position)).normalized;
+        float stop = complete ? 0.100f : stageChanged ? 0.067f : 0.033f;
+        // Freeze only the attacking actor. The room clock, shake and debris keep running.
+        if (activation.TryConsumeWorld())
+            CombatHitPause2D.FreezeVictim(player.gameObject, stop);
         CameraShakePlayback.Play(new CameraShakeRequest(
-            complete ? 0.27f : stageChanged ? 0.12f : 0.07f,
-            direction, gameObject, debugReason: "Buffy training"));
+            complete ? 0.27f : stageChanged ? 0.12f : 0.07f, direction, gameObject,
+            debugReason: "Buffy training", hasManualShakeSettingsOverride: true,
+            manualShakeSettingsOverride: CameraManualShakeSettings.Create(
+                complete ? 0.30f : stageChanged ? 0.20f : 0.15f, 1f, 32f, 0.3f)));
 
         if (impactRoutine != null) StopCoroutine(impactRoutine);
         impactRoutine = StartCoroutine(PlayImpact(position, direction, stageChanged, complete));
@@ -359,6 +394,7 @@ public sealed class BuffyTrainingTarget : MonoBehaviour, IProceduralRoomRuntimeF
         body.GetPropertyBlock(properties);
         properties.SetFloat(FlashAmount, amount);
         properties.SetFloat(FlashMultiply, 1f);
+        if (progress?.UsesRock == true) properties.SetVector(Reveal, reveal);
         body.SetPropertyBlock(properties);
     }
 
@@ -367,23 +403,67 @@ public sealed class BuffyTrainingTarget : MonoBehaviour, IProceduralRoomRuntimeF
         bool complete = IsComplete;
         body.enabled = !complete;
         hurtbox.enabled = !complete;
+        rockBlocker.enabled = rockShadow.enabled = progress.UsesRock && !complete;
         if (complete)
             return;
 
-        int stage = progress.Hits / BuffyTrainingRunState.HitsPerStage;
+        // One hairline frame per accepted hit, independently of the three-hit reward rhythm.
+        int stage = progress.UsesRock ? progress.Hits : progress.Hits / BuffyTrainingRunState.HitsPerStage;
         Sprite sprite = stages[stage];
         body.sprite = sprite;
+        if (progress.UsesRock)
+        {
+            // Keep the attack trigger close to the base, below the crown that hides the player.
+            hurtbox.offset = new Vector2(0f, FootprintCenter);
+            hurtbox.size = new Vector2(72f, 36f) / PixelsPerUnit;
+            return;
+        }
         Bounds shape = sprite.bounds;
         hurtbox.offset = shape.center;
         hurtbox.size = shape.size;
     }
 
+    private static Vector2 PlayerFeet(Transform player)
+    {
+        var interactor = PlayerRuntimeRegistry.CurrentPlayer;
+        Collider2D feet = interactor != null ? interactor.BodyCollider : null;
+        return feet != null && feet.enabled ? feet.bounds.center : player.position;
+    }
+
+    private void LateUpdate()
+    {
+        if (progress?.UsesRock != true || !body.enabled) return;
+        Transform player = PlayerRuntimeRegistry.GetPlayerTransform();
+        Vector2 local = player != null ? PlayerFeet(player) - (Vector2)transform.position : Vector2.zero;
+        bool behind = local.y > FootprintCenter + 0.1f / PixelsPerUnit;
+        int order = behind ? 1 : -1;
+        if (body.sortingOrder != order) body.sortingOrder = order;
+        // Follow the sloped crown so walking past an empty upper corner leaves the rock opaque.
+        float x = Mathf.Abs(local.x) * PixelsPerUnit;
+        float y = local.y * PixelsPerUnit;
+        bool covered = behind && y < 55f && x + Mathf.Max(0f, y - 30f) * 0.9f < 40f;
+        if (!covered && reveal.z <= 0f) return;
+        if (covered)
+        {
+            reveal.x = player.position.x;
+            reveal.y = player.position.y + 9f / PixelsPerUnit;
+        }
+        reveal.z = Mathf.MoveTowards(reveal.z, covered ? 0.65f : 0f, Time.unscaledDeltaTime / 0.12f);
+        properties ??= new MaterialPropertyBlock();
+        body.GetPropertyBlock(properties);
+        properties.SetVector(Reveal, reveal);
+        body.SetPropertyBlock(properties);
+    }
+
     private void EmitFragments(Vector3 position, Vector2 direction, bool stageChanged, bool complete)
     {
-        if (!fragments.isPlaying) fragments.Play(false);
         if (position == Vector3.zero) position = transform.position + Vector3.up * 0.45f;
-        bool rock = progress.UsesRock;
-        Color32[] colors = rock ? RockColors : WoodColors;
+        if (progress.UsesRock)
+        {
+            EmitRockDebris(position - transform.position, direction, stageChanged, complete);
+            return;
+        }
+        if (!fragments.isPlaying) fragments.Play(false);
         int count = complete ? 29 : stageChanged ? 14 : 6;
         float strength = complete ? 1.85f : stageChanged ? 1.2f : 0.72f;
         float forward = Mathf.Atan2(direction.y, direction.x);
@@ -396,8 +476,8 @@ public sealed class BuffyTrainingTarget : MonoBehaviour, IProceduralRoomRuntimeF
             {
                 position = position,
                 velocity = velocity,
-                startColor = colors[Random.Range(0, colors.Length)],
-                startSize3D = new Vector3(size * (rock ? 1f : 1.5f), size * (rock ? 0.84f : 0.46f), 1f),
+                startColor = WoodColors[Random.Range(0, WoodColors.Length)],
+                startSize3D = new Vector3(size * 1.5f, size * 0.46f, 1f),
                 rotation = Random.Range(0, 4) * 90f,
                 startLifetime = Random.Range(0.35f, complete ? 0.9f : 0.62f)
             };
@@ -405,10 +485,52 @@ public sealed class BuffyTrainingTarget : MonoBehaviour, IProceduralRoomRuntimeF
         }
     }
 
+    private void EmitRockDebris(Vector2 contact, Vector2 direction, bool stageChanged, bool complete)
+    {
+        var emitter = (IBouncingFragmentEmitter)rockDebris;
+        int count = complete ? 29 : stageChanged ? 14 : 6;
+        float forward = complete ? Random.Range(0f, Mathf.PI * 2f) : Mathf.Atan2(direction.y, direction.x);
+        float minFan = stageChanged ? 0.42f : 0.56f;
+        for (int i = 0; i < count; i++)
+        {
+            bool edge = complete && (i + 1) * 8 / count > i * 8 / count;
+            float angle = complete
+                ? forward + Mathf.PI * 2f * (i + Random.value) / count
+                : forward + (i % 2 == 0 ? 1f : -1f) * Mathf.Lerp(minFan, 1.2f, (i / 2 + Random.value) / (count / 2));
+            Vector2 radial = new(Mathf.Cos(angle), Mathf.Sin(angle));
+            float speed = complete ? Mathf.Lerp(3.5f, 5.65f, Random.Range(edge ? 0.68f : 0f, 1f))
+                : stageChanged ? Random.Range(3.15f, 5.1f) : Random.Range(2.55f, 3.85f);
+            float vertical = complete ? Random.Range(28f, 49f) : stageChanged ? Random.Range(28f, 42f) : Random.Range(21f, 35f);
+            Vector2 ground;
+            float height;
+            if (complete)
+            {
+                float r = Mathf.Sqrt(Random.value);
+                ground = new Vector2(radial.x * 20f * r + Random.Range(-2f, 2f), 7.2f + radial.y * 4f * r) / PixelsPerUnit;
+                height = Mathf.Max(0f, 15f + radial.y * 12f * r + Random.Range(-6f, 6f)) / (PixelsPerUnit * 0.18f);
+                // Bound the projected landing ellipse using the first flight and two damped bounces.
+                float fall = Mathf.Sqrt(vertical * vertical + 2f * 150f * height);
+                const float bounceTravel = 0.54f * 0.5f; // Ground friction times bounce damping.
+                float travelTime = (vertical + fall + 2f * fall * bounceTravel * (1f + bounceTravel)) / 150f;
+                float distance = (edge ? 65f : 51f + 10f * r) - 20f * r;
+                speed = Mathf.Min(speed, distance / (PixelsPerUnit * 1.12f * travelTime));
+            }
+            else
+            {
+                ground = new Vector2(contact.x, Mathf.Min(FootprintCenter, contact.y - 4f / PixelsPerUnit));
+                ground += new Vector2(Random.Range(-2f, 2f), Random.Range(-2f, 2f)) / PixelsPerUnit;
+                height = Mathf.Max(0f, contact.y - ground.y) / 0.18f;
+            }
+            float size = Random.Range(edge ? 0.088f : 0.06f, 0.1f);
+            Color32 color = RockColors[edge ? 3 : Random.Range(0, RockColors.Length)];
+            emitter.EmitPiece(ground, radial * speed, height, vertical, size, color);
+        }
+    }
+
     private void TryStartCompletionDialogue()
     {
         if (!isActiveAndEnabled || !IsCurrentRun || progress.DialogueCompleted || dialogueRoutine != null ||
-            progress.Hits != stages.Length * BuffyTrainingRunState.HitsPerStage)
+            progress.Hits != HitsToComplete)
             return;
 
         dialogueRoutine = StartCoroutine(PlayCompletionDialogue());
@@ -426,7 +548,7 @@ public sealed class BuffyTrainingTarget : MonoBehaviour, IProceduralRoomRuntimeF
             if (progress.UsesRock)
             {
                 progress.DialogueCompleted = true;
-                (guideSpeech as ISpeechBubblePlayback)?.Speak(GameText.Get(
+                (guideSpeech as ISpeechBubblePlayback)?.Speak(new SpeechBubbleLine(
                     "buffy.training.rock_complete", "허! 마지막 한 방은 제법이더군!"));
                 yield break;
             }
@@ -533,4 +655,11 @@ public sealed class BuffyTrainingTarget : MonoBehaviour, IProceduralRoomRuntimeF
             IsPercent = isPercent;
         }
     }
+}
+
+public interface IBouncingFragmentEmitter
+{
+    void EmitPiece(Vector2 groundPosition, Vector2 groundVelocity, float height,
+        float verticalSpeed, float size, Color32 color);
+    void Stop(bool clear);
 }

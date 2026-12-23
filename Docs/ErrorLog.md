@@ -2784,3 +2784,8 @@ Suggested Later: expanded validation found `CombatFeelLootQuestPlayModeTests.Imp
 - Prevention: trace the actual coroutine/tween owner and the immediate-versus-deferred cleanup boundary. End callbacks can throw; AbilityExecutionCoordinator now clears execution tracking in finally around its end notification. This does not claim exception safety for every startup/effect/proc callback.
 - Editor guard follow-up: seven additional public dialogue/dungeon authoring entry points now check dirty-scene save/cancel before mutations, extending the installer correction above. No authoring menu was executed.
 - Verification: source/reference/diff review and Editor MSBuild passed (0 errors, 427 warnings). Unity import, Play Mode and tests were not executed for this follow-up. [Session](SessionLogs/2026-11-08-nadoman354-save-travel-failure-protection.md).
+
+## 2026-12-22 — 번역 키가 화면의 용도와 다른 안내를 덮어쓴 사례
+
+- 시작 방 귀환 포털과 보스 방 지름길은 같은 컴포넌트를 쓴다. 두 곳에서 귀환 키를 조회해 지름길 프리팹의 안내가 한국어에서도 잘못 표시됐다. 튜토리얼 패배 화면도 씬에 설정한 문장과 번역 키의 의미가 달랐다.
+- 배치 시점에 지름길 여부를 전달하고, 패배 화면에서는 명시적으로 전달한 장소 키를 우선한다. 같은 표시 컴포넌트를 여러 용도로 쓸 때는 각 호출부의 목적지, 표시 키, 원문, 언어 전환 시 다시 읽는 값을 함께 확인한다. [작업 기록](SessionLogs/2026-12-22-CubeHood-full-game-localization.md)

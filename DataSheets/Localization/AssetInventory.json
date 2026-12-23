@@ -6319,6 +6319,118 @@
       "owner": "RD_ShadowEcho",
       "field": "description",
       "text": "대시 출발점에 남은 잔향이 잠시 후 폭발합니다."
+    },
+    {
+      "key": "asset.a75ccb9fc02271c44a88db95081b678d.nameText",
+      "path": "Assets/_Project/Data/Progression/Upgrades/Effect/SHD_OutOfCombatMoveSpeed.asset",
+      "type": "StatusHudDefinition",
+      "owner": "SHD_OutOfCombatMoveSpeed",
+      "field": "nameText",
+      "text": "가벼운 발걸음"
+    },
+    {
+      "key": "asset.a75ccb9fc02271c44a88db95081b678d.effectText",
+      "path": "Assets/_Project/Data/Progression/Upgrades/Effect/SHD_OutOfCombatMoveSpeed.asset",
+      "type": "StatusHudDefinition",
+      "owner": "SHD_OutOfCombatMoveSpeed",
+      "field": "effectText",
+      "text": "비전투 상태에서 이동속도 +50%"
+    },
+    {
+      "key": "asset.1a9f31dc689b427f96f32e953efb0234.nameText",
+      "path": "Assets/_Project/Data/Abilities/Effects/SHD_Relic_LastStand.asset",
+      "type": "StatusHudDefinition",
+      "owner": "SHD_Relic_LastStand",
+      "field": "nameText",
+      "text": "최후의 저항"
+    },
+    {
+      "key": "asset.1a9f31dc689b427f96f32e953efb0234.effectText",
+      "path": "Assets/_Project/Data/Abilities/Effects/SHD_Relic_LastStand.asset",
+      "type": "StatusHudDefinition",
+      "owner": "SHD_Relic_LastStand",
+      "field": "effectText",
+      "text": "모든 공격이 반드시 치명타로 적중합니다."
+    },
+    {
+      "key": "asset.b7ac0f2e281a44768c35210163fd6ab8.nameText",
+      "path": "Assets/_Project/Data/Progression/Leveling/Rewards/Statuses/SHD_PotionCheer.asset",
+      "type": "StatusHudDefinition",
+      "owner": "SHD_PotionCheer",
+      "field": "nameText",
+      "text": "야호!"
+    },
+    {
+      "key": "asset.b7ac0f2e281a44768c35210163fd6ab8.effectText",
+      "path": "Assets/_Project/Data/Progression/Leveling/Rewards/Statuses/SHD_PotionCheer.asset",
+      "type": "StatusHudDefinition",
+      "owner": "SHD_PotionCheer",
+      "field": "effectText",
+      "text": "이동 속도 +30%, 공격 속도 +15%"
+    },
+    {
+      "key": "asset.c57c37e9135f4d0a822db261f4308cf6.nameText",
+      "path": "Assets/_Project/Data/Progression/Leveling/Rewards/Statuses/SHD_SteelTrainingCompleted.asset",
+      "type": "StatusHudDefinition",
+      "owner": "SHD_SteelTrainingCompleted",
+      "field": "nameText",
+      "text": "강철의 수련"
+    },
+    {
+      "key": "asset.c57c37e9135f4d0a822db261f4308cf6.effectText",
+      "path": "Assets/_Project/Data/Progression/Leveling/Rewards/Statuses/SHD_SteelTrainingCompleted.asset",
+      "type": "StatusHudDefinition",
+      "owner": "SHD_SteelTrainingCompleted",
+      "field": "effectText",
+      "text": "저주 해제\n최대 체력 +2"
+    },
+    {
+      "key": "asset.dc351a27d1c640ef84aa7c623cc433dc.nameText",
+      "path": "Assets/_Project/Data/Progression/Leveling/Rewards/Statuses/SHD_SteelTrainingCurse.asset",
+      "type": "StatusHudDefinition",
+      "owner": "SHD_SteelTrainingCurse",
+      "field": "nameText",
+      "text": "강철의 수련"
+    },
+    {
+      "key": "asset.dc351a27d1c640ef84aa7c623cc433dc.effectText",
+      "path": "Assets/_Project/Data/Progression/Leveling/Rewards/Statuses/SHD_SteelTrainingCurse.asset",
+      "type": "StatusHudDefinition",
+      "owner": "SHD_SteelTrainingCurse",
+      "field": "effectText",
+      "text": "최대 체력 -2\n피해를 받은 횟수: 0/4"
+    },
+    {
+      "key": "asset.9092358c70c54959be1b20e48846a731.nameText",
+      "path": "Assets/_Project/Data/Progression/Leveling/Rewards/Statuses/SHD_UnextinguishedFireCompleted.asset",
+      "type": "StatusHudDefinition",
+      "owner": "SHD_UnextinguishedFireCompleted",
+      "field": "nameText",
+      "text": "꺼지지 않는 불"
+    },
+    {
+      "key": "asset.9092358c70c54959be1b20e48846a731.effectText",
+      "path": "Assets/_Project/Data/Progression/Leveling/Rewards/Statuses/SHD_UnextinguishedFireCompleted.asset",
+      "type": "StatusHudDefinition",
+      "owner": "SHD_UnextinguishedFireCompleted",
+      "field": "effectText",
+      "text": "저주 해제\n화상 피해 +25%\n화상 부여량 +1"
+    },
+    {
+      "key": "asset.556fec5778c845dbb26c9c22753d64e8.nameText",
+      "path": "Assets/_Project/Data/Progression/Leveling/Rewards/Statuses/SHD_UnextinguishedFireCurse.asset",
+      "type": "StatusHudDefinition",
+      "owner": "SHD_UnextinguishedFireCurse",
+      "field": "nameText",
+      "text": "꺼지지 않는 불"
+    },
+    {
+      "key": "asset.556fec5778c845dbb26c9c22753d64e8.effectText",
+      "path": "Assets/_Project/Data/Progression/Leveling/Rewards/Statuses/SHD_UnextinguishedFireCurse.asset",
+      "type": "StatusHudDefinition",
+      "owner": "SHD_UnextinguishedFireCurse",
+      "field": "effectText",
+      "text": "직접 피해 -15%\n화상 피해로 처치: 0/10"
     }
   ]
 }

@@ -62,7 +62,7 @@ public class AffectionUI : MonoBehaviour, IAffectionPresentationView
         SetDisplayedLevel(currentAffection);
     }
 
-    public void PrepareOpeningReveal()
+    public void PrepareOpeningReveal(int visibleCount)
     {
         CacheSegmentBaseScales();
         KillOpeningRevealSequence();
@@ -70,8 +70,10 @@ public class AffectionUI : MonoBehaviour, IAffectionPresentationView
         for (int i = 0; i < affectionSegmentRoots.Length; i++)
         {
             RectTransform segmentRoot = affectionSegmentRoots[i];
-            if (segmentRoot != null)
-                segmentRoot.localScale = Vector3.zero;
+            if (segmentRoot == null)
+                continue;
+            segmentRoot.gameObject.SetActive(i < visibleCount);
+            segmentRoot.localScale = Vector3.zero;
         }
     }
 
@@ -88,7 +90,7 @@ public class AffectionUI : MonoBehaviour, IAffectionPresentationView
         for (int i = 0; i < affectionSegmentRoots.Length; i++)
         {
             RectTransform segmentRoot = affectionSegmentRoots[i];
-            if (segmentRoot == null)
+            if (segmentRoot == null || !segmentRoot.gameObject.activeSelf)
                 continue;
 
             segmentRoot.DOKill(false);

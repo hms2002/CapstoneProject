@@ -106,65 +106,72 @@
       "choice": true
     },
     {
+      "key": "dialogue.tutorialdarklordscript1.demon_lord_reply",
+      "path": "Assets/_Project/Data/Dialogue/Ink/TutorialDarkLordScript1.ink",
+      "line": 9,
+      "text": "그렇다. 내가 마왕이다. 먼저 이곳에 왔던 그 용사를 찾으러 온 건가? 그녀는... 음...",
+      "choice": false
+    },
+    {
       "key": "dialogue.tutorialdarklordscript1.7ca2bdf16d",
       "path": "Assets/_Project/Data/Dialogue/Ink/TutorialDarkLordScript1.ink",
-      "line": 10,
+      "line": 12,
       "text": "먼저 온 나의 친우를 어떻게 했지?",
       "choice": true
     },
     {
       "key": "dialogue.tutorialdarklordscript1.4afe771eb4",
       "path": "Assets/_Project/Data/Dialogue/Ink/TutorialDarkLordScript1.ink",
-      "line": 15,
+      "line": 14,
       "text": "친구. 용사를 말하는 건가. 이 얼마나 진부한 말인가... 그녀는... 음...",
       "choice": false
     },
     {
       "key": "dialogue.tutorialdarklordscript1.9e307f47fc",
       "path": "Assets/_Project/Data/Dialogue/Ink/TutorialDarkLordScript1.ink",
-      "line": 17,
+      "line": 19,
       "text": "<color=purple>푸하하하하하하--!</color>",
       "choice": false
     },
     {
       "key": "dialogue.tutorialdarklordscript1.44c582df70",
       "path": "Assets/_Project/Data/Dialogue/Ink/TutorialDarkLordScript1.ink",
-      "line": 19,
+      "line": 21,
       "text": "...?",
       "choice": true
     },
     {
       "key": "dialogue.tutorialdarklordscript1.6b2f3a167a",
       "path": "Assets/_Project/Data/Dialogue/Ink/TutorialDarkLordScript1.ink",
-      "line": 22,
+      "line": 24,
       "text": "뭔가 기묘한 웃음 소리네.",
       "choice": true
     },
     {
       "key": "dialogue.tutorialdarklordscript1.79ef7f87b4",
       "path": "Assets/_Project/Data/Dialogue/Ink/TutorialDarkLordScript1.ink",
-      "line": 27,
+      "line": 29,
       "text": "....",
       "choice": false
     },
     {
       "key": "dialogue.tutorialdarklordscript1.b5f533c56a",
       "path": "Assets/_Project/Data/Dialogue/Ink/TutorialDarkLordScript1.ink",
-      "line": 29,
+      "line": 31,
       "text": "(마왕은 스스로의 검을 질책하듯 주먹으로 가볍게 두드렸고, 검은 부르르 떨렸다.)",
       "choice": false
     },
     {
       "key": "dialogue.tutorialdarklordscript1.29a9b9f34b",
       "path": "Assets/_Project/Data/Dialogue/Ink/TutorialDarkLordScript1.ink",
-      "line": 31,
+      "line": 33,
       "text": "크흠. 어쨌든. 너는 그녀를 찾기에는 너무 나약하다.",
       "choice": false
     },
     {
       "key": "dialogue.tutorialdarklordscript1.9c1b4eb321",
       "path": "Assets/_Project/Data/Dialogue/Ink/TutorialDarkLordScript1.ink",
-      "line": 33,
+      "line": 35,
       "text": "힘의 차이를 보여주지.",
       "choice": false
     },
@@ -320,6 +327,20 @@
       "path": "Assets/_Project/Data/Dialogue/Ink/AnimatedVariants/BuffyEventDialogue.ink",
       "line": 45,
       "text": "자, 당장 몸부터 움직여. 실시!",
+      "choice": false
+    },
+    {
+      "key": "dialogue.buffyeventdialogue.training_after.done",
+      "path": "Assets/_Project/Data/Dialogue/Ink/AnimatedVariants/BuffyEventDialogue.ink",
+      "line": 52,
+      "text": "하하! 오늘 훈련은 여기까지다!",
+      "choice": false
+    },
+    {
+      "key": "dialogue.buffyeventdialogue.training_after.rest",
+      "path": "Assets/_Project/Data/Dialogue/Ink/AnimatedVariants/BuffyEventDialogue.ink",
+      "line": 53,
+      "text": "근육도 쉬어야 더 강해지는 법이지!",
       "choice": false
     },
     {

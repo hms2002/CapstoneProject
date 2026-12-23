@@ -108,13 +108,13 @@ public sealed class SteelTrainingLevelRewardEffectSO : LevelRewardEffectSO
         StatusApplyRequest BuildStatusRequest()
         {
             int target = Mathf.Max(1, requiredDamageCount);
-            string effectText = state.completed
-                ? GameText.Format("code.steeltraininglevelrewardeffectso.ec30adefab", "저주 해제\n최대 체력 +{0:0.#}", Mathf.Max(0f, maximumHealthReward))
-                : GameText.Format("code.steeltraininglevelrewardeffectso.77aa85927e", "최대 체력 -{0:0.#}\n피해를 받은 횟수: {1}/{2}", Mathf.Max(0f, maximumHealthPenalty), state.damageCount, target);
+            Func<string> resolveEffectText = state.completed
+                ? GameText.CachedFormat("code.steeltraininglevelrewardeffectso.ec30adefab", "저주 해제\n최대 체력 +{0:0.#}", Mathf.Max(0f, maximumHealthReward))
+                : GameText.CachedFormat("code.steeltraininglevelrewardeffectso.77aa85927e", "최대 체력 -{0:0.#}\n피해를 받은 횟수: {1}/{2}", Mathf.Max(0f, maximumHealthPenalty), state.damageCount, target);
             return new StatusApplyRequest(
                 state.completed ? completedStatus : curseStatus,
                 ownerKey: "level_reward.steel_training",
-                effectTextOverride: effectText,
+                resolveEffectText: resolveEffectText,
                 showStacksOverride: false,
                 showDurationOverride: false,
                 progressText: state.completed ? null : $"{state.damageCount}/{target}");

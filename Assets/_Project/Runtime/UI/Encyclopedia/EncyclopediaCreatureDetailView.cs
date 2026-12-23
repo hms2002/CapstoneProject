@@ -65,6 +65,7 @@ public sealed class EncyclopediaCreatureDetailView : MonoBehaviour
     private bool showingMonster;
     private bool interactionEnabled = true;
     private bool fullViewOpen;
+    private float? rewardsScrollTop;
 
     public event Action<Sprite> PortraitChanged;
     public bool IsFullViewOpen => fullViewOpen;
@@ -194,13 +195,7 @@ public sealed class EncyclopediaCreatureDetailView : MonoBehaviour
         SetText(fullViewTitleText, title);
         SetText(portraitMissingText, GameText.Get("encyclopedia.portrait_pending", "일러스트 준비 중"));
         SetActive(portraitMissingText != null ? portraitMissingText.gameObject : null, portraits.Count == 0);
-        SetText(affectionLabelText, GameText.Get("encyclopedia.current_affection", "현재 호감도"));
-        SetText(affectionValueText, affection.ToString());
-        for (int i = 0; i < affectionFillImages.Length; i++)
-            if (affectionFillImages[i] != null)
-                affectionFillImages[i].fillAmount = i < Mathf.Max(0, affection) ? 1f : 0f;
-        SetText(rewardTitleText, GameText.Get("encyclopedia.affection_rewards", "호감도 보상"));
-        BindRewards(npc, affection);
+        BindAffection(npc, affection);
         SetText(storyTitleText, GameText.Get("encyclopedia.character_story", "설명 · 스토리"));
         SetText(storyText, DescriptionOrPending(story));
         RefreshPortrait();
@@ -252,9 +247,32 @@ public sealed class EncyclopediaCreatureDetailView : MonoBehaviour
 
     public void StepPortrait(int direction) => SelectPortrait(portraitIndex + Math.Sign(direction));
 
-    private void BindRewards(NPCData npc, int affection)
+    private void BindAffection(NPCData npc, int affection)
     {
-        IReadOnlyList<AffectionReward> rewards = npc != null ? npc.affectionRewards : null;
+        int maximum = NpcAffectionDialogue.GetMaximumAffection(npc);
+        bool visible = maximum > 0;
+        if (affectionLabelText != null && affectionLabelText.transform.parent is RectTransform header)
+        {
+            header.gameObject.SetActive(visible);
+            // The header and scroll area share a parent and are both anchored to its top edge.
+            if (characterScrollRect != null && characterScrollRect.transform is RectTransform scroll)
+            {
+                Vector2 top = scroll.offsetMax;
+                rewardsScrollTop ??= top.y;
+                top.y = visible ? rewardsScrollTop.Value : header.offsetMax.y;
+                scroll.offsetMax = top;
+            }
+        }
+        Transform rule = characterRoot != null ? characterRoot.transform.Find("AffectionRule") : null;
+        if (rule != null) rule.gameObject.SetActive(visible);
+        SetText(affectionLabelText, GameText.Get("encyclopedia.current_affection", "현재 호감도"));
+        SetActive(affectionValueText != null ? affectionValueText.gameObject : null, visible);
+        SetText(affectionValueText, Mathf.Clamp(affection, 0, maximum).ToString());
+        EncyclopediaAffectionHearts.Bind(affectionFillImages, maximum, affection);
+        SetActive(rewardTitleText != null ? rewardTitleText.gameObject : null, visible);
+        SetText(rewardTitleText, GameText.Get("encyclopedia.affection_rewards", "호감도 보상"));
+
+        IReadOnlyList<AffectionReward> rewards = visible ? npc.affectionRewards : null;
         int count = rewards != null ? rewards.Count : 0;
         for (int i = 0; i < rewardSlots.Length; i++)
         {
@@ -265,7 +283,7 @@ public sealed class EncyclopediaCreatureDetailView : MonoBehaviour
             else
                 rewardSlots[i].Clear();
         }
-        SetActive(rewardText != null ? rewardText.gameObject : null, count == 0);
+        SetActive(rewardText != null ? rewardText.gameObject : null, visible && count == 0);
         SetText(rewardText, GameText.Get("code.encyclopediadetailpanel.5df09cdf01", "등록된 호감도 보상 없음"));
     }
 

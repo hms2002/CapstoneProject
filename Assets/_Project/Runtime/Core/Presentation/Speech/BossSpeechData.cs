@@ -74,14 +74,17 @@ public class BossSpeechData : ScriptableObject
 
     public SpeechBubbleThemeSettings BubbleTheme => bubbleTheme;
 
-    public string GetLine(BossSpeechSituationEnum situation)
+    public string GetLine(BossSpeechSituationEnum situation) => SelectLine(situation).Text;
+
+    public SpeechBubbleLine SelectLine(BossSpeechSituationEnum situation)
     {
         int entryIndex = entries.FindIndex(x => x.situation == situation);
         var entry = entryIndex >= 0 ? entries[entryIndex] : null;
         if (entry != null && entry.lines != null && entry.lines.Length > 0)
         {
             int lineIndex = Random.Range(0, entry.lines.Length);
-            return GameText.Asset(this, $"entries.Array.data[{entryIndex}].lines.Array.data[{lineIndex}]", entry.lines[lineIndex]);
+            string key = GameText.AssetKey(this, $"entries.Array.data[{entryIndex}].lines.Array.data[{lineIndex}]");
+            return new SpeechBubbleLine(key, entry.lines[lineIndex]);
         }
         return "";
     }

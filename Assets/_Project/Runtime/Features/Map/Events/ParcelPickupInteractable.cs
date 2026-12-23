@@ -84,22 +84,22 @@ public sealed class ParcelPickupInteractable : InteractableBase
             SoundPlaybackUtility.Play(PickupSound, causer: gameObject, position: transform.position, sourceObject: this);
             ShowSpeech(parcelCount switch
             {
-                1 => GameText.Get("code.parcelpickupinteractable.95ce5d8425", "한개? 흠 뭐 고마워."),
-                2 => GameText.Get("code.parcelpickupinteractable.91994d886a", "두개 정도면 딱 좋지."),
-                _ => GameText.Get("code.parcelpickupinteractable.caa7643b77", "세개? 야 그만 가져가. 나 잘린다고.")
+                1 => new SpeechBubbleLine("code.parcelpickupinteractable.95ce5d8425", "한개? 흠 뭐 고마워."),
+                2 => new SpeechBubbleLine("code.parcelpickupinteractable.91994d886a", "두개 정도면 딱 좋지."),
+                _ => new SpeechBubbleLine("code.parcelpickupinteractable.caa7643b77", "세개? 야 그만 가져가. 나 잘린다고.")
             });
             return;
         }
 
         if (result == RelicInventory.AcquireResult.ParcelCarryLimitReached)
         {
-            ShowSpeech(GameText.Get("code.parcelpickupinteractable.51be776ea2", "그만가져가라고 했지."));
+            ShowSpeech(new SpeechBubbleLine("code.parcelpickupinteractable.51be776ea2", "그만가져가라고 했지."));
             return;
         }
 
         if (result == RelicInventory.AcquireResult.InventoryFull)
         {
-            ShowSpeech(GameText.Get("code.parcelpickupinteractable.e51afb0ed7", "가방을 좀 비우지그래?"));
+            ShowSpeech(new SpeechBubbleLine("code.parcelpickupinteractable.e51afb0ed7", "가방을 좀 비우지그래?"));
             return;
         }
 
@@ -129,7 +129,7 @@ public sealed class ParcelPickupInteractable : InteractableBase
 
     public override void OnPlayerLeave() => OnUnHighlight();
 
-    private void ShowSpeech(string message)
+    private void ShowSpeech(SpeechBubbleLine message)
     {
         speech?.Speak(message, 4f);
     }

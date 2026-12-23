@@ -226,6 +226,8 @@ public sealed class GameOverPresentationController : MonoBehaviour
     private void Awake()
     {
         ResolveReferences();
+        LocalizeTmpFontEvent.FitWithinAuthoredSize(messageText);
+        LocalizeTmpFontEvent.FitWithinAuthoredSize(locationText);
         CaptureAuthoredReturnPose();
         BindReturnButton();
         CaptureDefaultReturnButtonLabel();
@@ -1374,11 +1376,11 @@ public sealed class GameOverPresentationController : MonoBehaviour
 
         if (messageText != null)
         {
-            messageText.text = request.IsVictory
-                ? GameText.Get("gameover.victory.message", request.MessageTextOverride)
-                : string.IsNullOrWhiteSpace(request.MessageTextOverride)
+            string message = GameText.Get(request.IsVictory ? "gameover.victory.message" : request.MessageTextOverrideKey,
+                request.MessageTextOverride);
+            messageText.text = !request.IsVictory && string.IsNullOrWhiteSpace(message)
                 ? BuildDeathMessage(request)
-                : request.MessageTextOverride;
+                : message;
         }
 
         ApplyTimeText(request);
@@ -1393,7 +1395,9 @@ public sealed class GameOverPresentationController : MonoBehaviour
 
         if (locationText != null)
         {
-            string location = string.IsNullOrWhiteSpace(request.LocationSceneName) ? request.LocationName
+            string location = !string.IsNullOrEmpty(request.LocationNameKey)
+                ? GameText.Get(request.LocationNameKey, request.LocationName)
+                : string.IsNullOrWhiteSpace(request.LocationSceneName) ? request.LocationName
                 : GameOverPresentationRequest.ResolveLocationName(request.LocationSceneName);
             locationText.text = string.Format(GameText.Get("gameover.location", LocationTextFormat), location);
             return;
@@ -1487,9 +1491,8 @@ public sealed class GameOverPresentationController : MonoBehaviour
 
         CaptureDefaultReturnButtonLabel();
 
-        returnButtonLabelText.text = string.IsNullOrWhiteSpace(request.ReturnButtonLabel)
-            ? defaultReturnButtonLabel
-            : request.ReturnButtonLabel;
+        string label = GameText.Get(request.ReturnButtonLabelKey, request.ReturnButtonLabel);
+        returnButtonLabelText.text = string.IsNullOrWhiteSpace(label) ? defaultReturnButtonLabel : label;
     }
 
     private void RestoreDefaultReturnButtonLabel()

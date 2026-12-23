@@ -102,7 +102,7 @@ public sealed class TutorialBossEncounterSequence : MonoBehaviour
     [Header("Fake Game Over")]
     [SerializeField] private bool showFakeGameOver = true;
     [SerializeField] private string fakeGameOverCauseName = "마왕";
-    [SerializeField] private string fakeGameOverMessageText = "처치자 마왕";
+    [SerializeField] private string fakeGameOverMessageText = "마왕에게 힘의 차이를 느꼈습니다.";
     [SerializeField] private string fakeGameOverLocationName = "마왕의 알현실";
     [SerializeField] private bool hideFakeGameOverTimeText = true;
     [SerializeField] private string fakeGameOverButtonLabel = "추락";
@@ -824,14 +824,18 @@ public sealed class TutorialBossEncounterSequence : MonoBehaviour
         Transform resolvedPlayer = ResolvePlayerTransform();
         GameOverPresentationRequest request = GameOverPresentationRequest.Defeat(
             resolvedPlayer,
-            GameText.Get("code.tutorialbossencountersequence.93df8f92c4", fakeGameOverCauseName),
+            fakeGameOverCauseName,
             GameOverCauseKind.Monster,
             returnSceneName,
             useSceneTransitionService);
         request.EndRunOnReturn = false;
-        request.ReturnButtonLabel = GameText.Get("tutorial.fall", fakeGameOverButtonLabel);
-        request.MessageTextOverride = GameText.Get("code.tutorialbossencountersequence.5664f327bd", fakeGameOverMessageText);
-        request.LocationName = GameText.Get("code.tutorialbossencountersequence.b96353069a", fakeGameOverLocationName);
+        request.CauseNameKey = "code.tutorialbossencountersequence.93df8f92c4";
+        request.ReturnButtonLabel = fakeGameOverButtonLabel;
+        request.ReturnButtonLabelKey = "tutorial.fall";
+        request.MessageTextOverride = fakeGameOverMessageText;
+        request.MessageTextOverrideKey = "code.tutorialbossencountersequence.5664f327bd";
+        request.LocationName = fakeGameOverLocationName;
+        request.LocationNameKey = "code.tutorialbossencountersequence.b96353069a";
         request.HideTimeText = hideFakeGameOverTimeText;
         request.AllowInventoryDuringPresentation = false;
         request.ShowInventoryKeyHint = false;

@@ -121,9 +121,10 @@ public sealed class RunConstructionNpcFeature : RunSpecialNpcFeatureBase, IProce
             return text;
         }
 
-        string remainingRuns = GetRemainingRunCompletions()
-            .ToString(CultureInfo.InvariantCulture);
-        string displayDays = GameText.Format("units.days.value", "{0}일", remainingRuns);
+        int remainingRuns = GetRemainingRunCompletions();
+        string displayDays = remainingRuns == 1
+            ? GameText.Get("units.days.one", "하루")
+            : GameText.Format("units.days.value", "{0}일", remainingRuns.ToString(CultureInfo.InvariantCulture));
         return text.Replace(RemainingDaysToken, displayDays).Replace("{remaining_runs}", displayDays);
     }
 

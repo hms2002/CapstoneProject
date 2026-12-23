@@ -19,6 +19,7 @@ public sealed class ActiveStatusEntry
     public bool IsVisible { get; private set; }
     public string ProgressText { get; private set; }
     public string EffectTextOverride { get; private set; }
+    private System.Func<string> resolveEffectText;
     public Sprite IconOverride { get; private set; }
     public bool? ShowStacksOverride { get; private set; }
     public bool? ShowDurationOverride { get; private set; }
@@ -45,6 +46,7 @@ public sealed class ActiveStatusEntry
         IsVisible = request.IsVisible;
         ProgressText = request.ProgressText;
         EffectTextOverride = request.EffectTextOverride;
+        resolveEffectText = request.ResolveEffectText;
         IconOverride = request.IconOverride;
         ShowStacksOverride = request.ShowStacksOverride;
         ShowDurationOverride = request.ShowDurationOverride;
@@ -66,7 +68,7 @@ public sealed class ActiveStatusEntry
             MaxTime,
             IsHighlighted,
             IsVisible,
-            EffectTextOverride,
+            resolveEffectText?.Invoke() ?? EffectTextOverride,
             IconOverride,
             ShowStacksOverride,
             ShowDurationOverride,
