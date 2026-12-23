@@ -410,6 +410,10 @@ MonoBehaviour:
       tile: {fileID: 11400000, guid: b79e332a875dcab4f926b4ec8fae7952, type: 2}
     - localCell: {x: 9, y: 3}
       tile: {fileID: 11400000, guid: 3d9bf2cef47e88041bebd53c8d0133e8, type: 2}
+    - localCell: {x: 9, y: 4}
+      tile: {fileID: 11400000, guid: b79e332a875dcab4f926b4ec8fae7952, type: 2}
+    - localCell: {x: 9, y: 5}
+      tile: {fileID: 11400000, guid: b79e332a875dcab4f926b4ec8fae7952, type: 2}
     - localCell: {x: 9, y: 6}
       tile: {fileID: 11400000, guid: d03a0c35534b8824885f982988d3a59e, type: 2}
     - localCell: {x: 9, y: 7}
@@ -475,6 +479,7 @@ MonoBehaviour:
     - localCell: {x: 0, y: 5}
       tile: {fileID: 11400000, guid: 069090269650fa04ba054b695eed0934, type: 2}
     overlayFxTiles: []
+    holeTiles: []
     objectPlacements:
     - monsterWaveId: 
       placementId: Object_05
