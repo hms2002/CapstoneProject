@@ -1,12 +1,6 @@
 {
     "sessions": [
         {
-            "sessionId": "3aa83dda6a8d4e6ea97345d826c4728e",
-            "startedUtc": "2026-09-18T19:45:21.0786399Z",
-            "endedUtc": "2026-09-18T19:45:22.0842937Z",
-            "entries": []
-        },
-        {
             "sessionId": "e9a82a5024b8459ca7bbbb4a9b4cb185",
             "startedUtc": "2026-09-18T19:53:25.1009791Z",
             "endedUtc": "2026-09-18T19:53:26.1046579Z",
@@ -211,6 +205,12 @@
             "sessionId": "ef57e71defe94fbcbfe8f9f82c24a4a7",
             "startedUtc": "2026-12-23T18:05:27.1825046Z",
             "endedUtc": "2026-12-23T18:05:28.1862386Z",
+            "entries": []
+        },
+        {
+            "sessionId": "5fb27cb2de614df09ac94654c21a1062",
+            "startedUtc": "2026-12-23T18:22:09.4086439Z",
+            "endedUtc": "2026-12-23T18:22:10.4605669Z",
             "entries": []
         }
     ]

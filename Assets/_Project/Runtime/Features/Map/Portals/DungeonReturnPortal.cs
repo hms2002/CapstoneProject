@@ -20,6 +20,7 @@ public sealed class DungeonReturnPortal : InteractableBase
     private float nextCheck;
     public int RoomPlacementId { get; private set; }
     public bool IsRevealed => revealed;
+    internal bool IsBossShortcut => isBossShortcut;
     public bool EncounterBusy => group != null &&
         (group.RemainingRegisteredOrPendingCount > 0 ||
          (group.RoomEntrySpawnStarted && !group.RoomWavesCompleted));

@@ -18,6 +18,19 @@ public sealed class UpgradeLakeMaterialSynchronizationPlayModeTests
     private static readonly Type SettingsType = Type.GetType("UpgradeLakePresentationSettings, UI", true);
     private static readonly Type ImageType = Type.GetType("UnityEngine.UI.Image, UnityEngine.UI", true);
 
+    [Test]
+    public void WaterRoot_InheritsSingleLakePresentationFromUpgradePanel()
+    {
+        var root = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/UI/GlobalUIRoot_Water.prefab");
+        Assert.That(root, Is.Not.Null);
+        var tree = root.GetComponentInChildren(Type.GetType("UpgradeTreeUI, UI", true), true);
+        Assert.That(tree, Is.Not.Null);
+        var lakes = tree.GetComponents(LakeType);
+        Assert.That(lakes, Has.Length.EqualTo(1));
+        var reference = new SerializedObject(tree).FindProperty("lakePresentation");
+        Assert.That(reference.objectReferenceValue, Is.EqualTo(lakes[0]));
+    }
+
     [TestCase("float")]
     [TestCase("color")]
     [TestCase("vector")]

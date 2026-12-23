@@ -38131,10 +38131,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5022250120612758010, guid: 713cfeb5710be48478cd9b4ae8f324a4, type: 3}
-      propertyPath: lakePresentation
-      value: 
-      objectReference: {fileID: -5600955440911195640}
-    - target: {fileID: 5022250120612758010, guid: 713cfeb5710be48478cd9b4ae8f324a4, type: 3}
       propertyPath: lakePresentationSettings.topDownDepthBias
       value: 0
       objectReference: {fileID: 0}
@@ -38148,10 +38144,7 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 454090143928568493, guid: 713cfeb5710be48478cd9b4ae8f324a4, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7729720961413088043}
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8892360037678210520, guid: 713cfeb5710be48478cd9b4ae8f324a4, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: -5600955440911195640}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 713cfeb5710be48478cd9b4ae8f324a4, type: 3}
 --- !u!224 &276165808088348030 stripped
 RectTransform:

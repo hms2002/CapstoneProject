@@ -233,7 +233,6 @@ MonoBehaviour:
   view: {fileID: 6540505171201572895}
   promptAnchor: {fileID: 2450288926638576428}
   prompt: "\uBCF4\uC2A4 \uBC29\uC73C\uB85C \uC774\uB3D9"
-  isBossShortcut: 1
   encounterHideSeconds: 0.2
 --- !u!114 &6540505171201572895
 MonoBehaviour:

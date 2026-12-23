@@ -245,7 +245,7 @@ public sealed class DungeonReturnPortalPlayModeTests
         Assert.That(prefab, Is.Not.Null);
         var root = Own(Object.Instantiate(prefab));
         var portal = root.GetComponent<DungeonReturnPortal>();
-        portal.Configure(null, 42, null, true, RoomSocketDirection.Up);
+        portal.Configure(null, 42, null, true, RoomSocketDirection.Up, isBossShortcut: true);
         yield return null;
         Assert.That(portal.IsRevealed, Is.False);
         portal.NotifyRoomEntered(1);
@@ -259,9 +259,9 @@ public sealed class DungeonReturnPortalPlayModeTests
         Assert.That(animator, Is.Not.Null);
         Assert.That(animator.runtimeAnimatorController.name, Is.EqualTo("BluePortal"));
         Assert.That(animator.GetCurrentAnimatorStateInfo(0).IsName("BluePortal"), Is.True);
-        Assert.That(portal.GetInteractDescription(), Is.EqualTo(GameText.Get("interaction.dungeonbossshortcut.prompt", "보스 방으로 이동")));
+        Assert.That(portal.GetInteractDescription(), Is.EqualTo(GameText.Get("interaction.dungeonreturnportal.boss_shortcut", "보스 방으로 이동")));
         var restored = Own(Object.Instantiate(prefab)).GetComponent<DungeonReturnPortal>();
-        restored.Configure(null, 42, null, true, RoomSocketDirection.Up);
+        restored.Configure(null, 42, null, true, RoomSocketDirection.Up, isBossShortcut: true);
         restored.RestoreRevealed(true);
         Assert.That(restored.IsRevealed, Is.True);
     }

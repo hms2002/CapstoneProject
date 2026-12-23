@@ -47,7 +47,6 @@ public static class DungeonBossShortcutInstaller
                 portal.EditorConfigure(view, prompt);
                 var data = new SerializedObject(portal);
                 data.FindProperty("prompt").stringValue = "보스 방으로 이동";
-                data.FindProperty("isBossShortcut").boolValue = true;
                 data.ApplyModifiedPropertiesWithoutUndo();
                 prefab = PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
                 if (prefab == null) throw new InvalidOperationException("Could not save shortcut prefab.");
