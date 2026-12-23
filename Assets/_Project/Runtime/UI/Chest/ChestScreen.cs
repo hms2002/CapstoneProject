@@ -1187,6 +1187,11 @@ public class ChestScreen : MonoBehaviour, IStackableUI, IMouseCursorDomainSource
         if (!CanChangeSelection || selectedItemsRoot == null || slot == null || !slot.HasItem || selectionMotion.IsActive())
             return;
         bool removing = selectedSlots.Contains(slot);
+        if (removing && requiredSelectionOwner != null && slot.CurrentItem == requiredSelectionItem)
+        {
+            WarningPopupPlayback.ShowMessage(GameText.Get("tutorial.chest.required_item", "튜토리얼 필수 아이템입니다."));
+            return;
+        }
         if (!removing && selectedSlots.Count >= selectedItemsRoot.childCount) return;
         if (!removing && selectedSlots.Count + chestInventory.AcquiredCount >= ChestInventory.AcquisitionLimit)
         {

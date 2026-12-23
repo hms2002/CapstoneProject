@@ -140,6 +140,7 @@ public sealed class DungeonReturnTravel : MonoBehaviour
             portalCloseReadyAt = 0f;
             if (arrivalPresentation == null ||
                 !arrivalPresentation.TryPlayPortalArrival(this, portalPosition, HandleLanded)) yield break;
+            if (shortcut && arrivalPortal != null) visual.RaiseAboveBossShortcut();
             visual.SetVisible(true);
             while (arrivalPresentation != null && arrivalPresentation.IsPortalArrivalPlaying(this))
                 yield return null;

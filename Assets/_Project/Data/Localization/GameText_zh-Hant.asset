@@ -9003,6 +9003,10 @@ MonoBehaviour:
     m_Localized: "\u4E0D\u6EC5\u4E4B\u706B"
     m_Metadata:
       m_Items: []
+  - m_Id: 748296341275911
+    m_Localized: "\u9019\u662F\u6559\u5B78\u5FC5\u9700\u7684\u7269\u54C1\u3002"
+    m_Metadata:
+      m_Items: []
   - m_Id: 29166478113882128
     m_Localized: "\u76F4\u63A5\u50B7\u5BB3-15%\r\n\u707C\u71D2\u64CA\u6BBA\uFF1A0/10"
     m_Metadata:

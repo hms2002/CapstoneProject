@@ -102,6 +102,11 @@ public static class DungeonBossShortcutInstaller
             var view = (DungeonReturnPortalView)travelData.FindProperty("arrivalPortal").objectReferenceValue;
             foreach (Animator animator in view.GetComponentsInChildren<Animator>(true))
                 animator.runtimeAnimatorController = controller;
+            foreach (var sprite in view.GetComponentsInChildren<SpriteRenderer>(true))
+            {
+                sprite.sortingLayerName = "Entity";
+                sprite.sortingOrder = 1;
+            }
             var viewData = new SerializedObject(view);
             viewData.FindProperty("openState").stringValue = "";
             viewData.FindProperty("idleState").stringValue = "BluePortal";
