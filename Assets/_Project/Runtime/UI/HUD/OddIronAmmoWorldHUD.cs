@@ -12,6 +12,23 @@ public sealed class OddIronAmmoWorldHUD : MonoBehaviour
     private int displayedAmmo = -1;
     private int displayedReserveAmmo = -1;
 
+    private OddIronRuntimeData EquippedAmmo => inventory != null && inventory.HasEquippedWeapon
+        ? inventory.ActiveRuntimeData as OddIronRuntimeData
+        : null;
+
+    internal bool TryGetWorldTop(out Vector3 top)
+    {
+        top = default;
+        // Both presenters run in LateUpdate. The canvas may still reflect the previous weapon.
+        if (!isActiveAndEnabled || worldCanvas == null || ammoText == null ||
+            !ammoText.isActiveAndEnabled || EquippedAmmo == null)
+            return false;
+
+        RectTransform label = ammoText.rectTransform;
+        top = label.TransformPoint(label.rect.center.x, label.rect.yMax, 0f);
+        return true;
+    }
+
     private void OnEnable() => Refresh();
     private void LateUpdate() => Refresh();
 
@@ -26,9 +43,7 @@ public sealed class OddIronAmmoWorldHUD : MonoBehaviour
         if (worldCanvas == null || ammoText == null)
             return;
 
-        var ammo = inventory != null && inventory.HasEquippedWeapon
-            ? inventory.ActiveRuntimeData as OddIronRuntimeData
-            : null;
+        var ammo = EquippedAmmo;
         worldCanvas.enabled = ammo != null;
         if (ammo == null)
             return;

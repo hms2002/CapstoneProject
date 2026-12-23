@@ -51,6 +51,7 @@ public sealed class BossEncounterEndDirector : MonoBehaviour
     [Header("Debug")]
     [SerializeField] private bool logDebug;
 
+    private NPCData trackedDialogueNpc;
     private bool hasCompleted;
     private Coroutine completionRoutine;
 
@@ -108,6 +109,42 @@ public sealed class BossEncounterEndDirector : MonoBehaviour
         return clearCondition != null && clearCondition.ControlsBoss(boss);
     }
 
+    internal static void TrackDialogueOutcome(BossControllerBase boss, NPCData npc)
+    {
+        if (boss == null || npc == null)
+            return;
+
+        // 분열 후 원래 보스가 사라질 수 있으므로 전투 시작 시 조우 전체에 연결한다.
+        foreach (BossEncounterEndDirector director in ActiveDirectors)
+        {
+            if (director == null || director.hasCompleted || director.gameObject.scene != boss.gameObject.scene ||
+                !director.ControlsBoss(boss))
+                continue;
+
+            if (director.trackedDialogueNpc == null)
+            {
+                director.trackedDialogueNpc = npc;
+                RunSessionStore.OnRunEnded += director.HandleRunEnded;
+            }
+            return;
+        }
+    }
+
+    private NPCData StopTrackingDialogueOutcome()
+    {
+        RunSessionStore.OnRunEnded -= HandleRunEnded;
+        NPCData npc = trackedDialogueNpc;
+        trackedDialogueNpc = null;
+        return npc;
+    }
+
+    private void HandleRunEnded(RunEndReason reason)
+    {
+        NPCData npc = StopTrackingDialogueOutcome();
+        if (reason == RunEndReason.Defeat && !hasCompleted)
+            BossDialogueProgressStore.RegisterDefeat(npc);
+    }
+
     private void Awake()
     {
         ResolveReferences();
@@ -140,6 +177,7 @@ public sealed class BossEncounterEndDirector : MonoBehaviour
     private void OnDisable()
     {
         ActiveDirectors.Remove(this);
+        StopTrackingDialogueOutcome();
 
         if (completionRoutine != null)
         {
@@ -158,6 +196,7 @@ public sealed class BossEncounterEndDirector : MonoBehaviour
             return;
 
         hasCompleted = true;
+        BossDialogueProgressStore.RegisterVictory(StopTrackingDialogueOutcome());
         completionRoutine = StartCoroutine(CompleteEncounterRoutine());
     }
 

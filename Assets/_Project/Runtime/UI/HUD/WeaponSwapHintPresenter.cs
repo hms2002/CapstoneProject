@@ -1,11 +1,17 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Components;
+using UnityEngine.Localization.Settings;
 using UnityEngine.UI;
 
 /// <summary>Projects the run-owned first weapon-swap hint into an authored overhead prompt.</summary>
 [DisallowMultipleComponent]
 public sealed class WeaponSwapHintPresenter : MonoBehaviour
 {
+    private const float ReadableFontSize = 26f;
+    private const float AmmoGap = 8f;
+
     [SerializeField] private RectTransform prompt;
     [SerializeField] private Image keyIcon;
     [SerializeField] private TMP_Text promptText;
@@ -16,17 +22,50 @@ public sealed class WeaponSwapHintPresenter : MonoBehaviour
     private Canvas promptCanvas;
     private Transform boundPlayer;
     private WeaponInventory2D inventory;
+    private OddIronAmmoWorldHUD ammoHud;
+    private LocalizeStringEvent suspendedPromptBinding;
+    private float authoredPromptWidth;
+    private float authoredTextWidth;
+    private TMP_FontAsset renderedFont;
     private KeyCode renderedKey;
     private bool hasRenderedKey;
 
     private void Awake()
     {
         promptCanvas = prompt != null ? prompt.GetComponentInParent<Canvas>() : null;
+        authoredPromptWidth = prompt != null ? prompt.rect.width : 0f;
+        if (promptText != null)
+        {
+            authoredTextWidth = promptText.rectTransform.rect.width;
+            LocalizeTmpFontEvent.FitWithinAuthoredSize(promptText);
+        }
         SetVisible(false);
     }
 
-    private void OnEnable() => hasRenderedKey = false;
-    private void OnDisable() => SetVisible(false);
+    private void OnEnable()
+    {
+        // The fixed caption would replace the key label when the prompt reopens.
+        if (promptText != null && promptText.TryGetComponent(out LocalizeStringEvent binding) && binding.enabled)
+        {
+            suspendedPromptBinding = binding;
+            binding.enabled = false;
+        }
+        hasRenderedKey = false;
+        LocalizationSettings.SelectedLocaleChanged += HandleLocaleChanged;
+    }
+
+    private void OnDisable()
+    {
+        LocalizationSettings.SelectedLocaleChanged -= HandleLocaleChanged;
+        SetVisible(false);
+        if (suspendedPromptBinding != null)
+        {
+            suspendedPromptBinding.enabled = true;
+            suspendedPromptBinding = null;
+        }
+    }
+
+    private void HandleLocaleChanged(Locale _) => hasRenderedKey = false;
 
     private void LateUpdate()
     {
@@ -35,6 +74,7 @@ public sealed class WeaponSwapHintPresenter : MonoBehaviour
         {
             boundPlayer = player;
             inventory = player != null ? player.GetComponent<WeaponInventory2D>() : null;
+            ammoHud = player != null ? player.GetComponentInChildren<OddIronAmmoWorldHUD>(true) : null;
         }
 
         GamePlayData run = RunSessionStore.Data;
@@ -68,10 +108,19 @@ public sealed class WeaponSwapHintPresenter : MonoBehaviour
         Camera uiCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
         if (canvas.renderMode != RenderMode.ScreenSpaceOverlay && uiCamera == null)
             return false;
-        if (!RectTransformUtility.ScreenPointToWorldPointInRectangle(parent, screen, uiCamera, out Vector3 position))
+        if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, screen, uiCamera, out Vector2 position))
             return false;
-        float hover = 4f * Mathf.Sin(Time.unscaledTime * Mathf.PI * 2f / 2.4f);
-        prompt.position = position + parent.TransformVector((Vector3)uiOffset + Vector3.up * hover);
+
+        position += uiOffset;
+        if (ammoHud != null && ammoHud.TryGetWorldTop(out Vector3 ammoTop) &&
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, camera.WorldToScreenPoint(ammoTop),
+                uiCamera, out Vector2 ammoPosition))
+        {
+            // Keep both key styles on the same baseline, with room for the downward hover.
+            position.y = Mathf.Max(position.y, ammoPosition.y + AmmoGap - prompt.rect.yMin);
+        }
+        position.y += 4f * Mathf.Sin(Time.unscaledTime * Mathf.PI * 2f / 2.4f);
+        prompt.localPosition = position;
         return true;
     }
 
@@ -79,18 +128,31 @@ public sealed class WeaponSwapHintPresenter : MonoBehaviour
     {
         InputBindingService input = InputBindingService.EnsureInstance();
         KeyCode key = input.GetKey(InputActionId.SwapWeapon);
-        if (hasRenderedKey && key == renderedKey)
+        if (hasRenderedKey && key == renderedKey && (promptText == null || promptText.font == renderedFont))
             return;
-        hasRenderedKey = true;
+        // Retry the authored fallback after localization finishes initializing.
+        hasRenderedKey = LocalizationSettings.InitializationOperation.IsDone;
         renderedKey = key;
-        Sprite icon = input.GetKeyGlyph(key).Icon;
+        InputGlyphPresentation glyph = input.GetKeyGlyph(key);
         if (keyIcon != null)
         {
-            keyIcon.sprite = icon;
-            keyIcon.gameObject.SetActive(icon != null);
+            keyIcon.sprite = glyph.Icon;
+            keyIcon.gameObject.SetActive(glyph.HasIcon);
         }
-        if (promptText != null)
-            promptText.text = icon != null ? GameText.Get("code.weaponswaphintpresenter.c51875f9e0", "무기 교체") : $"[{input.GetKeyDisplayLabel(key)}] 무기 교체";
+        if (promptText == null)
+            return;
+
+        renderedFont = promptText.font;
+        string actionLabel = input.GetActionLabel(InputActionId.SwapWeapon);
+        promptText.text = glyph.HasIcon ? actionLabel : $"[{glyph.DisplayLabel}] {actionLabel}";
+
+        // Widen both the row and the label so the layout stays centered without scaling the key image.
+        float baseWidth = glyph.HasIcon ? authoredTextWidth : authoredPromptWidth;
+        float targetSize = Mathf.Clamp(ReadableFontSize, promptText.fontSizeMin, promptText.fontSizeMax);
+        float targetWidth = Mathf.Ceil(promptText.preferredWidth * targetSize / promptText.fontSizeMax);
+        float extraWidth = Mathf.Max(0f, targetWidth - baseWidth);
+        prompt.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, authoredPromptWidth + extraWidth);
+        promptText.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, baseWidth + extraWidth);
     }
 
     private void SetVisible(bool visible)

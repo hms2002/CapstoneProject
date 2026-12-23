@@ -21,6 +21,8 @@ public class BossDialogueRunner : MonoBehaviour
 
     private IDialogueStartKnotSelector startKnotSelector;
 
+    internal NPCData ProgressNpc => recordEncounterProgress ? npcData : null;
+
     public void ApplyLegacyDialogueData(NPCData data, TextAsset legacyInk)
     {
         npcData = data;

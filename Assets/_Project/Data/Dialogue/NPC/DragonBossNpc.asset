@@ -144,10 +144,10 @@ MonoBehaviour:
       maxAttribute: {fileID: 0}
       runEndReason: 0
       invert: 0
-    - type: 4
-      comparison: 5
-      expectedBool: 0
-      intValue: 1
+    - type: 23
+      comparison: 0
+      expectedBool: 1
+      intValue: 0
       minIntValue: 0
       maxIntValue: 0
       floatValue: 0
@@ -158,6 +158,7 @@ MonoBehaviour:
       attribute: {fileID: 0}
       maxAttribute: {fileID: 0}
       runEndReason: 0
+      lastBossEncounterOutcome: 2
       invert: 0
   - label: "\uC2A4\uD53C\uB9AC \uC774\uC804 \uD328\uBC30"
     startPath: SPIRI_PREVIOUS_DEFEAT
@@ -179,10 +180,10 @@ MonoBehaviour:
       maxAttribute: {fileID: 0}
       runEndReason: 0
       invert: 0
-    - type: 3
-      comparison: 5
-      expectedBool: 0
-      intValue: 1
+    - type: 23
+      comparison: 0
+      expectedBool: 1
+      intValue: 0
       minIntValue: 0
       maxIntValue: 0
       floatValue: 0
@@ -193,6 +194,7 @@ MonoBehaviour:
       attribute: {fileID: 0}
       maxAttribute: {fileID: 0}
       runEndReason: 0
+      lastBossEncounterOutcome: 1
       invert: 0
   - label: "\uAC00\uBC29 \uAC00\uB4DD \uCC38"
     startPath: SPIRI_BACKPACK_FULL

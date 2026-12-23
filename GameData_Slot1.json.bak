@@ -1,12 +1,12 @@
 {
     "hasInitializedProfile": true,
-    "magicStone": 100,
-    "retainedRunGold": 0,
-    "totalPlaySeconds": 0.0,
+    "magicStone": 25,
+    "retainedRunGold": 500,
+    "totalPlaySeconds": 2986.383056640625,
     "clearCount": 0,
     "knownTotalUpgradeCount": 16,
     "upgradeData": {
-        "exhibitionOpeningRewardGranted": true,
+        "exhibitionOpeningRewardGranted": false,
         "purchasedIDs": [
             -198029508,
             -993005279,
@@ -49,10 +49,86 @@
         "stageProgressList": []
     },
     "affectionData": {
-        "affectionRecords": []
+        "affectionRecords": [
+            {
+                "npcId": 1001,
+                "amount": 4
+            },
+            {
+                "npcId": 1003,
+                "amount": 4
+            },
+            {
+                "npcId": 3001,
+                "amount": 7
+            },
+            {
+                "npcId": 1005,
+                "amount": 3
+            },
+            {
+                "npcId": 2001,
+                "amount": 4
+            },
+            {
+                "npcId": 4102,
+                "amount": 1
+            }
+        ]
     },
     "bossDialogueData": {
-        "bossRecords": []
+        "bossRecords": [
+            {
+                "npcId": 1003,
+                "encounterCount": 4,
+                "victoryCount": 0,
+                "defeatCount": 0,
+                "lastEncounterTotalPlaySeconds": 2963.875,
+                "lastEncounterOutcome": 0,
+                "lastGreetingStartPath": "CHLOE_TIME_EARLY",
+                "lastPrimaryStartPath": "CHLOE_SILENT_WARDEN_PRACTICE",
+                "dialogueFlags": [
+                    "chloe.spiri_followup_seen",
+                    "chloe.melta_followup_seen"
+                ]
+            },
+            {
+                "npcId": 2001,
+                "encounterCount": 6,
+                "victoryCount": 0,
+                "defeatCount": 0,
+                "lastEncounterTotalPlaySeconds": 2722.516845703125,
+                "lastEncounterOutcome": 0,
+                "lastGreetingStartPath": "SPIRI_REENCOUNTER",
+                "lastPrimaryStartPath": "SPIRI_EMPTY_KEG_ERRAND",
+                "dialogueFlags": []
+            },
+            {
+                "npcId": 3001,
+                "encounterCount": 7,
+                "victoryCount": 0,
+                "defeatCount": 0,
+                "lastEncounterTotalPlaySeconds": 2572.352294921875,
+                "lastEncounterOutcome": 0,
+                "lastGreetingStartPath": "MELTA_LIGHTNING_SPEAR",
+                "lastPrimaryStartPath": "SLIME_QUEEN_SPIRI_ACCESS_BAN",
+                "dialogueFlags": [
+                    "melta.citizenship.motto_selected",
+                    "melta.citizenship.identity_followup_seen"
+                ]
+            },
+            {
+                "npcId": 1005,
+                "encounterCount": 3,
+                "victoryCount": 0,
+                "defeatCount": 0,
+                "lastEncounterTotalPlaySeconds": 2986.383056640625,
+                "lastEncounterOutcome": 0,
+                "lastGreetingStartPath": "DEMONKING_TIME_EARLY",
+                "lastPrimaryStartPath": "DEMONKING_REPAIR_COST",
+                "dialogueFlags": []
+            }
+        ]
     },
     "bossClearProgressData": {
         "clearedBossThemeIds": []
@@ -63,27 +139,139 @@
     "tutorialData": {
         "completedTutorialIds": [
             "darklord_tutorial_forced_defeat_completed",
-            "hub_intro_after_darklord_seen"
+            "hub_intro_after_darklord_seen",
+            "grandhall_scribe_intro_seen",
+            "lightning-spear:first-mark-rush"
         ]
     },
     "monsterEncyclopediaData": {
-        "killRecords": []
+        "killRecords": [
+            {
+                "monsterId": "monster.shadow",
+                "count": 100
+            },
+            {
+                "monsterId": "monster.strange_candlestick",
+                "count": 98
+            },
+            {
+                "monsterId": "monster.shadow_servant",
+                "count": 17
+            },
+            {
+                "monsterId": "monster.beer",
+                "count": 79
+            },
+            {
+                "monsterId": "monster.slime_knight",
+                "count": 285
+            },
+            {
+                "monsterId": "monster.slime_pawn",
+                "count": 1672
+            },
+            {
+                "monsterId": "monster.slime_rook",
+                "count": 101
+            },
+            {
+                "monsterId": "monster.slime_bishop",
+                "count": 69
+            },
+            {
+                "monsterId": "monster.slime_wizard",
+                "count": 140
+            }
+        ]
     },
     "encyclopediaDiscoveryData": {
         "version": 1,
         "weaponIds": [
             "Weapon.ApprenticeHeroSword",
-            "Weapon.LightningSpear"
+            "Weapon.LightningSpear",
+            "Weapon.CrimsonBoundary",
+            "Weapon.Flowering"
         ],
         "relicIds": [
-            "RD_WindTablet",
-            "RD_MeltedBell",
+            "RD_RecoveryPendant",
+            "Relic.New1",
+            "RD_SurvivorNecklace",
+            "RD_FireBonusRelic",
+            "RD_BluntShield",
+            "RD_WarriorOath",
+            "RD_VictoryFlag",
+            "RD_RiftStone",
+            "RD_ThinArmorShard",
+            "RD_CombatGloves",
             "RD_SpeedMedal",
-            "RD_CalmHeart"
+            "RD_RotatingIornBall",
+            "Relic.Event.Parcel",
+            "RD_WornWhetstone",
+            "RD_BalanceWeight",
+            "RD_EvasionFeather",
+            "RD_SharpAwl",
+            "RD_TonicGombangdae",
+            "Relic.ApprenticeHeroSword.ChargeLink",
+            "RD_BrokenClock",
+            "RD_BrokenCrown",
+            "RD_RedContract",
+            "RD_MasterWhetstone",
+            "Relic.Electric.DashCoil",
+            "RD_GrowthSprout",
+            "RD_GoldVein",
+            "RD_FirmStep",
+            "RD_PursuerClaw",
+            "RD_ToughBandage",
+            "Relic.LightningSpear.TargetedRain",
+            "RD_NimbleCloak",
+            "RD_SmallHeart",
+            "RD_LastStand",
+            "RD_FlyingBoots",
+            "RD_LightCord",
+            "RD_HeavyBracelet",
+            "Relic.CrimsonBoundary.KillShot",
+            "RD_CurrentShard",
+            "RD_PortableBrazier",
+            "RD_CrimsonKing",
+            "Relic.CrimsonBoundary.LavaBall",
+            "Relic.Electric.EchoCoil",
+            "RD_WindTablet",
+            "RD_SmokyIncense",
+            "RD_CounterKick",
+            "RD_SlimeBottle",
+            "Relic.Electric.ResonanceBell",
+            "Relic.LightningSpear.ThirdStrike",
+            "RD_FloweringBloomExtension",
+            "RD_FocusLens",
+            "RD_LastBreath",
+            "RD_BlackIncense",
+            "RD_BerserkerCord",
+            "RD_BronzeDice",
+            "RD_ChloeLantern",
+            "RD_ShadowEcho",
+            "RD_ShadowWisp",
+            "RD_ScorchingSong",
+            "Relic.Electric.ThunderHeart",
+            "Relic.Electric.TinglingShackles",
+            "Relic.Electric.ConductorRing"
         ],
-        "monsterIds": []
+        "monsterIds": [
+            "monster.shadow",
+            "monster.strange_candlestick",
+            "monster.shadow_servant",
+            "monster.beer",
+            "monster.slime_knight",
+            "monster.slime_rook",
+            "monster.slime_pawn",
+            "monster.slime_bishop",
+            "monster.slime_wizard"
+        ]
     },
-    "completedNpcRoomIntroductions": [],
+    "completedNpcRoomIntroductions": [
+        "npc:4102",
+        "npc:4101",
+        "npc:4102:training_intro"
+    ],
     "itemData": {
         "unlockedWeaponIDs": [
             "Weapon.ApprenticeHeroSword",
@@ -159,7 +347,14 @@
             "Relic.Electric.TinglingShackles",
             "Relic.Electric.CurrentJar",
             "Relic.Electric.EchoCoil",
-            "Relic.Electric.ConductorRing"
+            "Relic.Electric.ConductorRing",
+            "RD_SlimeBottle",
+            "RD_ScorchingSong",
+            "RD_SunFragment",
+            "RD_DrunkenRush",
+            "RD_ChloeLantern",
+            "RD_ShadowEcho",
+            "RD_ShadowWisp"
         ]
     }
 }

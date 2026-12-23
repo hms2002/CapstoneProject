@@ -4,6 +4,7 @@ using CapstoneAudio;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Localization.Components;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using UnityGAS;
@@ -113,6 +114,7 @@ public sealed class GameOverPresentationController : MonoBehaviour
     private bool hasCapturedDefaultTimeTextActive;
     private bool hasCapturedDefaultTitleText;
     private string defaultReturnButtonLabel;
+    private LocalizeStringEvent returnButtonLocalization;
     private bool defaultTimeTextActive;
     private TMP_Text titleText;
     private string defaultTitleText;
@@ -1480,7 +1482,11 @@ public sealed class GameOverPresentationController : MonoBehaviour
         if (hasCapturedDefaultReturnButtonLabel || returnButtonLabelText == null)
             return;
 
-        defaultReturnButtonLabel = returnButtonLabelText.text;
+        // Keep the prefab's live translation instead of caching the language shown at Awake.
+        if (returnButtonLabelText.TryGetComponent(out LocalizeStringEvent binding) && binding.enabled)
+            returnButtonLocalization = binding;
+        else
+            defaultReturnButtonLabel = returnButtonLabelText.text;
         hasCapturedDefaultReturnButtonLabel = true;
     }
 
@@ -1492,7 +1498,16 @@ public sealed class GameOverPresentationController : MonoBehaviour
         CaptureDefaultReturnButtonLabel();
 
         string label = GameText.Get(request.ReturnButtonLabelKey, request.ReturnButtonLabel);
-        returnButtonLabelText.text = string.IsNullOrWhiteSpace(label) ? defaultReturnButtonLabel : label;
+        if (string.IsNullOrWhiteSpace(label))
+        {
+            RestoreDefaultReturnButtonLabel();
+            return;
+        }
+
+        // The tutorial's "Fall" label must survive late localization callbacks.
+        if (returnButtonLocalization != null)
+            returnButtonLocalization.enabled = false;
+        returnButtonLabelText.text = label;
     }
 
     private void RestoreDefaultReturnButtonLabel()
@@ -1500,7 +1515,10 @@ public sealed class GameOverPresentationController : MonoBehaviour
         if (!hasCapturedDefaultReturnButtonLabel || returnButtonLabelText == null)
             return;
 
-        returnButtonLabelText.text = defaultReturnButtonLabel;
+        if (returnButtonLocalization != null)
+            returnButtonLocalization.enabled = true;
+        else
+            returnButtonLabelText.text = defaultReturnButtonLabel;
     }
 
     private string BuildDeathMessage(GameOverPresentationRequest request)

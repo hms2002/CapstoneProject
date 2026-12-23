@@ -337,7 +337,7 @@ public sealed class EgoSwordActor : MonoBehaviour
         state = SwordState.Held;
         flyingSpeed = 0f;
         remainingBounces = 0;
-        transform.SetParent(owner != null ? owner.transform : null, true);
+        // The owner is being destroyed. Leave the planted sword in its scene for unload.
         transform.rotation = Quaternion.identity;
 
         if (gameObject.activeSelf)
