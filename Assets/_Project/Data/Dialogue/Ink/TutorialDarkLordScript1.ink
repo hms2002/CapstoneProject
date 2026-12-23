@@ -5,14 +5,16 @@
 여기까지 오다니 우선 칭찬해주지. # loc:dialogue.tutorialdarklordscript1.2aab7ea467
 
 + [네가 마왕인가. # loc:dialogue.tutorialdarklordscript1.725e918480]
+    # speaker: 1005
+    그렇다. 내가 마왕이다. 먼저 이곳에 왔던 그 용사를 찾으러 온 건가? 그녀는... 음... # loc:dialogue.tutorialdarklordscript1.demon_lord_reply
     -> script_1_after_first_choice
 
 + [먼저 온 나의 친우를 어떻게 했지? # loc:dialogue.tutorialdarklordscript1.7ca2bdf16d]
+    # speaker: 1005
+    친구. 용사를 말하는 건가. 이 얼마나 진부한 말인가... 그녀는... 음... # loc:dialogue.tutorialdarklordscript1.4afe771eb4
     -> script_1_after_first_choice
 
 = script_1_after_first_choice
-# speaker: 1005
-친구. 용사를 말하는 건가. 이 얼마나 진부한 말인가... 그녀는... 음... # loc:dialogue.tutorialdarklordscript1.4afe771eb4
 # speaker: ???
 <color=purple>푸하하하하하하--!</color> # loc:dialogue.tutorialdarklordscript1.9e307f47fc
 

@@ -18,6 +18,7 @@ public readonly struct StatusApplyRequest
     public bool IsHighlighted { get; }
     public bool IsVisible { get; }
     public string EffectTextOverride { get; }
+    public System.Func<string> ResolveEffectText { get; }
     public Sprite IconOverride { get; }
     public bool? ShowStacksOverride { get; }
     public bool? ShowDurationOverride { get; }
@@ -35,7 +36,8 @@ public readonly struct StatusApplyRequest
         Sprite iconOverride = null,
         bool? showStacksOverride = null,
         bool? showDurationOverride = null,
-        string progressText = null)
+        string progressText = null,
+        System.Func<string> resolveEffectText = null)
     {
         Definition = definition;
         OwnerKey = ownerKey;
@@ -47,6 +49,7 @@ public readonly struct StatusApplyRequest
         IsHighlighted = isHighlighted;
         IsVisible = isVisible;
         EffectTextOverride = effectTextOverride;
+        ResolveEffectText = resolveEffectText;
         IconOverride = iconOverride;
         ShowStacksOverride = showStacksOverride;
         ShowDurationOverride = showDurationOverride;

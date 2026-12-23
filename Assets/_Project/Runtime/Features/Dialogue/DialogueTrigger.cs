@@ -25,6 +25,7 @@ public class DialogueTrigger : InteractableBase, INpcRoomIntroductionSource
     private NPCFeatureController featureController;
     private int dialogueGeneration;
     private string roomDialogueStartPath;
+    private System.Func<string> roomInteractionPath;
     private System.Func<IPlayerInteractor, System.Action<bool>, bool> roomIntroduction;
 
     public NPCData NpcData => npcData;
@@ -35,10 +36,14 @@ public class DialogueTrigger : InteractableBase, INpcRoomIntroductionSource
         : null;
     public bool HandlesIntroductionCamera => roomIntroduction != null;
 
-    public void SetRoomDialogueStartPath(string startPath, System.Func<IPlayerInteractor, System.Action<bool>, bool> introduction = null)
+    public void SetRoomDialogueStartPath(string startPath,
+        System.Func<IPlayerInteractor, System.Action<bool>, bool> introduction = null,
+        System.Func<string> interactionPath = null)
     {
+        // The profile introduction key stays stable when the room's repeat dialogue changes.
         roomDialogueStartPath = startPath;
         roomIntroduction = introduction;
+        roomInteractionPath = interactionPath;
     }
 
     public bool TryStartIntroduction(IPlayerInteractor player, System.Action<bool> onEnded)
@@ -154,10 +159,11 @@ public class DialogueTrigger : InteractableBase, INpcRoomIntroductionSource
                 }));
             return;
         }
-        if (string.IsNullOrEmpty(roomDialogueStartPath))
+        string startPath = roomInteractionPath?.Invoke() ?? roomDialogueStartPath;
+        if (string.IsNullOrEmpty(startPath))
             DialoguePlayback.TryStartDialogue(dialogueInk, participants, featureController);
         else
-            DialoguePlayback.TryStartDialogue(dialogueInk, participants, roomDialogueStartPath, featureController);
+            DialoguePlayback.TryStartDialogue(dialogueInk, participants, startPath, featureController);
     }
 
     public override InteractState GetInteractType() => InteractState.Talking;

@@ -35,3 +35,14 @@
 - [훈련물 컨트롤러](../../Assets/_Project/Runtime/Features/Map/Events/BuffyTrainingTarget.cs)의 카메라 진동 요청 강도를 일반 타격 0.07, 단계 파손 0.12, 완파 0.27로 조정했다. 연출은 기존 화면 흔들림 설정을 따른다.
 - Editor.csproj 및 참조 프로젝트 MSBuild 오류 0건, 경고 428건. 프리팹의 스프라이트 렌더러와 허트박스가 동일한 2배 Transform을 쓰는 점 및 공용 피해 효과의 적중음 경로를 소스로 대조했다. 자동 테스트, Unity Editor 실행 및 실제 청취·플레이 검증은 수행하지 않았다.
 - Doc Impact Check는 SessionLog와 기존 StructureMemory다. ErrorLog·DecisionLog 변경 및 Presentation HTML 갱신 대상은 없다.
+
+## 2026-12-22 거대 바위와 타격 연출
+
+- [바위 시트](../../Assets/_Project/Art/Sprites/Events/Buffy/BuffyTrainingRock.png)와 [접지 그림자](../../Assets/_Project/Art/Sprites/Events/Buffy/BuffyTrainingContact.png)는 70×32 시안에 사용한 PNG 원본이다. 16 PPU, 80×64 셀 12장으로 바위 크기를 고정했다. 0·3·6·9타에 기존 스프라이트 ID 네 개를 유지했다.
+- [공용 모듈](../../Assets/_Project/Prefabs/Map/Procedural/Events/BuffyHealthTime/BuffyHealthTimeEventModule.prefab)과 [저작 메뉴](../../Assets/_Project/Editor/Tools/Dungeon/BuffyTrainingAuthoring.cs)에 70×32 이동 충돌체, 그림자, 파편, [가림 재질](../../Assets/_Project/Art/Sprites/Events/Buffy/BuffyTrainingRock.mat)을 연결했다. [전용 셰이더](../../Assets/_Project/Art/Shaders/BuffyTrainingRock.shader)는 뒤에 선 용사 주변의 바위만 불투명도 35%까지 낮추고 피격 점멸을 합성한다.
+- [훈련물](../../Assets/_Project/Runtime/Features/Map/Events/BuffyTrainingTarget.cs)은 바위에 매 타격 실금을 추가하고 3·6·9·12타에 보상한다. 상자는 이전 3단계와 9타 완파를 유지한다. 두 훈련물의 공격자 정지 시간은 일반 0.033초, 단계 전환 0.067초, 완파 0.100초다. 카메라 진동 강도는 0.07·0.12·0.27이고 지속 시간은 0.15·0.20·0.30초다.
+- [바운스 이미터](../../Assets/_Project/Runtime/Presentation/VFX/Presentation/TopDownDebrisBounceEmitter2D.cs)에 조각을 추가하는 경로를 연결했다. 일반 6개, 전환 14개, 완파 29개가 최대 두 번 튀고 0.24초에 걸쳐 사라진다. 방 비활성화 시 남은 조각을 정리한다. 동작과 수명은 [방 구조 문서](../StructureMemory/ProceduralDungeonRoomPipeline.md)에 기록했다.
+- 초기 병렬 MSBuild가 대기 상태에 머물러 해당 작업을 종료했다. 별도 출력 폴더의 단일 프로세스 `Editor.csproj` 및 참조 프로젝트 최종 빌드가 오류 0건, 경고 399건으로 완료됐다. 이번에 변경한 C# 파일의 경고는 없었다.
+- Unity 6000.4.2f1에서 첫 저작과 Direct3D 11 재실행 모두 종료 코드 0을 확인했다. 재실행 전후 공용 프리팹과 두 PNG의 메타데이터 해시가 동일하다. 시안과 프로젝트 PNG의 바이트 일치, 세 방의 모듈 참조, 보상 아이콘, 12개 프레임 순서와 충돌 범위를 대조했다. Unity가 직렬화한 빈 필드의 줄 끝 공백은 유지했다.
+- 자동 테스트, Play Mode, Player 빌드는 실행하지 않았다. 실제 무기별 판정, 뒤쪽 가림과 완파 직후 이동, 연속 타격의 체감은 플레이 확인 대상이다. 화면 흔들림은 게임의 카메라 드라이버를 사용하고 완파 파편의 이동 거리는 착지 예상값으로 제한한다.
+- Doc Impact Check는 SessionLog와 기존 StructureMemory다. ErrorLog와 DecisionLog에 추가한 내용은 없으며 Presentation HTML 갱신 대상도 없다.

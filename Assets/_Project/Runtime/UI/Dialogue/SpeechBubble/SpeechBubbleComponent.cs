@@ -81,17 +81,17 @@ public class SpeechBubbleComponent : MonoBehaviour, ISpeechBubblePlayback
         LayoutParallelBubbles();
     }
 
-    public void Speak(string text, float duration = 2.5f)
+    public void Speak(SpeechBubbleLine text, float duration = 2.5f)
     {
         Speak(text, duration, null);
     }
 
-    public void Speak(string text, float duration, SpeechBubbleThemeSettings theme)
+    public void Speak(SpeechBubbleLine text, float duration, SpeechBubbleThemeSettings theme)
     {
         Speak(text, duration, theme, null);
     }
 
-    public void Speak(string text, float duration, SpeechBubbleThemeSettings theme, Action onHidden)
+    public void Speak(SpeechBubbleLine text, float duration, SpeechBubbleThemeSettings theme, Action onHidden)
     {
         SpeakInternal(
             text,
@@ -106,7 +106,7 @@ public class SpeechBubbleComponent : MonoBehaviour, ISpeechBubblePlayback
     }
 
     public void SpeakAnimated(
-        string text,
+        SpeechBubbleLine text,
         float duration,
         SpeechBubbleThemeSettings theme,
         Action onHidden,
@@ -127,7 +127,7 @@ public class SpeechBubbleComponent : MonoBehaviour, ISpeechBubblePlayback
     }
 
     public void SpeakParallelAt(
-        string text,
+        SpeechBubbleLine text,
         float duration,
         SpeechBubbleThemeSettings theme,
         Action onHidden,
@@ -152,7 +152,7 @@ public class SpeechBubbleComponent : MonoBehaviour, ISpeechBubblePlayback
     }
 
     public void SpeakParallelAt(
-        string text,
+        SpeechBubbleLine text,
         float duration,
         SpeechBubbleThemeSettings theme,
         Action onHidden,
@@ -177,7 +177,7 @@ public class SpeechBubbleComponent : MonoBehaviour, ISpeechBubblePlayback
     }
 
     public void SpeakParallelAt(
-        string text,
+        SpeechBubbleLine text,
         float duration,
         SpeechBubbleThemeSettings theme,
         Action onHidden,
@@ -204,7 +204,7 @@ public class SpeechBubbleComponent : MonoBehaviour, ISpeechBubblePlayback
     }
 
     public void SpeakParallelAnimatedAt(
-        string text,
+        SpeechBubbleLine text,
         float duration,
         SpeechBubbleThemeSettings theme,
         Action onHidden,
@@ -230,7 +230,7 @@ public class SpeechBubbleComponent : MonoBehaviour, ISpeechBubblePlayback
     }
 
     public void SpeakParallelAnimatedAt(
-        string text,
+        SpeechBubbleLine text,
         float duration,
         SpeechBubbleThemeSettings theme,
         Action onHidden,
@@ -256,7 +256,7 @@ public class SpeechBubbleComponent : MonoBehaviour, ISpeechBubblePlayback
     }
 
     public void SpeakWithOffsetDelta(
-        string text,
+        SpeechBubbleLine text,
         float duration,
         SpeechBubbleThemeSettings theme,
         Action onHidden,
@@ -275,7 +275,7 @@ public class SpeechBubbleComponent : MonoBehaviour, ISpeechBubblePlayback
     }
 
     public void SpeakWithPreSizedLayout(
-        string text,
+        SpeechBubbleLine text,
         float duration,
         SpeechBubbleThemeSettings theme,
         Action onHidden,
@@ -296,7 +296,7 @@ public class SpeechBubbleComponent : MonoBehaviour, ISpeechBubblePlayback
     }
 
     private void SpeakInternal(
-        string text,
+        SpeechBubbleLine line,
         float duration,
         SpeechBubbleThemeSettings theme,
         Action onHidden,
@@ -312,6 +312,7 @@ public class SpeechBubbleComponent : MonoBehaviour, ISpeechBubblePlayback
         bool allowParallel = false,
         Func<Quaternion> anchorRotationResolver = null)
     {
+        string text = line.Text;
         if (bubblePrefab == null ||
             string.IsNullOrWhiteSpace(text) ||
             anchorOverride == null && anchorPositionResolver == null && transform == null)
@@ -399,6 +400,8 @@ public class SpeechBubbleComponent : MonoBehaviour, ISpeechBubblePlayback
                     minTextHeight);
             }
         }
+
+        bubble.BindLocalizedLine(line.ResolveText, preSizeLayout, minTextWidth, maxTextWidth, minTextHeight);
 
         if (parallelBubbles.Count > 0)
             LayoutParallelBubbles();

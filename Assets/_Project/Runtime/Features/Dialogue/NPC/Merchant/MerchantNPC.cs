@@ -639,17 +639,17 @@ public sealed class MerchantNPC : MonoBehaviour
 
     private void SpeakFailure(MerchantPurchaseResultType resultType)
     {
-        string line = resultType switch
+        SpeechBubbleLine line = resultType switch
         {
-            MerchantPurchaseResultType.NotEnoughCurrency => GameText.Get("merchant.failure.currency", notEnoughCurrencySpeech),
-            MerchantPurchaseResultType.WeaponInventoryFull => GameText.Get("merchant.failure.inventory", inventoryFullSpeech),
-            MerchantPurchaseResultType.RelicInventoryFull => GameText.Get("merchant.failure.inventory", inventoryFullSpeech),
-            MerchantPurchaseResultType.ConsumableInventoryFull => GameText.Get("merchant.failure.inventory", inventoryFullSpeech),
+            MerchantPurchaseResultType.NotEnoughCurrency => new SpeechBubbleLine("merchant.failure.currency", notEnoughCurrencySpeech),
+            MerchantPurchaseResultType.WeaponInventoryFull => new SpeechBubbleLine("merchant.failure.inventory", inventoryFullSpeech),
+            MerchantPurchaseResultType.RelicInventoryFull => new SpeechBubbleLine("merchant.failure.inventory", inventoryFullSpeech),
+            MerchantPurchaseResultType.ConsumableInventoryFull => new SpeechBubbleLine("merchant.failure.inventory", inventoryFullSpeech),
             _ => string.Empty
         };
 
         ISpeechBubblePlayback bubblePlayback = ResolveSpeechBubble();
-        if (!string.IsNullOrWhiteSpace(line) && bubblePlayback != null)
+        if (!string.IsNullOrWhiteSpace(line.Text) && bubblePlayback != null)
             bubblePlayback.Speak(line);
     }
 
@@ -661,9 +661,9 @@ public sealed class MerchantNPC : MonoBehaviour
         var speech = PurchaseSuccessSpeeches[nextPurchaseSuccessSpeechIndex % PurchaseSuccessSpeeches.Length];
         nextPurchaseSuccessSpeechIndex++;
 
-        string line = GameText.Get(speech.Key, speech.Fallback);
+        var line = new SpeechBubbleLine(speech.Key, speech.Fallback);
         ISpeechBubblePlayback bubblePlayback = ResolveSpeechBubble();
-        if (!string.IsNullOrWhiteSpace(line) && bubblePlayback != null)
+        if (!string.IsNullOrWhiteSpace(line.Text) && bubblePlayback != null)
             bubblePlayback.Speak(line);
     }
 

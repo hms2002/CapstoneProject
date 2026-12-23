@@ -237,7 +237,7 @@ public sealed class EncyclopediaCreatureTab : MonoBehaviour
     {
         int portrait = EncyclopediaPortraitUtility.GetDefaultIndex(portraits);
         slot.Bind(index, title, portrait >= 0 ? portraits[portrait].sprite : null, true, GetAffection(npc), selected,
-            discovered, bossStyle);
+            discovered, bossStyle, npc);
     }
 
     private void RefreshDetail(bool resetDetail)

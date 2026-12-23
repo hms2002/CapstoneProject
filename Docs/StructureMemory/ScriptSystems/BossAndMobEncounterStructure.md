@@ -21,6 +21,12 @@ Bosses use an `Encounter -> Battle -> BattleEnd` flow. General mobs use `Populat
 - `DemonKingVisualTuningPreviewWindow` owns window state and cleanup. Its `.Patterns.cs` and `.Preview.cs` partials contain pattern controls/execution and preview rendering respectively; `DemonKingPatternPreviewDefinition.cs` contains the existing preview value/model types. Pattern classification uses actual ability types, including derived asset wrappers.
 - These are source organization boundaries, not additional runtime owners or a new inheritance hierarchy. Existing pattern and window cleanup entry points remain in effect.
 
+## Detached attack warnings
+
+- Core's `AttackTelegraphSpec` defaults to timed removal. Fixed warnings that have no retained handle keep that default. Use `WithManualRelease()` at spawn when an attack updates a detached view or owns the transition from tracking to lock-on. Duration still drives visual progress.
+- Gameplay keeps the `IAttackTelegraphHandle` per execution. Release at phase completion and in the iterator's `finally` on interruption. The sword's recall warnings live until `ResetRecallReadiness`. Hiding a view alone does not release ownership.
+- Presentation's `AttackTelegraphService` tracks both types for `ClearAll` and disable. `AttackTelegraphView` unregisters on release or destruction and validates its Unity lifetime before handling interface calls. Check this path for tracking failures in Heavy Slash, sword attacks or Dragon Alcohol Throw.
+
 ## Facing And Speech Ownership
 
 - Dragon, Witch, SlimeQueen and DemonKing target-facing uses a horizontal world-space dead zone of 0.2 on each side. Explicit pattern directions retain a small near-vertical guard; these are separate from attack aim and movement geometry.

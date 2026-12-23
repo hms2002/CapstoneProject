@@ -234,7 +234,7 @@ public class ItemDetailPanel : MonoBehaviour, IHoverView, IHoverPositionOffsetPr
                     {
                         ItemRarity.Common => GameText.Get("code.itemdetailpanel.5e1187a4f5", "<color=#FFFFFF>일반</color>"),
                         ItemRarity.Rare => GameText.Get("code.itemdetailpanel.a81c2cf5c9", "<color=#409CFF>희귀</color>"),
-                        ItemRarity.Epic => GameText.Get("code.itemdetailpanel.98049ba327", "<color=#FFFF00>전설</color>"),
+                        ItemRarity.Epic => GameText.Get("code.itemdetailpanel.98049ba327", "<color=#FFFF00>영웅</color>"),
                         _ => common.Kind.ToString()
                     }
                     : common.Kind.ToString();

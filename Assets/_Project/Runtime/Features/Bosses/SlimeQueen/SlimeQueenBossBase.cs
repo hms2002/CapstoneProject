@@ -171,7 +171,7 @@ public abstract class SlimeQueenBossBase : BossControllerBase, IIntentMovementSo
         Action onHidden = null,
         Vector3 bubbleOffsetDelta = default)
     {
-        if (!TryGetSlimeQueenSpeechLine(situation, out string line))
+        if (!TryGetSlimeQueenSpeechLine(situation, out SpeechBubbleLine line))
             return false;
 
         return TryShowSlimeQueenSpeechLine(
@@ -184,19 +184,19 @@ public abstract class SlimeQueenBossBase : BossControllerBase, IIntentMovementSo
 
     /// <summary>기존 string 호출부 호환용 출력 경로입니다. 테마는 데이터 기반 호출에서만 적용합니다.</summary>
     protected bool TryShowSlimeQueenSpeechLine(
-        string line,
+        SpeechBubbleLine line,
         float duration,
         Action onHidden = null,
         Vector3 bubbleOffsetDelta = default,
         bool useSpeechDataTheme = false)
     {
-        if (string.IsNullOrWhiteSpace(line))
+        if (string.IsNullOrWhiteSpace(line.Text))
             return false;
 
         ISpeechBubblePlayback speechBubble = ResolveSlimeQueenSpeechBubble();
         if (speechBubble == null)
         {
-            CapstoneDiagnostics.EditorOnlyLog.Log($"SlimeQueen Speech: {line}", this);
+            CapstoneDiagnostics.EditorOnlyLog.Log($"SlimeQueen Speech: {line.Text}", this);
             return false;
         }
 
@@ -214,14 +214,14 @@ public abstract class SlimeQueenBossBase : BossControllerBase, IIntentMovementSo
             speechBubble.HideActive();
     }
 
-    private bool TryGetSlimeQueenSpeechLine(BossSpeechSituationEnum situation, out string line)
+    private bool TryGetSlimeQueenSpeechLine(BossSpeechSituationEnum situation, out SpeechBubbleLine line)
     {
         line = string.Empty;
         if (slimeQueenSpeechData == null)
             return false;
 
-        line = slimeQueenSpeechData.GetLine(situation);
-        return !string.IsNullOrWhiteSpace(line);
+        line = slimeQueenSpeechData.SelectLine(situation);
+        return !string.IsNullOrWhiteSpace(line.Text);
     }
 
     private ISpeechBubblePlayback ResolveSlimeQueenSpeechBubble()

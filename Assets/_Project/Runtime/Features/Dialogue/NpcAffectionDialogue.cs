@@ -12,9 +12,11 @@ public sealed class NpcAffectionDialogueEntry
     public string requiredThemeId;
 }
 
-/// <summary>Reads run eligibility and selects authored ordinary-NPC Ink paths. Owns no progress.</summary>
+/// <summary>Reads affection limits and run eligibility, and selects ordinary-NPC Ink paths. Owns no progress.</summary>
 public static class NpcAffectionDialogue
 {
+    internal const int BossMaximumAffection = 5;
+
     public static int GetAffection(NPCData npc)
     {
         if (npc == null) return 0;
@@ -39,6 +41,9 @@ public static class NpcAffectionDialogue
 
     public static int GetMaximumAffection(NPCData npc)
     {
+        // Bosses unlock high-affection dialogue at five even when their last reward is earlier.
+        if (npc != null && npc.isBoss) return BossMaximumAffection;
+
         int maximum = 0;
         if (npc?.affectionRewards != null)
             foreach (var reward in npc.affectionRewards)

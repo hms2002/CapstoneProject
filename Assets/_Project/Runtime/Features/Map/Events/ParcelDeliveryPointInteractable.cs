@@ -69,7 +69,7 @@ public sealed class ParcelDeliveryPointInteractable : InteractableBase
             parcelCount);
         if (rewardedCount <= 0)
         {
-            WarningPopupPlayback.ShowMessage(GameText.Get("code.parceldeliverypointinteractable.4f412bd3b6", "Epic 유물 보상을 생성할 수 없어 소포를 배송하지 않았습니다."));
+            WarningPopupPlayback.ShowMessage(GameText.Get("code.parceldeliverypointinteractable.4f412bd3b6", "영웅 등급 유물 보상을 생성할 수 없어 소포를 배송하지 않았습니다."));
             return;
         }
 

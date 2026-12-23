@@ -71,6 +71,7 @@ public class ChestScreen : MonoBehaviour, IStackableUI, IMouseCursorDomainSource
     [SerializeField] private TMP_Text rerollCountLabel;
     [SerializeField, Tooltip("{0}=remaining, {1}=limit, {2}=used")]
     private string rerollCountFormat = "{0}";
+    private string rerollCountFormatOverride;
     [SerializeField] private KeyCode rerollHoldKey = KeyCode.Space;
     [SerializeField, Min(0.01f)] private float rerollHoldDuration = 1.5f;
     [SerializeField, Min(0.01f)] private float rerollCloseDuration = 0.18f;
@@ -198,7 +199,7 @@ public class ChestScreen : MonoBehaviour, IStackableUI, IMouseCursorDomainSource
 
     public void SetRerollCountFormat(string format)
     {
-        rerollCountFormat = format;
+        rerollCountFormatOverride = format ?? string.Empty;
         RefreshRerollUi();
     }
 
@@ -278,6 +279,7 @@ public class ChestScreen : MonoBehaviour, IStackableUI, IMouseCursorDomainSource
 
     private void Awake()
     {
+        LocalizeTmpFontEvent.FitWithinAuthoredSize(rerollCountLabel);
         if (confirmSelectionButton != null)
             confirmSelectionButton.onClick.AddListener(ConfirmSelection);
         CaptureCounterPose();
@@ -321,6 +323,7 @@ public class ChestScreen : MonoBehaviour, IStackableUI, IMouseCursorDomainSource
 
     private void OnEnable()
     {
+        UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocaleChanged += HandleLocaleChanged;
         MouseCursorService.EnsureInstance().SetDomain(this, MouseCursorDomain.Inventory, priority: 100);
         ResolveRerollHoldControls();
         SubscribeRerollHoldActionButton();
@@ -328,8 +331,18 @@ public class ChestScreen : MonoBehaviour, IStackableUI, IMouseCursorDomainSource
         RefreshRerollUi();
     }
 
+    private void HandleLocaleChanged(UnityEngine.Localization.Locale locale)
+    {
+        RefreshAcquisitionCounter();
+        ChestUIManager manager = ChestUIManager.Instance;
+        if (rerollCountLabel != null && manager != null)
+            rerollCountLabel.text = FormatRerollCount(manager.GetOpenedChestRemainingRefreshCount(),
+                manager.GetOpenedChestRefreshLimit(), manager.GetOpenedChestRefreshUsedCount());
+    }
+
     private void OnDisable()
     {
+        UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocaleChanged -= HandleLocaleChanged;
         guidedSelectionOwner = null;
         requiredSelectionOwner = null;
         requiredSelectionItem = null;
@@ -951,12 +964,13 @@ public class ChestScreen : MonoBehaviour, IStackableUI, IMouseCursorDomainSource
 
     private string FormatRerollCount(int remainingCount, int refreshLimit, int usedCount)
     {
-        if (string.IsNullOrWhiteSpace(rerollCountFormat))
+        string format = rerollCountFormatOverride ?? GameText.Get("chest.rerolls_remaining", rerollCountFormat);
+        if (string.IsNullOrWhiteSpace(format))
             return remainingCount.ToString();
 
         try
         {
-            return string.Format(rerollCountFormat, remainingCount, refreshLimit, usedCount);
+            return string.Format(format, remainingCount, refreshLimit, usedCount);
         }
         catch (FormatException)
         {

@@ -111,3 +111,11 @@ Settings follow-up (2026-10-08): KeyMapRow action captions have a single dynamic
 - PlayerStatSectionView의 기존 VerticalLayoutGroup이 행 폭을 제어하고, PlayerStatRowView의 horizontal ContentSizeFitter는 Unconstrained로 둔다. labelText만 한 줄 AutoSize를 사용하여 번역의 preferredWidth 때문에 행이 패널 밖으로 늘어나지 않게 한다. 값 필드 크기/계산은 그대로다. hover/도감의 WeaponDescriptionHint 라벨도 기존 칸에 맞춘다.
 - LocalizeTmpFontEvent는 font/fontSharedMaterial에 더해 TextMeshProUGUI CanvasRenderer의 texture override도 대상 material atlas로 갱신한다. RunTimerHUD의 Outline 설정으로 남은 이전 texture override가 정상 숫자를 엉뚱한 atlas 조각으로 그리는 문제를 막는다. 추가 fontMaterial 인스턴스/매 프레임 갱신은 도입하지 않는다.
 - 이 검수는 대표 화면 상태의 실제 렌더링 검사다. 마우스·패드 입력, 전체 무기/유물, 구매 실패, 전투/보스/사망/엔딩의 정상 플레이 통과와 동일하지 않다. 구체적인 결과/제한은 LocalizationCoverage와 결과 폴더 README를 확인한다.
+
+## 진행 중인 문구의 언어 전환 (2026-12-22)
+
+- 말풍선은 [SpeechBubbleLine](../../Assets/_Project/Runtime/Core/Presentation/Speech/ISpeechBubblePlayback.cs)에 최초 문구와 같은 줄을 다시 읽는 함수를 담는다. `BossSpeechData`와 `PlayerSpeechData`의 `SelectLine`은 무작위 선택을 한 번만 수행하고 자산 키를 유지한다. 여러 줄로 나뉜 특수 NPC 대사는 현재 줄 번호를 유지한다. 일반 문자열은 고정 문구로 표시한다.
+- [SpeechBubble](../../Assets/_Project/Runtime/UI/Dialogue/SpeechBubble/SpeechBubble.cs)은 활성 줄에 언어 변경 알림을 연결한다. 언어가 바뀌면 다음 `LateUpdate`에서 새 글꼴로 크기를 다시 계산하고 현재 줄 전체를 표시한다. 닫힘 시각과 완료 콜백은 유지한다. 풀에 반환할 때 줄과 언어 구독을 해제한다. 폰트 머티리얼 적용을 위한 기존 구독의 수명은 별도다.
+- 상태 효과의 이름과 기본 설명은 `AssetInventory.json`과 `GameTextAssetKeys.g.cs`의 필드 대응표를 사용한다. 강철의 수련과 꺼지지 않는 불은 `StatusApplyRequest.ResolveEffectText`로 현재 수치를 전달한다. `ActiveStatusEntry.ToHudEntry`가 표시할 때 `GameText.CachedFormat`이 현재 언어의 문구를 읽는다. 진행도가 바뀌면 새 요청의 수치로 교체한다.
+- 튜토리얼의 패배 문구, 장소와 버튼은 `GameOverPresentationRequest`의 일시적 키로 다시 읽는다. 명시적인 장소 키가 씬 이름에 따른 장소보다 우선한다. 보스 지름길은 생성 시 `isBossShortcut`을 지정한다. 인트로와 엔딩은 기존 `skipPromptRoot`의 직속 자식 `SkipGuideText`를 갱신하므로 계층을 바꿀 때 함께 확인한다.
+- [작업 기록](../SessionLogs/2026-12-22-CubeHood-full-game-localization.md)

@@ -103,12 +103,14 @@ public sealed class AbilityLogic_DragonAlcoholThrow : AbilityLogic
         }
 
         Vector3 impactPosition = ResolveTrackedImpactPosition(dragon);
-        IAttackTelegraphHandle impactView = SpawnImpactTelegraph(telegraphService, impactPosition, duration);
-        IAttackTelegraphHandle aimLineView = SpawnAimLineTelegraph(telegraphService, dragon, impactPosition, duration);
+        IAttackTelegraphHandle impactView = null;
+        IAttackTelegraphHandle aimLineView = null;
 
         float elapsed = 0f;
         try
         {
+            impactView = SpawnImpactTelegraph(telegraphService, impactPosition, duration);
+            aimLineView = SpawnAimLineTelegraph(telegraphService, dragon, impactPosition, duration);
             while (elapsed < duration)
             {
                 if (IsAbilityCancelled(spec))
@@ -128,8 +130,8 @@ public sealed class AbilityLogic_DragonAlcoholThrow : AbilityLogic
         }
         finally
         {
-            impactView?.HideImmediate();
-            aimLineView?.HideImmediate();
+            impactView?.Release();
+            aimLineView?.Release();
         }
     }
 
@@ -160,7 +162,7 @@ public sealed class AbilityLogic_DragonAlcoholThrow : AbilityLogic
             impactTelegraphStyle);
 
         spec = AttackTelegraphSpecUtility.WithThinWarningOutline(spec);
-        return telegraphService.SpawnDetachedView(spec);
+        return telegraphService.SpawnDetachedView(spec.WithManualRelease());
     }
 
     private void UpdateImpactTelegraph(IAttackTelegraphHandle view, Vector3 impactPosition, float duration)
@@ -186,7 +188,7 @@ public sealed class AbilityLogic_DragonAlcoholThrow : AbilityLogic
         if (telegraphService == null)
             return null;
 
-        return telegraphService.SpawnDetachedView(CreateAimLineSpec(dragon, impactPosition, duration));
+        return telegraphService.SpawnDetachedView(CreateAimLineSpec(dragon, impactPosition, duration).WithManualRelease());
     }
 
     private void UpdateAimLineTelegraph(

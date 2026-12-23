@@ -433,7 +433,7 @@ public abstract class AbilityLogic_DemonKingBase : AbilityLogic
             duration,
             style != null ? style : demon.DefaultWarningStyle);
         return demon.GetTelegraphService()?.SpawnDetachedView(
-            AttackTelegraphSpecUtility.WithThinWarningOutline(spec));
+            AttackTelegraphSpecUtility.WithThinWarningOutline(spec).WithManualRelease());
     }
 
     protected static void UpdateSectorWarning(
@@ -788,7 +788,7 @@ public abstract class AbilityLogic_DemonKingBase : AbilityLogic
             style != null ? style : demon.DefaultWarningStyle);
 
         return demon.GetTelegraphService()?.SpawnDetachedView(
-            AttackTelegraphSpecUtility.WithThinWarningOutline(spec));
+            AttackTelegraphSpecUtility.WithThinWarningOutline(spec).WithManualRelease());
     }
 
     protected static void UpdateLineWarning(
@@ -974,7 +974,8 @@ public abstract class AbilityLogic_DemonKingBase : AbilityLogic
         DemonKingController demon,
         LineArea line,
         float duration,
-        bool applyAdditionalWallClipping = true)
+        bool applyAdditionalWallClipping = true,
+        bool manualRelease = false)
     {
         AttackTelegraphSpec spec = AttackTelegraphSpec.CreateRectangle(
             line.Center,
@@ -982,6 +983,9 @@ public abstract class AbilityLogic_DemonKingBase : AbilityLogic
             line.RotationDeg,
             duration,
             demon.DefaultWarningStyle);
+
+        if (manualRelease)
+            spec = spec.WithManualRelease();
 
         return demon.GetTelegraphService()?.SpawnDetachedView(
             applyAdditionalWallClipping

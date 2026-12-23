@@ -16,7 +16,6 @@
 
 - [포션 PNG](28-potion.png)
 - [레이어가 있는 Aseprite 원본](28-potion.aseprite)
-- [PNG·원본 ZIP](option28-potion.zip)
 - [원문·출처·배치 정보](content-spec.json)
 - [무기·유물 28번 수정안](../revision-11-option28-icon-grid/28-pair.png)
 

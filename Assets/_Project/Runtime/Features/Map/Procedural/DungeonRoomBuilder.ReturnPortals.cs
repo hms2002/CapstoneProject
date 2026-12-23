@@ -199,7 +199,7 @@ public sealed partial class DungeonRoomBuilder
             ValidateBossLanding, landingCandidates);
         bossShortcut = Instantiate(bossShortcutPrefab, portalPosition, floorTilemap.transform.rotation, generatedReturnRoot);
         bossShortcut.name = "StartToBossPortal";
-        bossShortcut.Configure(bossShortcutTravel, boss.PlacementId, null, true, RoomSocketDirection.Up);
+        bossShortcut.Configure(bossShortcutTravel, boss.PlacementId, null, true, RoomSocketDirection.Up, isBossShortcut: true);
     }
 
     private bool TryChooseShortcutFloor(List<Vector2Int> cells, Vector3 desired, out Vector3 chosen)

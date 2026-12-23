@@ -58,9 +58,9 @@ internal static class SpiriEncounterDialogueAuthoring
         AddEntry(entries, "홍련의 한계선 소지", "SPIRI_CRIMSON_BOUNDARY", 800,
             MetBoss(), Item(BossEncounterDialogueConditionType.PlayerHasWeapon, CrimsonBoundaryWeaponId));
         AddEntry(entries, "스피리 이전 승리", "SPIRI_PREVIOUS_VICTORY", 700,
-            MetBoss(), Int(BossEncounterDialogueConditionType.BossDefeatCount, BossDialogueComparison.GreaterOrEqual, 1));
+            MetBoss(), LastOutcome(BossDialogueOutcome.PlayerDefeat));
         AddEntry(entries, "스피리 이전 패배", "SPIRI_PREVIOUS_DEFEAT", 650,
-            MetBoss(), Int(BossEncounterDialogueConditionType.BossVictoryCount, BossDialogueComparison.GreaterOrEqual, 1));
+            MetBoss(), LastOutcome(BossDialogueOutcome.PlayerVictory));
         AddEntry(entries, "가방 가득 참", "SPIRI_BACKPACK_FULL", 600,
             MetBoss(), Bool(BossEncounterDialogueConditionType.BackpackIsFull, true));
         AddEntry(entries, "스피리 호감도 높음", "SPIRI_HIGH_AFFECTION", 500,
@@ -94,6 +94,7 @@ internal static class SpiriEncounterDialogueAuthoring
             property.FindPropertyRelative("comparison").enumValueIndex = (int)condition.Comparison;
             property.FindPropertyRelative("expectedBool").boolValue = condition.ExpectedBool;
             property.FindPropertyRelative("intValue").intValue = condition.IntValue;
+            property.FindPropertyRelative("lastBossEncounterOutcome").enumValueIndex = (int)condition.LastOutcome;
             property.FindPropertyRelative("floatValue").floatValue = condition.FloatValue;
             property.FindPropertyRelative("stringValue").stringValue = condition.StringValue ?? string.Empty;
             property.FindPropertyRelative("attribute").objectReferenceValue = condition.Attribute;
@@ -102,6 +103,9 @@ internal static class SpiriEncounterDialogueAuthoring
     }
 
     private static ConditionSpec MetBoss() => Bool(BossEncounterDialogueConditionType.HasMetBoss, true);
+
+    private static ConditionSpec LastOutcome(BossDialogueOutcome outcome) =>
+        new ConditionSpec(BossEncounterDialogueConditionType.LastBossEncounterOutcome, BossDialogueComparison.Equal, true, 0, 0f, null, null, null, outcome);
 
     private static ConditionSpec Bool(BossEncounterDialogueConditionType type, bool value) =>
         new ConditionSpec(type, BossDialogueComparison.Equal, value, 0, 0f, null, null, null);
@@ -120,7 +124,7 @@ internal static class SpiriEncounterDialogueAuthoring
 
     private readonly struct ConditionSpec
     {
-        public ConditionSpec(BossEncounterDialogueConditionType type, BossDialogueComparison comparison, bool expectedBool, int intValue, float floatValue, string stringValue, AttributeDefinition attribute, AttributeDefinition maxAttribute)
+        public ConditionSpec(BossEncounterDialogueConditionType type, BossDialogueComparison comparison, bool expectedBool, int intValue, float floatValue, string stringValue, AttributeDefinition attribute, AttributeDefinition maxAttribute, BossDialogueOutcome lastOutcome = BossDialogueOutcome.None)
         {
             Type = type;
             Comparison = comparison;
@@ -130,6 +134,7 @@ internal static class SpiriEncounterDialogueAuthoring
             StringValue = stringValue;
             Attribute = attribute;
             MaxAttribute = maxAttribute;
+            LastOutcome = lastOutcome;
         }
 
         public BossEncounterDialogueConditionType Type { get; }
@@ -140,5 +145,6 @@ internal static class SpiriEncounterDialogueAuthoring
         public string StringValue { get; }
         public AttributeDefinition Attribute { get; }
         public AttributeDefinition MaxAttribute { get; }
+        public BossDialogueOutcome LastOutcome { get; }
     }
 }

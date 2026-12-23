@@ -8799,6 +8799,90 @@ MonoBehaviour:
     m_Key: hub.intro.opening_speech
     m_Metadata:
       m_Items: []
+  - m_Id: 29098027265540096
+    m_Key: dialogue.tutorialdarklordscript1.demon_lord_reply
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29098027387174912
+    m_Key: dialogue.buffyeventdialogue.training_after.done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29098027387174913
+    m_Key: dialogue.buffyeventdialogue.training_after.rest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29166478029996032
+    m_Key: interaction.dungeonreturnportal.boss_shortcut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29166478113882112
+    m_Key: chest.rerolls_remaining
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29166478113882113
+    m_Key: cinematic.hold_to_skip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29166478113882114
+    m_Key: units.days.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29166478113882115
+    m_Key: asset.a75ccb9fc02271c44a88db95081b678d.nameText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29166478113882116
+    m_Key: asset.a75ccb9fc02271c44a88db95081b678d.effectText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29166478113882117
+    m_Key: asset.1a9f31dc689b427f96f32e953efb0234.nameText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29166478113882118
+    m_Key: asset.1a9f31dc689b427f96f32e953efb0234.effectText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29166478113882119
+    m_Key: asset.b7ac0f2e281a44768c35210163fd6ab8.nameText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29166478113882120
+    m_Key: asset.b7ac0f2e281a44768c35210163fd6ab8.effectText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29166478113882121
+    m_Key: asset.c57c37e9135f4d0a822db261f4308cf6.nameText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29166478113882122
+    m_Key: asset.c57c37e9135f4d0a822db261f4308cf6.effectText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29166478113882123
+    m_Key: asset.dc351a27d1c640ef84aa7c623cc433dc.nameText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29166478113882124
+    m_Key: asset.dc351a27d1c640ef84aa7c623cc433dc.effectText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29166478113882125
+    m_Key: asset.9092358c70c54959be1b20e48846a731.nameText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29166478113882126
+    m_Key: asset.9092358c70c54959be1b20e48846a731.effectText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29166478113882127
+    m_Key: asset.556fec5778c845dbb26c9c22753d64e8.nameText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29166478113882128
+    m_Key: asset.556fec5778c845dbb26c9c22753d64e8.effectText
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -365,7 +365,7 @@ public sealed class HubIntroAfterDarkLordSequence : MonoBehaviour
         if (bubblePlayback == null)
             return;
 
-        string line = GameText.Get("hub.intro.opening_speech", openingSpeechText);
+        var line = new SpeechBubbleLine("hub.intro.opening_speech", openingSpeechText);
         if (preSizeOpeningSpeechBubbleBeforeTyping)
         {
             float minWidth = Mathf.Max(1f, openingSpeechBubbleMinTextWidth);

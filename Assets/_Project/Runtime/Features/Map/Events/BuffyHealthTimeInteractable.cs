@@ -118,7 +118,7 @@ public sealed class BuffyHealthTimeInteractable : InteractableBase
 
         if (RunMapEventProgress.IsEventCompleted(RunSessionStore.Data, EventId))
         {
-            ShowSpeech(GameText.Get("code.buffyhealthtimeinteractable.2798127a16", "오늘의 운동은 이미 끝났어. 다음에도 건강하게 만나자!"));
+            ShowSpeech(new SpeechBubbleLine("code.buffyhealthtimeinteractable.2798127a16", "오늘의 운동은 이미 끝났어. 다음에도 건강하게 만나자!"));
             return;
         }
 
@@ -199,7 +199,7 @@ public sealed class BuffyHealthTimeInteractable : InteractableBase
         int requiredExperience = levelProgressionConfig.GetRequiredExperience(state.level);
         if (requiredExperience <= 0)
         {
-            ShowSpeech(GameText.Get("code.buffyhealthtimeinteractable.54af791c6b", "그건 안해도 되겠는데? 다른 운동을 해봐."));
+            ShowSpeech(new SpeechBubbleLine("code.buffyhealthtimeinteractable.54af791c6b", "그건 안해도 되겠는데? 다른 운동을 해봐."));
             return false;
         }
 
@@ -278,7 +278,7 @@ public sealed class BuffyHealthTimeInteractable : InteractableBase
         gameObject.SetActive(false);
     }
 
-    private void ShowSpeech(string message)
+    private void ShowSpeech(SpeechBubbleLine message)
     {
         speech?.Speak(message, 4f);
     }

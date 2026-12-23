@@ -24,6 +24,7 @@ public struct GameOverPresentationRequest
     public string CauseNameKey; // Transient display context; not save data.
     public float RemainingSeconds;
     public string LocationName;
+    public string LocationNameKey;
     public string LocationSceneName; // Keep scene identity for locale refresh.
     public string HubSceneName;
     public Transform PlayerTransform;
@@ -31,7 +32,9 @@ public struct GameOverPresentationRequest
     public RunEndReason EndRunReason;
     public bool UseSceneTransitionService;
     public string ReturnButtonLabel;
+    public string ReturnButtonLabelKey;
     public string MessageTextOverride;
+    public string MessageTextOverrideKey;
     public bool HideTimeText;
     public bool IsVictory;
     public int MagicStoneRewardAmount;

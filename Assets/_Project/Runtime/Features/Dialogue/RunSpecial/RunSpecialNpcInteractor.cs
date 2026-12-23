@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 [DisallowMultipleComponent]
@@ -393,14 +394,13 @@ public sealed class RunSpecialNpcInteractor : InteractableBase, INpcRoomIntroduc
         for (int i = 0; i < lines.Length; i++)
         {
             RunSpecialNpcLine line = lines[i];
-            string lineText = ResolveLineText(line, context);
-            if (string.IsNullOrWhiteSpace(lineText))
-                continue;
-
-            foreach (string lineSegment in EnumerateLineSegments(lineText))
+            for (int segment = 0; isFlowActive; segment++)
             {
-                if (!isFlowActive)
-                    yield break;
+                int index = segment;
+                var lineSegment = new SpeechBubbleLine(() =>
+                    EnumerateLineSegments(ResolveLineText(line, context)).ElementAtOrDefault(index));
+                if (string.IsNullOrWhiteSpace(lineSegment.Text))
+                    break;
 
                 bool hidden = false;
                 float duration = Mathf.Max(0.05f, line.Duration);
@@ -429,7 +429,7 @@ public sealed class RunSpecialNpcInteractor : InteractableBase, INpcRoomIntroduc
         }
     }
 
-    private void SpeakLine(RunSpecialNpcLine line, string lineText, float duration, System.Action onHidden)
+    private void SpeakLine(RunSpecialNpcLine line, SpeechBubbleLine lineText, float duration, System.Action onHidden)
     {
         ISpeechBubblePlayback bubblePlayback = ResolveSpeechBubble();
         if (bubblePlayback == null)

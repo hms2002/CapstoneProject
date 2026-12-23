@@ -384,16 +384,17 @@ public class DialogueView : MonoBehaviour
         ResetDialogueEffectToHiddenIdle();
     }
 
-    public void ShowUI(bool isBoss, Action onComplete = null)
+    public void ShowUI(bool isBoss, Action onComplete = null, NPCData npc = null)
     {
         CompleteOpeningHeaderReveal();
         openingHeaderRevealPending = true;
-        openingHeartRevealPending = ResolveAffectionUI() != null;
+        int heartCount = NpcAffectionDialogue.GetMaximumAffection(npc);
+        openingHeartRevealPending = heartCount > 0 && ResolveAffectionUI() != null;
         if (nameText != null)
             nameText.maxVisibleCharacters = 0;
 
         if (openingHeartRevealPending)
-            affectionUI.PrepareOpeningReveal();
+            affectionUI.PrepareOpeningReveal(heartCount);
 
         isUiVisible = true;
         isUiClosing = false;
@@ -432,7 +433,7 @@ public class DialogueView : MonoBehaviour
             PlayGroupOpen(dialogueUpperFrameGroup, dialogueUpperFramePresentation, CompleteAnimation);
         }
 
-        if (affectionGroup != null)
+        if (heartCount > 0 && affectionGroup != null)
         {
             if (IsAffectionNestedInTextBox())
                 SnapGroupOpen(affectionGroup, affectionPresentation);

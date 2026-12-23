@@ -337,7 +337,7 @@ public sealed class EgoSwordActor : MonoBehaviour
         state = SwordState.Held;
         flyingSpeed = 0f;
         remainingBounces = 0;
-        transform.SetParent(owner != null ? owner.transform : null, true);
+        // The owner is being destroyed. Leave the planted sword in its scene for unload.
         transform.rotation = Quaternion.identity;
 
         if (gameObject.activeSelf)
@@ -433,8 +433,8 @@ public sealed class EgoSwordActor : MonoBehaviour
         recallWarningStart = (Vector2)transform.position + Vector2.up * Mathf.Max(0f, recallLiftHeight);
         recallWarningDuration = EstimateRecallTimeoutSeconds(speed);
         IAttackTelegraphPresenter telegraph = owner != null ? owner.GetTelegraphService() : null;
-        recallPathWarning = telegraph?.SpawnDetachedView(CreateRecallPathWarning());
-        recallArrivalWarning = telegraph?.SpawnDetachedView(CreateRecallArrivalWarning());
+        recallPathWarning = telegraph?.SpawnDetachedView(CreateRecallPathWarning().WithManualRelease());
+        recallArrivalWarning = telegraph?.SpawnDetachedView(CreateRecallArrivalWarning().WithManualRelease());
         PlayRecallAuraStartup();
         StartRecallLiftMotion();
     }
@@ -1348,7 +1348,7 @@ public sealed class EgoSwordActor : MonoBehaviour
                     owner,
                     groundTarget,
                     verticalStrikeDiameter,
-                    warningDuration)));
+                    warningDuration)).WithManualRelease());
 
         try
         {
@@ -1395,6 +1395,7 @@ public sealed class EgoSwordActor : MonoBehaviour
         }
         finally
         {
+            warning?.Release();
             StopAfterimage();
             StopVerticalAuraAnimation();
         }

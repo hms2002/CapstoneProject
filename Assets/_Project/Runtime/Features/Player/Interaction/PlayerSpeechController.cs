@@ -36,15 +36,15 @@ public sealed class PlayerSpeechController : MonoBehaviour
             return;
         }
 
-        string line = speechData.GetLine(situation);
-        if (!string.IsNullOrEmpty(line))
+        SpeechBubbleLine line = speechData.SelectLine(situation);
+        if (!string.IsNullOrEmpty(line.Text))
             bubblePlayback.Speak(line, duration, speechData.BubbleTheme);
     }
 
     /// <summary>Shows an authored one-off line using the player's existing bubble and theme.</summary>
-    public void SpeakLine(string line, float duration = 2f)
+    public void SpeakLine(SpeechBubbleLine line, float duration = 2f)
     {
-        if (string.IsNullOrWhiteSpace(line)) return;
+        if (string.IsNullOrWhiteSpace(line.Text)) return;
         ResolveSpeechBubble();
         if (speechBubble is ISpeechBubblePlayback playback)
             playback.Speak(line, duration, speechData != null ? speechData.BubbleTheme : null);

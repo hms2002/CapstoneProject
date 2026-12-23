@@ -4,6 +4,7 @@ using CapstoneAudio;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Localization.Components;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using UnityGAS;
@@ -113,6 +114,7 @@ public sealed class GameOverPresentationController : MonoBehaviour
     private bool hasCapturedDefaultTimeTextActive;
     private bool hasCapturedDefaultTitleText;
     private string defaultReturnButtonLabel;
+    private LocalizeStringEvent returnButtonLocalization;
     private bool defaultTimeTextActive;
     private TMP_Text titleText;
     private string defaultTitleText;
@@ -226,6 +228,8 @@ public sealed class GameOverPresentationController : MonoBehaviour
     private void Awake()
     {
         ResolveReferences();
+        LocalizeTmpFontEvent.FitWithinAuthoredSize(messageText);
+        LocalizeTmpFontEvent.FitWithinAuthoredSize(locationText);
         CaptureAuthoredReturnPose();
         BindReturnButton();
         CaptureDefaultReturnButtonLabel();
@@ -1374,11 +1378,11 @@ public sealed class GameOverPresentationController : MonoBehaviour
 
         if (messageText != null)
         {
-            messageText.text = request.IsVictory
-                ? GameText.Get("gameover.victory.message", request.MessageTextOverride)
-                : string.IsNullOrWhiteSpace(request.MessageTextOverride)
+            string message = GameText.Get(request.IsVictory ? "gameover.victory.message" : request.MessageTextOverrideKey,
+                request.MessageTextOverride);
+            messageText.text = !request.IsVictory && string.IsNullOrWhiteSpace(message)
                 ? BuildDeathMessage(request)
-                : request.MessageTextOverride;
+                : message;
         }
 
         ApplyTimeText(request);
@@ -1393,7 +1397,9 @@ public sealed class GameOverPresentationController : MonoBehaviour
 
         if (locationText != null)
         {
-            string location = string.IsNullOrWhiteSpace(request.LocationSceneName) ? request.LocationName
+            string location = !string.IsNullOrEmpty(request.LocationNameKey)
+                ? GameText.Get(request.LocationNameKey, request.LocationName)
+                : string.IsNullOrWhiteSpace(request.LocationSceneName) ? request.LocationName
                 : GameOverPresentationRequest.ResolveLocationName(request.LocationSceneName);
             locationText.text = string.Format(GameText.Get("gameover.location", LocationTextFormat), location);
             return;
@@ -1476,7 +1482,11 @@ public sealed class GameOverPresentationController : MonoBehaviour
         if (hasCapturedDefaultReturnButtonLabel || returnButtonLabelText == null)
             return;
 
-        defaultReturnButtonLabel = returnButtonLabelText.text;
+        // Keep the prefab's live translation instead of caching the language shown at Awake.
+        if (returnButtonLabelText.TryGetComponent(out LocalizeStringEvent binding) && binding.enabled)
+            returnButtonLocalization = binding;
+        else
+            defaultReturnButtonLabel = returnButtonLabelText.text;
         hasCapturedDefaultReturnButtonLabel = true;
     }
 
@@ -1487,9 +1497,17 @@ public sealed class GameOverPresentationController : MonoBehaviour
 
         CaptureDefaultReturnButtonLabel();
 
-        returnButtonLabelText.text = string.IsNullOrWhiteSpace(request.ReturnButtonLabel)
-            ? defaultReturnButtonLabel
-            : request.ReturnButtonLabel;
+        string label = GameText.Get(request.ReturnButtonLabelKey, request.ReturnButtonLabel);
+        if (string.IsNullOrWhiteSpace(label))
+        {
+            RestoreDefaultReturnButtonLabel();
+            return;
+        }
+
+        // The tutorial's "Fall" label must survive late localization callbacks.
+        if (returnButtonLocalization != null)
+            returnButtonLocalization.enabled = false;
+        returnButtonLabelText.text = label;
     }
 
     private void RestoreDefaultReturnButtonLabel()
@@ -1497,7 +1515,10 @@ public sealed class GameOverPresentationController : MonoBehaviour
         if (!hasCapturedDefaultReturnButtonLabel || returnButtonLabelText == null)
             return;
 
-        returnButtonLabelText.text = defaultReturnButtonLabel;
+        if (returnButtonLocalization != null)
+            returnButtonLocalization.enabled = true;
+        else
+            returnButtonLabelText.text = defaultReturnButtonLabel;
     }
 
     private string BuildDeathMessage(GameOverPresentationRequest request)

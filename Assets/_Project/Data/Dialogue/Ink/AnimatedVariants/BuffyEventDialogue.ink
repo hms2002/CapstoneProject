@@ -44,3 +44,11 @@
 [camera cue] # feature: buffy_training_camera # presentation_only
 자, 당장 몸부터 움직여. 실시! # loc:dialogue.buffyeventdialogue.training_first_intro.start
 -> END
+
+=== training_after ===
+# speaker: 4102
+# face: 4102: Normal
+# anim: normal
+하하! 오늘 훈련은 여기까지다! # loc:dialogue.buffyeventdialogue.training_after.done
+근육도 쉬어야 더 강해지는 법이지! # loc:dialogue.buffyeventdialogue.training_after.rest
+-> END

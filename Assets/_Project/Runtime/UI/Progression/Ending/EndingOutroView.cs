@@ -65,6 +65,26 @@ public sealed class EndingOutroView : MonoBehaviour, IEndingOutroView
         }
     }
 
+    private void OnEnable()
+    {
+        UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocaleChanged += HandleLocaleChanged;
+    }
+
+    private void OnDisable()
+    {
+        UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocaleChanged -= HandleLocaleChanged;
+    }
+
+    private void HandleLocaleChanged(UnityEngine.Localization.Locale locale) => RefreshSkipGuide();
+
+    private void RefreshSkipGuide()
+    {
+        if (skipPromptRoot == null) return;
+        Transform guide = skipPromptRoot.transform.Find("SkipGuideText");
+        if (guide != null && guide.TryGetComponent(out TMP_Text label))
+            label.text = GameText.Get("cinematic.hold_to_skip", "를 길게 눌러 스킵");
+    }
+
     private void Awake()
     {
         ResolveReferences();
@@ -103,6 +123,7 @@ public sealed class EndingOutroView : MonoBehaviour, IEndingOutroView
         if (skipPromptRoot != null)
             skipPromptRoot.SetActive(true);
 
+        RefreshSkipGuide();
         SetSkipPromptAlpha(0f);
         SetSkipFill(0f);
         SetText(string.Empty);

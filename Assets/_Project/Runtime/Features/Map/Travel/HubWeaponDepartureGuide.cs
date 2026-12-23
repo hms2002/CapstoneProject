@@ -47,7 +47,7 @@ public sealed class HubWeaponDepartureGuide : MonoBehaviour
         {
             int lineIndex = Random.Range(0, lines.Length);
             player.Transform.GetComponent<PlayerSpeechController>()?.SpeakLine(
-                GameText.Get("hub.weapon_required." + lineIndex, lines[lineIndex]), displaySeconds);
+                new SpeechBubbleLine("hub.weapon_required." + lineIndex, lines[lineIndex]), displaySeconds);
         }
         RefreshTarget();
         ShowArrowIfAvailable();

@@ -26,6 +26,24 @@ public static class GameText
     public static string Format(string key, string authoredFormat, params object[] values) =>
         string.Format(Get(key, authoredFormat), values);
 
+    // Long-lived HUD effects keep their numbers until the next gameplay update.
+    // Read the current template on display, formatting only when that template changes.
+    public static System.Func<string> CachedFormat(string key, string authoredFormat, params object[] values)
+    {
+        string previousFormat = null;
+        string text = null;
+        return () =>
+        {
+            string format = Get(key, authoredFormat);
+            if (format != previousFormat)
+            {
+                text = string.Format(format, values);
+                previousFormat = format;
+            }
+            return text;
+        };
+    }
+
     public static string Get(string key, string authoredFallback)
     {
         if (string.IsNullOrEmpty(key) || !LocalizationSettings.InitializationOperation.IsDone)

@@ -8,13 +8,12 @@ public sealed class DungeonReturnPortal : InteractableBase
     [SerializeField] private DungeonReturnPortalView view;
     [SerializeField] private Transform promptAnchor;
     [SerializeField] private string prompt = "시작 방으로 돌아가기";
-    [SerializeField] private bool isBossShortcut;
-    internal bool IsBossShortcut => isBossShortcut;
     [SerializeField, Min(0f)] private float encounterHideSeconds = 0.2f;
     private DungeonReturnTravel travel;
     private MonsterSpawnRoomGroup group;
     private Collider2D interaction;
     private bool entryUnlock;
+    private bool isBossShortcut;
     private bool visited;
     private bool revealed;
     private float clearSince = -1f;
@@ -27,9 +26,10 @@ public sealed class DungeonReturnPortal : InteractableBase
     private bool EncounterReady => group == null || (group.RoomWavesCompleted && !EncounterBusy);
 
     public void Configure(DungeonReturnTravel owner, int roomId, MonsterSpawnRoomGroup roomGroup,
-        bool revealOnEntry, RoomSocketDirection wallDirection)
+        bool revealOnEntry, RoomSocketDirection wallDirection, bool isBossShortcut = false)
     {
         travel = owner; RoomPlacementId = roomId; group = roomGroup; entryUnlock = revealOnEntry;
+        this.isBossShortcut = isBossShortcut;
         interaction = GetComponent<Collider2D>();
         if (interaction is CapsuleCollider2D capsule)
         {
@@ -106,9 +106,9 @@ public sealed class DungeonReturnPortal : InteractableBase
         if (CanInteract(player)) travel.TryTravel(this, player);
     }
     public override InteractState GetInteractType() => InteractState.Idle;
-    public override string GetInteractDescription() => isBossShortcut
-        ? GameText.Get("interaction.dungeonbossshortcut.prompt", prompt)
-        : GameText.Get("interaction.dungeonreturnportal.prompt", prompt);
+    public override string GetInteractDescription() => GameText.Get(
+        isBossShortcut ? "interaction.dungeonreturnportal.boss_shortcut" : "interaction.dungeonreturnportal.prompt",
+        prompt);
     public override Transform GetPromptAnchor() => promptAnchor != null ? promptAnchor : transform;
 
 #if UNITY_EDITOR

@@ -101,7 +101,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 46294662811657
-    m_Localized: Demon Lord, the Slayer
+    m_Localized: The Demon Lord showed you just how outmatched you were.
     m_Metadata:
       m_Items: []
   - m_Id: 46294662811658
@@ -881,7 +881,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 46294704754688
-    m_Localized: <color=#FFFF00>Legendary</color>
+    m_Localized: <color=#FFFF00>Epic</color>
     m_Metadata:
       m_Items: []
   - m_Id: 46294704754689
@@ -908,8 +908,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 46294704754694
-    m_Localized: "\u25CF [[\uD654\uC0C1]] {{pos:+{1:0}%}} per {{val:{0} stacks}}
-      of [[\uD654\uC0C1 \uD53C\uD574]] on the target\r\n\u25CF Up to {{val:{2:0}%}}"
+    m_Localized: "\u25CF [[\uD654\uC0C1 \uD53C\uD574]] {{pos:+{1:0}%}} per {{val:{0}
+      stacks}} of [[\uD654\uC0C1]] on the target\r\n\u25CF Up to {{val:{2:0}%}}"
     m_Metadata:
       m_Items: []
   - m_Id: 46294704754695
@@ -4148,7 +4148,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 50606277300225
-    m_Localized: Deads' Skeleton
+    m_Localized: Restless Skeleton
     m_Metadata:
       m_Items: []
   - m_Id: 50606277300226
@@ -5251,12 +5251,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 53708296458243
-    m_Localized: "\u201CIt is too soon. Explore the castle further and earn the officers'
-      recognition.\u201D"
+    m_Localized: "\u201CIt is too soon. Explore the castle further and earn the respect
+      of the commanders.\u201D"
     m_Metadata:
       m_Items: []
   - m_Id: 53708296458244
-    m_Localized: Our officers can be found in each of the three regions.
+    m_Localized: "You\u2019ll find one of our commanders in each of the three regions."
     m_Metadata:
       m_Items: []
   - m_Id: 53708296458245
@@ -6114,7 +6114,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 57923739750407
-    m_Localized: About {remaining_runs} remain.
+    m_Localized: About {remaining_runs} left.
     m_Metadata:
       m_Items: []
   - m_Id: 57923739750408
@@ -6414,7 +6414,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 57923743944730
-    m_Localized: Deads' Skeleton
+    m_Localized: Restless Skeleton
     m_Metadata:
       m_Items: []
   - m_Id: 57923743944731
@@ -7177,31 +7177,31 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 139235326595084
-    m_Localized: When taking damage,
+    m_Localized: When taking damage
     m_Metadata:
       m_Items: []
   - m_Id: 139235326595085
-    m_Localized: On defeating an enemy,
+    m_Localized: On defeating an enemy
     m_Metadata:
       m_Items: []
   - m_Id: 139235326595086
-    m_Localized: On defeating an enemy,
+    m_Localized: On defeating an enemy
     m_Metadata:
       m_Items: []
   - m_Id: 139235326595087
-    m_Localized: When taking damage,
+    m_Localized: When taking damage
     m_Metadata:
       m_Items: []
   - m_Id: 139235326595088
-    m_Localized: When taking damage,
+    m_Localized: When taking damage
     m_Metadata:
       m_Items: []
   - m_Id: 139235326595089
-    m_Localized: On defeating an enemy,
+    m_Localized: On defeating an enemy
     m_Metadata:
       m_Items: []
   - m_Id: 139235326595090
-    m_Localized: When taking damage,
+    m_Localized: When taking damage
     m_Metadata:
       m_Items: []
   - m_Id: 139235326595091
@@ -8032,8 +8032,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6017158875430912
-    m_Localized: Oh~! The hero is here? Perfect timing! The sand up there is scraping
-      the bottom~. Let's finish before it all runs out!
+    m_Localized: Ooh~! The hero's here? Perfect timing! We're down to the last few
+      grains of sand~! Let's wrap this up before time runs out!
     m_Metadata:
       m_Items: []
   - m_Id: 6017158967705600
@@ -8128,12 +8128,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6714699656970240
-    m_Localized: Oh, right. I'm running an errand for the Demon Lord~. They told
-      me to clear away every empty keg!
+    m_Localized: Oh, right. I'm running an errand for the Demon Lord~. She told me
+      to clear out all the empty kegs!
     m_Metadata:
       m_Items: []
   - m_Id: 6714699740856320
-    m_Localized: They told me to clear away every empty keg!
+    m_Localized: She told me to clear out all the empty kegs!
     m_Metadata:
       m_Items: []
   - m_Id: 6714699740856321
@@ -9154,7 +9154,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 11828984599003136
-    m_Localized: An orbiting familiar fires strongly homing projectiles at enemies.
+    m_Localized: A familiar orbits you, firing powerful homing shots at enemies.
     m_Metadata:
       m_Items: []
   - m_Id: 11828984599003137
@@ -9351,6 +9351,102 @@ MonoBehaviour:
   - m_Id: 20419912339275777
     m_Localized: Hey, comfy as that floor might be, it's time to get up. You're not
       dead yet, are you?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29098027265540096
+    m_Localized: Indeed. I am the Demon Lord. Have you come looking for the hero
+      who came before you? She is... well...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29098027387174912
+    m_Localized: Ha ha! That's enough training for today!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29098027387174913
+    m_Localized: Even muscles need rest to grow stronger!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29166478029996032
+    m_Localized: Go to the boss room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29166478113882112
+    m_Localized: 'Refreshes left: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29166478113882113
+    m_Localized: Hold to skip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29166478113882114
+    m_Localized: a day
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29166478113882115
+    m_Localized: Light Step
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29166478113882116
+    m_Localized: Movement Speed +50% while out of combat.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29166478113882117
+    m_Localized: Last Stand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29166478113882118
+    m_Localized: All attacks are guaranteed critical hits.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29166478113882119
+    m_Localized: Woohoo!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29166478113882120
+    m_Localized: Movement Speed +30%, Attack Speed +15%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29166478113882121
+    m_Localized: Steel Training
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29166478113882122
+    m_Localized: 'Curse Lifted
+
+      Max Health +2'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29166478113882123
+    m_Localized: Steel Training
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29166478113882124
+    m_Localized: 'Max Health -2
+
+      Hits Taken: 0/4'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29166478113882125
+    m_Localized: Undying Flame
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29166478113882126
+    m_Localized: 'Curse Lifted
+
+      Burn Damage +25%
+
+      Burn Application
+      +1'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29166478113882127
+    m_Localized: Undying Flame
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29166478113882128
+    m_Localized: 'Direct Damage -15%
+
+      Burn Kills: 0/10'
     m_Metadata:
       m_Items: []
   references:

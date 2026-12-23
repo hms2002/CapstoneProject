@@ -19,7 +19,7 @@ code.prototypetutorialupgrade.8ebae1fe1a,인벤토리를 열어 획득한 아이
 code.prototypetutorialupgrade.6efad512d7,1번 소모품 슬롯의 포션 사용하기,Use the potion in consumable slot 1.,消耗品スロット1のポーションを使おう。,使用消耗品栏1中的药水。,使用消耗品欄1中的藥水。
 code.prototypetutorialupgrade.788c4eb3fc,위쪽 포탈로 이동하기,Head to the portal above.,上のポータルへ向かおう。,前往上方传送门。,前往上方傳送門。
 code.tutorialbossencountersequence.93df8f92c4,마왕,Demon Lord,魔王,魔王,魔王
-code.tutorialbossencountersequence.5664f327bd,처치자 마왕,"Demon Lord, the Slayer",討伐者・魔王,杀戮者魔王,殺戮者魔王
+code.tutorialbossencountersequence.5664f327bd,마왕에게 힘의 차이를 느꼈습니다.,The Demon Lord showed you just how outmatched you were.,魔王との圧倒的な力の差を思い知った。,你切身体会到了自己与魔王之间的实力差距。,你切身體會到了自己與魔王之間的實力差距。
 code.tutorialbossencountersequence.b96353069a,마왕의 알현실,Demon Lord's Audience Chamber,魔王の謁見の間,魔王谒见厅,魔王謁見廳
 code.inputbindingservice.0de1511afe,위로 이동,Move Up,上に移動,向上移动,向上移動
 code.inputbindingservice.763e79eea6,아래로 이동,Move Down,下に移動,向下移动,向下移動
@@ -281,14 +281,14 @@ code.weapondetailview.a347361001,태그: {0},Tags: {0},タグ：{0},标签：{0}
 code.weapondetailview.ba2be2f795,<b>상세</b>,<b>Details</b>,<b>詳細</b>,<b>详情</b>,<b>詳情</b>
 code.itemdetailpanel.5e1187a4f5,<color=#FFFFFF>일반</color>,<color=#FFFFFF>Common</color>,<color=#FFFFFF>一般</color>,<color=#FFFFFF>普通</color>,<color=#FFFFFF>普通</color>
 code.itemdetailpanel.a81c2cf5c9,<color=#409CFF>희귀</color>,<color=#409CFF>Rare</color>,<color=#409CFF>レア</color>,<color=#409CFF>稀有</color>,<color=#409CFF>稀有</color>
-code.itemdetailpanel.98049ba327,<color=#FFFF00>전설</color>,<color=#FFFF00>Legendary</color>,<color=#FFFF00>伝説</color>,<color=#FFFF00>传说</color>,<color=#FFFF00>傳說</color>
+code.itemdetailpanel.98049ba327,<color=#FFFF00>영웅</color>,<color=#FFFF00>Epic</color>,<color=#FFFF00>エピック</color>,<color=#FFFF00>史诗</color>,<color=#FFFF00>史詩</color>
 code.reliclogic_burnmodifier_managed.4cc9ccde24,● [[화상]] 소모 주기 {{pos:{0:0}% 감소}} (주기 {{val:{1:0.##}초}}),● [[화상]] tick interval {{pos:reduced by {0:0}%}} (interval {{val:{1:0.##}s}}),● [[화상]]の消費間隔{{pos:{0:0}%減少}}（間隔{{val:{1:0.##}秒}}）,● [[화상]]消耗间隔{{pos:减少{0:0}%}}（间隔{{val:{1:0.##}秒}}）,● [[화상]]消耗間隔{{pos:減少{0:0}%}}（間隔{{val:{1:0.##}秒}}）
 code.reliclogic_burnmodifier_managed.3cec499e76,● [[화상 피해]] 계수 {{pos:+{0:0}%p}},● [[화상 피해]] coefficient {{pos:+{0:0}%p}},● [[화상 피해]]係数{{pos:+{0:0}%p}},● [[화상 피해]]系数{{pos:+{0:0}%p}},● [[화상 피해]]係數{{pos:+{0:0}%p}}
 code.reliclogic_burnmodifier_managed.2050270bc4,● [[화상]] 부여량 {{pos:+{0}}},● [[화상]] application {{pos:+{0}}},● [[화상]]付与量{{pos:+{0}}},● [[화상]]施加量{{pos:+{0}}},● [[화상]]施加量{{pos:+{0}}}
 code.reliclogic_burnmodifier_managed.c581162ca4,● [[화상]]이 없는 적에게 처음 부여하는 [[화상]] {{pos:+{0}중첩}},● First [[화상]] on an enemy without [[화상]] {{pos:+{0} stacks}},● [[화상]]のない敵への初回[[화상]]{{pos:+{0}スタック}},● 对未[[화상]]敌人首次施加[[화상]]时{{pos:+{0}层}},● 對未[[화상]]敵人首次施加[[화상]]時{{pos:+{0}層}}
 code.reliclogic_burnmodifier_managed.de3cc74b74,● [[화상 피해]]에 치명타 확률과 치명타 피해 적용,● [[화상 피해]] benefits from critical chance and critical damage,● [[화상 피해]]に会心率と会心ダメージを適用,● [[화상 피해]]可应用暴击率和暴击伤害,● [[화상 피해]]可套用暴擊率和暴擊傷害
 code.reliclogic_burnmodifier_managed.a76358e559,"● 대상의 [[화상]] {{val:{0}중첩}}마다 [[화상 피해]] {{pos:+{1:0}%}}
-● 최대 {{val:{2:0}%}}까지 증가","● [[화상]] {{pos:+{1:0}%}} per {{val:{0} stacks}} of [[화상 피해]] on the target
+● 최대 {{val:{2:0}%}}까지 증가","● [[화상 피해]] {{pos:+{1:0}%}} per {{val:{0} stacks}} of [[화상]] on the target
 ● Up to {{val:{2:0}%}}","● 対象の[[화상]]{{val:{0}スタック}}ごとに[[화상 피해]]{{pos:+{1:0}%}}
 ● 最大{{val:{2:0}%}}まで増加","● 目标每有{{val:{0}层}}[[화상]]，[[화상 피해]]{{pos:+{1:0}%}}
 ● 最多增加至{{val:{2:0}%}}","● 目標每有{{val:{0}層}}[[화상]]，[[화상 피해]]{{pos:+{1:0}%}}
@@ -306,8 +306,8 @@ code.reliclogic_sunfragment_managed.c37fa72a41,"● {{val:{0:0.##}초}}마다 {{
 ● 最多保留{{val:{1}個}}
 "
 code.reliclogic_sunfragment_managed.b1a1109e38,● 적과 접촉 시 [[화염 피해]] {{val:100%}} 및 [[화상]] {{val:{0}중첩}} 부여 후 소멸,"● On contact, deal {{val:100%}} [[화염 피해]] and apply {{val:{0} stacks}} of [[화상]], then vanish",● 敵に触れると[[화염 피해]]{{val:100%}}と[[화상]]{{val:{0}スタック}}を与えて消滅,● 接触敌人时造成{{val:100%}}[[화염 피해]]并施加{{val:{0}层}}[[화상]]后消失,● 接觸敵人時造成{{val:100%}}[[화염 피해]]並施加{{val:{0}層}}[[화상]]後消失
-code.lightningspearskill1data.8d2046a688,"낙뢰 표식이 없으면 전방을 휩쓸고, 모아 둔 {em:회수 창}을 발사합니다.","Without a Lightning Mark, sweep ahead and fire stored {em:Recovered Spears}.",落雷の印がない場合、前方を薙ぎ払い、保有する{em:回収槍}を発射します。,没有落雷标记时，横扫前方并发射储存的{em:回收枪}。,沒有落雷標記時，橫掃前方並發射儲存的{em:回收槍}。
-code.lightningspearskill1data.f49b303b1e,커서 주변의 [[낙뢰 표식]]으로 돌진해 경로의 적을 공격합니다. 표식을 소모하면 다시 사용할 수 있고 {em:회수 창}을 얻습니다.,Rush to a [[낙뢰 표식]] near the cursor and attack enemies along the path. Consume the mark to reset the skill and gain a {em:Recovered Spear}.,カーソル付近の[[낙뢰 표식]]へ突撃し、経路上の敵を攻撃します。印を消費すると再使用でき、{em:回収槍}を獲得します。,突袭至光标附近的[[낙뢰 표식]]，攻击路径上的敌人。消耗标记后可再次使用，并获得{em:回收枪}。,突襲至游標附近的[[낙뢰 표식]]，攻擊路徑上的敵人。消耗標記後可再次使用，並獲得{em:回收槍}。
+code.lightningspearskill1data.8d2046a688,"낙뢰 표식이 없으면 전방을 휩쓸고, 모아 둔 {em:회수 창}을 발사합니다.","Without a Lightning Mark, sweep ahead and fire stored {em:Recovered Spears}.",落雷の標がない場合、前方を薙ぎ払い、蓄えた{em:回収槍}を発射します。,没有落雷标记时，横扫前方并发射储存的{em:回收枪}。,沒有落雷標記時，橫掃前方並發射儲存的{em:回收槍}。
+code.lightningspearskill1data.f49b303b1e,커서 주변의 [[낙뢰 표식]]으로 돌진해 경로의 적을 공격합니다. 표식을 소모하면 다시 사용할 수 있고 {em:회수 창}을 얻습니다.,Rush to a [[낙뢰 표식]] near the cursor and attack enemies along the path. Consume the mark to reset the skill and gain a {em:Recovered Spear}.,カーソル付近の[[낙뢰 표식]]へ突撃し、経路上の敵を攻撃します。標を消費すると再使用でき、{em:回収槍}を獲得します。,突袭至光标附近的[[낙뢰 표식]]，攻击路径上的敌人。消耗标记后可再次使用，并获得{em:回收枪}。,突襲至游標附近的[[낙뢰 표식]]，攻擊路徑上的敵人。消耗標記後可再次使用，並獲得{em:回收槍}。
 code.swordskill1projectiledata.57b9e0e2cb,투사체 스킬,Projectile Skill,投射スキル,投射技能,投射技能
 code.swordskill1projectiledata.4e9149bfdc,피해(공식): {0},Damage (Formula): {0},ダメージ（計算式）：{0},伤害（公式）：{0},傷害（公式）：{0}
 code.swordskill1projectiledata.2e627a9aa2,피해: {0},Damage: {0},ダメージ：{0},伤害：{0},傷害：{0}
@@ -582,7 +582,7 @@ asset.d77199b41d2e31b4a8236dd92440d8d4.upgradeName,일회성 체력 지급,Start
 asset.d77199b41d2e31b4a8236dd92440d8d4.description,시작 시 일회성 체력 부여,Grants temporary HP at the start.,開始時に一時HPを獲得する。,开始时获得临时生命值。,開始時獲得臨時生命值。
 asset.a1995babf3c4e3248bd2cb2878367096.upgradeName,상자 리롤 가능,Chest Rerolls,宝箱のリロール,宝箱重掷,寶箱重擲
 asset.a1995babf3c4e3248bd2cb2878367096.description,상자의 내용물을 5회 리롤할 수 있습니다.,Allows 5 rerolls of chest contents.,宝箱の中身を5回リロールできる。,可重掷宝箱内容5次。,可重擲寶箱內容5次。
-asset.735992350520ac6438ed46e4b0b99c55.upgradeName,시작 표션 지급,Starting Potion,開始時のポーション,初始药水,初始藥水
+asset.735992350520ac6438ed46e4b0b99c55.upgradeName,시작 포션 지급,Starting Potion,開始時のポーション,初始药水,初始藥水
 asset.735992350520ac6438ed46e4b0b99c55.description,시작 시 포션 지급,Grants a potion at the start.,開始時にポーションを獲得する。,开始时获得药水。,開始時獲得藥水。
 asset.2514a6273363e2c4bbde10d26631f4f9.upgradeName,상자 유물 레벨 강화,Higher Chest Relic Levels,宝箱の遺物レベル強化,宝箱遗物等级强化,寶箱遺物等級強化
 asset.2514a6273363e2c4bbde10d26631f4f9.description,10% 확률로 유물의 레벨이 +1된 상태로 등장,Relics have a 10% chance to appear with +1 level.,遺物が10%の確率でレベル+1の状態で出現する。,遗物有10%概率以等级+1的状态出现。,遺物有10%機率以等級+1的狀態出現。
@@ -1139,7 +1139,7 @@ asset.5bfb0f027496f5545a2bd2e1144dd343.monsterEntries.Array.data[9].displayName,
 asset.5bfb0f027496f5545a2bd2e1144dd343.monsterEntries.Array.data[9].attackStyle,고정형 위협,Stationary Threat,固定型の脅威,固定威胁,固定威脅
 asset.5bfb0f027496f5545a2bd2e1144dd343.monsterEntries.Array.data[9].stageText,그림자 복도,Shadow Corridor,影の回廊,暗影走廊,暗影走廊
 asset.5bfb0f027496f5545a2bd2e1144dd343.monsterEntries.Array.data[9].storyText,어둠 속 시야와 위치를 압박하는 촛대형 몬스터입니다.,A candlestick-like monster that threatens your visibility and positioning in the dark.,暗闇で視界と立ち位置を脅かす燭台型モンスター。,在黑暗中压制视野和站位的烛台型怪物。,在黑暗中壓制視野和站位的燭台型怪物。
-asset.5bfb0f027496f5545a2bd2e1144dd343.monsterEntries.Array.data[10].displayName,Deads' Skeleton,Deads' Skeleton,死者の骸骨,亡者骷髅,亡者骷髏
+asset.5bfb0f027496f5545a2bd2e1144dd343.monsterEntries.Array.data[10].displayName,망자의 해골,Restless Skeleton,死者の骸骨,亡者骷髅,亡者骷髏
 asset.5bfb0f027496f5545a2bd2e1144dd343.monsterEntries.Array.data[10].attackStyle,근접 공격,Melee Attack,近接攻撃,近战攻击,近戰攻擊
 asset.5bfb0f027496f5545a2bd2e1144dd343.monsterEntries.Array.data[10].stageText,그림자 복도,Shadow Corridor,影の回廊,暗影走廊,暗影走廊
 asset.5bfb0f027496f5545a2bd2e1144dd343.monsterEntries.Array.data[10].storyText,죽은 자의 잔흔이 남은 해골 몬스터입니다.,A skeleton monster bearing traces of the dead.,死者の残滓が宿る骸骨モンスター。,留有亡者残迹的骷髅怪物。,留有亡者殘跡的骷髏怪物。
@@ -1565,7 +1565,7 @@ asset.6bbd25ec46de40f1ab275317be703086.description,"● 번개 창으로 {val:3�
 ● 最后一击强力压制前方","● 用雷槍進行{val:3連擊}刺擊與下劈
 ● 每次攻擊累積[[전기 속성]]
 ● 最後一擊強力壓制前方"
-asset.4290d464953142ffb00a0c0946a5eb3a.simpleDescription,[[낙뢰 표식]]으로 돌진하고 {em:회수 창}을 얻습니다. 표식이 없으면 전방을 휩쓸며 모아 둔 창을 발사합니다.,"Charges to a [[낙뢰 표식]] and gains a {em:Recovered Spear}. Without a mark, sweeps ahead and fires stored spears.",[[낙뢰 표식]]へ突進し、{em:回収した槍}を得る。標がなければ前方を薙ぎ払い、溜めた槍を放つ。,冲向[[낙뢰 표식]]并获得{em:回收枪}。没有标记时横扫前方并发射积攒的枪。,衝向[[낙뢰 표식]]並獲得{em:回收槍}。沒有標記時橫掃前方並發射積攢的槍。
+asset.4290d464953142ffb00a0c0946a5eb3a.simpleDescription,[[낙뢰 표식]]으로 돌진하고 {em:회수 창}을 얻습니다. 표식이 없으면 전방을 휩쓸며 모아 둔 창을 발사합니다.,"Charges to a [[낙뢰 표식]] and gains a {em:Recovered Spear}. Without a mark, sweeps ahead and fires stored spears.",[[낙뢰 표식]]へ突進し、{em:回収槍}を得る。標がなければ前方を薙ぎ払い、溜めた槍を放つ。,冲向[[낙뢰 표식]]并获得{em:回收枪}。没有标记时横扫前方并发射积攒的枪。,衝向[[낙뢰 표식]]並獲得{em:回收槍}。沒有標記時橫掃前方並發射積攢的槍。
 asset.4290d464953142ffb00a0c0946a5eb3a.description,"● 커서 주변에 [[낙뢰 표식]]이 있으면 {em:뇌창 돌격}으로 전환
 ● 표식이 없으면 {em:뇌창 휩쓸기}로 전방 공격
 ● 표식 돌격 성공 시 {pos:뇌창 돌격 재사용 대기시간 초기화}
@@ -1575,7 +1575,7 @@ asset.4290d464953142ffb00a0c0946a5eb3a.description,"● 커서 주변에 [[낙�
 ● Gain {val:1} {em:Recovered Spear}","● カーソル付近に[[낙뢰 표식]]があると{em:雷槍の突進}に変化
 ● 標がなければ{em:雷槍薙ぎ払い}で前方を攻撃
 ● 標への突撃成功時、{pos:「雷槍の突進」のクールダウンをリセット}
-● {em:回収した槍}を{val:1本}獲得","● 光标附近有[[낙뢰 표식]]时变为{em:雷枪突击}
+● {em:回収槍}を{val:1本}獲得","● 光标附近有[[낙뢰 표식]]时变为{em:雷枪突击}
 ● 没有标记时以{em:雷枪横扫}攻击前方
 ● 成功冲向标记后{pos:重置雷枪突击冷却时间}
 ● 获得{val:1把}{em:回收枪}","● 游標附近有[[낙뢰 표식]]時變為{em:雷槍突擊}
@@ -1843,12 +1843,12 @@ asset.897b88fc1f3a40baa3b72a4269743a84.description,"● {em:기묘한 쇠덩이}
 ● 裝填後再次輸入即可射擊
 ● 遺物等級代表剩餘裝填次數
 ● 等級為{val:0}時{neg:遺物消失}"
-dialogue.grandhallscribe.e1f6850490,"어서 오십시오, 용사님. 마왕님의 알현실은 이 앞입니다.","Welcome, hero. The Demon Lord's audience chamber is just ahead.",ようこそ、勇者様。魔王様の謁見の間はこの先です。,欢迎，勇者大人。魔王的觐见厅就在前方。,歡迎，勇者大人。魔王的覲見廳就在前方。
+dialogue.grandhallscribe.e1f6850490,"어서 오십시오, 용사님. 마왕님의 알현실은 이 앞입니다.","Welcome, hero. The Demon Lord's audience chamber is just ahead.",ようこそ、勇者様。魔王様の謁見の間はこの先です。,欢迎，勇者大人。魔王的谒见厅就在前方。,歡迎，勇者大人。魔王的謁見廳就在前方。
 dialogue.grandhallscribe.942fc8a6d3,다만 현재는 알현 접수가 어렵습니다. 마왕님께서 밀린 업무를 처리 중이시라서요.,"Unfortunately, audiences are unavailable at present. Her Majesty is catching up on paperwork.",ただ、現在は謁見を受け付けられません。魔王様は溜まった仕事を片付けておられます。,不过现在无法受理觐见。魔王正在处理积压的事务。,不過現在無法受理覲見。魔王正在處理積壓的事務。
 dialogue.grandhallscribe.21acc89667,정확히는… 아주 많이 밀려 있습니다.,To be precise... a great deal of paperwork.,正確には……かなり溜まっております。,准确地说……积压了非常多。,準確地說……積壓了非常多。
 dialogue.grandhallscribe.9ee7085546,마왕님께서는 용사님께 이렇게 전하라 하셨습니다.,Her Majesty asked me to give you this message.,魔王様から、勇者様にこう伝えるよう仰せつかっております。,魔王让我向您转达如下口信。,魔王讓我向您轉達如下口信。
-dialogue.grandhallscribe.c743a734f2,"‘아직은 이르다. 성 안을 더 둘러보고, 간부들의 인정을 받아 오도록.’",“It is too soon. Explore the castle further and earn the officers' recognition.”,「まだ早い。城内をさらに巡り、幹部たちの認めを得てくるがよい。」,“还为时尚早。再探索一下城堡，得到干部们的认可再来。”,「還為時尚早。再探索一下城堡，得到幹部們的認可再來。」
-dialogue.grandhallscribe.831ca4e4bc,세 구역에 각각 간부님들이 계십니다.,Our officers can be found in each of the three regions.,3つの区域に、それぞれ幹部の方々がおられます。,三个区域各有干部驻守。,三個區域各有幹部駐守。
+dialogue.grandhallscribe.c743a734f2,"‘아직은 이르다. 성 안을 더 둘러보고, 간부들의 인정을 받아 오도록.’",“It is too soon. Explore the castle further and earn the respect of the commanders.”,「まだ早い。城内をさらに巡り、幹部たちに認められてくるがよい。」,“还为时尚早。再探索一下城堡，得到干部们的认可再来。”,「還為時尚早。再探索一下城堡，得到幹部們的認可再來。」
+dialogue.grandhallscribe.831ca4e4bc,세 구역에 각각 간부님들이 계십니다.,You’ll find one of our commanders in each of the three regions.,3つの区域に、それぞれ幹部の方々がおられます。,三个区域各有干部驻守。,三個區域各有幹部駐守。
 dialogue.grandhallscribe.9ad91a85bd,"그분들 중 세 분께 인정을 받으신다면, 이 문은 용사님을 위해 열릴 것입니다.","Earn recognition from three of them, and this door will open for you.",そのうち3名から認められれば、この扉は勇者様のために開かれます。,若能得到其中三位的认可，这扇门就会为您打开。,若能得到其中三位的認可，這扇門就會為您打開。
 dialogue.grandhallscribe.0d539cb8e9,물론… 자리에 계신다는 보장은 없습니다. 마왕성은 생각보다 자유로운 직장이라서요.,Of course... I cannot guarantee they are at their posts. This castle is a surprisingly flexible workplace.,もちろん……席におられる保証はありません。魔王城は思ったより自由な職場ですので。,当然……不能保证他们都在岗位上。魔王城可是比想象中更自由的工作场所。,當然……不能保證他們都在崗位上。魔王城可是比想像中更自由的工作場所。
 dialogue.grandhallscribe.e26347c658,그럼 행운을 빌겠습니다.,Then I wish you good luck.,それでは、ご武運をお祈りします。,那么，祝您好运。,那麼，祝您好運。
@@ -1857,6 +1857,7 @@ dialogue.grandhallscribe.016c9a5d5b,이제 마왕님을 알현하시길.,You may
 dialogue.tutorialdarklordscript1.63a797f3e5,마침내 문이 열렸군. 영겁과 같은 시간 동안 지루하던 참이었는데 말이지.,"At last, the door opens. I was growing bored through what felt like an eternity.",ようやく扉が開いたか。永劫にも思える時間、退屈していたところだ。,门终于开了。漫长得仿佛永恒的时光里，我正觉得无聊呢。,門終於開了。漫長得彷彿永恆的時光裡，我正覺得無聊呢。
 dialogue.tutorialdarklordscript1.2aab7ea467,여기까지 오다니 우선 칭찬해주지.,"First, allow me to commend you for coming this far.",ここまで来たことは、まず褒めてやろう。,能来到这里，先夸奖你一下吧。,能來到這裡，先誇獎你一下吧。
 dialogue.tutorialdarklordscript1.725e918480,네가 마왕인가.,Are you the Demon Lord?,お前が魔王か。,你就是魔王吗？,你就是魔王嗎？
+dialogue.tutorialdarklordscript1.demon_lord_reply,그렇다. 내가 마왕이다. 먼저 이곳에 왔던 그 용사를 찾으러 온 건가? 그녀는... 음...,Indeed. I am the Demon Lord. Have you come looking for the hero who came before you? She is... well...,いかにも。私が魔王だ。先にここへ来たあの勇者を捜しに来たのか？　彼女は……その……,没错。我就是魔王。你是来找先前到这里的那位勇者的吗？她……嗯……,沒錯。我就是魔王。你是來找先前到這裡的那位勇者的嗎？她……嗯……
 dialogue.tutorialdarklordscript1.7ca2bdf16d,먼저 온 나의 친우를 어떻게 했지?,What did you do to my dear friend who came before me?,先に来た私の親友をどうした？,你把先来的挚友怎么样了？,你把先來的摯友怎麼樣了？
 dialogue.tutorialdarklordscript1.4afe771eb4,친구. 용사를 말하는 건가. 이 얼마나 진부한 말인가... 그녀는... 음...,Your friend. You mean the hero? How painfully trite... She is... well...,友。勇者のことか。なんと陳腐な言葉だ……彼女は……その……,朋友。你指勇者吗？多么陈腐的说法……她……嗯……,朋友。你指勇者嗎？多麼陳腐的說法……她……嗯……
 dialogue.tutorialdarklordscript1.9e307f47fc,<color=purple>푸하하하하하하--!</color>,<color=purple>Bwahahahahaha--!</color>,<color=purple>フハハハハハハー！</color>,<color=purple>噗哈哈哈哈哈哈——！</color>,<color=purple>噗哈哈哈哈哈哈——！</color>
@@ -1888,6 +1889,8 @@ dialogue.buffyeventdialogue.training_first_intro.challenge,그래도 그 터무�
 dialogue.buffyeventdialogue.training_first_intro.target,가운데 저거 보이냐? 오늘 네 훈련 상대다. 힘껏 두들겨 패!,See that thing in the middle? That's your training partner today. Hit it as hard as you can!,真ん中のあれが見えるか？今日のお前の練習相手だ。力いっぱいぶっ叩け！,看见中间那个了吗？那就是你今天的陪练。给我使劲揍！,看見中間那個了嗎？那就是你今天的陪練。給我使勁揍！
 dialogue.buffyeventdialogue.training_first_intro.break,금이 가도 멈추지 마라. 끝까지 박살 내는 거다!,Keep swinging when it starts to crack. Smash it to pieces!,ひびが入っても手を止めるな。最後まで叩き壊すんだ！,裂了也别停。给我彻底砸碎！,裂了也別停。給我徹底砸碎！
 dialogue.buffyeventdialogue.training_first_intro.start,"자, 당장 몸부터 움직여. 실시!","All right, get moving. Go!",さあ、今すぐ体を動かせ。始め！,好，立刻动起来。开始！,好，立刻動起來。開始！
+dialogue.buffyeventdialogue.training_after.done,하하! 오늘 훈련은 여기까지다!,Ha ha! That's enough training for today!,はっはっは！ 今日の鍛錬はここまでだ！,哈哈！今天的训练就到这里！,哈哈！今天的訓練就到這裡！
+dialogue.buffyeventdialogue.training_after.rest,근육도 쉬어야 더 강해지는 법이지!,Even muscles need rest to grow stronger!,筋肉だって休ませてこそ強くなるんだぞ！,肌肉也得休息才能变得更强！,肌肉也得休息才能變得更強！
 buffy.training.stat.attack,공격력,Attack Power,攻撃力,攻击力,攻擊力
 buffy.training.stat.attack_speed,공격 속도,Attack Speed,攻撃速度,攻击速度,攻擊速度
 buffy.training.stat.move_speed,이동 속도,Movement Speed,移動速度,移动速度,移動速度
@@ -2142,7 +2145,7 @@ asset.7711a247b41d880439dd9903afd3fadd.constructionNotStarted.choices.Array.data
 asset.7711a247b41d880439dd9903afd3fadd.constructionNotStarted.choices.Array.data[1].unavailableResponseLines.Array.data[0].text,마정석이 부족한데?,You don't have enough Magic Stones.,魔晶石が足りないけど？,魔晶石不够啊？,魔晶石不夠啊？
 asset.7711a247b41d880439dd9903afd3fadd.constructionInsufficientFunds.lines.Array.data[0].text,마정석이 부족한데?,You don't have enough Magic Stones.,魔晶石が足りないけど？,魔晶石不够啊？,魔晶石不夠啊？
 asset.7711a247b41d880439dd9903afd3fadd.constructionPending.lines.Array.data[0].text,너구나! 고마워 친구. 덕분에 공사 중이야.,"It's you! Thanks, friend. Construction is underway thanks to you.",君か！ありがとう、友よ。おかげで工事中だ。,是你啊！谢谢，朋友。托你的福，正在施工。,是你啊！謝謝，朋友。託你的福，正在施工。
-asset.7711a247b41d880439dd9903afd3fadd.constructionPending.lines.Array.data[1].text,앞으로 {remaining_runs} 정도 남았어.,About {remaining_runs} remain.,あと{remaining_runs}くらいだ。,还剩大约{remaining_runs}。,還剩大約{remaining_runs}。
+asset.7711a247b41d880439dd9903afd3fadd.constructionPending.lines.Array.data[1].text,앞으로 {remaining_runs} 정도 남았어.,About {remaining_runs} left.,あと{remaining_runs}くらいだ。,还剩大约{remaining_runs}。,還剩大約{remaining_runs}。
 asset.7711a247b41d880439dd9903afd3fadd.constructionCompleted.lines.Array.data[0].text,"공사는 잘 마무리 됐어, 볼 일 보러 가",Construction is finished. Go take care of your business.,工事は無事に終わったよ。用事を済ませておいで。,工程顺利完成了，去办你的事吧。,工程順利完成了，去辦你的事吧。
 asset.8852ac7568510f44d95cb2fa7cef45b3.constructionInsufficientFunds.lines.Array.data[0].text,공사 대금이 부족한 것 같아. 마정석을 더 모아 와.,Looks like you're short on construction funds. Bring more Magic Stones.,工事代金が足りないみたいだ。魔晶石をもっと集めてきて。,工程款好像不够，再去攒些魔晶石吧。,工程款好像不夠，再去攢些魔晶石吧。
 asset.8852ac7568510f44d95cb2fa7cef45b3.teleportAvailable.lines.Array.data[0].text,"오오! 여왕님의 친우구나.
@@ -2247,7 +2250,7 @@ asset.32536a7c661f3a445bd9698a356583ad.2187307734231238555.enemyName,개구리,F
 asset.e492e2e1fd271664d932906e5d8debd8.2187307734231238555.enemyName,개구리,Frog,カエル,青蛙,青蛙
 asset.e492e2e1fd271664d932906e5d8debd8.12127513666363058575.enemyName,개구리 보스,Frog Boss,カエルのボス,青蛙首领,青蛙首領
 asset.a4a67a3598fb4cfbb4bfda7759db598a.6475138671717524079.enemyName,촛대 미믹,Candlestick Mimic,燭台ミミック,烛台拟态怪,燭台擬態怪
-asset.b1f84c1064c662345a49453bf9a8fd34.7098643081786945513.enemyName,망자의 해골,Deads' Skeleton,死者の骸骨,亡者骷髅,亡者骷髏
+asset.b1f84c1064c662345a49453bf9a8fd34.7098643081786945513.enemyName,망자의 해골,Restless Skeleton,死者の骸骨,亡者骷髅,亡者骷髏
 asset.0b51d4a4499f87a48946b57538449b77.6475138671717524079.enemyName,그림자 몬스터,Shadow Monster,影のモンスター,暗影怪,暗影怪
 asset.aa497140abd1a2e4cb58421e0a525ae7.14402594072506881770.enemyName,그림자 하수인,Shadow Servant,影の従者,暗影仆从,暗影僕從
 asset.49288bedfccdaf14a9a7248b01f1565e.4785622051289123377.enemyName,기묘한 촛대,Strange Candlestick,奇妙な燭台,奇异烛台,奇異燭台
@@ -2276,7 +2279,7 @@ code.buffyhealthtimeinteractable.dfada06811,레벨업 !,Level up!,レベルア�
 code.buffyhealthtimeinteractable.0595f9c5e8,{0} 보상을 적용할 수 없습니다.,Unable to apply the {0} reward.,{0}の報酬を適用できません。,无法应用{0}奖励。,無法套用{0}獎勵。
 code.parceldeliverypointinteractable.b083ab6389,배송할 소포가 없습니다.,You have no parcel to deliver.,配達する小包がありません。,没有可配送的包裹。,沒有可配送的包裹。
 code.parceldeliverypointinteractable.38b255dcbf,보상을 생성할 수 없어 소포를 배송하지 않았습니다.,The parcel was not delivered because the reward could not be created.,報酬を生成できないため、小包は配達されませんでした。,无法生成奖励，因此未配送包裹。,無法產生獎勵，因此未配送包裹。
-code.parceldeliverypointinteractable.4f412bd3b6,Epic 유물 보상을 생성할 수 없어 소포를 배송하지 않았습니다.,The parcel was not delivered because the Epic relic reward could not be created.,エピック遺物の報酬を生成できないため、小包は配達されませんでした。,无法生成史诗遗物奖励，因此未配送包裹。,無法產生史詩遺物獎勵，因此未配送包裹。
+code.parceldeliverypointinteractable.4f412bd3b6,영웅 등급 유물 보상을 생성할 수 없어 소포를 배송하지 않았습니다.,The parcel was not delivered because the Epic relic reward could not be created.,エピック遺物の報酬を生成できないため、小包は配達されませんでした。,无法生成史诗遗物奖励，因此未配送包裹。,無法產生史詩遺物獎勵，因此未配送包裹。
 code.parcelpickupinteractable.b46a2f5831,다음 배송 지점을 예약할 수 없습니다.,Unable to reserve the next delivery point.,次の配達先を予約できません。,无法预约下一个配送点。,無法預約下一個配送點。
 code.parcelpickupinteractable.95ce5d8425,한개? 흠 뭐 고마워.,"One? Well, thanks.",一個？まあ、ありがと。,一个？嗯，谢谢。,一個？嗯，謝謝。
 code.parcelpickupinteractable.91994d886a,두개 정도면 딱 좋지.,Two is just right.,二個くらいがちょうどいいね。,两个就刚刚好。,兩個就剛剛好。
@@ -2357,10 +2360,10 @@ weapon.lightning_spear.sweep.title,뇌창 휩쓸기,Thunder Spear Sweep,雷槍�
 weapon.lightning_spear.rush.title,뇌창 돌격,Thunder Spear Rush,雷槍の突進,雷枪突击,雷槍突擊
 weapon.lightning_spear.sweep.detail,"● {em:낙뢰 표식이 없을 때} 제자리에서 전방을 휩쓸기
 ● 보유한 {em:회수 창}을 조준 방향 앞쪽에서 부채꼴로 순차 발사","● {em:Without a Lightning Mark}, sweep in front without moving
-● Fire stored {em:Recovered Spears} one by one in a fan toward the aim direction","● {em:落雷の印がない時}、その場で前方を薙ぎ払う
-● 所持する{em:回収した槍}を照準方向へ扇状に順次発射","● {em:没有落雷标记时}，原地横扫前方
-● 将持有的{em:回收长枪}朝瞄准方向依次呈扇形发射","● {em:沒有落雷標記時}，原地橫掃前方
-● 將持有的{em:回收長槍}朝瞄準方向依次呈扇形發射"
+● Fire stored {em:Recovered Spears} one by one in a fan toward the aim direction","● {em:落雷の標がない時}、その場で前方を薙ぎ払う
+● 蓄えた{em:回収槍}を照準方向へ扇状に順次発射","● {em:没有落雷标记时}，原地横扫前方
+● 将持有的{em:回收枪}朝瞄准方向依次呈扇形发射","● {em:沒有落雷標記時}，原地橫掃前方
+● 將持有的{em:回收槍}朝瞄準方向依次呈扇形發射"
 weapon.lightning_spear.rush.detail,"● 커서 주변의 [[낙뢰 표식]]으로 즉시 돌진
 ● 이동 경로와 도착 지점을 공격
 ● 표식 소모 시 {pos:뇌창 돌격 재사용 대기시간 초기화}
@@ -2369,14 +2372,14 @@ weapon.lightning_spear.rush.detail,"● 커서 주변의 [[낙뢰 표식]]으로
 ● Consuming the mark {pos:resets Thunder Spear Rush cooldown}
 ● Gain {val:1} {em:Recovered Spear}","● カーソル付近の[[낙뢰 표식]]へ即座に突進
 ● 移動経路と到着地点を攻撃
-● 印を消費すると{pos:雷槍の突進のクールダウンをリセット}
-● {em:回収した槍}を{val:1本}獲得","● 立即冲向光标附近的[[낙뢰 표식]]
+● 標を消費すると{pos:雷槍の突進のクールダウンをリセット}
+● {em:回収槍}を{val:1本}獲得","● 立即冲向光标附近的[[낙뢰 표식]]
 ● 攻击路径及终点
 ● 消耗标记时{pos:重置雷枪突击冷却时间}
-● 获得{val:1把}{em:回收长枪}","● 立即衝向游標附近的[[낙뢰 표식]]
+● 获得{val:1把}{em:回收枪}","● 立即衝向游標附近的[[낙뢰 표식]]
 ● 攻擊路徑及終點
 ● 消耗標記時{pos:重置雷槍突擊冷卻時間}
-● 獲得{val:1把}{em:回收長槍}"
+● 獲得{val:1把}{em:回收槍}"
 term.Health,Health,HP,HP,生命值,生命值
 term.MaxHealth,MaxHealth,Max HP,最大HP,生命值上限,生命值上限
 term.MoveSpeedAddAttribute,MoveSpeedAddAttribute,Movement Speed Bonus,移動速度加算,移动速度加成,移動速度加成
@@ -2468,13 +2471,13 @@ tutorial.info.Gate.page.0.title,게이트,Gate,ゲート,传送门,傳送門
 tutorial.info.Gate.page.0.body,한 맵의 끝에는 다음 맵으로 가는 게이트가 존재합니다.,"At the end of each map, a gate leads to the next map.",各マップの最後には、次のマップへ進むゲートがあります。,每张地图的尽头都有通往下一张地图的传送门。,每張地圖的盡頭都有通往下一張地圖的傳送門。
 tutorial.info.Gate.page.1.title,게이트,Gate,ゲート,传送门,傳送門
 tutorial.info.Gate.page.1.body,게이트에 접근해 F키를 눌러 상호작용할 수 있습니다.,Approach a gate and press F to interact.,ゲートに近づいてFを押すと操作できます。,靠近传送门并按 F 互动。,靠近傳送門並按 F 互動。
-asset.a6b833541606472cb49962aed161d97d.triggerLabel,피해를 받으면,"When taking damage,",ダメージを受けると,受到伤害时，,受到傷害時，
-asset.4d60d1e170a74282949a814dab156e09.triggerLabel,적 처치 시,"On defeating an enemy,",敵を倒すと,击败敌人时，,擊敗敵人時，
-asset.44860a1e49e148fa8cdb24678044cc9e.triggerLabel,적 처치 시,"On defeating an enemy,",敵を倒すと,击败敌人时，,擊敗敵人時，
-asset.59fb90448aa54d6086e2f733fb53e47a.triggerLabel,피해를 받으면,"When taking damage,",ダメージを受けると,受到伤害时，,受到傷害時，
-asset.5f3a766a57a748e7a7ec8aae1a825ba6.triggerLabel,피해를 받으면,"When taking damage,",ダメージを受けると,受到伤害时，,受到傷害時，
-asset.9213746e50e94a30a907276794dca5a8.triggerLabel,적 처치 시,"On defeating an enemy,",敵を倒すと,击败敌人时，,擊敗敵人時，
-asset.4e35d4699f5d4db0a66010eb126c4ee1.triggerLabel,피해를 받으면,"When taking damage,",ダメージを受けると,受到伤害时，,受到傷害時，
+asset.a6b833541606472cb49962aed161d97d.triggerLabel,피해를 받으면,When taking damage,被ダメージ時,受到伤害时,受到傷害時
+asset.4d60d1e170a74282949a814dab156e09.triggerLabel,적 처치 시,On defeating an enemy,敵撃破時,击败敌人时,擊敗敵人時
+asset.44860a1e49e148fa8cdb24678044cc9e.triggerLabel,적 처치 시,On defeating an enemy,敵撃破時,击败敌人时,擊敗敵人時
+asset.59fb90448aa54d6086e2f733fb53e47a.triggerLabel,피해를 받으면,When taking damage,被ダメージ時,受到伤害时,受到傷害時
+asset.5f3a766a57a748e7a7ec8aae1a825ba6.triggerLabel,피해를 받으면,When taking damage,被ダメージ時,受到伤害时,受到傷害時
+asset.9213746e50e94a30a907276794dca5a8.triggerLabel,적 처치 시,On defeating an enemy,敵撃破時,击败敌人时,擊敗敵人時
+asset.4e35d4699f5d4db0a66010eb126c4ee1.triggerLabel,피해를 받으면,When taking damage,被ダメージ時,受到伤害时,受到傷害時
 relic.fallback.burn_on_critical,"● [[화상]] 상태인 적에게 [[치명타]] 적중 시 [[화상]] {burn_stacks}중첩 부여
 ● 재사용 대기시간 {cooldown}","● A [[치명타]] against an enemy with [[화상]] applies {burn_stacks} stacks of [[화상]]
 ● Cooldown {cooldown}","● [[화상]]中の敵に[[치명타]]が命中すると[[화상]]を{burn_stacks}スタック付与
@@ -2798,7 +2801,7 @@ dialogue.slimequeenintrodialogue_meltanotion_animated.citizenship_followup_indiv
 dialogue.slimequeenintrodialogue_meltanotion_animated.citizenship_followup_individual_end,"좋다. 우선 네놈부터 처리하고, 새로운 제도를 만들겠다!","Good. I'll deal with you first, then create a new system!",よい。まずそなたを始末し、新しい制度を作ろう！,很好。先处理掉你，再制定新的制度！,很好。先處理掉你，再制定新的制度！
 dialogue.slimequeenintrodialogue_meltanotion_animated.citizenship_followup_merge_dough,"짐의 백성을 반죽 취급하다니, 용서할 수 없다!",To treat my subjects as dough—I cannot forgive it!,余の民をこね生地扱いとは、許せん！,竟把本王的子民当面团，本王不能原谅！,竟把本王的子民當麵團，本王不能原諒！
 dialogue.slimequeenintrodialogue_meltanotion_animated.citizenship_followup_merge_end,"짐의 백성을 반죽 취급하다니, 용서할 수 없다! 우선 네놈부터 처리한 뒤, 시민권 제도를 다시 고치겠다!","To treat my subjects as dough—I cannot forgive it! I will deal with you first, then revise the citizenship system!",余の民をこね生地扱いとは、許せん！ まずそなたを始末してから、市民権制度を作り直そう！,竟把本王的子民当面团，本王不能原谅！先处理掉你，再重新修订公民制度！,竟把本王的子民當麵團，本王不能原諒！先處理掉你，再重新修訂公民制度！
-dialogue.spiribossencounter.time_low,오오~! 용사 왔어? 마침 잘 됐다아! 저 위에 모래가 막 바닥을 긁고 있거든~. 다 떨어지기 전에 후딱 해치우자!,Oh~! The hero is here? Perfect timing! The sand up there is scraping the bottom~. Let's finish before it all runs out!,おお〜！勇者が来た？ ちょうどよかったぁ！ 上の砂がもう底をこすってるんだよ〜。全部落ちる前にさっさと片づけよう！,哦哦~！勇者来了？正好呀！上面的沙子都快磨到底了~。在它全漏完前赶紧解决吧！,哦哦~！勇者來了？正好呀！上面的沙子都快磨到底了~。在它全漏完前趕緊解決吧！
+dialogue.spiribossencounter.time_low,오오~! 용사 왔어? 마침 잘 됐다아! 저 위에 모래가 막 바닥을 긁고 있거든~. 다 떨어지기 전에 후딱 해치우자!,Ooh~! The hero's here? Perfect timing! We're down to the last few grains of sand~! Let's wrap this up before time runs out!,おお〜！ 勇者が来た？ ちょうどよかったぁ！ あの砂時計、もう砂が落ちきっちゃうよ〜！ その前にさっさと片づけよう！,哦哦～！勇者来啦？来得正好！沙漏里的沙子快漏光啦～！咱们赶在那之前速战速决吧！,哦哦～！勇者來啦？來得正好！沙漏裡的沙子快漏光啦～！咱們趕在那之前速戰速決吧！
 dialogue.spiribossencounter.low_health,우와아~! 용사가 비틀비틀 들어오네! 그 꼴로 여기까지 왔어? 대단하다아! 한 잔 줄까? 더 재밌게 흔들릴 텐데~!,Woaah~! The hero is staggering in! You came all the way like that? Impressive! Want a drink? You'll wobble even more entertainingly~!,わああ〜！勇者がふらふら入ってきた！ その格好でここまで来たの？ すごいなぁ！ 一杯いる？ もっと面白く揺れるよ〜！,哇啊~！勇者摇摇晃晃地进来了！那副样子还走到这里？真厉害呀！要来一杯吗？会晃得更有意思哦~！,哇啊~！勇者搖搖晃晃地進來了！那副樣子還走到這裡？真厲害呀！要來一杯嗎？會晃得更有意思哦~！
 dialogue.spiribossencounter.crimson_boundary,"용사! 그 지팡이를 들고 왔네! 전에 마법사 하나가 내 술통에 마법을 잘못 쐈다가, 자기가 먼저 날아갔거든~. 너는 잘 겨누라고~!","Hero! You brought that staff! Once, a mage fired magic into my barrel by mistake and went flying first~. You'd better aim well~!",勇者！ その杖を持ってきたんだね！ 前に魔法使いが私の酒樽に魔法を撃ち間違えて、自分が先に飛んでいったんだよ〜。君はちゃんと狙ってね〜！,勇者！你把那根法杖带来了呀！之前有个法师误把魔法射进我的酒桶，结果自己先飞走了~。你可要瞄准哦~！,勇者！你把那根法杖帶來了呀！之前有個法師誤把魔法射進我的酒桶，結果自己先飛走了~。你可要瞄準哦~！
 dialogue.spiribossencounter.previous_victory,오~! 이건 지난번에 먼저 뻗었던 용사잖아! 벌써 또 일어났어? 나보다 숙취가 빨리 가시네에~!,Oh~! You're the hero who collapsed first last time! Back on your feet already? Your hangover clears faster than mine~!,お〜！ 前に先に倒れた勇者じゃん！ もう立ち直ったの？ 私より二日酔いが抜けるの早いねぇ〜！,哦~！这不是上次先倒下的勇者吗！这么快又爬起来了？宿醉退得比我还快呀~！,哦~！這不是上次先倒下的勇者嗎！這麼快又爬起來了？宿醉退得比我還快呀~！
@@ -2819,8 +2822,8 @@ dialogue.dragonbossintrodialogue_spirinotion_animated.slime_snack_negative_end,�
 dialogue.dragonbossintrodialogue_spirinotion_animated.slime_snack_choice_real_snack,다음엔 내가 진짜 안주를 가져다줄게.,Next time I'll bring you real snacks.,次は本物のおつまみを持ってきてあげる。,下次我给你带真正的下酒菜。,下次我給你帶真正的下酒菜。
 dialogue.dragonbossintrodialogue_spirinotion_animated.slime_snack_positive_delight,"진짜로? 와아, 그거 좋다아!","Really? Woaah, I love that!",ほんとに？ わあ、それいいねえ！,真的？哇啊，那太好了！,真的？哇啊，那太好了！
 dialogue.dragonbossintrodialogue_spirinotion_animated.slime_snack_positive_end,"좋아! 그럼 얼른 널 쓰러뜨려야, 다음엔 안주 들고 다시 찾아오겠네~! 간다아아아!",Great! I'd better knock you down quick so you'll come back with snacks next time~! Here I cooome!,よし！ じゃあさっさと倒せば、次はおつまみを持ってまた来てくれるね〜！ いっくぞおおお！,好！那我得赶紧把你打倒，下次你才会带着下酒菜再来嘛～！我来啦啊啊啊！,好！那我得趕緊把你打倒，下次你才會帶著下酒菜再來嘛～！我來啦啊啊啊！
-dialogue.dragonbossintrodialogue_spirinotion_animated.empty_keg_intro,"아, 맞다. 마왕님 심부름 중이야~. 빈 술통은 전부 치우라고 하셨거든!","Oh, right. I'm running an errand for the Demon Lord~. They told me to clear away every empty keg!",あ、そうだ。今、魔王様のお使い中なんだ〜。空の酒樽は全部片づけろって言われたんだ！,啊，对了。我正在替魔王跑腿呢～。魔王说要把所有空酒桶都收走！,啊，對了。我正在替魔王跑腿呢～。魔王說要把所有空酒桶都收走！
-dialogue.dragonbossintrodialogue_spirinotion_animated.empty_keg_order,빈 술통은 전부 치우라고 하셨거든!,They told me to clear away every empty keg!,空の酒樽は全部片づけろって言われたんだ！,魔王说要把所有空酒桶都收走！,魔王說要把所有空酒桶都收走！
+dialogue.dragonbossintrodialogue_spirinotion_animated.empty_keg_intro,"아, 맞다. 마왕님 심부름 중이야~. 빈 술통은 전부 치우라고 하셨거든!","Oh, right. I'm running an errand for the Demon Lord~. She told me to clear out all the empty kegs!",あ、そうだ。今、魔王様のお使い中なんだ〜。空の酒樽は全部片づけろって言われたんだ！,啊，对了。我正在替魔王跑腿呢～。魔王说要把所有空酒桶都收走！,啊，對了。我正在替魔王跑腿呢～。魔王說要把所有空酒桶都收走！
+dialogue.dragonbossintrodialogue_spirinotion_animated.empty_keg_order,빈 술통은 전부 치우라고 하셨거든!,She told me to clear out all the empty kegs!,空の酒樽は全部片づけろって言われたんだ！,魔王说要把所有空酒桶都收走！,魔王說要把所有空酒桶都收走！
 dialogue.dragonbossintrodialogue_spirinotion_animated.empty_keg_usual,원래는 널브러진 채로 뒀겠지만~. 마왕님 부탁이니까!,Normally I'd leave them lying all over the place~. But it's the Demon Lord's request!,本当なら、そのへんに転がしたままにするけど〜。魔王様の頼みだからね！,本来我会让它们就这么到处躺着～。但这是魔王的请求嘛！,本來我會讓它們就這麼到處躺著～。但這是魔王的請求嘛！
 dialogue.dragonbossintrodialogue_spirinotion_animated.empty_keg_request,마왕님 부탁이잖아!,But it's the Demon Lord's request!,魔王様の頼みだからね！,但这是魔王的请求嘛！,但這是魔王的請求嘛！
 dialogue.dragonbossintrodialogue_spirinotion_animated.empty_keg_empty_first,근데 비어야 치우지! 그러니까 같이 비우자아~!,But they have to be empty before I can clear them! So let's empty them together~!,でも、空にしてからじゃないと片づけられないでしょ！ だから一緒に空にしようよ〜！,可得先空了才能收走呀！所以一起把它们喝空吧～！,可得先空了才能收走呀！所以一起把它們喝空吧～！
@@ -2862,14 +2865,14 @@ dialogue.shadowbossintrodialogue_animated.prisoner_report.peace_reply,…그렇�
 dialogue.shadowbossintrodialogue_animated.prisoner_report.peace_end,…용사님도 가두진 않을게요. 그래도… 침입자는 막아야 하니까요. …시작할게요.,…I won't lock you up either. But… I still have to stop intruders. …I'll begin now.,……勇者様も閉じ込めたりしません。でも……侵入者は止めないといけませんから。……始めますね。,……我也不会把勇者大人关起来。不过……入侵者还是要拦住的。……我要开始了。,……我也不會把勇者大人關起來。不過……入侵者還是要攔住的。……我要開始了。
 dialogue.shadowbossintrodialogue_animated.prisoner_report.imprison_reply,"…네?! 그, 그러면… 이름부터 적나요? 감방 문을 잠그고… 아, 아직 밖에 계시는데…!","…What?! Th-then… do I write down your name first? Lock the cell door… ah, but you're still outside…!",……えっ？！ そ、それでは……まずお名前を書けばいいんでしょうか？ 牢の扉を閉めて……あ、まだ外にいらっしゃるのに……！,……诶？！那、那么……先登记名字吗？把牢门锁上……啊，您还在外面呢……！,……欸？！那、那麼……先登記名字嗎？把牢門鎖上……啊，您還在外面呢……！
 dialogue.shadowbossintrodialogue_animated.prisoner_report.imprison_end,"…일단은, 붙잡는 것부터 해 볼게요. …그다음 순서는, 잡고 나서 생각할게요.","…For now, I'll try catching you first. …I'll work out the next step once I have.",……ひとまず、捕まえるところからやってみます。……その先の手順は、捕まえてから考えますね。,……总之，我先试着抓住您。……接下来的步骤，抓住以后再想吧。,……總之，我先試著抓住您。……接下來的步驟，抓住以後再想吧。
-dialogue.slimequeenintrodialogue_meltanotion_animated.a5ab48433c,침입은 나중에 따지겠다. 지금 짐의 시민권 발급식이 붕괴 직전이니라!,Your intrusion can wait. My citizenship ceremony is on the verge of collapse!,侵入の件は後だ。今、余の市民権授与式が崩壊寸前なのだ！,入侵的事待会再说。朕的公民权颁发仪式就要崩溃了！,入侵的事待會再說。朕的公民權頒發儀式就要崩潰了！
+dialogue.slimequeenintrodialogue_meltanotion_animated.a5ab48433c,침입은 나중에 따지겠다. 지금 짐의 시민권 발급식이 붕괴 직전이니라!,Your intrusion can wait. My citizenship ceremony is on the verge of collapse!,侵入の件は後だ。今、余の市民権授与式が崩壊寸前なのだ！,入侵的事待会再说。本王的公民权颁发仪式就要崩溃了！,入侵的事待會再說。本王的公民權頒發儀式就要崩潰了！
 dialogue.slimequeenintrodialogue_meltanotion_animated.ab02a3e1c1,백성에게는 이름과 권리가 있어야 한다. 그러니 시민권 증서에는 반드시 초상화를 붙여야지!,Citizens must have names and rights. Their citizenship certificates must therefore bear portraits!,民には名と権利が必要だ。ゆえに市民権の証書には必ず肖像画を添えねばならぬ！,子民必须有名字和权利。所以公民权证书上必须附上肖像！,子民必須有名字和權利。所以公民權證書上必須附上肖像！
 dialogue.slimequeenintrodialogue_meltanotion_animated.a8e16000f0,"""초상화 그리는 동안 모양 바뀌었어."", ""화가 아저씨가 울었어.""","""My shape changed while he was painting."", ""The painter cried.""",「描いてる間に形が変わっちゃった。」「絵描きのおじさんが泣いちゃった。」,“画肖像的时候变了形。”“画画的大叔哭了。”,「畫肖像的時候變了形。」「畫畫的大叔哭了。」
 dialogue.slimequeenintrodialogue_meltanotion_animated.180fdf3a81,한 명의 초상화를 그렸는데 셋이 되어 있었다! 게다가 완성본은… 누가 먹어 버렸고!,"I had a portrait painted of one citizen, and there were three by the time it was done! And the finished portrait… someone ate it!",一人の肖像画を描いていたら、三人になっていたのだ！ しかも完成品は……誰かが食べてしまった！,画一个子民的肖像，画完却变成了三个！而且成品……还被谁吃掉了！,畫一個子民的肖像，畫完卻變成了三個！而且成品……還被誰吃掉了！
 dialogue.slimequeenintrodialogue_meltanotion_animated.c03e8b3883,"초상화 대신, 각자 고른 문장을 적자.",Write a phrase each citizen chooses instead of a portrait.,肖像画の代わりに、それぞれが選んだ言葉を書こう。,用各自选的句子代替肖像吧。,用各自選的句子代替肖像吧。
 dialogue.slimequeenintrodialogue_meltanotion_animated.c609a59d42,오오! 모습은 변해도 스스로 고른 말은 남는다! 그것으로 서로를 구분하면 되겠구나!,"Oh! Their shapes may change, but the words they choose remain! We can use those to tell them apart!",おお！ 姿は変われど、自ら選んだ言葉は残る！ それで皆を見分ければよいのだな！,哦哦！外形会变，自己选的话却会留下！用那个来区分彼此就行了！,哦哦！外形會變，自己選的話卻會留下！用那個來區分彼此就行了！
 dialogue.slimequeenintrodialogue_meltanotion_animated.f44e4cafe1,그냥 번호를 붙이면 되지 않나?,Why not just give them numbers?,番号をつければいいんじゃないか？,直接编号不就行了？,直接編號不就行了？
-dialogue.slimequeenintrodialogue_meltanotion_animated.da8d8c6323,번호?! 짐의 백성들을 창고 물품처럼 부르란 말이냐! 아무리 말랑해도 백성은 백성이다!,"Numbers?! You would label my citizens like goods in a storeroom! However squishy they may be, citizens are citizens!",番号だと？！ 余の民を倉庫の品物のように呼べと言うのか！ いくら柔らかくとも、民は民なのだ！,编号？！你要把朕的子民当成仓库货物来叫吗！再怎么软乎乎，子民也是子民！,編號？！你要把朕的子民當成倉庫貨物來叫嗎！再怎麼軟乎乎，子民也是子民！
+dialogue.slimequeenintrodialogue_meltanotion_animated.da8d8c6323,번호?! 짐의 백성들을 창고 물품처럼 부르란 말이냐! 아무리 말랑해도 백성은 백성이다!,"Numbers?! You would label my citizens like goods in a storeroom! However squishy they may be, citizens are citizens!",番号だと？！ 余の民を倉庫の品物のように呼べと言うのか！ いくら柔らかくとも、民は民なのだ！,编号？！你要把本王的子民当成仓库货物来叫吗！再怎么软乎乎，子民也是子民！,編號？！你要把本王的子民當成倉庫貨物來叫嗎！再怎麼軟乎乎，子民也是子民！
 dialogue.slimequeenintrodialogue_meltanotion_animated.8c0ea97a4e,"""내 문장은 배고파."", ""나는 더 배고파."", ""나는 도장 맛있어.""","""My motto is I'm hungry."", ""I'm hungrier."", ""My stamp tastes good.""",「ぼくの言葉は、おなかすいた。」「ぼくはもっとおなかすいた。」「ぼくは、はんこがおいしい。」,“我的句子是肚子饿了。”“我更饿了。”“我的是印章很好吃。”,「我的句子是肚子餓了。」「我更餓了。」「我的是印章很好吃。」
 dialogue.slimequeenintrodialogue_meltanotion_animated.357417752d,"…우선 너부터 처리하고, 백성들의 문해력을 바로잡아야겠구나!","…First, I shall deal with you. Then I must put my citizens' literacy in order!",……まずはお前を片づけて、民の読み書きを正さねばならぬな！,……先收拾你，再去纠正子民的读写能力！,……先收拾你，再去糾正子民的讀寫能力！
 dialogue.slimequeenintrodialogue_meltanotion_animated.b953019325,"""나는 1번 할래."", ""나는 1번 먹을래.""","""I want to be Number One."", ""I want to eat Number One.""",「ぼく、一番がいい。」「ぼく、一番を食べたい。」,“我要当一号。”“我要吃一号。”,「我要當一號。」「我要吃一號。」
@@ -2946,28 +2949,28 @@ asset.425c71f2c4e07194384325805cdfa29b.displayName,출혈 피해 훈련,Bleed Da
 asset.425c71f2c4e07194384325805cdfa29b.description,출혈 피해 <color=#197A67>+2</color>,Bleed Damage <color=#197A67>+2</color>,出血ダメージ <color=#197A67>+2</color>,流血伤害 <color=#197A67>+2</color>,流血傷害 <color=#197A67>+2</color>
 asset.334a8746e23c3e14ead8e80abd8b8124.displayName,출혈 피해 훈련,Bleed Damage Training,出血ダメージ訓練,流血伤害训练,流血傷害訓練
 asset.334a8746e23c3e14ead8e80abd8b8124.description,출혈 피해 <color=#197A67>+3</color>,Bleed Damage <color=#197A67>+3</color>,出血ダメージ <color=#197A67>+3</color>,流血伤害 <color=#197A67>+3</color>,流血傷害 <color=#197A67>+3</color>
-dialogue.slimequeenintrodialogue_meltanotion_animated.8750439a52,하지만 그보다 이리 와서 들어보도록! 지금 짐에게 아주 중대한 국정 현안이 있다!,"But more urgently, come here and listen! I have a matter of the utmost national importance!",だが、それよりこちらへ来て聞くがよい！ 余には今、極めて重大な国政上の問題がある！,不过先过来听朕说！朕眼下有一件极其重大的国政要事！,不過先過來聽朕說！朕眼下有一件極其重大的國政要事！
-dialogue.slimequeenintrodialogue_meltanotion_animated.ec64e12488,"취룡 스피리가 또 짐의 백성을 술안주처럼 우물거려, 기껏 어엿하게 자란 아이를 손바닥만 한 꼬맹이로 되돌려 놓았다!","That drunken dragon Spiri has been chewing on my citizens like drinking snacks again! One had finally grown up nicely, only to be reduced to a little squirt that fits in a palm!",酔竜スピリがまた余の民を酒のつまみのようにもぐもぐして、せっかく立派に育った子を手のひらサイズのちびに戻してしまったのだ！,醉龙斯皮莉又把朕的子民当下酒菜嚼了！好不容易长得像模像样的孩子，又被嚼回了巴掌大的小不点！,醉龍斯皮莉又把朕的子民當下酒菜嚼了！好不容易長得像模像樣的孩子，又被嚼回了巴掌大的小不點！
+dialogue.slimequeenintrodialogue_meltanotion_animated.8750439a52,하지만 그보다 이리 와서 들어보도록! 지금 짐에게 아주 중대한 국정 현안이 있다!,"But more urgently, come here and listen! I have a matter of the utmost national importance!",だが、それよりこちらへ来て聞くがよい！ 余には今、極めて重大な国政上の問題がある！,不过先过来听本王说！本王眼下有一件极其重大的国政要事！,不過先過來聽本王說！本王眼下有一件極其重大的國政要事！
+dialogue.slimequeenintrodialogue_meltanotion_animated.ec64e12488,"취룡 스피리가 또 짐의 백성을 술안주처럼 우물거려, 기껏 어엿하게 자란 아이를 손바닥만 한 꼬맹이로 되돌려 놓았다!","That drunken dragon Spiri has been chewing on my citizens like drinking snacks again! One had finally grown up nicely, only to be reduced to a little squirt that fits in a palm!",酔竜スピリがまた余の民を酒のつまみのようにもぐもぐして、せっかく立派に育った子を手のひらサイズのちびに戻してしまったのだ！,醉龙斯皮莉又把本王的子民当下酒菜嚼了！好不容易长得像模像样的孩子，又被嚼回了巴掌大的小不点！,醉龍斯皮莉又把本王的子民當下酒菜嚼了！好不容易長得像模像樣的孩子，又被嚼回了巴掌大的小不點！
 dialogue.slimequeenintrodialogue_meltanotion_animated.b425152719,술도 얻어 마셨어요!,"We got some drinks, too!",お酒ももらいました！,还喝到酒了！,還喝到酒了！
 dialogue.slimequeenintrodialogue_meltanotion_animated.ead5d0beb0,몸도 가벼워졌어요!,And now we feel lighter!,体も軽くなりました！,身体也变轻了！,身體也變輕了！
-dialogue.slimequeenintrodialogue_meltanotion_animated.1db66961d3,그걸 좋아하면 짐은 누구에게 화를 내란 말이냐!,"If you are pleased about it, who am I supposed to be angry with?!",それを喜ばれては、余は誰に怒ればよいのだ！,你们倒是高兴了，那朕该冲谁发火？！,你們倒是高興了，那朕該衝誰發火？！
+dialogue.slimequeenintrodialogue_meltanotion_animated.1db66961d3,그걸 좋아하면 짐은 누구에게 화를 내란 말이냐!,"If you are pleased about it, who am I supposed to be angry with?!",それを喜ばれては、余は誰に怒ればよいのだ！,你们倒是高兴了，那本王该冲谁发火？！,你們倒是高興了，那本王該衝誰發火？！
 dialogue.slimequeenintrodialogue_meltanotion_animated.382acf40a6,술안주 허가제를 만들자.,Introduce permits for drinking snacks.,酒のつまみを許可制にしよう。,实行下酒菜许可制吧。,實行下酒菜許可制吧。
 dialogue.slimequeenintrodialogue_meltanotion_animated.e54547855a,스피리에게서 술을 전부 빼앗자!,Take all of Spiri's alcohol away!,スピリから酒を全部取り上げよう！,把斯皮莉的酒全没收！,把斯皮莉的酒全沒收！
 dialogue.slimequeenintrodialogue_meltanotion_animated.0234737204,호오… 술안주 허가제라.,Oh… a permit system for drinking snacks.,ほう……酒のつまみを許可制に、か。,哦……下酒菜许可制。,哦……下酒菜許可制。
 dialogue.slimequeenintrodialogue_meltanotion_animated.0b27058d3d,"백성의 선택도, 여왕의 관리 책임도 지키는 훌륭한 슬권 행정이구나!",Splendid slime-rights governance! It upholds both my citizens' freedom of choice and their queen's duty of care!,民の選択も、女王の管理責任も守る、見事なスライム権行政ではないか！,既保障子民的选择，又尽到女王的管理责任，真是出色的史莱姆权利行政！,既保障子民的選擇，又盡到女王的管理責任，真是出色的史萊姆權利行政！
 dialogue.slimequeenintrodialogue_meltanotion_animated.b233f9ae6b,"무, 무슨 소리냐! 그럼 스피리가 깨어나면 어쩌려고! 그거야말로 마왕성의 종말이다!",W-what are you saying?! What if Spiri wakes up?! That would spell the end of the Demon Lord's castle!,な、何を言う！ スピリが目を覚ましたらどうするのだ！ それこそ魔王城の終わりだぞ！,你、你说什么！要是斯皮莉醒过来了怎么办！那才是魔王城的末日！,你、你說什麼！要是斯皮莉醒過來了怎麼辦！那才是魔王城的末日！
-dialogue.slimequeenintrodialogue_meltanotion_animated.a6ed2b7bb8,…짐은 방금 아무 말도 하지 않았다.,…I said nothing just now.,……余は今、何も言っておらぬ。,……朕刚才什么也没说。,……朕剛才什麼也沒說。
+dialogue.slimequeenintrodialogue_meltanotion_animated.a6ed2b7bb8,…짐은 방금 아무 말도 하지 않았다.,…I said nothing just now.,……余は今、何も言っておらぬ。,……本王刚才什么也没说。,……本王剛才什麼也沒說。
 dialogue.slimequeenintrodialogue_meltanotion_animated.2b0dceac49,좋다. 할 일이 많군.,Very well. There is much to be done.,よし。やることが山積みだな。,好。要做的事还真不少。,好。要做的事還真不少。
 dialogue.slimequeenintrodialogue_meltanotion_animated.d2cd8de590,"우선 네놈부터 처리하고, 그다음 스피리 문제도 정리하겠노라!","I shall deal with you first, then settle this business with Spiri!",まずは貴様を片づけ、その後でスピリの問題も収めるとしよう！,先收拾你，再去处理斯皮莉的问题！,先收拾你，再去處理斯皮莉的問題！
-dialogue.slimequeenbossintro.c1ca046453,"용사여, 왔구나! 마왕님의 인내심이 바닥을 긁고 있다. 서두르지 않으면 짐에게 덤벼 볼 기회도 없이 끝나겠구나!","You have arrived, Hero! The Demon Lord's patience is nearly spent. Dally any longer, and this will end before you even get to challenge me!",来たか、勇者よ！ 魔王様のご辛抱も限界に近い。急がねば、余に挑む機会さえなく終わってしまうぞ！,勇者，你来了！魔王大人的耐心快耗尽了。再不抓紧，你连挑战朕的机会都没有就要结束了！,勇者，你來了！魔王大人的耐心快耗盡了。再不抓緊，你連挑戰朕的機會都沒有就要結束了！
-dialogue.slimequeenbossintro.dbab11dbbf,"용사여, 왔구나! 오호호! 짐의 백성들이 너를 아주 정성껏 말랑하게 만들어 뒀구나. 거의 완성품이다!","You have arrived, Hero! Ohoho! My citizens have tenderized you with exquisite care. You are nearly ready to serve!",来たか、勇者よ！ おほほ！ 余の民が実に丁寧にお前をぷにぷににしておいたようだな。ほぼ完成品ではないか！,勇者，你来了！哦呵呵！朕的子民可真是精心把你揉得软乎乎的。都快成品了！,勇者，你來了！哦呵呵！朕的子民可真是精心把你揉得軟乎乎的。都快成品了！
-dialogue.slimequeenbossintro.c42ae1de75,드디어 왔— 크윽! 그 번쩍이는 창은 물기 많은 짐의 백성들에게 몹시 불친절하다! 그건 무기가 아니라 젤리 퇴치기다!,"At last you arri— Gah! That flashing spear is most unfriendly to my water-rich citizens! That is no weapon, it is a jelly exterminator!",ようやく来たか――くっ！ そのまばゆい槍は、水気の多い余の民にあまりにも不親切だ！ それは武器ではなく、ゼリー駆除器ではないか！,终于来——可恶！那杆闪闪发光的长枪，对朕水分充足的子民实在太不友好了！那哪是武器，分明是果冻灭除器！,終於來——可惡！那桿閃閃發光的長槍，對朕水分充足的子民實在太不友好了！那哪是武器，分明是果凍滅除器！
-dialogue.slimequeenbossintro.004fa72148,"다시 왔구나, 용사! 지난번 패배 기록은 열두 장짜리 보고서로 정리해 뒀다. 반성문만 일곱 장이다!","You return, Hero! I have compiled a twelve-page report on my last defeat. Seven pages are self-reproach alone!",また来たか、勇者！ 前回の敗北は十二枚の報告書にまとめておいた。反省文だけで七枚だ！,又来了，勇者！上次的败北记录，朕已整理成十二页的报告。光检讨书就占了七页！,又來了，勇者！上次的敗北紀錄，朕已整理成十二頁的報告。光檢討書就占了七頁！
-dialogue.slimequeenbossintro.0d821f392b,다시 왔구나! 지난번에는 네가 먼저 누웠지. 짐은 승전 축하 젤리를 세 번이나 흔들었다!,"You return! Last time, you were the first to fall. I jiggled my victory jelly no fewer than three times!",また来たか！ 前回はお前が先に倒れたな。余は戦勝祝いのゼリーを三度も揺らしたぞ！,又来了！上次可是你先倒下的。朕把庆祝胜利的果冻足足晃了三遍！,又來了！上次可是你先倒下的。朕把慶祝勝利的果凍足足晃了三遍！
+dialogue.slimequeenbossintro.c1ca046453,"용사여, 왔구나! 마왕님의 인내심이 바닥을 긁고 있다. 서두르지 않으면 짐에게 덤벼 볼 기회도 없이 끝나겠구나!","You have arrived, Hero! The Demon Lord's patience is nearly spent. Dally any longer, and this will end before you even get to challenge me!",来たか、勇者よ！ 魔王様のご辛抱も限界に近い。急がねば、余に挑む機会さえなく終わってしまうぞ！,勇者，你来了！魔王大人的耐心快耗尽了。再不抓紧，你连挑战本王的机会都没有就要结束了！,勇者，你來了！魔王大人的耐心快耗盡了。再不抓緊，你連挑戰本王的機會都沒有就要結束了！
+dialogue.slimequeenbossintro.dbab11dbbf,"용사여, 왔구나! 오호호! 짐의 백성들이 너를 아주 정성껏 말랑하게 만들어 뒀구나. 거의 완성품이다!","You have arrived, Hero! Ohoho! My citizens have tenderized you with exquisite care. You are nearly ready to serve!",来たか、勇者よ！ おほほ！ 余の民が実に丁寧にお前をぷにぷににしておいたようだな。ほぼ完成品ではないか！,勇者，你来了！哦呵呵！本王的子民可真是精心把你揉得软乎乎的。都快成品了！,勇者，你來了！哦呵呵！本王的子民可真是精心把你揉得軟乎乎的。都快成品了！
+dialogue.slimequeenbossintro.c42ae1de75,드디어 왔— 크윽! 그 번쩍이는 창은 물기 많은 짐의 백성들에게 몹시 불친절하다! 그건 무기가 아니라 젤리 퇴치기다!,"At last you arri— Gah! That flashing spear is most unfriendly to my water-rich citizens! That is no weapon, it is a jelly exterminator!",ようやく来たか――くっ！ そのまばゆい槍は、水気の多い余の民にあまりにも不親切だ！ それは武器ではなく、ゼリー駆除器ではないか！,终于来——可恶！那杆闪闪发光的长枪，对本王水分充足的子民实在太不友好了！那哪是武器，分明是果冻灭除器！,終於來——可惡！那桿閃閃發光的長槍，對本王水分充足的子民實在太不友好了！那哪是武器，分明是果凍滅除器！
+dialogue.slimequeenbossintro.004fa72148,"다시 왔구나, 용사! 지난번 패배 기록은 열두 장짜리 보고서로 정리해 뒀다. 반성문만 일곱 장이다!","You return, Hero! I have compiled a twelve-page report on my last defeat. Seven pages are self-reproach alone!",また来たか、勇者！ 前回の敗北は十二枚の報告書にまとめておいた。反省文だけで七枚だ！,又来了，勇者！上次的败北记录，本王已整理成十二页的报告。光检讨书就占了七页！,又來了，勇者！上次的敗北紀錄，本王已整理成十二頁的報告。光檢討書就占了七頁！
+dialogue.slimequeenbossintro.0d821f392b,다시 왔구나! 지난번에는 네가 먼저 누웠지. 짐은 승전 축하 젤리를 세 번이나 흔들었다!,"You return! Last time, you were the first to fall. I jiggled my victory jelly no fewer than three times!",また来たか！ 前回はお前が先に倒れたな。余は戦勝祝いのゼリーを三度も揺らしたぞ！,又来了！上次可是你先倒下的。本王把庆祝胜利的果冻足足晃了三遍！,又來了！上次可是你先倒下的。本王把慶祝勝利的果凍足足晃了三遍！
 dialogue.slimequeenbossintro.4a94e06820,"용사여, 왔구나! 그 가방은 뭐냐? 터지면 우리 수로가 아니라 네 짐부터 범람하겠다!","You have arrived, Hero! What is that pack? If it bursts, your belongings will flood the place before my waterway does!",来たか、勇者よ！ その荷物は何だ？ はち切れたら、ここの水路より先にお前の荷物が氾濫するぞ！,勇者，你来了！你那背包是怎么回事？要是撑破了，还没等水道泛滥，你的行李就要先泛滥了！,勇者，你來了！你那背包是怎麼回事？要是撐破了，還沒等水道氾濫，你的行李就要先氾濫了！
 dialogue.slimequeenbossintro.61042ba473,"용사여, 잘 왔구나! 오늘은 특별히 국빈 대우다. 침입자 명찰은 국빈 명찰 위에 붙여라!","Welcome, Hero! Today, you shall be treated as a state guest. Pin your intruder badge over your state guest badge!",よく来たな、勇者よ！ 今日は特別に国賓待遇だ。侵入者の名札は国賓の名札の上に貼るがよい！,勇者，来得好！今日特赐国宾待遇。入侵者名牌贴在国宾名牌上面！,勇者，來得好！今日特賜國賓待遇。入侵者名牌貼在國賓名牌上面！
 dialogue.slimequeenbossintro.48dc3e3822,또 왔구나. 이쯤 되면 너는 침입자가 아니라 정기 수로 점검원이다!,"Here you are again. At this point, you are less an intruder and more a regular waterway inspector!",また来たか。ここまで来ると、お前は侵入者ではなく定期水路点検員だな！,又来了啊。到这份上，你都不像入侵者，倒像定期来检查水道的了！,又來了啊。到這份上，你都不像入侵者，倒像定期來檢查水道的了！
-dialogue.slimequeenbossintro.eb4488caa2,"용사여, 왔구나. 발은 씻고 들어왔나? 오늘도 고귀한 수로에 흙을 묻힐 셈이냐?","You have arrived, Hero. Did you wash your feet before entering? Do you mean to track mud into my noble waterway again?",来たか、勇者よ。足は洗って入ってきたか？ 今日もこの高貴なる水路を泥で汚すつもりか？,勇者，你来了。洗过脚再进来的吗？今日也打算把泥踩进朕高贵的水道？,勇者，你來了。洗過腳再進來的嗎？今日也打算把泥踩進朕高貴的水道？
+dialogue.slimequeenbossintro.eb4488caa2,"용사여, 왔구나. 발은 씻고 들어왔나? 오늘도 고귀한 수로에 흙을 묻힐 셈이냐?","You have arrived, Hero. Did you wash your feet before entering? Do you mean to track mud into my noble waterway again?",来たか、勇者よ。足は洗って入ってきたか？ 今日もこの高貴なる水路を泥で汚すつもりか？,勇者，你来了。洗过脚再进来的吗？今日也打算把泥踩进本王高贵的水道？,勇者，你來了。洗過腳再進來的嗎？今日也打算把泥踩進本王高貴的水道？
 dialogue.demonkingbossencounter.time_low,이제야 모습을 보이네? 내 인내심이 바닥나기 직전이었어. 늦은 만큼 이번엔 얄짤없이 간다.,"So you finally show yourself? My patience was just about to run out. Since you're late, I won't be holding back.",やっと姿を見せたね？ 私の我慢も限界寸前だったんだけど。遅れた分、今回は容赦しないから。,总算露面了？我的耐心都快耗尽了。既然迟到了，这回可不会手下留情。,總算露面了？我的耐心都快耗盡了。既然遲到了，這回可不會手下留情。
 dialogue.demonkingbossencounter.low_health,"잠깐, 그 꼴로 여기까지 온 거야? 또 부하들한테 널 입구까지 나르라고 할 생각은 아니지? …봐주겠다는 뜻은 아니야.","Wait, you made it all the way here in that state? You're not expecting my people to carry you back to the entrance again, are you? …That doesn't mean I'll go easy on you.",ちょっと、その状態でここまで来たの？ また部下たちに入口まで運ばせるつもりじゃないよね？ ……手加減するって意味じゃないから。,等等，你就这副样子一路过来的？不会又想让手下们把你抬回入口吧？……可不是说我会让着你。,等等，你就這副樣子一路過來的？不會又想讓手下們把你抬回入口吧？……可不是說我會讓著你。
 dialogue.demonkingbossencounter.previous_player_defeat,다시 여기까지 왔구나. 지난번엔 네가 쓰러져서 부하들까지 움직였잖아. 이번엔 적당히 버텨. …봐주겠다는 뜻은 아니고.,"You made it back here. Last time you collapsed, even my people had to get involved. Try to last a little longer this time. …I'm not saying I'll go easy on you.",またここまで来たんだ。前は倒れたせいで、部下たちまで動くことになったでしょ。今回はもう少し持ちこたえてよ。……手加減するって意味じゃなくて。,又走到这里了啊。上回你一倒下，连手下们都得出动。这次好歹多撑一会儿。……不是说我会让着你。,又走到這裡了啊。上回你一倒下，連手下們都得出動。這次好歹多撐一會兒。……不是說我會讓著你。
@@ -3033,8 +3036,8 @@ You can now find them in chests and shops.","火竜の牙、太陽の欠片、�
 现在可以在宝箱和商店中发现它们。","已解鎖火龍之牙、太陽碎片和烈酒一杯。
 現在可以在寶箱和商店中發現它們。"
 asset.3e6c202c0a464c3b93ade1aca60e7948.rewardText,마왕의 인내심이 2분 늘어납니다.,The Demon Lord's patience lasts 2 minutes longer.,魔王の忍耐が2分延びます。,魔王的耐心延长2分钟。,魔王的耐心延長2分鐘。
-asset.ddf04bff7fe8b144580e25eb7b52a207.displayName,클로에의 등불,Chloe's Lantern,クロエのランタン,克洛艾的提灯,克洛艾的提燈
-asset.ddf04bff7fe8b144580e25eb7b52a207.description,주위를 공전하는 소환수가 적에게 강한 유도탄을 발사합니다.,An orbiting familiar fires strongly homing projectiles at enemies.,周囲を公転する使い魔が、敵に強力な追尾弾を放ちます。,环绕身边的召唤物会向敌人发射强力追踪弹。,環繞身邊的召喚物會向敵人發射強力追蹤彈。
+asset.ddf04bff7fe8b144580e25eb7b52a207.displayName,클로에의 등불,Chloe's Lantern,クロエのランタン,克洛伊的提灯,克洛伊的提燈
+asset.ddf04bff7fe8b144580e25eb7b52a207.description,주위를 공전하는 소환수가 적에게 강한 유도탄을 발사합니다.,"A familiar orbits you, firing powerful homing shots at enemies.",周囲を公転する使い魔が、敵に強力な追尾弾を放ちます。,环绕身边的召唤物会向敌人发射强力追踪弹。,環繞身邊的召喚物會向敵人發射強力追蹤彈。
 relic.chloe_lantern.effect,"● 소환수가 주위를 공전하며 {{val:{0:0.##}초}}마다 시야 안의 적에게 유도탄 발사
 ● 벽에 가리지 않은 가장 가까운 적을 조준
 ● 발사 시점 공격력의 {{val:100%}} 피해
@@ -3075,8 +3078,8 @@ You can now find it in chests and shops.","瓶詰めスライムが解放され�
 asset.98bab4e87b4e423483f4b55d17eee8b5.rewardText,"클로에의 등불, 그림자 잔향, 그림자 혼불이 해금되었습니다.
 이제 상자와 상점에서 발견할 수 있습니다.","Chloe's Lantern, Shadow Echo, and Shadow Wisp have been unlocked.
 You can now find them in chests and shops.","クロエのランタン、影の残響、影の鬼火が解放されました。
-宝箱やショップで見つけられるようになります。","克洛艾的提灯、暗影余响和暗影灵火已解锁。
-现在可以在宝箱和商店中发现它们。","克洛艾的提燈、暗影餘響和暗影靈火已解鎖。
+宝箱やショップで見つけられるようになります。","克洛伊的提灯、暗影余响和暗影灵火已解锁。
+现在可以在宝箱和商店中发现它们。","克洛伊的提燈、暗影餘響和暗影靈火已解鎖。
 現在可以在寶箱和商店中發現它們。"
 asset.f69eef658a84b8a45b7ddb92035b3268.displayName,그림자 혼불,Shadow Wisp,影の鬼火,暗影灵火,暗影靈火
 asset.f69eef658a84b8a45b7ddb92035b3268.description,적을 처치하면 다른 적을 추적하는 혼불이 피어납니다.,Defeated enemies release a wisp that seeks another foe.,敵を倒すと、別の敵を追尾する鬼火が生まれます。,击败敌人时，会诞生追踪其他敌人的灵火。,擊敗敵人時，會誕生追蹤其他敵人的靈火。
@@ -3113,3 +3116,46 @@ asset.7957e5adf7b47b744a0ebefec72a3cc8.rewardText,다음 런부터 버피의 바
 merchant.success.good_choice,"헤헤, 잘 골랐어!","Hehe, good choice!",へへ、いいものを選んだね！,嘿嘿，选得好！,嘿嘿，選得好！
 merchant.success.good_eye,보는 눈 있네!,You've got a good eye!,見る目があるね！,你真有眼光！,你真有眼光！
 hub.intro.opening_speech,"거기, 바닥이 마음에 들더라도 슬슬 일어나. 아직 죽은 건 아니잖아?","Hey, comfy as that floor might be, it's time to get up. You're not dead yet, are you?",おい、床が気に入ったとしても、そろそろ起きろ。まだ死んでないだろう？,喂，就算你再喜欢地板，也该起来了。你还没死呢，不是吗？,喂，就算你再喜歡地板，也該起來了。你還沒死呢，不是嗎？
+interaction.dungeonreturnportal.boss_shortcut,보스 방으로 이동하기,Go to the boss room,ボス部屋へ移動,前往首领房间,前往首領房間
+chest.rerolls_remaining,남은 새로고침 {0}회,Refreshes left: {0},残り更新回数：{0}回,剩余刷新次数：{0},剩餘刷新次數：{0}
+cinematic.hold_to_skip,를 길게 눌러 스킵,Hold to skip,長押しでスキップ,长按跳过,長按跳過
+units.days.one,하루,a day,1日,1天,1天
+asset.a75ccb9fc02271c44a88db95081b678d.nameText,가벼운 발걸음,Light Step,軽やかな足取り,轻盈步伐,輕盈步伐
+asset.a75ccb9fc02271c44a88db95081b678d.effectText,비전투 상태에서 이동속도 +50%,Movement Speed +50% while out of combat.,非戦闘時、移動速度+50%,非战斗状态下移动速度+50%,非戰鬥狀態下移動速度+50%
+asset.1a9f31dc689b427f96f32e953efb0234.nameText,최후의 저항,Last Stand,最後の抵抗,背水一战,背水一戰
+asset.1a9f31dc689b427f96f32e953efb0234.effectText,모든 공격이 반드시 치명타로 적중합니다.,All attacks are guaranteed critical hits.,すべての攻撃が必ずクリティカルになる。,所有攻击必定暴击。,所有攻擊必定暴擊。
+asset.b7ac0f2e281a44768c35210163fd6ab8.nameText,야호!,Woohoo!,やっほー！,好耶！,好耶！
+asset.b7ac0f2e281a44768c35210163fd6ab8.effectText,"이동 속도 +30%, 공격 속도 +15%","Movement Speed +30%, Attack Speed +15%",移動速度+30%、攻撃速度+15%,移动速度+30%，攻击速度+15%,移動速度+30%，攻擊速度+15%
+asset.c57c37e9135f4d0a822db261f4308cf6.nameText,강철의 수련,Steel Training,鋼の鍛錬,钢铁修炼,鋼鐵修煉
+asset.c57c37e9135f4d0a822db261f4308cf6.effectText,"저주 해제
+최대 체력 +2","Curse Lifted
+Max Health +2","呪い解除
+最大体力+2","诅咒解除
+最大生命值+2","詛咒解除
+最大生命值+2"
+asset.dc351a27d1c640ef84aa7c623cc433dc.nameText,강철의 수련,Steel Training,鋼の鍛錬,钢铁修炼,鋼鐵修煉
+asset.dc351a27d1c640ef84aa7c623cc433dc.effectText,"최대 체력 -2
+피해를 받은 횟수: 0/4","Max Health -2
+Hits Taken: 0/4","最大体力-2
+被弾回数：0/4","最大生命值-2
+受到伤害次数：0/4","最大生命值-2
+受到傷害次數：0/4"
+asset.9092358c70c54959be1b20e48846a731.nameText,꺼지지 않는 불,Undying Flame,消えない炎,不灭之火,不滅之火
+asset.9092358c70c54959be1b20e48846a731.effectText,"저주 해제
+화상 피해 +25%
+화상 부여량 +1","Curse Lifted
+Burn Damage +25%
+Burn Application +1","呪い解除
+火傷ダメージ+25%
+火傷付与量+1","诅咒解除
+灼烧伤害+25%
+灼烧施加量+1","詛咒解除
+灼燒傷害+25%
+灼燒施加量+1"
+asset.556fec5778c845dbb26c9c22753d64e8.nameText,꺼지지 않는 불,Undying Flame,消えない炎,不灭之火,不滅之火
+asset.556fec5778c845dbb26c9c22753d64e8.effectText,"직접 피해 -15%
+화상 피해로 처치: 0/10","Direct Damage -15%
+Burn Kills: 0/10","直接ダメージ-15%
+火傷で倒した数：0/10","直接伤害-15%
+灼烧击杀：0/10","直接傷害-15%
+灼燒擊殺：0/10"

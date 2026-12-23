@@ -391,6 +391,7 @@ public class BossEncounterDirector : MonoBehaviour
         }
 
         bossController.BeginCombatEncounter(PlayerRuntimeRegistry.GetPlayerTransform());
+        BossEncounterEndDirector.TrackDialogueOutcome(bossController, dialogueRunner.ProgressNpc);
         SoundPlaybackUtility.TryPlayMusic(bossCombatBgm, gameObject.scene);
     }
 

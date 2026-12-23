@@ -5,7 +5,7 @@ using UnityEngine;
 namespace CapstonePresentation
 {
     [DisallowMultipleComponent]
-    public sealed class TopDownDebrisBounceEmitter2D : MonoBehaviour
+    public sealed class TopDownDebrisBounceEmitter2D : MonoBehaviour, IBouncingFragmentEmitter
     {
         private const float FinalFragmentFadeSeconds = 0.24f;
 
@@ -174,6 +174,7 @@ namespace CapstonePresentation
         private System.Random random;
         private bool pendingPlay;
         private bool isPlaying;
+        private bool additiveBurst;
         private float elapsedSeconds;
 
 #if UNITY_EDITOR
@@ -218,9 +219,34 @@ namespace CapstonePresentation
             pendingPlay = true;
         }
 
+        /// <summary>Append a local-space fragment without clearing pieces from earlier strikes.</summary>
+        public void EmitPiece(Vector2 groundPosition, Vector2 groundVelocity, float height,
+            float verticalSpeed, float size, Color32 color)
+        {
+            if (!isActiveAndEnabled || debrisParticles == null) return;
+            if (!isPlaying || !additiveBurst)
+            {
+                Stop(clear: true);
+                EnsureCapacity(debrisParticles.main.maxParticles);
+                Array.Clear(pieces, 0, pieces.Length);
+                random ??= new System.Random(Environment.TickCount ^ RuntimeHelpers.GetHashCode(this));
+                debrisParticles.Play(withChildren: false);
+                additiveBurst = isPlaying = true;
+            }
+            elapsedSeconds = 0f;
+            for (int i = 0; i < pieces.Length; i++)
+            {
+                if (pieces[i].Active) continue;
+                pieces[i] = new DebrisPiece(true, groundPosition, ApplyGroundSpread(groundVelocity), height, verticalSpeed,
+                    maxBounces, size, Range(fragmentSpinDegreesRange), Range(0f, 360f), color);
+                break;
+            }
+        }
+
         public void Stop(bool clear)
         {
             pendingPlay = false;
+            additiveBurst = false;
             isPlaying = false;
             elapsedSeconds = 0f;
 
@@ -470,7 +496,10 @@ namespace CapstonePresentation
                 debrisParticles.SetParticles(renderParticles, activeCount);
 
             if (activeCount == 0 || elapsedSeconds >= maxSimulationSeconds)
-                isPlaying = false;
+            {
+                if (additiveBurst) Stop(clear: true);
+                else isPlaying = false;
+            }
         }
 
         private void BeginPlayback()
@@ -617,8 +646,16 @@ namespace CapstonePresentation
                 particle.velocity = Vector3.zero;
                 particle.remainingLifetime = 1f;
                 particle.startLifetime = 1f;
-                particle.startSize = Mathf.Max(0.001f, size);
-                particle.rotation = piece.RotationDegrees * Mathf.Deg2Rad;
+                if (additiveBurst)
+                {
+                    particle.startSize3D = new Vector3(size, size * 0.9f, 1f);
+                    particle.rotation = piece.RotationDegrees;
+                }
+                else
+                {
+                    particle.startSize = Mathf.Max(0.001f, size);
+                    particle.rotation = piece.RotationDegrees * Mathf.Deg2Rad;
+                }
                 particle.startColor = color;
                 renderParticles[count] = particle;
                 count++;

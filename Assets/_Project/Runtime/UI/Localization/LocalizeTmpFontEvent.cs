@@ -22,6 +22,14 @@ public sealed class LocalizeTmpFontEvent : LocalizedAssetEvent<TMP_FontAsset, Lo
 
     public event Action<Material> LocalizedFontApplied;
 
+    // Opt in only for fixed-width captions. Preserve the authored ceiling and any existing fit settings.
+    internal static void FitWithinAuthoredSize(TMP_Text label)
+    {
+        if (label == null || label.enableAutoSizing) return;
+        label.fontSizeMax = label.fontSize;
+        label.enableAutoSizing = true;
+    }
+
     public Material AuthoredMaterial => authoredMaterial;
     public void SetAuthoredMaterial(Material material) => authoredMaterial = material;
 

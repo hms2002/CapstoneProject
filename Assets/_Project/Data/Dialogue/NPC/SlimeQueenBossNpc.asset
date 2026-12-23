@@ -144,10 +144,10 @@ MonoBehaviour:
       maxAttribute: {fileID: 0}
       runEndReason: 0
       invert: 0
-    - type: 3
-      comparison: 5
-      expectedBool: 0
-      intValue: 1
+    - type: 23
+      comparison: 0
+      expectedBool: 1
+      intValue: 0
       minIntValue: 0
       maxIntValue: 0
       floatValue: 0
@@ -158,6 +158,7 @@ MonoBehaviour:
       attribute: {fileID: 0}
       maxAttribute: {fileID: 0}
       runEndReason: 0
+      lastBossEncounterOutcome: 1
       invert: 0
   - label: "\uBA5C\uD0C0 \uC774\uC804 \uD328\uBC30"
     startPath: MELTA_PREVIOUS_DEFEAT
@@ -179,10 +180,10 @@ MonoBehaviour:
       maxAttribute: {fileID: 0}
       runEndReason: 0
       invert: 0
-    - type: 4
-      comparison: 5
-      expectedBool: 0
-      intValue: 1
+    - type: 23
+      comparison: 0
+      expectedBool: 1
+      intValue: 0
       minIntValue: 0
       maxIntValue: 0
       floatValue: 0
@@ -193,6 +194,7 @@ MonoBehaviour:
       attribute: {fileID: 0}
       maxAttribute: {fileID: 0}
       runEndReason: 0
+      lastBossEncounterOutcome: 2
       invert: 0
   - label: "\uAC00\uBC29 \uAC00\uB4DD \uCC38"
     startPath: MELTA_BACKPACK_FULL
@@ -325,7 +327,5 @@ MonoBehaviour:
     effect: {fileID: 11400000, guid: 1d1e3da61e754a4c927dee88e53855ab, type: 2}
   - targetLevel: 2
     effect: {fileID: 11400000, guid: d1ec2d394ab443e0856cafd9cc93a61e, type: 2}
-  - targetLevel: 5
-    effect: {fileID: 11400000, guid: e8c2a5f0d8d14a548a6f2c6d90377b7a, type: 2}
   spriteLibraryAsset: {fileID: 7108339969198208228, guid: 7ed72d4fc66d4fa6a4535f9c5f08f4d7, type: 3}
   emoteOffset: {x: 75, y: 100}

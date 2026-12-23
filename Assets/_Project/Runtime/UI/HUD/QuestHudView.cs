@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Localization.Components;
 using UnityEngine.SceneManagement;
 
 /// <summary>Projects quest owners into authored HUD rows; never owns quest progress.</summary>
@@ -25,7 +26,7 @@ public sealed class QuestHudView : MonoBehaviour, IDefaultHudVisibilityTarget
     private Vector2 mainRestPosition;
     private bool mainVisible;
     private bool lastRunActive;
-    private string lastMainText;
+    private LocalizeStringEvent suspendedMainBinding;
     private RectTransform hudRect;
     private Vector2 hudRestPosition;
     private Tween combatMotion;
@@ -92,8 +93,7 @@ public sealed class QuestHudView : MonoBehaviour, IDefaultHudVisibilityTarget
         string text = prototypeTutorial != null && prototypeTutorial.isActiveAndEnabled
             ? null : ResolveMainQuestText(scene.name, defeated, mainQuestRoutes);
         bool visible = !string.IsNullOrEmpty(text);
-        if (lastMainText != text && mainDescription != null) mainDescription.text = text;
-        lastMainText = text;
+        if (mainDescription != null && mainDescription.text != text) mainDescription.text = text;
         if (mainVisible == visible) return;
         mainVisible = visible;
         mainMotion?.Kill();
@@ -209,6 +209,12 @@ public sealed class QuestHudView : MonoBehaviour, IDefaultHudVisibilityTarget
 
     private void OnEnable()
     {
+        // The prefab's fixed tutorial objective can overwrite the current route on reactivation.
+        if (mainDescription != null && mainDescription.TryGetComponent(out LocalizeStringEvent binding) && binding.enabled)
+        {
+            suspendedMainBinding = binding;
+            binding.enabled = false;
+        }
         combatHidden = ShouldHideForCombat(SceneManager.GetActiveScene().name, MonsterSpawnRoomGroup.IsPlayerInCombat);
         if (hudRect != null)
         {
@@ -259,11 +265,15 @@ public sealed class QuestHudView : MonoBehaviour, IDefaultHudVisibilityTarget
         mainMotion?.Kill();
         mainMotion = null;
         mainVisible = false;
-        lastMainText = null;
         if (mainGroup != null)
         {
             mainGroup.anchoredPosition = mainRestPosition;
             mainGroup.gameObject.SetActive(false);
+        }
+        if (suspendedMainBinding != null)
+        {
+            suspendedMainBinding.enabled = true;
+            suspendedMainBinding = null;
         }
         if (subHeading != null) subHeading.gameObject.SetActive(false);
     }

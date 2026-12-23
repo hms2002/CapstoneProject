@@ -73,9 +73,9 @@ public class AbilityLogic_DemonKingThrowEgoSword : AbilityLogic_DemonKingBase
 
             bool hasReflection = sword.ResolveThrowWarningPath(animationOrigin, lockedThrowTarget - animationOrigin,
                 demon.WallMask, out Vector2 firstEnd, out Vector2 reflectedStart, out Vector2 reflectedEnd);
-            aimWarning = ShowLineAreaWarning(demon, ThrowWarningLine(animationOrigin, firstEnd), releaseDelaySeconds, false);
+            aimWarning = ShowLineAreaWarning(demon, ThrowWarningLine(animationOrigin, firstEnd), releaseDelaySeconds, applyAdditionalWallClipping: false, manualRelease: true);
             if (hasReflection && wallBounceCount > 1)
-                reflectedWarning = ShowLineAreaWarning(demon, ThrowWarningLine(reflectedStart, reflectedEnd), releaseDelaySeconds, false);
+                reflectedWarning = ShowLineAreaWarning(demon, ThrowWarningLine(reflectedStart, reflectedEnd), releaseDelaySeconds, applyAdditionalWallClipping: false, manualRelease: true);
             float elapsed = 0f;
             while (elapsed < releaseDelaySeconds)
             {
@@ -89,13 +89,13 @@ public class AbilityLogic_DemonKingThrowEgoSword : AbilityLogic_DemonKingBase
                 if (hasReflection && wallBounceCount > 1)
                 {
                     if (reflectedWarning == null)
-                        reflectedWarning = ShowLineAreaWarning(demon, ThrowWarningLine(reflectedStart, reflectedEnd), releaseDelaySeconds, false);
+                        reflectedWarning = ShowLineAreaWarning(demon, ThrowWarningLine(reflectedStart, reflectedEnd), releaseDelaySeconds, applyAdditionalWallClipping: false, manualRelease: true);
                     else
                         UpdateLineAreaWarning(reflectedWarning, demon, ThrowWarningLine(reflectedStart, reflectedEnd), releaseDelaySeconds, false);
                 }
                 else
                 {
-                    reflectedWarning?.HideImmediate();
+                    reflectedWarning?.Release();
                     reflectedWarning = null;
                 }
 
@@ -103,8 +103,8 @@ public class AbilityLogic_DemonKingThrowEgoSword : AbilityLogic_DemonKingBase
                 yield return null;
             }
 
-            aimWarning?.HideImmediate();
-            reflectedWarning?.HideImmediate();
+            aimWarning?.Release();
+            reflectedWarning?.Release();
 
             if (IsAbilityCancelled(spec))
                 yield break;
@@ -150,8 +150,8 @@ public class AbilityLogic_DemonKingThrowEgoSword : AbilityLogic_DemonKingBase
         }
         finally
         {
-            aimWarning?.HideImmediate();
-            reflectedWarning?.HideImmediate();
+            aimWarning?.Release();
+            reflectedWarning?.Release();
             demon.PopFaceTargetLock();
         }
     }

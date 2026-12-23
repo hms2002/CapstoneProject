@@ -91,14 +91,17 @@ public class AffectionManager : MonoBehaviour
             return false;
         }
 
-        if (amount > 0 && data.UsesRunAffectionDialogue)
+        if (amount > 0)
         {
-            if (!NpcAffectionDialogue.CanOffer(data))
+            int maximum = NpcAffectionDialogue.GetMaximumAffection(data);
+            int current = NpcAffectionDialogue.GetAffection(data);
+            // Preserve existing over-cap saves and finish the Ink tag without consuming this run's gain.
+            if (current >= maximum || (data.UsesRunAffectionDialogue && !NpcAffectionDialogue.CanStartConversation(data)))
             {
                 onComplete?.Invoke();
                 return false;
             }
-            amount = Math.Min(amount, NpcAffectionDialogue.GetMaximumAffection(data) - GetAffection(data.id));
+            amount = Math.Min(amount, maximum - current);
         }
 
         if (amount > 0 && !RunSessionStore.TryConsumeAffectionGain(data.id))
