@@ -23,7 +23,6 @@ Frames have layered copper edges, fine highlights, restrained corner joinery, or
 - **B:** [paired board](B-pair.png), [weapon](B-weapon.png), [relic](B-relic.png); [weapon source](B-weapon.aseprite), [relic source](B-relic.aseprite), [board source](B-pair.aseprite).
 - **C:** [paired board](C-pair.png), [weapon](C-weapon.png), [relic](C-relic.png); [weapon source](C-weapon.aseprite), [relic source](C-relic.aseprite), [board source](C-pair.aseprite).
 - **D:** [paired board](D-pair.png), [weapon](D-weapon.png), [relic](D-relic.png); [weapon source](D-weapon.aseprite), [relic source](D-relic.aseprite), [board source](D-pair.aseprite).
-- [Complete Aseprite/PNG package](encyclopedia-four-options-aseprite.zip).
 - [Content specification](content-spec.json), [option geometry/palettes](options.json), [measured text layout](layout.json), [catalog names](list-names.json).
 
 Individual book PNGs are 1260×760. Paired boards are 2520×850, with weapon on the left and relic on the right at full preview size. The native individual images are preferable when comparing small text.

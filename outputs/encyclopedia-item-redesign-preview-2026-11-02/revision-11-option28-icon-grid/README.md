@@ -12,7 +12,6 @@
 - [무기·유물 비교](28-pair.png) · [비교판 Aseprite](28-pair.aseprite)
 - [무기 PNG](28-weapon.png) · [무기 Aseprite](28-weapon.aseprite)
 - [유물 PNG](28-relic.png) · [유물 Aseprite](28-relic.aseprite)
-- [PNG·Aseprite ZIP](option28-icon-grid.zip)
 - [그리드 배치](grid-layout.json) · [유지한 샘플 문구](content-spec.json)
 
 네이티브 Aseprite에서 기존 28번 파일을 열고 도형/아이콘 레이어의 왼쪽 페이지 영역만 교체했다. 글자 레이어에서는 왼쪽 목록의 이름·번호 영역만 지웠다. 제목·페이지 번호·책 외형·중앙 접힘선·오른쪽 영역은 원본 레이어에서 유지했다. 개별 PNG는 1260×760, 비교판은 2520×850이다.

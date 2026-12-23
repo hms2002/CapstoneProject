@@ -17,7 +17,6 @@
 - [소모품 PNG](28-potion.png) · [소모품 Aseprite](28-potion.aseprite)
 - [유물 PNG](28-relic.png) · [유물 Aseprite](28-relic.aseprite)
 - [비교판 PNG](28-centered-pair.png) · [비교판 Aseprite](28-centered-pair.aseprite)
-- [PNG·Aseprite ZIP](centered-items.zip)
 - [콘텐츠·배치 기록](content-spec.json) · [글자 배치 기록](text-layout.json)
 
 개별 원본/PNG는 1260×760, 비교판은 2520×850이다. 네이티브 Aseprite에서 이전 소모품·유물 원본을 열어 도형·아이콘·텍스트 레이어의 오른쪽 페이지 영역만 교체했다. 텍스트는 Galmuri9를 GDI로 래스터화한 픽셀 레이어이며 라이브 텍스트가 아니다. 책 / UI 프레임 / 실제 게임 아이콘 / 글자 레이어를 분리했다.

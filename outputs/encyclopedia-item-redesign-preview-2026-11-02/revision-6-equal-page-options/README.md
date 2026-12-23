@@ -39,7 +39,6 @@ Each paired board contains weapon on the left and relic on the right. Each book 
 - **F:** [paired board](F-pair.png), [weapon](F-weapon.png), [relic](F-relic.png), [weapon Aseprite](F-weapon.aseprite), [relic Aseprite](F-relic.aseprite), [board Aseprite](F-pair.aseprite).
 - **G:** [paired board](G-pair.png), [weapon](G-weapon.png), [relic](G-relic.png), [weapon Aseprite](G-weapon.aseprite), [relic Aseprite](G-relic.aseprite), [board Aseprite](G-pair.aseprite).
 - **H:** [paired board](H-pair.png), [weapon](H-weapon.png), [relic](H-relic.png), [weapon Aseprite](H-weapon.aseprite), [relic Aseprite](H-relic.aseprite), [board Aseprite](H-pair.aseprite).
-- [PNG and Aseprite package](encyclopedia-equal-pages-four-options.zip).
 - [Exact page geometry](page-geometry.json), [option palette/layout choices](options.json), [complete sample content](content-spec.json).
 
 Individual previews are 1260×760. Paired boards are 2520×850; use individual PNGs to inspect small text.

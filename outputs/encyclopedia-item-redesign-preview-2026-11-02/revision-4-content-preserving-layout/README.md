@@ -11,7 +11,6 @@ Excluded: Unity integration, gameplay/content changes, production asset edits an
 - [Weapon layout](weapon-proposal.png) / [layered Aseprite](weapon-proposal.aseprite)
 - [Complex relic layout](relic-proposal.png) / [layered Aseprite](relic-proposal.aseprite)
 - [Text/content specification](content-spec.json), [measured text layout](layout.json)
-- [Aseprite package](encyclopedia-layout-v4-aseprite.zip)
 
 Both preview PNGs are 1260×760. These are artwork proposals, not current Unity screenshots.
 

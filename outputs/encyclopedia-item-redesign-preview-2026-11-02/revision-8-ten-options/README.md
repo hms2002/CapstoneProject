@@ -28,7 +28,6 @@
 ## 비교판과 자료
 
 - [01–02](compare-01-02.png), [03–04](compare-03-04.png), [05–06](compare-05-06.png), [07–08](compare-07-08.png), [09–10](compare-09-10.png)
-- [전체 PNG·Aseprite ZIP](encyclopedia-ten-designs.zip)
 - [레이아웃 좌표](layout.json), [안별 구성·팔레트](options.json), [샘플 전체 문구](content-spec.json)
 - [직전 능력치·레벨 분리 견본](../revision-7-stats-level-sections/README.md)
 

@@ -28,7 +28,6 @@
 ## 자료
 
 - [21–22](compare-21-22.png), [23–24](compare-23-24.png), [25–26](compare-25-26.png), [27–28](compare-27-28.png), [29–30](compare-29-30.png)
-- [전체 PNG·Aseprite ZIP](encyclopedia-fixed-page-roles.zip)
 - [배치](layout.json), [글자 위치](text-layout.json), [안별 구성](options.json), [전체 문구](content-spec.json)
 
 개별 1260×760, 무기·유물 비교 2520×850, 두 안 비교 2520×1700. Aseprite 원본은 책, UI 도형, 기존 게임 아이콘, 픽셀 글자를 분리한 레이어다.

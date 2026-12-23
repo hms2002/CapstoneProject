@@ -20,7 +20,6 @@ Each board shows the weapon book and relic book side by side. Each book has two 
 | G — 표본 도감 | [Board](G-pair.png) | [Weapon](G-weapon.png), [Relic](G-relic.png) | [Weapon](G-weapon.aseprite), [Relic](G-relic.aseprite), [Board](G-pair.aseprite) |
 | H — 제본 기록부 | [Board](H-pair.png) | [Weapon](H-weapon.png), [Relic](H-relic.png) | [Weapon](H-weapon.aseprite), [Relic](H-relic.aseprite), [Board](H-pair.aseprite) |
 
-- [PNG / Aseprite package](encyclopedia-stats-level-sections.zip)
 - [Section geometry](section-layout.json), [option definitions](options.json), [complete sample content](content-spec.json)
 - [Prior equal-page revision](../revision-6-equal-page-options/README.md)
 
