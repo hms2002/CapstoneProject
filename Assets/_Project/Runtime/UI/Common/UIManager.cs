@@ -468,6 +468,7 @@ public class UIManager : MonoBehaviour, IWarningPopupBackend, IUiInteractionStat
         HideHoverImmediate();
         HideWorldPrompt();
 
+        if (RunSessionStore.IsRunActive) GameplayStatistics.EndRun(RunEndReason.Abort, RunSessionStore.Data.runElapsedSeconds);
         if (GamePlayDataManager.Instance != null)
             GamePlayDataManager.Instance.EndRun(RunEndReason.None);
 
@@ -718,6 +719,16 @@ public class UIManager : MonoBehaviour, IWarningPopupBackend, IUiInteractionStat
 
         gameplayHudCurrencyUI = currencyUIs[0];
         return gameplayHudCurrencyUI;
+    }
+
+    /// <summary>
+    /// 책임 :
+    /// - 공용 경고를 표시 중인 서비스에 종료를 요청한다.
+    /// </summary>
+    void IWarningPopupBackend.HideWarning()
+    {
+        if (warningPopupService != null)
+            warningPopupService.HideImmediate();
     }
 
     /// <summary>

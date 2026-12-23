@@ -8,6 +8,8 @@ public sealed class DungeonReturnPortal : InteractableBase
     [SerializeField] private DungeonReturnPortalView view;
     [SerializeField] private Transform promptAnchor;
     [SerializeField] private string prompt = "시작 방으로 돌아가기";
+    [SerializeField] private bool isBossShortcut;
+    internal bool IsBossShortcut => isBossShortcut;
     [SerializeField, Min(0f)] private float encounterHideSeconds = 0.2f;
     private DungeonReturnTravel travel;
     private MonsterSpawnRoomGroup group;
@@ -104,7 +106,9 @@ public sealed class DungeonReturnPortal : InteractableBase
         if (CanInteract(player)) travel.TryTravel(this, player);
     }
     public override InteractState GetInteractType() => InteractState.Idle;
-    public override string GetInteractDescription() => GameText.Get("interaction.dungeonreturnportal.prompt", prompt);
+    public override string GetInteractDescription() => isBossShortcut
+        ? GameText.Get("interaction.dungeonbossshortcut.prompt", prompt)
+        : GameText.Get("interaction.dungeonreturnportal.prompt", prompt);
     public override Transform GetPromptAnchor() => promptAnchor != null ? promptAnchor : transform;
 
 #if UNITY_EDITOR

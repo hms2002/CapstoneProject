@@ -44,13 +44,7 @@ public sealed class PlayerAttributeUpgradeEffectSO : UpgradeEffectSO
                 AttributeLinkedValueCompensationContext.Purchase,
                 out compensationSnapshot);
 
-        AttributeDefinition linkedValue = null;
-        bool preserveCurrentOnReapply = !isPurchase &&
-            attributeSet.TryGetLinkedValueForMax(attribute, out linkedValue);
-        float currentBeforeReapply = preserveCurrentOnReapply
-            ? attributeSet.GetCurrentValue(linkedValue)
-            : 0f;
-
+        using var batch = isPurchase ? null : attributeSet.BeginBatch(AttributeChangeReason.ModifierRebuild);
         if (useModifierWhenAllowed && attribute.AllowsModifier())
         {
             attributeSet.RemoveModifiersFromSource(this);
@@ -66,11 +60,6 @@ public sealed class PlayerAttributeUpgradeEffectSO : UpgradeEffectSO
                 $"[PlayerAttributeUpgradeEffectSO] '{attribute.name}' does not allow modifiers; reapply is skipped to avoid duplicate base-value grants.",
                 this);
         }
-
-        // Replacing the same max modifier must not keep the temporary removal's HP clamp.
-        // Reapply restores the prior current value; only a purchase grants its heal/compensation.
-        if (preserveCurrentOnReapply)
-            attributeSet.TrySetCurrentValue(linkedValue, currentBeforeReapply, this);
 
         bool compensated = hasCompensationSnapshot &&
             AttributeLinkedValueCompensator.Complete(attributeSet, compensationSnapshot, this);
@@ -88,6 +77,6 @@ public sealed class PlayerAttributeUpgradeEffectSO : UpgradeEffectSO
         if (amount <= 0f)
             return;
 
-        attributeSet.TryModifyAttributeValue(purchaseHealAttribute, amount, this);
+        attributeSet.TryModifyAttributeValue(purchaseHealAttribute, amount, this, AttributeChangeReason.Healing);
     }
 }

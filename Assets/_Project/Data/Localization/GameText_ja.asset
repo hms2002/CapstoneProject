@@ -6378,6 +6378,10 @@ MonoBehaviour:
     m_Localized: "\u958B\u59CB\u5730\u70B9\u306B\u623B\u308B"
     m_Metadata:
       m_Items: []
+  - m_Id: 748296341275910
+    m_Localized: "\u30DC\u30B9\u90E8\u5C4B\u3078\u79FB\u52D5"
+    m_Metadata:
+      m_Items: []
   - m_Id: 61692175093803
     m_Localized: "\u79FB\u52D5\u3059\u308B"
     m_Metadata:

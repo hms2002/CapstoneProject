@@ -44,20 +44,20 @@ public class DamagePopupListener2D : MonoBehaviour
     private void OnEnable()
     {
         if (_attributeSet != null)
-            _attributeSet.OnAttributeChanged += OnAttributeChanged;
+            _attributeSet.OnAttributeChangedWithReason += OnAttributeChanged;
     }
 
     private void OnDisable()
     {
         if (_attributeSet != null)
-            _attributeSet.OnAttributeChanged -= OnAttributeChanged;
+            _attributeSet.OnAttributeChangedWithReason -= OnAttributeChanged;
     }
 
     /// <summary>
     /// 책임 : 체력 Attribute의 감소만 필터링하여 실제 피해량을 계산하고,
     /// 스로틀 조건을 통과한 경우 데미지 팝업 서비스에 표시를 요청한다.
     /// </summary>
-    private void OnAttributeChanged(AttributeDefinition attr, float oldValue, float newValue)
+    private void OnAttributeChanged(AttributeDefinition attr, float oldValue, float newValue, AttributeChangeReason reason)
     {
         if (healthAttribute == null)
             return;
@@ -65,7 +65,7 @@ public class DamagePopupListener2D : MonoBehaviour
         if (attr != healthAttribute)
             return;
 
-        if (newValue >= oldValue)
+        if (newValue >= oldValue || !AttributeSet.IsPotentialDamage(reason))
             return;
 
         if (Time.time < _nextAllowedTime)

@@ -3,7 +3,7 @@ using CapstoneAudio;
 using UnityEngine;
 using UnityGAS;
 
-public sealed class PlayerSpawner : MonoBehaviour
+public sealed class PlayerSpawner : MonoBehaviour, ISceneEntryReadiness
 {
     // 이 클래스의 책임:
     // 씬 진입 시 플레이어 스폰 위치를 결정해 플레이어를 생성하고, 런타임 레지스트리와 후속 연출 시스템에 플레이어를 연결한다.
@@ -14,6 +14,30 @@ public sealed class PlayerSpawner : MonoBehaviour
     [SerializeField, Min(0.1f)] private float dynamicEndpointWaitSeconds = 5f;
 
     private bool hasRequestedInitialHubHeal;
+    private bool spawnFinished;
+    private PlayerSceneRestoreBootstrapper RestoreAgent =>
+        PlayerRuntimeRegistry.CurrentPlayer != null ? PlayerRuntimeRegistry.CurrentPlayer.GetComponent<PlayerSceneRestoreBootstrapper>() : null;
+
+    // The scene coordinator may enumerate roots before a dynamic endpoint spawns the player.
+    public bool IsSceneEntryReady => RunSessionStore.PeekPendingPlayerState() == null ||
+        !PlayerSceneRestorePlanner.IsRestoreAllowedForCurrentScene();
+
+    public string SceneEntryFailure
+    {
+        get
+        {
+            if (!spawnFinished || IsSceneEntryReady) return string.Empty;
+            var agent = RestoreAgent;
+            return agent != null && agent.isActiveAndEnabled ? agent.Failure :
+                "플레이어 또는 복원 컴포넌트를 찾을 수 없습니다.";
+        }
+    }
+
+    public void RetrySceneEntry()
+    {
+        if (PlayerRuntimeRegistry.CurrentPlayer == null) SpawnIfNeeded();
+        RestoreAgent?.RetryRestore();
+    }
 
     private IEnumerator Start()
     {
@@ -50,6 +74,7 @@ public sealed class PlayerSpawner : MonoBehaviour
             }
         }
 
+        spawnFinished = true;
         GameObject player = SpawnIfNeeded(transitionContext, dynamicEndpoint);
         if (player != null && dynamicEndpoint != null)
         {
@@ -240,7 +265,7 @@ public sealed class PlayerSpawner : MonoBehaviour
         if (!SceneDomainNamePolicy.IsHubSceneName(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name))
             return;
 
-        if (!RunSessionStore.ConsumePendingHubReturnFullHeal())
+        if (RunSessionStore.PeekPendingPlayerState() != null || !RunSessionStore.ConsumePendingHubReturnFullHeal())
             return;
 
         PlayerHealthRestoreUtility.FillLinkedHealthToMax(player, player);

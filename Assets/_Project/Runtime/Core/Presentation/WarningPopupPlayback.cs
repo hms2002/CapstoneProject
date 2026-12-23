@@ -47,6 +47,7 @@ public readonly struct WarningPopupRequest
 public interface IWarningPopupBackend
 {
     void ShowWarning(in WarningPopupRequest request);
+    void HideWarning();
 }
 
 /// <summary>
@@ -59,6 +60,11 @@ public static class WarningPopupPlayback
     public static void RegisterBackend(IWarningPopupBackend warningPopupBackend)
     {
         backend = warningPopupBackend;
+    }
+
+    public static void HideImmediate()
+    {
+        backend?.HideWarning();
     }
 
     public static bool Show(WarningPopupCode code)

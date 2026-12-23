@@ -194,7 +194,7 @@ public class FieldHealPickup2D : MonoBehaviour
             return false;
 
         float before = attributeSet.GetCurrentValue(healthAttribute);
-        if (!attributeSet.TryModifyAttributeValue(healthAttribute, healAmount, this))
+        if (!attributeSet.TryModifyAttributeValue(healthAttribute, healAmount, this, UnityGAS.AttributeChangeReason.Healing))
             return false;
 
         float after = attributeSet.GetCurrentValue(healthAttribute);

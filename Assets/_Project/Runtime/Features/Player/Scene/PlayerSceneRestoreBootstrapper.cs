@@ -1,285 +1,190 @@
-using System.Collections;
 using UnityEngine;
-using UnityGAS;
+using UnityEngine.SceneManagement;
 
-/// <summary>
-/// 梨낆엫 : ??吏꾩엯 ???앹꽦???뚮젅?댁뼱瑜?媛먯???pending PlayerRuntimeState瑜??뺥솗??1??蹂듭썝?쒕떎.
-/// PlayerSpawner? 吏곸젒 寃고빀?섏? ?딄퀬, ?덉??ㅽ듃由??대깽?몄? ?ъ떆?꾨? ?듯빐 蹂듭썝 ??대컢???≪닔?쒕떎.
-/// </summary>
+// 책임: 현재 씬의 등록된 플레이어에 저장 상태를 적용하고 검증 성공 시에만 완료한다.
 [DisallowMultipleComponent]
-// 책임: 씬 진입 후 pending 플레이어 런타임 상태를 찾아 현재 플레이어에 한 번 복원한다.
 public sealed class PlayerSceneRestoreBootstrapper : MonoBehaviour
 {
-    [Header("Resolver")]
     [SerializeField] private MonoBehaviour resolverSource;
-
-    [Header("Optional Runtime Restorers")]
     [SerializeField] private MonoBehaviour weaponRuntimeRestorerSource;
     [SerializeField] private MonoBehaviour relicRuntimeRestorerSource;
-
-    [Header("Retry Policy")]
     [SerializeField, Min(0.1f)] private float maxWaitSeconds = 5f;
     [SerializeField, Min(0.05f)] private float retryInterval = 0.1f;
     [SerializeField] private bool restoreOnStart = true;
 
-    private IPlayerRuntimeResolver resolver;
-    private IWeaponRuntimeStateRestorer weaponRuntimeRestorer;
-    private IRelicRuntimeStateRestorer relicRuntimeRestorer;
-
-    private Coroutine restoreRoutine;
-    private Coroutine restoreConfirmRoutine;
-    private bool hasRestored;
-    private bool isRestoreConfirmationPending;
-
-    private void Awake()
-    {
-        if (resolverSource == null)
-            resolverSource = GetComponent<PlayerRuntimeResolverBridge>();
-
-        if (weaponRuntimeRestorerSource == null)
-            weaponRuntimeRestorerSource = GetComponent<WeaponAbilityRuntimeStateBridge>();
-
-        if (relicRuntimeRestorerSource == null)
-            relicRuntimeRestorerSource = GetComponent<RelicRuntimeStateBridge>();
-
-        resolver = resolverSource as IPlayerRuntimeResolver;
-        weaponRuntimeRestorer = weaponRuntimeRestorerSource as IWeaponRuntimeStateRestorer;
-        relicRuntimeRestorer = relicRuntimeRestorerSource as IRelicRuntimeStateRestorer;
-
-        if (resolverSource != null && resolver == null)
-        {
-            Debug.LogError("[PlayerSceneRestoreBootstrapper] resolverSource媛 IPlayerRuntimeResolver瑜?援ы쁽?섏? ?딆븯?듬땲??", this);
-        }
-
-        if (weaponRuntimeRestorerSource != null && weaponRuntimeRestorer == null)
-        {
-            Debug.LogError("[PlayerSceneRestoreBootstrapper] weaponRuntimeRestorerSource媛 IWeaponRuntimeStateRestorer瑜?援ы쁽?섏? ?딆븯?듬땲??", this);
-        }
-
-        if (relicRuntimeRestorerSource != null && relicRuntimeRestorer == null)
-        {
-            Debug.LogError("[PlayerSceneRestoreBootstrapper] relicRuntimeRestorerSource媛 IRelicRuntimeStateRestorer瑜?援ы쁽?섏? ?딆븯?듬땲??", this);
-        }
-    }
+    // 책임: 준비 대기와 적용 후 검증을 구분하여 재시도 시 장비를 중복 장착하지 않는다.
+    public enum RestorePhase { Idle, Waiting, Applying, Verifying, Completed, Failed }
+    public RestorePhase Phase { get; private set; }
+    public string Failure { get; private set; } = string.Empty;
+    private PlayerRuntimeState applied;
+    private float deadline;
+    private float nextCheck;
+    private bool started;
+    private bool busy;
+    private PlayerRuntimeState observedRequest;
+    private bool reportedFailure;
+    private string waitingFor;
 
     private void OnEnable()
     {
-        PlayerRuntimeRegistry.PlayerRegistered += OnPlayerRegistered;
+        PlayerRuntimeRegistry.RegistrationCompleted += OnRegistered;
+        if (started && Phase != RestorePhase.Completed) RetryRestore();
     }
 
     private void OnDisable()
     {
-        PlayerRuntimeRegistry.PlayerRegistered -= OnPlayerRegistered;
-
-        if (restoreConfirmRoutine != null)
-        {
-            StopCoroutine(restoreConfirmRoutine);
-            restoreConfirmRoutine = null;
-        }
+        PlayerRuntimeRegistry.RegistrationCompleted -= OnRegistered;
     }
 
     private void Start()
     {
-        if (!restoreOnStart)
-            return;
-
-        // ?대? ?깅줉???뚮젅?댁뼱媛 ?덉쑝硫?利됱떆 ?쒕룄
-        if (!TryRestorePendingState())
-        {
-            // ?꾩쭅 ?뚮젅?댁뼱媛 ?녾굅????대컢???좊ℓ??寃쎌슦 ?ъ떆??猷⑦떞 ?쒖옉
-            restoreRoutine = StartCoroutine(RestoreWhenReadyRoutine());
-        }
+        started = true;
+        if (restoreOnStart || (PlayerRuntimeRegistry.ReadyPlayer != null && PlayerRuntimeRegistry.ReadyPlayer.gameObject == gameObject))
+            RetryRestore();
     }
 
-    /// <summary>
-    /// 梨낆엫 : PlayerSpawner媛 ???뚮젅?댁뼱瑜??깅줉?덉쓣 ??利됱떆 蹂듭썝???쒕룄?쒕떎.
-    /// ?대깽?멸? 癒쇱? ?ㅻ뜑?쇰룄 hasRestored濡?以묐났 蹂듭썝??留됰뒗??
-    /// </summary>
-    private void OnPlayerRegistered(PlayerInteractor2D player)
+    private void OnRegistered(PlayerInteractor2D player)
     {
-        if (player == null || hasRestored)
-            return;
-
-        TryRestorePendingState(player.gameObject);
+        if (started && player != null && player.gameObject == gameObject)
+            RetryRestore();
     }
 
-    /// <summary>
-    /// 梨낆엫 : ??吏꾩엯 吏곹썑 ?쒖꽌媛 遺덉븞?뺥븳 寃쎌슦瑜??鍮꾪빐 ?쇱젙 ?쒓컙 ?숈븞 蹂듭썝???ъ떆?꾪븳??
-    /// PlayerSpawner Start ??대컢, 吏???ㅽ룿, 珥덇린???쒖꽌 李⑥씠瑜??≪닔?섎뒗 ?덉쟾?μ튂??
-    /// </summary>
-    private IEnumerator RestoreWhenReadyRoutine()
+    private void Update()
     {
-        float elapsed = 0f;
-
-        while (!hasRestored && elapsed < maxWaitSeconds)
-        {
-            if (TryRestorePendingState())
-                yield break;
-
-            yield return new WaitForSeconds(retryInterval);
-            elapsed += retryInterval;
-        }
-
-        if (!hasRestored && RunSessionStore.PeekPendingPlayerState() != null)
-        {
-            CapstoneDiagnostics.EditorOnlyLog.LogWarning("[PlayerSceneRestoreBootstrapper] ?쒗븳 ?쒓컙 ?댁뿉 PlayerRuntimeState 蹂듭썝???꾨즺?섏? 紐삵뻽?듬땲??", this);
-        }
-
-        restoreRoutine = null;
+        if ((Phase == RestorePhase.Waiting || Phase == RestorePhase.Verifying) &&
+            Time.unscaledTime >= nextCheck)
+            TryRestorePendingState();
     }
 
-    /// <summary>
-    /// 梨낆엫 : ?꾩옱 ?ъ쓽 ?뚮젅?댁뼱瑜??먮룞 ?먯깋??pending ?곹깭 蹂듭썝???쒕룄?쒕떎.
-    /// </summary>
-    public bool TryRestorePendingState()
+    public void RetryRestore()
     {
-        var player = PlayerSceneRestorePlanner.FindPlayer();
-        if (player == null)
-            return false;
-
-        RebindRuntimeRestorers(player);
-        return TryRestorePendingState(player);
+        if (busy || Phase == RestorePhase.Completed) return;
+        // A verification retry alone cannot repair a changed inventory. Re-equip only on explicit retry.
+        if (Phase == RestorePhase.Failed && applied != null &&
+            PlayerSceneRestorePlanner.TryGatherPlayerComponents(gameObject, this, out var context) &&
+            !PlayerSceneRestorePlanner.MatchesPendingEquipmentState(applied, context))
+            applied = null;
+        Failure = string.Empty;
+        deadline = Time.unscaledTime + Mathf.Max(.1f, maxWaitSeconds);
+        Phase = RestorePhase.Waiting;
+        TryRestorePendingState();
     }
 
-    /// <summary>
-    /// 梨낆엫 : 吏?뺣맂 ?뚮젅?댁뼱 GameObject??pending ?곹깭瑜?蹂듭썝?쒕떎.
-    /// 蹂듭썝???꾩슂??resolver / runtime restorer瑜????뚮젅?댁뼱 湲곗??쇰줈 ?ㅼ떆 諛붿씤?⑺븳 ??
-    /// PlayerRuntimeRestoreCoordinator???꾨떖?쒕떎.
-    /// </summary>
+    public bool TryRestorePendingState() => TryRestorePendingState(gameObject);
+
     public bool TryRestorePendingState(GameObject player)
     {
-        if (hasRestored || isRestoreConfirmationPending)
+        if (busy || player != gameObject || !isActiveAndEnabled || Phase == RestorePhase.Completed)
             return false;
 
-        if (!RunSessionStore.IsAvailable)
+        var state = RunSessionStore.PeekPendingPlayerState();
+        if (state == null)
         {
-            CapstoneDiagnostics.EditorOnlyLog.LogWarning("[PlayerSceneRestoreBootstrapper] RunSessionStore backend is missing.", this);
+            Phase = RestorePhase.Idle;
+            applied = null;
             return false;
         }
 
-        var pendingState = RunSessionStore.PeekPendingPlayerState();
-        if (pendingState == null)
-            return false;
+        if (!PlayerSceneRestorePlanner.IsRestoreAllowedForCurrentScene()) return false;
 
-        if (player == null)
-            return false;
-
-        var restoreRequest = new PlayerRuntimeRestoreRequest(player, pendingState);
-
-        if (!PlayerSceneRestorePlanner.IsRestoreAllowedForCurrentScene())
-            return false;
-
-        if (!PlayerSceneRestorePlanner.IsItemRestoreReady())
-            return false;
-
-        resolver = player.GetComponent<PlayerRuntimeResolverBridge>();
-
-        if (resolver == null)
+        if (Phase == RestorePhase.Idle || Phase == RestorePhase.Failed)
         {
-            Debug.LogError("[PlayerSceneRestoreBootstrapper] Resolver媛 ?놁뼱 PlayerRuntimeState瑜?蹂듭썝?????놁뒿?덈떎.", this);
+            Failure = string.Empty;
+            deadline = Time.unscaledTime + Mathf.Max(.1f, maxWaitSeconds);
+        }
+        busy = true;
+        try
+        {
+            if (!ReferenceEquals(observedRequest, state))
+            {
+                observedRequest = state;
+                reportedFailure = false;
+                GameplayStatistics.Count(GameplayStat.SYS_RESTORE_REQUEST);
+            }
+            if (!ReferenceEquals(applied, state)) applied = null;
+            if (TryComplete(player, state)) return true;
+            Phase = applied == null ? RestorePhase.Waiting : RestorePhase.Verifying;
+            nextCheck = Time.unscaledTime + Mathf.Max(.05f, retryInterval);
+            if (Time.unscaledTime >= deadline)
+                Fail(waitingFor);
+        }
+        catch (System.Exception error)
+        {
+            Fail(waitingFor);
+            Debug.LogException(error, this);
+        }
+        finally { busy = false; }
+        return false;
+    }
+
+    private void Fail(string step)
+    {
+        if (!reportedFailure) GameplayStatistics.Count(GameplayStat.SYS_RESTORE_FAILED);
+        reportedFailure = true;
+        Phase = RestorePhase.Failed;
+        Failure = $"플레이어 복원을 완료하지 못했습니다. 확인 단계: {step}";
+        CapstoneDiagnostics.EditorOnlyLog.LogWarning(Failure, this);
+    }
+
+    private bool TryComplete(GameObject player, PlayerRuntimeState state)
+    {
+        waitingFor = "씬 및 플레이어 등록";
+        var current = PlayerRuntimeRegistry.ReadyPlayer;
+        if (!started || current == null || current.gameObject != player ||
+            player.scene != SceneManager.GetActiveScene() || !PlayerSceneRestorePlanner.IsRestoreAllowedForCurrentScene())
             return false;
+
+        waitingFor = "레벨업 특성";
+        if (!RunLevelRewards.AreEffectsReady(current)) return false;
+
+        if (applied == null)
+        {
+            waitingFor = "아이템 데이터 및 장비";
+            if (!PlayerSceneRestorePlanner.IsItemRestoreReady()) return false;
+            IPlayerRuntimeResolver resolver = player.GetComponent<PlayerRuntimeResolverBridge>();
+            resolver ??= resolverSource as IPlayerRuntimeResolver;
+            if (resolver == null) return false;
+            waitingFor = "장비 정의 및 인벤토리";
+            var request = new PlayerRuntimeRestoreRequest(player, state);
+            var result = PlayerSceneRestoreExecutionService.CreateResult(request, resolver, this);
+            if (!result.Succeeded) return false;
+            waitingFor = "GAS 컴포넌트";
+            if (result.Context.attributeSet == null ||
+                result.Context.effectRunner == null || result.Context.abilitySystem == null ||
+                result.Context.tagSystem == null) return false;
+
+            waitingFor = "영구 강화";
+            if (!PlayerHealthRestoreUtility.TryPrepareHealthDeficitRestore(player)) return false;
+            if (!ReferenceEquals(state, RunSessionStore.PeekPendingPlayerState()) ||
+                current != PlayerRuntimeRegistry.ReadyPlayer) return false;
+
+            waitingFor = "무기 및 유물 적용";
+            IWeaponRuntimeStateRestorer weapon = player.GetComponent<WeaponAbilityRuntimeStateBridge>();
+            IRelicRuntimeStateRestorer relic = player.GetComponent<RelicRuntimeStateBridge>();
+            weapon ??= weaponRuntimeRestorerSource as IWeaponRuntimeStateRestorer;
+            relic ??= relicRuntimeRestorerSource as IRelicRuntimeStateRestorer;
+            if ((weapon == null && state.weaponRuntimeStates?.Count > 0) ||
+                (relic == null && state.relicRuntimeStates?.Count > 0)) return false;
+
+            Phase = RestorePhase.Applying;
+            PlayerRuntimeRestoreCoordinator.RestoreAll(state, result.Context, resolver, weapon, relic, this);
+            applied = state;
         }
 
-        // 梨낆엫 : ?뚮젅?댁뼱 而댄룷?뚰듃 ?쇨큵 ?섏쭛
-        var restoreResult = PlayerSceneRestoreExecutionService.CreateResult(restoreRequest, resolver, this);
-        if (!restoreResult.Succeeded)
-            return false;
+        waitingFor = "장비 일치 및 체력";
+        Phase = RestorePhase.Verifying;
+        if (!PlayerSceneRestoreConfirmationService.TryConfirm(state, player, this)) return false;
 
-        // Permanent max-health bonuses must exist before GAS/relic restoration sets current HP.
-        if (!PlayerHealthRestoreUtility.TryPrepareHealthDeficitRestore(restoreResult.Player))
-            return false;
-
-        // 梨낆엫 : ?щ쭏???덈줈 ?앹꽦???뚮젅?댁뼱 湲곗??쇰줈 runtime restorer瑜??ㅼ떆 ?〓뒗??
-        RebindRuntimeRestorers(restoreResult.Player);
-
-        // 梨낆엫 : ?좊Ъ???꾩슜 釉뚮━吏瑜??듯빐 ?뚮젅?댁뼱 湲곗? restorer瑜??ㅼ떆 諛붿씤?⑺븳??
-
-        PlayerRuntimeRestoreCoordinator.RestoreAll(
-            restoreResult.PendingState,
-            restoreResult.Context,
-            restoreResult.Resolver,
-            weaponRuntimeRestorer,
-            relicRuntimeRestorer,
-            this);
-
-        isRestoreConfirmationPending = true;
-        restoreConfirmRoutine = StartCoroutine(ConfirmRestoreNextFrame(
-            restoreResult.PendingState,
-            restoreResult.Player));
+        applied = null;
+        if (SceneDomainNamePolicy.IsHubSceneName(player.scene.name))
+        {
+            bool heal = RunSessionStore.ConsumePendingHubReturnFullHeal();
+            heal |= RunSessionStore.ConsumePendingHubLoadFullHeal();
+            if (heal) PlayerHealthRestoreUtility.FillLinkedHealthToMax(player, player);
+        }
+        if (reportedFailure) GameplayStatistics.Count(GameplayStat.SYS_RESTORE_RECOVERED);
+        observedRequest = null;
+        Phase = RestorePhase.Completed;
         return true;
-    }
-
-    private void RebindRuntimeRestorers(GameObject player)
-    {
-        if (player == null)
-            return;
-
-        var playerWeaponRestorer = player.GetComponent<WeaponAbilityRuntimeStateBridge>();
-        if (playerWeaponRestorer != null)
-            weaponRuntimeRestorer = playerWeaponRestorer;
-
-        var playerRelicRestorer = player.GetComponent<RelicRuntimeStateBridge>();
-        if (playerRelicRestorer != null)
-            relicRuntimeRestorer = playerRelicRestorer;
-    }
-
-    /// <summary>
-    /// 梨낆엫 : 蹂듭썝 吏곹썑 ???꾨젅?꾩쓣 ?섍릿 ???ㅼ젣 ?λ퉬 ?щ’ ?곹깭媛 ??λ낯怨??쇱튂?섎뒗吏 寃利앺븳??
-    /// Start/OnEnable 珥덇린?붽? ?ㅻ뒭寃?蹂듭썝 寃곌낵瑜???뒗 寃쎌슦瑜??먯??섍퀬, ?ㅽ뙣 ??pending state瑜??뚮퉬?섏? ?딅뒗??
-    /// </summary>
-    private IEnumerator ConfirmRestoreNextFrame(
-        PlayerRuntimeState pendingState,
-        GameObject player)
-    {
-        yield return null;
-
-        restoreConfirmRoutine = null;
-
-        if (hasRestored)
-        {
-            isRestoreConfirmationPending = false;
-            yield break;
-        }
-
-        bool confirmed = PlayerSceneRestoreConfirmationService.TryConfirm(
-            pendingState,
-            player,
-            this);
-
-        if (!confirmed)
-        {
-            isRestoreConfirmationPending = false;
-            yield break;
-        }
-
-        hasRestored = true;
-        isRestoreConfirmationPending = false;
-
-        ApplyPendingHubLoadFullHealAfterRestore(player);
-
-        if (restoreRoutine != null)
-        {
-            StopCoroutine(restoreRoutine);
-            restoreRoutine = null;
-        }
-
-        CapstoneDiagnostics.EditorOnlyLog.Log("[PlayerSceneRestoreBootstrapper] PlayerRuntimeState 蹂듭썝 ?꾨즺.", this);
-    }
-
-    /// <summary>
-    /// 책임 : 저장/씬 복원이 끝난 뒤 타이틀 프로필 Hub 진입 회복 요청을 소비해 복원값이 회복값을 덮어쓰지 않게 한다.
-    /// </summary>
-    private static void ApplyPendingHubLoadFullHealAfterRestore(GameObject player)
-    {
-        if (player == null)
-            return;
-
-        if (!SceneDomainNamePolicy.IsHubSceneName(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name))
-            return;
-
-        if (!RunSessionStore.ConsumePendingHubLoadFullHeal())
-            return;
-
-        PlayerHealthRestoreUtility.FillLinkedHealthToMax(player, player);
     }
 }

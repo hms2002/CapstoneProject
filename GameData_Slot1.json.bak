@@ -63,7 +63,8 @@
     "tutorialData": {
         "completedTutorialIds": [
             "darklord_tutorial_forced_defeat_completed",
-            "hub_intro_after_darklord_seen"
+            "hub_intro_after_darklord_seen",
+            "grandhall_scribe_intro_seen"
         ]
     },
     "monsterEncyclopediaData": {

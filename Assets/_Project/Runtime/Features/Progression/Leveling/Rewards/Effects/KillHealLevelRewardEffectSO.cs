@@ -43,7 +43,7 @@ public sealed class KillHealLevelRewardEffectSO : LevelRewardEffectSO
             if (state.killCount >= threshold)
             {
                 state.killCount %= threshold;
-                attributes.TryModifyAttributeValue(healthAttribute, Mathf.Max(0f, healAmount), this);
+                attributes.TryModifyAttributeValue(healthAttribute, Mathf.Max(0f, healAmount), this, AttributeChangeReason.Healing);
             }
 
             context.EffectState.json = JsonUtility.ToJson(state);

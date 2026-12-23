@@ -13,6 +13,11 @@ public sealed class WarningPopupService : MonoBehaviour
 
     private void Awake()
     {
+        HideImmediate();
+    }
+
+    public void HideImmediate()
+    {
         if (currentView != null)
         {
             currentView.HideImmediate();

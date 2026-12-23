@@ -31,6 +31,7 @@ public static class PlayerRuntimeRestoreCoordinator
             return;
         }
 
+        using var scope = ctx.attributeSet?.BeginBatch(AttributeChangeReason.SceneRestore);
         // 1) 장비 껍데기 복원
         ctx.consumableInventory?.RestoreShellState(
             state.consumableInventory,

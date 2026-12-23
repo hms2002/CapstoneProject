@@ -43,7 +43,6 @@ public sealed class FutureLevelFullRestoreLevelRewardEffectSO : LevelRewardEffec
         State state = string.IsNullOrWhiteSpace(context.EffectState.json)
             ? new State()
             : JsonUtility.FromJson<State>(context.EffectState.json) ?? new State();
-        bool isUpdatingMaxHealth = false;
 
         void SaveState()
         {
@@ -52,35 +51,21 @@ public sealed class FutureLevelFullRestoreLevelRewardEffectSO : LevelRewardEffec
 
         void ApplyMaxHealthModifier()
         {
-            float currentHealth = attributes.GetAttributeValue(healthAttribute);
-            isUpdatingMaxHealth = true;
-            try
+            using var batch = attributes.BeginBatch(AttributeChangeReason.ModifierRebuild);
+            attributes.RemoveModifiersFromSource(this);
+            float grantedMaxHealth = Mathf.Max(0, state.maxHealthGrantCount) *
+                                     Mathf.Max(0f, maxHealthPerFlawlessLevel);
+            if (grantedMaxHealth > 0f)
             {
-                attributes.RemoveModifiersFromSource(this);
-                float grantedMaxHealth = Mathf.Max(0, state.maxHealthGrantCount) *
-                                         Mathf.Max(0f, maxHealthPerFlawlessLevel);
-                if (grantedMaxHealth > 0f)
-                {
-                    attributes.TryAddModifier(
-                        maxHealthAttribute,
-                        new AttributeModifier(ModifierType.Flat, grantedMaxHealth, this));
-                }
-
-                float currentMaxHealth = attributes.GetAttributeValue(maxHealthAttribute);
-                attributes.TrySetCurrentValue(
-                    healthAttribute,
-                    Mathf.Min(currentHealth, currentMaxHealth),
-                    this);
-            }
-            finally
-            {
-                isUpdatingMaxHealth = false;
+                attributes.TryAddModifier(
+                    maxHealthAttribute,
+                    new AttributeModifier(ModifierType.Flat, grantedMaxHealth, this));
             }
         }
 
-        void HandleAttributeChanged(AttributeDefinition definition, float oldValue, float newValue)
+        void HandleAttributeChanged(AttributeDefinition definition, float oldValue, float newValue, AttributeChangeReason reason)
         {
-            if (isUpdatingMaxHealth || newValue >= oldValue)
+            if (newValue >= oldValue || !AttributeSet.IsPotentialDamage(reason))
                 return;
 
             if (definition == healthAttribute || definition == soulHeartAttribute)
@@ -111,19 +96,19 @@ public sealed class FutureLevelFullRestoreLevelRewardEffectSO : LevelRewardEffec
             attributes.TryModifyAttributeValue(
                 healthAttribute,
                 Mathf.Max(0f, healPerLevel) * levelsGained,
-                this);
+                this, AttributeChangeReason.Healing);
             SaveState();
         }
 
         ApplyMaxHealthModifier();
-        attributes.OnAttributeChanged += HandleAttributeChanged;
+        attributes.OnAttributeChangedWithReason += HandleAttributeChanged;
         RunLevelProgression.ExperienceGranted += HandleExperienceGranted;
         return new LevelRewardEffectHandle(() =>
         {
             RunLevelProgression.ExperienceGranted -= HandleExperienceGranted;
             if (attributes != null)
             {
-                attributes.OnAttributeChanged -= HandleAttributeChanged;
+                attributes.OnAttributeChangedWithReason -= HandleAttributeChanged;
                 attributes.RemoveModifiersFromSource(this);
             }
         });

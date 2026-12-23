@@ -819,7 +819,8 @@ public sealed class TutorialBossEncounterSequence : MonoBehaviour
 
     private void ShowFakeGameOver()
     {
-        HubIntroProgressGate.MarkDarkLordTutorialForcedDefeatCompleted();
+        if (HubIntroProgressGate.MarkDarkLordTutorialForcedDefeatCompleted())
+            GameplayStatistics.Count(GameplayStat.TUTORIAL_COMPLETED);
 
         Transform resolvedPlayer = ResolvePlayerTransform();
         GameOverPresentationRequest request = GameOverPresentationRequest.Defeat(

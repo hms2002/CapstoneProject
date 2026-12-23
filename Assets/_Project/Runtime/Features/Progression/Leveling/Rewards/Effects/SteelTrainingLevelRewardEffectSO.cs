@@ -66,7 +66,6 @@ public sealed class SteelTrainingLevelRewardEffectSO : LevelRewardEffectSO
             : JsonUtility.FromJson<State>(context.EffectState.json) ?? new State();
         state.damageCount = Mathf.Clamp(state.damageCount, 0, Mathf.Max(1, requiredDamageCount));
 
-        bool suppressDamageTracking = false;
         float nextDamageCountTime = 0f;
         StatusHandle statusHandle = default;
         StatusHudDefinition displayedStatus = null;
@@ -78,31 +77,14 @@ public sealed class SteelTrainingLevelRewardEffectSO : LevelRewardEffectSO
 
         void ApplyMaximumHealthModifier()
         {
-            float currentHealth = attributes.GetCurrentValue(healthAttribute);
-            suppressDamageTracking = true;
-            try
-            {
-                attributes.RemoveModifiersFromSource(this);
-                float modifierValue = state.completed
-                    ? Mathf.Max(0f, maximumHealthReward)
-                    : -Mathf.Max(0f, maximumHealthPenalty);
-                attributes.TryAddModifier(
-                    maxHealthAttribute,
-                    new AttributeModifier(ModifierType.Flat, modifierValue, this));
-
-                if (!state.completed)
-                {
-                    float currentMaximumHealth = attributes.GetAttributeValue(maxHealthAttribute);
-                    attributes.TrySetCurrentValue(
-                        healthAttribute,
-                        Mathf.Min(currentHealth, currentMaximumHealth),
-                        this);
-                }
-            }
-            finally
-            {
-                suppressDamageTracking = false;
-            }
+            using var batch = attributes.BeginBatch(AttributeChangeReason.ModifierRebuild);
+            attributes.RemoveModifiersFromSource(this);
+            float modifierValue = state.completed
+                ? Mathf.Max(0f, maximumHealthReward)
+                : -Mathf.Max(0f, maximumHealthPenalty);
+            attributes.TryAddModifier(
+                maxHealthAttribute,
+                new AttributeModifier(ModifierType.Flat, modifierValue, this));
         }
 
         StatusApplyRequest BuildStatusRequest()
@@ -146,9 +128,9 @@ public sealed class SteelTrainingLevelRewardEffectSO : LevelRewardEffectSO
             RefreshStatus(forceReplace: true);
         }
 
-        void HandleAttributeChanged(AttributeDefinition definition, float oldValue, float newValue)
+        void HandleAttributeChanged(AttributeDefinition definition, float oldValue, float newValue, AttributeChangeReason reason)
         {
-            if (state.completed || suppressDamageTracking || newValue >= oldValue)
+            if (state.completed || newValue >= oldValue || !AttributeSet.IsPotentialDamage(reason))
                 return;
 
             if (definition != healthAttribute && definition != soulHeartAttribute)
@@ -173,10 +155,10 @@ public sealed class SteelTrainingLevelRewardEffectSO : LevelRewardEffectSO
         ApplyMaximumHealthModifier();
         SaveState();
         RefreshStatus();
-        attributes.OnAttributeChanged += HandleAttributeChanged;
+        attributes.OnAttributeChangedWithReason += HandleAttributeChanged;
         return new LevelRewardEffectHandle(() =>
         {
-            attributes.OnAttributeChanged -= HandleAttributeChanged;
+            attributes.OnAttributeChangedWithReason -= HandleAttributeChanged;
             attributes.RemoveModifiersFromSource(this);
             statusHandle.Release();
         });

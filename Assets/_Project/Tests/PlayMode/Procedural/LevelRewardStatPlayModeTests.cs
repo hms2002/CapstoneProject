@@ -6,6 +6,7 @@ using System.Reflection;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityGAS;
 using Object = UnityEngine.Object;
 
@@ -181,6 +182,7 @@ public sealed class LevelRewardStatOfferPlayModeTests
     }
 }
 
+// 책임 : 레벨 보상의 누적, 플레이어 교체 및 씬 복원 시 능력치와 피격 상태를 검증한다.
 public sealed class LevelRewardStatRuntimePlayModeTests
 {
     private const string Rewards = "Assets/_Project/Data/Progression/Leveling/Rewards/";
@@ -204,9 +206,21 @@ public sealed class LevelRewardStatRuntimePlayModeTests
         originalPlayer = PlayerRuntimeRegistry.CurrentPlayer;
         data.isRunActive = true;
         data.levelProgression = new LevelProgressionState { pendingRewardCount = 100 };
+        CreatePlayer();
+    }
+
+    private void CreatePlayer(Scene scene = default)
+    {
         owner = Own(new GameObject("Level reward stat owner"));
         owner.SetActive(false);
+        if (scene.IsValid()) SceneManager.MoveGameObjectToScene(owner, scene);
         attributes = ConfigureAttributes(owner);
+        Set(attributes, "maxLinks", new List<AttributeSet.MaxLink> { new()
+        {
+            value = Load<AttributeDefinition>(Attributes + "HealthAttribute.asset"),
+            max = Load<AttributeDefinition>(Attributes + "MaxHealthAttribute.asset"),
+            fillToMaxOnInitialize = true
+        } });
         owner.AddComponent<TagSystem>();
         owner.AddComponent<GameplayEffectRunner>();
         system = owner.AddComponent<AbilitySystem>();
@@ -361,6 +375,290 @@ public sealed class LevelRewardStatRuntimePlayModeTests
         Assert.That(payload.isCriticalHit, Is.False);
         Assert.That(payload.elementHpDamages.Single().damage, Is.EqualTo(1.06f).Within(.0001f));
         Assert.That(payload.TotalHpDamage, Is.EqualTo(3.06f).Within(.0001f));
+    }
+
+    [Test]
+    public void ReplacingMaxBonus_HidesTemporaryClamp_ButFinalRemovalClampsOnce()
+    {
+        var hp = Load<AttributeDefinition>(Attributes + "HealthAttribute.asset");
+        var max = Load<AttributeDefinition>(Attributes + "MaxHealthAttribute.asset");
+        float cap = attributes.GetCurrentValue(max);
+        var bonus = new AttributeModifier(ModifierType.Flat, 2f, owner);
+        attributes.TryAddModifier(max, bonus);
+        attributes.TrySetCurrentValue(hp, cap + 1.5f, owner);
+        int legacy = 0, raw = 0;
+        var reasons = new List<AttributeChangeReason>();
+        attributes.OnAttributeChanged += (def, _, _) =>
+        {
+            if (def != hp && def != max) return;
+            legacy++;
+            Assert.That(attributes.GetCurrentValue(hp), Is.EqualTo(cap));
+        };
+        attributes.GetAttribute(hp).OnValueChanged += (_, _) => raw++;
+        attributes.OnAttributeChangedWithReason += (def, _, _, reason) =>
+        {
+            if (def == hp || def == max) reasons.Add(reason);
+        };
+        using (attributes.BeginBatch(AttributeChangeReason.ModifierRebuild))
+        {
+            attributes.TryRemoveModifier(max, bonus);
+            Assert.That(attributes.GetBaseValue(hp), Is.EqualTo(cap + 1.5f));
+            attributes.TryAddModifier(max, bonus);
+        }
+        Assert.That(legacy + raw + reasons.Count, Is.Zero);
+        Assert.That(attributes.GetCurrentValue(hp), Is.EqualTo(cap + 1.5f));
+        using (attributes.BeginBatch(AttributeChangeReason.SceneRestore))
+        {
+            using (attributes.BeginBatch(AttributeChangeReason.ModifierRebuild))
+                attributes.TryRemoveModifier(max, bonus);
+            Assert.That(legacy, Is.Zero);
+        }
+        Assert.That(legacy, Is.EqualTo(2));
+        Assert.That(raw, Is.EqualTo(1));
+        Assert.That(attributes.GetBaseValue(hp), Is.EqualTo(cap));
+        CollectionAssert.AreEqual(new[] { AttributeChangeReason.SceneRestore, AttributeChangeReason.SceneRestore }, reasons);
+    }
+
+    [Test]
+    public void ReentrantSubscriber_DoesNotRepeatStaleNotification()
+    {
+        var hp = Load<AttributeDefinition>(Attributes + "HealthAttribute.asset");
+        var soul = Load<AttributeDefinition>(Attributes + "SoulHeartAttribute.asset");
+        int count = 0;
+        attributes.OnAttributeChanged += (def, _, _) =>
+        {
+            if (def == hp) attributes.TrySetCurrentValue(soul, 2f, owner);
+            if (def == soul) count++;
+        };
+        using (attributes.BeginBatch(AttributeChangeReason.SceneRestore))
+        {
+            attributes.TryModifyAttributeValue(hp, -.5f, owner);
+            attributes.TrySetCurrentValue(soul, 1f, owner);
+        }
+        Assert.That(count, Is.EqualTo(1));
+        Assert.That(attributes.GetCurrentValue(soul), Is.EqualTo(2f));
+    }
+
+    [Test]
+    public void CostAndClampAreNotHits_DamageAndHealingAreImmediate()
+    {
+        var hp = Load<AttributeDefinition>(Attributes + "HealthAttribute.asset");
+        var max = Load<AttributeDefinition>(Attributes + "MaxHealthAttribute.asset");
+        var growth = SelectSpecial("FutureLevelFullRestore");
+        var reasons = new List<AttributeChangeReason>();
+        attributes.OnAttributeChangedWithReason += (def, _, _, reason) =>
+        {
+            if (def == hp) reasons.Add(reason);
+        };
+        attributes.TryModifyAttributeValue(max, -1f, owner);
+        attributes.TryModifyAttributeValue(hp, -.5f, owner, AttributeChangeReason.Cost);
+        attributes.TryModifyAttributeValue(hp, .5f, owner, AttributeChangeReason.Healing);
+        Assert.That(growth.json ?? "", Does.Not.Contain("\"tookDamageSinceLastLevel\":true"));
+        attributes.TryModifyAttributeValue(hp, -.5f, owner, AttributeChangeReason.Damage);
+        Assert.That(growth.json, Does.Contain("\"tookDamageSinceLastLevel\":true"));
+        CollectionAssert.AreEqual(new[] { AttributeChangeReason.MaxClamp, AttributeChangeReason.Cost,
+            AttributeChangeReason.Healing, AttributeChangeReason.Damage }, reasons);
+    }
+
+    [Test]
+    public void Reset_NotifiesFinalHealthOnce_AndTinyDepletionStillNotifies()
+    {
+        var hp = Load<AttributeDefinition>(Attributes + "HealthAttribute.asset");
+        var max = Load<AttributeDefinition>(Attributes + "MaxHealthAttribute.asset");
+        attributes.TrySetCurrentValue(hp, .0005f, owner);
+        var reasons = new List<AttributeChangeReason>();
+        attributes.OnAttributeChangedWithReason += (def, _, _, reason) =>
+        {
+            if (def == hp) reasons.Add(reason);
+        };
+        attributes.TryModifyAttributeValue(hp, -.0005f, owner, AttributeChangeReason.Damage);
+        Assert.That(attributes.GetCurrentValue(hp), Is.Zero);
+        attributes.ResetToInitialData();
+        Assert.That(attributes.GetCurrentValue(hp), Is.EqualTo(attributes.GetCurrentValue(max)));
+        CollectionAssert.AreEqual(new[] { AttributeChangeReason.Damage, AttributeChangeReason.Initialization }, reasons);
+    }
+
+    [UnityEngine.TestTools.UnityTest]
+    public System.Collections.IEnumerator SceneRestore_WaitsForItems_ThenConfirmsCurrentSnapshotWithoutReequipping()
+    {
+        var manager = ItemManager.Instance;
+        Assert.That(manager, Is.Not.Null);
+        var database = Field<ItemDatabase>(manager, "database");
+        bool initialized = Field<bool>(manager, "isInitialized");
+        var profile = GameDataStore.EnsureData();
+        var upgrades = profile.upgradeData;
+        var previous = data.pendingPlayerState;
+        var transition = data.pendingTransition;
+        try
+        {
+            var items = Load<ItemDatabase>("Assets/_Project/Data/Items/ItemDatabase.asset");
+            profile.upgradeData = new UpgradeSaveData();
+            items.InitializeCache();
+            Set(manager, "database", items);
+            Set(manager, "isInitialized", false);
+            data.pendingTransition = null;
+            var hp = Load<AttributeDefinition>(Attributes + "HealthAttribute.asset");
+            var max = Load<AttributeDefinition>(Attributes + "MaxHealthAttribute.asset");
+            SelectSpecial("FutureLevelFullRestore").json = "{\"maxHealthGrantCount\":2}";
+            RunLevelRewards.RebuildActiveEffects();
+            float cap = attributes.GetCurrentValue(max);
+            attributes.TrySetCurrentValue(hp, cap - .5f, owner);
+            var state = PlayerRuntimeCaptureCoordinator.CaptureAll(new PlayerSystemContext { attributeSet = attributes });
+            PlayerRuntimeRegistry.Unregister(player);
+            data.pendingPlayerState = state;
+            var prefab = Load<GameObject>("Assets/_Project/Prefabs/Player/PF Player.prefab");
+            var instance = Own(Object.Instantiate(prefab));
+            var restore = instance.GetComponent<PlayerSceneRestoreBootstrapper>();
+            var inventory = instance.GetComponent<WeaponInventory2D>();
+            var live = instance.GetComponent<AttributeSet>();
+            state.weaponInventory = inventory.CaptureInventoryState();
+            state.weaponInventory.activeSlotIndex = 0;
+            state.weaponInventory.slotWeaponIds[0] = items.defaultUnlockedWeapons.First(w => w != null).weaponId;
+            player = instance.GetComponent<PlayerInteractor2D>();
+            PlayerRuntimeRegistry.Register(player);
+            var gate = Own(new GameObject("Scene entry gate")).AddComponent<PlayerSpawner>();
+            gate.enabled = false;
+            yield return null;
+            Assert.That(gate.IsSceneEntryReady, Is.False);
+            Assert.That(restore.Phase, Is.EqualTo(PlayerSceneRestoreBootstrapper.RestorePhase.Waiting));
+            Assert.That(data.pendingPlayerState, Is.SameAs(state));
+            Set(manager, "isInitialized", true);
+            int equips = 0;
+            inventory.OnInventoryChanged += () => equips++;
+            var savedMax = state.attributes.Single(a => a.attributeId == max.name);
+            state.attributes.Remove(savedMax);
+            restore.RetryRestore();
+            Assert.That(restore.Phase, Is.EqualTo(PlayerSceneRestoreBootstrapper.RestorePhase.Verifying),
+                Field<string>(restore, "waitingFor"));
+            Assert.That(equips, Is.GreaterThan(0));
+            int firstEquipCount = equips;
+            Assert.That(data.pendingPlayerState, Is.SameAs(state));
+            Set(restore, "deadline", Time.unscaledTime - 1f);
+            restore.TryRestorePendingState();
+            Assert.That(restore.Phase, Is.EqualTo(PlayerSceneRestoreBootstrapper.RestorePhase.Failed));
+            Assert.That(restore.Failure, Is.Not.Empty);
+            Assert.That(gate.IsSceneEntryReady, Is.False);
+            Assert.That(data.pendingPlayerState, Is.SameAs(state));
+            state.attributes.Add(savedMax);
+            gate.RetrySceneEntry();
+            Assert.That(restore.Phase, Is.EqualTo(PlayerSceneRestoreBootstrapper.RestorePhase.Completed));
+            Assert.That(gate.IsSceneEntryReady, Is.True);
+            Assert.That(data.pendingPlayerState, Is.Null);
+            Assert.That(inventory.ActiveWeapon.weaponId, Is.EqualTo(state.weaponInventory.slotWeaponIds[0]));
+            Assert.That(live.GetCurrentValue(max), Is.EqualTo(cap));
+            Assert.That(live.GetCurrentValue(hp), Is.EqualTo(cap - .5f));
+            restore.RetryRestore();
+            Assert.That(equips, Is.EqualTo(firstEquipCount));
+        }
+        finally
+        {
+            Set(manager, "database", database);
+            Set(manager, "isInitialized", initialized);
+            profile.upgradeData = upgrades;
+            data.pendingPlayerState = previous;
+            data.pendingTransition = transition;
+        }
+    }
+
+    private LevelRewardEffectState SelectSpecial(string name)
+    {
+        var reward = Load<LevelRewardDefinitionSO>(Rewards + "Definitions/Reward_" + name + ".asset");
+        Assert.That(RunLevelRewards.TrySelect(reward, out var error), Is.True, error);
+        return data.levelProgression.selectedRewards.Last().GetOrCreateEffectState(reward.Effects[0].EffectId);
+    }
+
+    [TestCase(0f)]
+    [TestCase(.5f)]
+    [TestCase(3f)]
+    public void FreshPlayers_PreserveHealthAndStatsAcrossRunScenes(float missing)
+    {
+        var hp = Load<AttributeDefinition>(Attributes + "HealthAttribute.asset");
+        var max = Load<AttributeDefinition>(Attributes + "MaxHealthAttribute.asset");
+        float cap = attributes.GetCurrentValue(max) + 2f;
+        SelectSpecial("FutureLevelFullRestore").json = "{\"maxHealthGrantCount\":2}";
+        RunLevelRewards.RebuildActiveEffects();
+        Assert.That(attributes.GetCurrentValue(max), Is.EqualTo(cap));
+        attributes.TrySetCurrentValue(hp, cap - missing, owner);
+        var stats = new Dictionary<AttributeDefinition, float>();
+        foreach (var family in new[] { "Attack", "CritChance", "CritDamage", "Evasion", "AttackSpeed",
+            "MoveSpeed", "NormalDamage", "SkillDamage", "Fire", "Electric", "Poison", "Bleed" })
+        {
+            var reward = Reward(family, 1);
+            var def = Field<AttributeDefinition>(StatIncreaseLevelRewardEffectSO.Find(reward), "attribute");
+            Assert.That(RunLevelRewards.TrySelect(reward, out var error), Is.True, error);
+            stats.Add(def, attributes.GetCurrentValue(def));
+        }
+
+        var transition = data.pendingTransition;
+        try
+        {
+            foreach (string destination in new[] { "ProceduralShadowCorridor", "HeoMinSeok_Boss_Shadow",
+                "Grand Hall", "ProceduralDragonCorridor" })
+            {
+                RunLevelRewards.RebuildActiveEffects();
+                Assert.That(attributes.GetCurrentValue(hp), Is.EqualTo(cap - missing), "rebuild");
+                var saved = PlayerRuntimeCaptureCoordinator.CaptureAll(new PlayerSystemContext { attributeSet = attributes });
+                PlayerRuntimeRegistry.Unregister(player);
+                Object.DestroyImmediate(owner);
+                data.pendingTransition = new SceneTransitionContext { toScene = destination };
+                var scene = SceneManager.CreateScene(destination);
+                try
+                {
+                    CreatePlayer(scene);
+                    RestoreSnapshot(saved);
+                    Assert.That(attributes.GetCurrentValue(max), Is.EqualTo(cap), destination);
+                    Assert.That(attributes.GetCurrentValue(hp), Is.EqualTo(cap - missing), destination);
+                    foreach (var pair in stats)
+                        Assert.That(attributes.GetCurrentValue(pair.Key), Is.EqualTo(pair.Value).Within(.0001f), destination + pair.Key.name);
+                }
+                finally
+                {
+                    // Unload is asynchronous; release the route name before the next test case.
+                    scene.name = "RetiredHealthTest_" + scene.handle;
+                    SceneManager.UnloadSceneAsync(scene);
+                }
+            }
+        }
+        finally { data.pendingTransition = transition; }
+    }
+
+    private void RestoreSnapshot(PlayerRuntimeState saved)
+    {
+        var resolver = owner.AddComponent<PlayerRuntimeResolverBridge>();
+        Set(resolver, "restoreCatalog", Load<PlayerRuntimeRestoreCatalogSO>(
+            "Assets/_Project/Data/SceneFlow/RuntimeRestore/player/PlayerRuntimeRestoreCatalog.asset"));
+        resolver.RebuildCaches();
+        PlayerRuntimeRestoreCoordinator.RestoreAll(saved, new PlayerSystemContext { attributeSet = attributes }, resolver);
+        var utility = typeof(PlayerRuntimeRestoreCoordinator).Assembly.GetType("PlayerHealthRestoreUtility", true);
+        Assert.That(utility.GetMethod("TryRestoreHealthDeficit").Invoke(null, new object[] { owner, saved, owner }), Is.True);
+    }
+
+    [TestCase(false)]
+    [TestCase(true)]
+    public void RestoringMissingHp_DoesNotCountAsAHit_RealDamageStillCounts(bool hitSoulHeart)
+    {
+        var steel = SelectSpecial("SteelTraining");
+        var growth = SelectSpecial("FutureLevelFullRestore");
+        var soul = Load<AttributeDefinition>(Attributes + "SoulHeartAttribute.asset");
+        attributes.TrySetCurrentValue(soul, 2f, owner);
+        Assert.That(attributes.GetCurrentValue(soul), Is.EqualTo(2f));
+        var hp = Load<AttributeDefinition>(Attributes + "HealthAttribute.asset");
+        var max = Load<AttributeDefinition>(Attributes + "MaxHealthAttribute.asset");
+        float before = attributes.GetCurrentValue(hp);
+        var saved = PlayerRuntimeCaptureCoordinator.CaptureAll(new PlayerSystemContext { attributeSet = attributes });
+        var health = saved.attributes.Single(x => x.attributeId == hp.name);
+        health.currentValue = health.baseValue = before - .5f;
+        var soulSnapshot = saved.attributes.Single(x => x.attributeId == soul.name);
+        soulSnapshot.currentValue = soulSnapshot.baseValue = 1f;
+        saved.attributes.Single(x => x.attributeId == max.name).currentValue += .5f;
+        RestoreSnapshot(saved);
+        Assert.That(attributes.GetCurrentValue(hp), Is.EqualTo(before - 1f));
+        Assert.That(attributes.GetCurrentValue(soul), Is.EqualTo(1f));
+        Assert.That(steel.json, Does.Contain("\"damageCount\":0"));
+        Assert.That(growth.json ?? "", Does.Not.Contain("\"tookDamageSinceLastLevel\":true"));
+        attributes.TryModifyAttributeValue(hitSoulHeart ? soul : hp, -.5f, owner);
+        Assert.That(steel.json, Does.Contain("\"damageCount\":1"));
+        Assert.That(growth.json, Does.Contain("\"tookDamageSinceLastLevel\":true"));
     }
 
     private static AttributeSet ConfigureAttributes(GameObject target)

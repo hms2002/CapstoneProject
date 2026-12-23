@@ -1,9 +1,16 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Pool;
 
 namespace UnityGAS
 {
+    // 책임 : 수치의 증감 방향과 별개로 변경을 일으킨 작업을 구분한다.
+    public enum AttributeChangeReason
+    {
+        Unspecified, Damage, Healing, Cost, ModifierRebuild, SceneRestore, Initialization, MaxClamp
+    }
+
     // “한 게임 오브젝트의 AttributeValue들을 생성/보관하고,
     // (초기화/델타/모디파이어/클램프/틱/이벤트) 규칙을 한 곳에서 일관되게 적용하는 스탯 관문이다.
     // 외부 코드는 Attribute를 변경하려면 이 클래스를 통해야 한다.”
@@ -33,6 +40,95 @@ namespace UnityGAS
 
         public delegate void AttributeChangedDelegate(AttributeDefinition attribute, float oldValue, float newValue);
         public event AttributeChangedDelegate OnAttributeChanged;
+        public delegate void DetailedChangeDelegate(AttributeDefinition attribute, float oldValue, float newValue, AttributeChangeReason reason);
+        public event DetailedChangeDelegate OnAttributeChangedWithReason;
+
+        // Legacy effects without an explicit reason still use the original decrease check.
+        public static bool IsPotentialDamage(AttributeChangeReason reason) =>
+            reason == AttributeChangeReason.Damage || reason == AttributeChangeReason.Unspecified;
+
+        // 책임 : 같은 객체의 동기 변경을 묶고 가장 바깥 범위가 끝날 때 최종값만 알린다.
+        public sealed class ChangeBatch : IDisposable
+        {
+            private AttributeSet owner;
+            internal ChangeBatch(AttributeSet owner) => this.owner = owner;
+
+            public void Dispose()
+            {
+                var set = owner;
+                owner = null;
+                if (!ReferenceEquals(set, null)) set.EndBatch();
+            }
+        }
+
+        private int batchDepth;
+        private AttributeChangeReason batchReason;
+        private Dictionary<AttributeValue, (float before, uint version)> pending;
+        internal bool IsBatching => batchDepth > 0;
+
+        // Only for synchronous rebuilds. Never span a yield or group separate combat hits.
+        public ChangeBatch BeginBatch(AttributeChangeReason reason)
+        {
+            if (batchDepth++ == 0)
+                batchReason = reason;
+            return new ChangeBatch(this);
+        }
+
+        internal void RecordChange(AttributeValue value, float before, AttributeChangeReason reason)
+        {
+            if (IsBatching)
+            {
+                pending ??= DictionaryPool<AttributeValue, (float, uint)>.Get();
+                pending.TryAdd(value, (before, value.NotificationVersion));
+                return;
+            }
+            Publish(value, before, reason);
+        }
+
+        private void EndBatch()
+        {
+            if (--batchDepth != 0) return;
+            var changes = pending;
+            pending = null;
+            if (changes == null) return;
+            try
+            {
+                FlushChanges(changes, batchReason);
+            }
+            finally
+            {
+                DictionaryPool<AttributeValue, (float, uint)>.Release(changes);
+            }
+        }
+
+        private void FlushChanges(Dictionary<AttributeValue, (float before, uint version)> changes, AttributeChangeReason reason)
+        {
+            // Defer destructive base normalization until the final maximum is known.
+            foreach (var link in maxLinks)
+            {
+                if (link.value == null || link.max == null ||
+                    !attributes.TryGetValue(link.value, out var value) ||
+                    !attributes.TryGetValue(link.max, out var maximum) ||
+                    (!changes.ContainsKey(maximum) && !changes.ContainsKey(value))) continue;
+                changes.TryAdd(value, (value.CurrentValue, value.NotificationVersion));
+                value.RecalculateSilently();
+            }
+
+            // A subscriber can start another batch or write a derived stat while we publish.
+            foreach (var entry in changes)
+                if (entry.Value.version == entry.Key.NotificationVersion &&
+                    AttributeValue.HasChanged(entry.Value.before, entry.Key.CurrentValue))
+                    Publish(entry.Key, entry.Value.before, reason);
+        }
+
+        private void Publish(AttributeValue value, float before, AttributeChangeReason reason)
+        {
+            float after = value.CurrentValue;
+            value.NotificationVersion++;
+            OnAttributeChanged?.Invoke(value.Definition, before, after);
+            OnAttributeChangedWithReason?.Invoke(value.Definition, before, after, reason);
+            value.NotifyChanged(before, after);
+        }
 
         private void Awake()
         {
@@ -120,11 +216,7 @@ namespace UnityGAS
             var av = new AttributeValue(definition);
             attributes[definition] = av;
 
-            var capturedDef = definition;
-            av.OnValueChanged += (oldVal, newVal) =>
-            {
-                OnAttributeChanged?.Invoke(capturedDef, oldVal, newVal);
-            };
+            av.Owner = this;
         }
 
         private void SetupMaxLinks()
@@ -155,7 +247,7 @@ namespace UnityGAS
                 maxAttr.OnValueChanged += (_, __) =>
                 {
                     capturedValue.MarkDirty();
-                    capturedValue.ForceRecalculate();
+                    capturedValue.ForceRecalculate(AttributeChangeReason.MaxClamp);
                 };
 
                 capturedValue.MarkDirty();
@@ -168,6 +260,7 @@ namespace UnityGAS
         [ContextMenu("Initialize From Initial Data")]
         public void InitializeFromInitialData()
         {
+            using var batch = BeginBatch(AttributeChangeReason.Initialization);
             EnsureCoreInitializedWithoutReapplying();
 
             ApplyDefinitionDefaults();
@@ -191,6 +284,7 @@ namespace UnityGAS
         [ContextMenu("Reset To Initial Data")]
         public void ResetToInitialData()
         {
+            using var batch = BeginBatch(AttributeChangeReason.Initialization);
             EnsureCoreInitializedWithoutReapplying();
 
             foreach (var pair in attributes)
@@ -460,6 +554,9 @@ namespace UnityGAS
         }
 
         public bool TryModifyAttributeValue(AttributeDefinition definition, float amount, UnityEngine.Object source)
+            => TryModifyAttributeValue(definition, amount, source, AttributeChangeReason.Unspecified);
+
+        public bool TryModifyAttributeValue(AttributeDefinition definition, float amount, UnityEngine.Object source, AttributeChangeReason reason)
         {
             EnsureInitialized();
 
@@ -471,7 +568,7 @@ namespace UnityGAS
                 return false;
 
             attr.AddBaseValue(amount);
-            attr.ForceRecalculate();
+            attr.ForceRecalculate(reason);
             return true;
         }
 

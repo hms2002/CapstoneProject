@@ -113,6 +113,8 @@ public sealed class RunProgressCoordinator : MonoBehaviour, IRunProgressBackend
             return;
 
         BossRunProgressResult progress = BuildProgressResult(boss);
+        if (progress.RouteSet != null && progress.RouteSet.MatchesBossScene(boss.gameObject.scene.name))
+            GameplayStatistics.StartBoss(progress.RouteSet.StableThemeId);
         if (!BossRunProgressPolicy.ShouldTrackFinalBossCombat(progress))
             return;
 
@@ -142,6 +144,7 @@ public sealed class RunProgressCoordinator : MonoBehaviour, IRunProgressBackend
             : null;
         if (!string.IsNullOrWhiteSpace(bossId))
         {
+            GameplayStatistics.ClearBoss(bossId);
             defeatedBossIds.Add(bossId);
             if (GamePlayDataManager.Instance != null)
                 RunSessionStateService.MarkBossDefeated(GamePlayDataManager.Instance.Data, bossId);

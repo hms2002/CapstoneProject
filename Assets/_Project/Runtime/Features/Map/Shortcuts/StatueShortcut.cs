@@ -231,7 +231,7 @@ public class StatueShortcut : TemporaryShortcut
                 if (attributeSet != null && healthAttribute != null)
                 {
                     float previousHp = attributeSet.GetAttributeValue(healthAttribute);
-                    attributeSet.TryModifyAttributeValue(healthAttribute, -costAmount, this);
+                    attributeSet.TryModifyAttributeValue(healthAttribute, -costAmount, this, UnityGAS.AttributeChangeReason.Cost);
                     PlayPaymentSound(OfferBloodSound, player);
                     if (attributeSet.GetAttributeValue(healthAttribute) < previousHp)
                     {

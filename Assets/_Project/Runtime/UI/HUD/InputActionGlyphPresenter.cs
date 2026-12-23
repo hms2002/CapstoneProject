@@ -17,12 +17,16 @@ public sealed class InputActionGlyphPresenter : MonoBehaviour
     [SerializeField] private Image keyIconImage;
     [SerializeField] private TMP_Text fallbackLabel;
     [SerializeField] private Sprite fallbackIcon;
+    [SerializeField, Min(1f)] private float wideIconWidthMultiplier = 1f;
 
     private KeyCode lastRenderedKey = KeyCode.None;
+    private float originalIconWidth;
 
     private void Awake()
     {
         ResolveViewReferences();
+        if (keyIconImage != null)
+            originalIconWidth = keyIconImage.rectTransform.sizeDelta.x;
     }
 
     private void OnEnable()
@@ -50,6 +54,7 @@ public sealed class InputActionGlyphPresenter : MonoBehaviour
         lastRenderedKey = currentKey;
         InputGlyphPresentation glyph = input.GetKeyGlyph(currentKey);
         InputGlyphVisualUtility.Apply(fallbackLabel, keyIconImage, glyph, input.GetKeyDisplayLabel(currentKey), fallbackIcon);
+        InputGlyphVisualUtility.ApplyKeycapWidth(keyIconImage, currentKey, originalIconWidth, wideIconWidthMultiplier);
     }
 
     private void ResolveViewReferences()

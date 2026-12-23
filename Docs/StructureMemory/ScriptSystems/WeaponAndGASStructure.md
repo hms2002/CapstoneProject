@@ -7,6 +7,12 @@ last_reviewed: 2026-10-12
 
 # Weapon And GAS Structure
 
+## Attribute notifications
+
+- AttributeSet.BeginBatch groups synchronous initialization, modifier rebuild or scene restoration for one owner. Reads during the operation are live, not snapshots. The outer reason wins; do not include combat hits, wait a frame, or expect rollback. Only the final linked cap normalizes HP base. The pooled change table is returned even on subscriber exceptions.
+- OnAttributeChanged remains the UI/state channel. OnAttributeChangedWithReason adds the change reason. For hit reactions check the relevant attribute, a decrease and IsPotentialDamage. Unspecified preserves compatibility with older effects; new damage, costs and heals should supply explicit reasons to TryModifyAttributeValue. Outside batches, notifications remain synchronous.
+- Changes made by callbacks are independent. A version check discards queued updates already superseded by callback writes. Small positive-to-zero transitions bypass the ordinary change threshold.
+
 ## Purpose
 
 Map the weapon, GAS/ability, combat, status, movement, and player-adjacent runtime scripts before any physical reorganization.

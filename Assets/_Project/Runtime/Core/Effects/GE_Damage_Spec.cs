@@ -207,8 +207,9 @@ namespace UnityGAS
                 if (shield > 0f)
                 {
                     float absorbed = Mathf.Min(shield, damage);
-                    bool shieldModified = attributeSet.TryModifyAttributeValue(absorbShieldAttribute, -absorbed, this);
+                    bool shieldModified = attributeSet.TryModifyAttributeValue(absorbShieldAttribute, -absorbed, this, AttributeChangeReason.Damage);
                     float postShield = attributeSet.GetAttributeValue(absorbShieldAttribute);
+                    if (shieldModified && target.CompareTag("Player")) GameplayStatistics.BossDamage(shield - postShield);
                     LogDamageApplication(
                         $"shield absorb. target={target.name}, shield={shield:0.###}->{postShield:0.###}, absorbed={absorbed:0.###}, remainingBefore={damage:0.###}, modifyResult={shieldModified}",
                         target);
@@ -241,8 +242,9 @@ namespace UnityGAS
             }
 
             TryReserveElementDamagePopupSuppression(spec, target, preHp, damage);
-            bool hpModified = attributeSet.TryModifyAttributeValue(healthAttribute, -damage, this);
+            bool hpModified = attributeSet.TryModifyAttributeValue(healthAttribute, -damage, this, AttributeChangeReason.Damage);
             float postHpAfterModify = attributeSet.GetAttributeValue(healthAttribute);
+            if (hpModified && target.CompareTag("Player")) GameplayStatistics.BossDamage(preHp - postHpAfterModify);
             LogDamageApplication(
                 $"hp modify. target={target.name}, damage={damage:0.###}, hp={preHp:0.###}->{postHpAfterModify:0.###}, modifyResult={hpModified}",
                 target);

@@ -76,6 +76,7 @@ public sealed class DungeonGenerator : MonoBehaviour, ISceneEntryReadiness
 
     public bool Generate()
     {
+        GameplayStatistics.Count(GameplayStat.SYS_MAP_GENERATION);
         LastLayout = null;
         SceneEntryFailure = string.Empty;
         try
@@ -91,6 +92,7 @@ public sealed class DungeonGenerator : MonoBehaviour, ISceneEntryReadiness
         finally
         {
             HasCompletedInitialGeneration = true;
+            if (!LastGenerationSucceeded) GameplayStatistics.Count(GameplayStat.SYS_MAP_FAILED);
             if (!LastGenerationSucceeded && string.IsNullOrEmpty(SceneEntryFailure))
                 SceneEntryFailure = !string.IsNullOrEmpty(LastLayout?.FailureReason)
                     ? LastLayout.FailureReason : "Dungeon construction failed. Check the room library and builder.";
@@ -236,6 +238,9 @@ public sealed class DungeonGenerator : MonoBehaviour, ISceneEntryReadiness
             this);
         HasCompletedInitialGeneration = true;
         LastGenerationSucceeded = true;
+        var route = RunRoutePlayback.CurrentStageSet;
+        if (route != null && route.MatchesCorridorScene(gameObject.scene.name))
+            GameplayStatistics.EnterRoute(route.StableThemeId, gameObject.scene.handle);
         return true;
     }
 

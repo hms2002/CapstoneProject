@@ -35,6 +35,11 @@ public sealed class WarningPopupUI : MonoBehaviour
         HideImmediate();
     }
 
+    private void OnDisable()
+    {
+        HideImmediate();
+    }
+
     /// <summary>
     /// 책임 :
     /// - 전달받은 경고 문자열을 화면에 일정 시간 표시한다.
@@ -42,12 +47,10 @@ public sealed class WarningPopupUI : MonoBehaviour
     /// </summary>
     public void ShowWarning(string message, float duration = DefaultDuration)
     {
-        if (messageText == null)
+        if (!isActiveAndEnabled || messageText == null)
             return;
 
-        if (activeRoutine != null)
-            StopCoroutine(activeRoutine);
-
+        CancelTimer();
         messageText.text = message;
         activeRoutine = StartCoroutine(ShowRoutine(Mathf.Max(0.1f, duration > 0f ? duration : defaultDuration)));
     }
@@ -59,6 +62,7 @@ public sealed class WarningPopupUI : MonoBehaviour
     /// </summary>
     public void HideImmediate()
     {
+        CancelTimer();
         if (root != null && root != gameObject)
             root.SetActive(false);
 
@@ -68,6 +72,15 @@ public sealed class WarningPopupUI : MonoBehaviour
             canvasGroup.blocksRaycasts = false;
             canvasGroup.interactable = false;
         }
+    }
+
+    private void CancelTimer()
+    {
+        if (activeRoutine == null)
+            return;
+
+        StopCoroutine(activeRoutine);
+        activeRoutine = null;
     }
 
     private IEnumerator ShowRoutine(float duration)
@@ -84,7 +97,7 @@ public sealed class WarningPopupUI : MonoBehaviour
 
         yield return new WaitForSecondsRealtime(duration);
 
-        HideImmediate();
         activeRoutine = null;
+        HideImmediate();
     }
 }

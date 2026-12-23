@@ -6,6 +6,8 @@ public static class PlayerRuntimeRegistry
     public static PlayerInteractor2D CurrentPlayer { get; private set; }
 
     public static event Action<PlayerInteractor2D> PlayerRegistered;
+    internal static event Action<PlayerInteractor2D> RegistrationCompleted;
+    internal static PlayerInteractor2D ReadyPlayer { get; private set; }
     public static event Action<PlayerInteractor2D> PlayerUnregistered;
 
     public static void Register(PlayerInteractor2D player)
@@ -19,6 +21,7 @@ public static class PlayerRuntimeRegistry
         if (CurrentPlayer != null)
         {
             var previous = CurrentPlayer;
+            ReadyPlayer = null;
             CurrentPlayer = null;
             PlayerUnregistered?.Invoke(previous);
         }
@@ -27,6 +30,11 @@ public static class PlayerRuntimeRegistry
 
         CurrentPlayer = player;
         PlayerRegistered?.Invoke(player);
+        if (player != null && CurrentPlayer == player)
+        {
+            ReadyPlayer = player;
+            RegistrationCompleted?.Invoke(player);
+        }
     }
 
     public static void Unregister(PlayerInteractor2D player)
@@ -37,6 +45,7 @@ public static class PlayerRuntimeRegistry
         if (CurrentPlayer != player)
             return;
 
+        ReadyPlayer = null;
         CurrentPlayer = null;
         PlayerUnregistered?.Invoke(player);
     }

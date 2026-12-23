@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityGAS;
 
 /// <summary>
-/// 책임 : 씬 진입/복원 정책의 최대 체력 회복과 Grand Hall 복귀/보스방 진입 시 체력 손실량 보존을 처리한다.
+/// 책임 : 런 내부 이동 시 체력 손실량을 보존하고 복원에 따른 수치 변경과 피격을 구분한다.
 /// </summary>
 internal static class PlayerHealthRestoreUtility
 {
@@ -18,6 +18,7 @@ internal static class PlayerHealthRestoreUtility
         if (data.upgradeData?.purchasedIDs == null || data.upgradeData.purchasedIDs.Count == 0)
             return true;
 
+        using var scope = player.GetComponent<AttributeSet>()?.BeginBatch(AttributeChangeReason.SceneRestore);
         return UpgradeManager.Instance != null &&
             UpgradeManager.Instance.TryReapplyPlayerEffectsForRestore(player.GetComponent<PlayerInteractor2D>());
     }
@@ -31,6 +32,7 @@ internal static class PlayerHealthRestoreUtility
         if (attributeSet == null || state?.attributes == null)
             return false;
 
+        using var scope = attributeSet.BeginBatch(AttributeChangeReason.SceneRestore);
         bool didApply = false;
         foreach (AttributeSet.MaxLink link in attributeSet.EnumerateMaxLinks())
         {
@@ -60,18 +62,12 @@ internal static class PlayerHealthRestoreUtility
             return false;
 
         string sceneName = player.scene.name;
-        if (sceneName == "Grand Hall")
-            return true;
-
-        SceneTransitionContext transition = RunSessionStore.PeekPendingTransition();
-        if (transition == null ||
-            !string.Equals(transition.toScene, sceneName, System.StringComparison.OrdinalIgnoreCase))
+        if (SceneDomainNamePolicy.IsHubSceneName(sceneName) || SceneDomainNamePolicy.IsTitleSceneName(sceneName))
             return false;
 
-        // ScenePortal uses CorridorToBoss; SceneConnection uses the authored Boss.* arrival endpoint.
-        return transition.transitionType == TransitionType.CorridorToBoss ||
-            (!string.IsNullOrEmpty(transition.destinationEndpointId) &&
-             transition.destinationEndpointId.StartsWith("Boss.", System.StringComparison.Ordinal));
+        SceneTransitionContext transition = RunSessionStore.PeekPendingTransition();
+        return transition == null || string.IsNullOrEmpty(transition.toScene) ||
+            string.Equals(transition.toScene, sceneName, System.StringComparison.OrdinalIgnoreCase);
     }
 
     private static AttributeRuntimeSnapshot FindSnapshot(PlayerRuntimeState state, AttributeDefinition definition)

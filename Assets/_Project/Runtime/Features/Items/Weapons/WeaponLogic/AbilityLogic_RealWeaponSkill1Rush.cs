@@ -29,7 +29,7 @@ namespace UnityGAS
             public float CurrentBonus;
             public bool ShouldApplyHandoff;
             public bool WasDamaged;
-            public AttributeSet.AttributeChangedDelegate OnAttributeChanged;
+            public AttributeSet.DetailedChangeDelegate OnAttributeChanged;
             public AbilitySpec PendingSkill2Spec;
             public float PendingSkill2ExpireTime;
         }
@@ -58,16 +58,16 @@ namespace UnityGAS
             {
                 if (data.cancelOnDamagedAttribute != null)
                 {
-                    state.OnAttributeChanged = (changedAttribute, oldValue, newValue) =>
+                    state.OnAttributeChanged = (changedAttribute, oldValue, newValue, reason) =>
                     {
                         if (changedAttribute != data.cancelOnDamagedAttribute)
                             return;
 
-                        if (newValue < oldValue)
+                        if (newValue < oldValue && AttributeSet.IsPotentialDamage(reason))
                             state.WasDamaged = true;
                     };
 
-                    attrSet.OnAttributeChanged += state.OnAttributeChanged;
+                    attrSet.OnAttributeChangedWithReason += state.OnAttributeChanged;
                 }
 
                 yield return null;
@@ -549,7 +549,7 @@ namespace UnityGAS
             if (attrSet != null)
             {
                 if (state.OnAttributeChanged != null)
-                    attrSet.OnAttributeChanged -= state.OnAttributeChanged;
+                    attrSet.OnAttributeChangedWithReason -= state.OnAttributeChanged;
 
                 if (applyHandoff && state.CurrentBonus > 0f)
                 {

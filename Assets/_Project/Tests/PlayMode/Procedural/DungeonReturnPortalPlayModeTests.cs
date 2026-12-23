@@ -259,7 +259,7 @@ public sealed class DungeonReturnPortalPlayModeTests
         Assert.That(animator, Is.Not.Null);
         Assert.That(animator.runtimeAnimatorController.name, Is.EqualTo("BluePortal"));
         Assert.That(animator.GetCurrentAnimatorStateInfo(0).IsName("BluePortal"), Is.True);
-        Assert.That(portal.GetInteractDescription(), Is.EqualTo("보스 방으로 이동하기"));
+        Assert.That(portal.GetInteractDescription(), Is.EqualTo(GameText.Get("interaction.dungeonbossshortcut.prompt", "보스 방으로 이동")));
         var restored = Own(Object.Instantiate(prefab)).GetComponent<DungeonReturnPortal>();
         restored.Configure(null, 42, null, true, RoomSocketDirection.Up);
         restored.RestoreRevealed(true);

@@ -51,6 +51,7 @@ public sealed class GamePlayDataManager : MonoBehaviour, IRunSessionStoreBackend
         }
 
         Instance = this;
+        GameplayStatistics.ResetSession();
         RunSessionStore.RegisterBackend(this);
         DontDestroyOnLoad(gameObject);
     }
@@ -93,6 +94,7 @@ public sealed class GamePlayDataManager : MonoBehaviour, IRunSessionStoreBackend
         if (retainedGold > 0) GameDataStore.FlushSave(this);
         RunSessionLifecycleService.StartRun(Data, ClearPendingRunProgress);
         Data.runGold = retainedGold;
+        if (RunSessionStore.IsBackend(this)) GameplayStatistics.BeginRun();
         OnRunStarted?.Invoke();
     }
 
@@ -106,12 +108,14 @@ public sealed class GamePlayDataManager : MonoBehaviour, IRunSessionStoreBackend
             return;
         }
 
+        bool wasActive = Data != null && Data.isRunActive;
         RunSessionLifecycleService.EndRun(
             Data,
             reason,
             CommitPendingRunProgress,
             () => PortalRouteManager.Instance?.ClearPlan(),
             this);
+        if (wasActive) GameplayStatistics.EndRun(reason, Data.runElapsedSeconds);
         OnRunEnded?.Invoke(reason);
     }
 

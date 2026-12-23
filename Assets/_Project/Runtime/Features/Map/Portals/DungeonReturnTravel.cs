@@ -15,6 +15,7 @@ public sealed class DungeonReturnTravel : MonoBehaviour
     [SerializeField, Min(0f)] private float fallHeight = 3f;
     private readonly Dictionary<Collider2D, bool> colliderStates = new();
     private Func<Vector3, float, Transform, bool> landingValidator;
+    private Vector3[] orderedLandingCandidates;
     private DungeonMapRuntimeController map;
     private int startRoomId;
     private Coroutine sequence;
@@ -32,12 +33,13 @@ public sealed class DungeonReturnTravel : MonoBehaviour
     public Transform LandingPoint => landingPoint;
 
     public void Configure(Vector3 position, int roomId, DungeonMapRuntimeController mapRuntime,
-        Func<Vector3, float, Transform, bool> validator)
+        Func<Vector3, float, Transform, bool> validator, Vector3[] landingCandidates = null)
     {
         landingPoint.position = position;
         startRoomId = roomId;
         map = mapRuntime;
         landingValidator = validator;
+        orderedLandingCandidates = landingCandidates;
         arrivalPortal?.SelectDirection(arrivalDirection);
     }
 
@@ -53,7 +55,28 @@ public sealed class DungeonReturnTravel : MonoBehaviour
         return (abilities == null || !abilities.IsBusy) && playerVisual != null && playerVisual.IsConfigured &&
             hubPresentation != null && hubPresentation.isActiveAndEnabled && !hubPresentation.IsPlaying &&
             target.GetComponent<MovementMotor2D>() != null &&
-            landingValidator != null && landingValidator(landingPoint.position, ResolveClearance(target), target);
+            TryResolveLanding(target, out _);
+    }
+
+    // Probing for a prompt must not move the camera target or change the next trip's preference.
+    private bool TryResolveLanding(Transform target, out Vector3 destination)
+    {
+        destination = default;
+        if (landingPoint == null || landingValidator == null) return false;
+        float radius = ResolveClearance(target);
+        if (orderedLandingCandidates == null)
+        {
+            destination = landingPoint.position;
+            return landingValidator(destination, radius, target);
+        }
+
+        foreach (Vector3 candidate in orderedLandingCandidates)
+        {
+            if (!landingValidator(candidate, radius, target)) continue;
+            destination = candidate;
+            return true;
+        }
+        return false;
     }
 
     public bool TryTravel(DungeonReturnPortal portal, IPlayerInteractor interactor)
@@ -61,11 +84,11 @@ public sealed class DungeonReturnTravel : MonoBehaviour
         if (portal == null || !portal.CanInteract(interactor) || !CanTravel(interactor)) return false;
         player = interactor.Transform;
         IsTravelling = true;
-        sequence = StartCoroutine(Run());
+        sequence = StartCoroutine(Run(portal.IsBossShortcut));
         return true;
     }
 
-    private IEnumerator Run()
+    private IEnumerator Run(bool shortcut)
     {
         try
         {
@@ -83,10 +106,11 @@ public sealed class DungeonReturnTravel : MonoBehaviour
             fade = SceneFadeTransitionPlayback.Instance;
             ownsFade = fade != null && fade.TryBeginOverlayFadeSession();
             if (ownsFade) yield return fade.FadeOutAsync(fadeSeconds);
-            if (player == null || !landingValidator(landingPoint.position, ResolveClearance(player), player)) yield break;
+            if (player == null || !TryResolveLanding(player, out Vector3 destination)) yield break;
 
             if (!HomingPickupTravel.TryCollectFollowing(player)) yield break;
 
+            landingPoint.position = destination;
             visual.SetVisible(false);
             // Keep collision disabled until the shared fall/wake sequence fully completes.
             foreach (Collider2D collider in player.GetComponentsInChildren<Collider2D>(true))
@@ -97,6 +121,7 @@ public sealed class DungeonReturnTravel : MonoBehaviour
             MovementMotor2D motor = player.GetComponent<MovementMotor2D>();
             motor.StopAllMotion();
             motor.WarpTo(landingPoint.position);
+            GameplayStatistics.Count(shortcut ? GameplayStat.BOSS_SHORTCUT_USED : GameplayStat.RETURN_PORTAL_USED);
             yield return new WaitForFixedUpdate();
             if (player == null) yield break;
             cameraSession?.SetTarget(landingPoint);

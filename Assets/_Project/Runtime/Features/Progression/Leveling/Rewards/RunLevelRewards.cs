@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityGAS;
 
 /// <summary>
 /// 책임:
@@ -153,26 +154,43 @@ public static class RunLevelRewards
         return true;
     }
 
+    private static PlayerInteractor2D rebuiltPlayer;
+
+    internal static bool AreEffectsReady(PlayerInteractor2D player)
+    {
+        if (!RunSessionStore.IsRunActive) return true;
+        var selections = RunLevelProgression.State?.selectedRewards;
+        return selections == null || selections.Count == 0 || (player != null && rebuiltPlayer == player);
+    }
+
     public static void RebuildActiveEffects()
     {
+        PlayerInteractor2D player = PlayerRuntimeRegistry.CurrentPlayer;
+        var attributes = player != null ? player.GetComponent<AttributeSet>() : null;
+        using var batch = attributes?.BeginBatch(AttributeChangeReason.ModifierRebuild);
         DisposeActiveHandles();
 
         if (!RunSessionStore.IsRunActive)
             return;
 
-        PlayerInteractor2D player = PlayerRuntimeRegistry.CurrentPlayer;
         LevelProgressionState progression = RunLevelProgression.State;
         if (player == null || progression?.selectedRewards == null)
             return;
 
+        bool resolved = true;
         for (int i = 0; i < progression.selectedRewards.Count; i++)
         {
             LevelRewardSelectionState selection = progression.selectedRewards[i];
-            if (selection == null || !TryGetDefinition(selection.rewardId, out LevelRewardDefinitionSO definition))
+            if (selection == null) continue;
+            if (!TryGetDefinition(selection.rewardId, out LevelRewardDefinitionSO definition))
+            {
+                resolved = false;
                 continue;
+            }
 
             ApplySelection(player, progression, definition, selection, isReapply: true);
         }
+        if (resolved) rebuiltPlayer = player;
     }
 
     /// <summary>
@@ -259,6 +277,7 @@ public static class RunLevelRewards
 
     private static void HandlePlayerUnregistered(PlayerInteractor2D player)
     {
+        using var scope = player != null ? player.GetComponent<AttributeSet>()?.BeginBatch(AttributeChangeReason.ModifierRebuild) : null;
         DisposeActiveHandles();
     }
 
@@ -276,6 +295,7 @@ public static class RunLevelRewards
 
     private static void DisposeActiveHandles()
     {
+        rebuiltPlayer = null;
         for (int i = ActiveHandles.Count - 1; i >= 0; i--)
         {
             try

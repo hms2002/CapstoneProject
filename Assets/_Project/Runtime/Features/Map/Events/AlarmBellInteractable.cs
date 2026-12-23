@@ -181,6 +181,7 @@ public sealed class AlarmBellInteractable :
 
         RunMapEventProgress.MarkEventPresented(RunSessionStore.Data, EventId);
         state = AlarmBellEncounterState.Activating;
+        GameplayStatistics.Count(GameplayStat.ALARM_BELL_ACTIVATED);
         SetInteractionEnabled(false);
         OnUnHighlight();
         encounterRoutine = StartCoroutine(RunEncounter(player));
@@ -771,6 +772,7 @@ public sealed class AlarmBellInteractable :
             return;
 
         state = AlarmBellEncounterState.Cleared;
+        GameplayStatistics.Count(GameplayStat.ALARM_BELL_CLEARED);
         SetInteractionEnabled(false);
         OnUnHighlight();
         TrySetAnimatorTrigger(clearedTrigger);

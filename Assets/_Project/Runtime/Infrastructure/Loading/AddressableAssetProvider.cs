@@ -920,6 +920,7 @@ public sealed class AddressableAssetProvider : MonoBehaviour, IAssetProvider, IA
 
     private void RecordFallbackEvent(string message)
     {
+        GameplayStatistics.Count(GameplayStat.SYS_ASSET_FALLBACK);
         RecordDebugEvent(message);
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         if (logFallbackWarnings)

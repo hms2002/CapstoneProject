@@ -41,6 +41,26 @@ public sealed partial class DungeonRoomBuilder
                 triggerObject.AddComponent<DungeonRoomDiscoveryTrigger2D>();
             discoveryTrigger.Configure(mapRuntime, roomPlacement.PlacementId);
             discoveryTrigger.PlayerEnteredRoom += NotifyReturnRoomEntered;
+            if (roomPlacement.Template.LayoutData.roomType == RoomType.Shop)
+                discoveryTrigger.PlayerEnteredRoom += RecordShopVisit;
+            if (generatedRoomObjectsByPlacement.TryGetValue(roomPlacement.PlacementId, out var objects))
+            {
+                foreach (var instance in objects)
+                {
+                    if (instance == null) continue;
+                    if (roomPlacement.Template.LayoutData.roomType == RoomType.Shop)
+                    {
+                        var merchant = instance.GetComponentInChildren<MerchantNPC>(true);
+                        if (merchant != null) merchant.StatisticsRoomId = roomPlacement.PlacementId;
+                    }
+                    else if (roomPlacement.Template.LayoutData.roomType == RoomType.Event &&
+                             instance.GetComponentInChildren<AlarmBellInteractable>(true) != null)
+                    {
+                        discoveryTrigger.PlayerEnteredRoom += RecordBellVisit;
+                        break;
+                    }
+                }
+            }
             if (roomPlacement.Template.LayoutData.roomType != RoomType.Shop &&
                 generatedRoomObjectsByPlacement.TryGetValue(roomPlacement.PlacementId, out List<GameObject> npcRoomObjects))
             {
@@ -53,6 +73,9 @@ public sealed partial class DungeonRoomBuilder
 
         return true;
     }
+
+    private static void RecordShopVisit(int room) => GameplayStatistics.Room(GameplayStat.SHOP_VISITED, room);
+    private static void RecordBellVisit(int room) => GameplayStatistics.Room(GameplayStat.ALARM_BELL_VISITED, room);
 
     private bool TryBuildRoomEncounters(DungeonLayoutResult layout)
     {

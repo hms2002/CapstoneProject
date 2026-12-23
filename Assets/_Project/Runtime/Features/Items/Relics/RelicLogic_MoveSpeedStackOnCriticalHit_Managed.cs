@@ -197,7 +197,7 @@ public class RelicLogic_MoveSpeedStackOnCriticalHit_Managed : RelicLogic, IRelic
             int tokenId = Token != null ? Token.GetInstanceID() : 0;
             _ownerKey = $"relic.move_speed_stack_on_critical_hit.{relicId}.{tokenId}";
 
-            _ctx.attributeSet.OnAttributeChanged += OnAttributeChanged;
+            _ctx.attributeSet.OnAttributeChangedWithReason += OnAttributeChanged;
             _hub?.Bind(Token, _restoreHandler);
             PublishState();
             PublishStatusHud();
@@ -225,7 +225,7 @@ public class RelicLogic_MoveSpeedStackOnCriticalHit_Managed : RelicLogic, IRelic
             ReleaseStatusHud();
 
             if (_ctx.attributeSet != null)
-                _ctx.attributeSet.OnAttributeChanged -= OnAttributeChanged;
+                _ctx.attributeSet.OnAttributeChangedWithReason -= OnAttributeChanged;
 
             _hub?.Unbind(Token, _restoreHandler);
             _hub?.Clear(Token);
@@ -236,10 +236,10 @@ public class RelicLogic_MoveSpeedStackOnCriticalHit_Managed : RelicLogic, IRelic
                 Object.Destroy(_buffSource);
         }
 
-        private void OnAttributeChanged(AttributeDefinition def, float oldValue, float newValue)
+        private void OnAttributeChanged(AttributeDefinition def, float oldValue, float newValue, AttributeChangeReason reason)
         {
             if (def != _healthAttribute) return;
-            if (newValue >= oldValue) return;
+            if (newValue >= oldValue || !AttributeSet.IsPotentialDamage(reason)) return;
 
             ResetStacks();
         }

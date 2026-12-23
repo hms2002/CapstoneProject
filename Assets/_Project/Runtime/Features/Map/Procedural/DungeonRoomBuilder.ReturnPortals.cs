@@ -185,7 +185,18 @@ public sealed partial class DungeonRoomBuilder
         Vector3 portalPosition = TryChooseShortcutFloor(startCells, center, out Vector3 chosen) ? chosen : fallbackPosition;
         bossShortcutTravel = Instantiate(bossShortcutTravelPrefab != null ? bossShortcutTravelPrefab : returnTravelPrefab, generatedReturnRoot);
         bossShortcutTravel.name = "BossShortcutTravel";
-        bossShortcutTravel.Configure(destination, boss.PlacementId, GetComponent<DungeonMapRuntimeController>(), ValidateBossLanding);
+        // Order once per layout. Live obstacles can change between prompting and the warp.
+        var landingCandidates = new Vector3[reachable.Count];
+        for (int i = 0; i < reachable.Count; i++)
+            landingCandidates[i] = floorTilemap.GetCellCenterWorld((Vector3Int)reachable[i]);
+        System.Array.Sort(landingCandidates, (a, b) =>
+        {
+            int distance = (a - destination).sqrMagnitude.CompareTo((b - destination).sqrMagnitude);
+            if (distance != 0) return distance;
+            return a.y != b.y ? a.y.CompareTo(b.y) : a.x.CompareTo(b.x);
+        });
+        bossShortcutTravel.Configure(destination, boss.PlacementId, GetComponent<DungeonMapRuntimeController>(),
+            ValidateBossLanding, landingCandidates);
         bossShortcut = Instantiate(bossShortcutPrefab, portalPosition, floorTilemap.transform.rotation, generatedReturnRoot);
         bossShortcut.name = "StartToBossPortal";
         bossShortcut.Configure(bossShortcutTravel, boss.PlacementId, null, true, RoomSocketDirection.Up);
@@ -214,7 +225,9 @@ public sealed partial class DungeonRoomBuilder
 
     private bool ValidateBossLanding(Vector3 position, float radius, Transform ignoredPlayer)
     {
-        if (floorTilemap == null || !bossLandingCells.Contains((Vector2Int)floorTilemap.WorldToCell(position))) return false;
+        if (floorTilemap == null) return false;
+        Vector2Int cell = (Vector2Int)floorTilemap.WorldToCell(position);
+        if (!bossLandingCells.Contains(cell) || !HasReturnFloor(cell)) return false;
         foreach (Vector2 offset in ReturnFootprintDirections)
             if (!HasReturnFloor((Vector2Int)floorTilemap.WorldToCell(position + (Vector3)(offset * radius)))) return false;
         return IsReturnSpaceClear(position, radius, ignoredPlayer, false);

@@ -266,6 +266,7 @@ public class TreasureChest : MonoBehaviour
             if (duration > 0f)
                 yield return new WaitForSecondsRealtime(duration);
 
+            if (!isOpened) GameplayStatistics.Count(GameplayStat.CHEST_OPENED);
             isOpened = true;
             HoldOpenedVisualState();
             WorldStateChanged?.Invoke(this);

@@ -174,6 +174,59 @@ public sealed class SceneConnectionRouteContextPlayModeTests
 #endif
 
     [UnityTest]
+    public IEnumerator HubToShadow_RestoresPlayerBeforeTransitionEnds()
+    {
+        yield return SceneManager.LoadSceneAsync(HubSceneName, LoadSceneMode.Single);
+        float timeout = Time.realtimeSinceStartup + 10f;
+        while (PlayerRuntimeRegistry.CurrentPlayer == null && Time.realtimeSinceStartup < timeout)
+            yield return null;
+        var source = PlayerRuntimeRegistry.CurrentPlayer;
+        Assert.That(source, Is.Not.Null);
+        var run = RunSessionStore.Data;
+        var previous = run.pendingPlayerState;
+        var previousTransition = run.pendingTransition;
+        bool active = run.isRunActive;
+        var coordinator = SceneTransitionCoordinator.EnsureInstance();
+        try
+        {
+            var attributes = source.GetComponent<UnityGAS.AttributeSet>();
+            var link = System.Linq.Enumerable.First(attributes.EnumerateMaxLinks());
+            float cap = attributes.GetCurrentValue(link.max);
+            Assert.That(cap, Is.GreaterThan(.5f));
+            attributes.TrySetCurrentValue(link.value, cap - .5f, source);
+            var state = source.GetComponent<PlayerRuntimeCaptureBridge>().CaptureRuntimeState();
+            run.isRunActive = true;
+            run.pendingTransition = new SceneTransitionContext { toScene = ShadowCorridorSceneName };
+            run.pendingPlayerState = state;
+            Assert.That(coordinator.TryLoadScene(ShadowCorridorSceneName, 0f, 0f), Is.True);
+            timeout = Time.realtimeSinceStartup + 20f;
+            while (coordinator.IsTransitionActive && Time.realtimeSinceStartup < timeout)
+            {
+                var current = PlayerRuntimeRegistry.CurrentPlayer;
+                if (current != null && current != source)
+                    Assert.That(current.GetComponent<PlayerSceneRestoreBootstrapper>().Failure, Is.Empty);
+                yield return null;
+            }
+            Assert.That(coordinator.IsTransitionActive, Is.False);
+            Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo(ShadowCorridorSceneName));
+            var target = PlayerRuntimeRegistry.CurrentPlayer;
+            Assert.That(target, Is.Not.Null);
+            Assert.That(target.GetComponent<PlayerSceneRestoreBootstrapper>().Phase,
+                Is.EqualTo(PlayerSceneRestoreBootstrapper.RestorePhase.Completed));
+            Assert.That(run.pendingPlayerState, Is.Null);
+            var restored = target.GetComponent<UnityGAS.AttributeSet>();
+            Assert.That(restored.GetCurrentValue(link.max), Is.EqualTo(cap));
+            Assert.That(restored.GetCurrentValue(link.value), Is.EqualTo(cap - .5f));
+        }
+        finally
+        {
+            run.isRunActive = active;
+            run.pendingTransition = previousTransition;
+            run.pendingPlayerState = previous;
+        }
+    }
+
+    [UnityTest]
     public IEnumerator ShadowLobbyConnection_ActivatesSharedDestinationRouteContext()
     {
         AsyncOperation loadOperation = SceneManager.LoadSceneAsync(HubSceneName, LoadSceneMode.Single);

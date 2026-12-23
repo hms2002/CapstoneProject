@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-/// <summary>Scene-authored guidance for one tutorial chest; never changes shared chest prefab defaults.</summary>
+/// <summary>Guides the tutorial chest, inventory inspection and potion use while gating unrelated input.</summary>
 public sealed class PrototypeChestNavigation : MonoBehaviour, IPointerClickHandler
 {
     [SerializeField] private TreasureChest targetChest;
@@ -32,7 +32,6 @@ public sealed class PrototypeChestNavigation : MonoBehaviour, IPointerClickHandl
     private InventoryUIOpenRequestHandler inventoryHandler;
     private PlayerCombatInput2D inventoryCombatInput;
     private bool inventoryGuidance;
-    private bool inventoryInputArmed;
     private enum InventoryLessonPhase { Intro, AwaitOpen, Viewing, Returning }
     private InventoryLessonPhase inventoryPhase;
     private const float InventoryMotionDuration = .8f;
@@ -181,7 +180,6 @@ public sealed class PrototypeChestNavigation : MonoBehaviour, IPointerClickHandl
             inventoryGuidance = true;
             inventoryPhase = InventoryLessonPhase.Intro;
             inventoryMotionElapsed = 0f;
-            inventoryInputArmed = false;
             inventoryOriginalPosition = inventoryButtonRect.anchoredPosition3D;
             inventoryOriginalScale = inventoryButtonRect.localScale;
             guidanceCanvas = inputShield.GetComponentInParent<Canvas>();
@@ -263,15 +261,12 @@ public sealed class PrototypeChestNavigation : MonoBehaviour, IPointerClickHandl
                 }
                 inventoryPhase = InventoryLessonPhase.AwaitOpen;
                 InputActionQuery.SetPressBlocked(InputActionId.InventoryToggle, this, false);
-                inventoryInputArmed = !InputActionQuery.IsPressed(InputActionId.InventoryToggle);
             }
         }
         else if (inventoryPhase == InventoryLessonPhase.AwaitOpen)
         {
-            if (!InputActionQuery.IsPressed(InputActionId.InventoryToggle)) inventoryInputArmed = true;
-            // The ordinary inventory handler owns opening. A rejected request never advances the lesson.
-            if (inventoryInputArmed && InputActionQuery.WasPressedThisFrame(InputActionId.InventoryToggle) &&
-                inventoryHandler.IsInventoryOpen)
+            // Both the HUD and bound shortcut must actually open the screen before inspection.
+            if (inventoryHandler.IsInventoryOpen)
             {
                 inventoryPhase = InventoryLessonPhase.Viewing;
                 shieldImage.raycastTarget = false;
@@ -368,7 +363,6 @@ public sealed class PrototypeChestNavigation : MonoBehaviour, IPointerClickHandl
             inventoryLabel = null;
         }
         inventoryGuidance = false;
-        inventoryInputArmed = false;
         inventoryCombatInput?.SetWeaponInputBlocked(this, false);
         inventoryCombatInput = null;
         foreach (InputActionId action in InventoryBlockedActions) InputActionQuery.SetPressBlocked(action, this, false);
@@ -613,6 +607,19 @@ public sealed class PrototypeChestNavigation : MonoBehaviour, IPointerClickHandl
 
     public void OnPointerClick(PointerEventData eventData)
     {
+        if (inventoryGuidance)
+        {
+            // The input shield covers the HUD. Forward only clicks on the highlighted button.
+            if (inventoryPhase == InventoryLessonPhase.AwaitOpen &&
+                eventData.button == PointerEventData.InputButton.Left &&
+                inventoryButtonRect != null && inventoryHandler != null &&
+                RectTransformUtility.RectangleContainsScreenPoint(inventoryButtonRect,
+                    eventData.position, SlotCamera(inventoryButtonRect)) &&
+                inventoryHandler.CanOpenInventory)
+                inventoryHandler.TryOpenInventory();
+            return;
+        }
+
         if (!locked || screen == null || !screen.IsSelectionReady ||
             (eventData.button != PointerEventData.InputButton.Left &&
              eventData.button != PointerEventData.InputButton.Right)) return;
@@ -681,14 +688,15 @@ public sealed class PrototypeChestNavigation : MonoBehaviour, IPointerClickHandl
             label.alignment = TextAlignmentOptions.MidlineLeft;
             label.fontSize = inventoryLabelFontSize;
             float textWidth = label.GetPreferredValues(label.text, Mathf.Infinity, Mathf.Infinity).x + 4f;
-            float glyphWidth = glyph.HasIcon ? 56f : 0f;
+            float iconWidth = InputGlyphVisualUtility.ResolveKeycapWidth(glyph.Key, 48f);
+            float glyphWidth = glyph.HasIcon ? iconWidth + 8f : 0f;
             float fit = Mathf.Min(1f, (bounds.width - 24f) / (textWidth + glyphWidth));
             label.fontSize = inventoryLabelFontSize * fit;
             float rowWidth = (textWidth + glyphWidth) * fit;
             float left = Mathf.Clamp((min.x + max.x - rowWidth) * .5f, bounds.xMin + 12f, bounds.xMax - rowWidth - 12f);
             float bottom = Mathf.Min(max.y + 24f, bounds.yMax - 70f);
             SetRect(instruction, left + glyphWidth * fit, bottom, textWidth * fit, 70f);
-            if (glyph.HasIcon) SetRect(rightClickGlyph.rectTransform, left, bottom + 11f, 48f * fit, 48f * fit);
+            if (glyph.HasIcon) SetRect(rightClickGlyph.rectTransform, left, bottom + 11f, iconWidth * fit, 48f * fit);
             glyphPosition = rightClickGlyph.rectTransform.anchoredPosition;
             instructionPosition = instruction.anchoredPosition;
             return;

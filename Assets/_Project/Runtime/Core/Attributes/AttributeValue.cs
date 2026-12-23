@@ -42,6 +42,8 @@ namespace UnityGAS
         private bool keepBaseWithinClamp;
 
         public Action<float, float> OnValueChanged;
+        internal AttributeSet Owner { get; set; }
+        internal uint NotificationVersion { get; set; }
         private bool dirty;
 
         public AttributeValue(AttributeDefinition definition)
@@ -92,9 +94,12 @@ namespace UnityGAS
 
         // ✅ 즉시 clamp가 필요한 경우(예: MaxHealth가 내려간 순간)
         public void ForceRecalculate()
+            => ForceRecalculate(AttributeChangeReason.Unspecified);
+
+        internal void ForceRecalculate(AttributeChangeReason reason)
         {
             dirty = false;
-            RecalculateValue();
+            RecalculateValue(reason);
         }
 
         public void SetBaseValue(float value)
@@ -170,7 +175,8 @@ namespace UnityGAS
         /// </summary>
         public bool TrySetCurrentValue(float targetCurrentValue)
         {
-            float clampedTarget = Mathf.Clamp(targetCurrentValue, Definition.minValue, GetMaxForClamp());
+            float clampedTarget = DeferMaxClamp ? targetCurrentValue :
+                Mathf.Clamp(targetCurrentValue, Definition.minValue, GetMaxForClamp());
 
             float flatSum = GetFlatModifierSum();
             float percentSum = GetPercentModifierSum();
@@ -283,13 +289,27 @@ namespace UnityGAS
             return max;
         }
 
-        private void RecalculateValue()
+        private bool DeferMaxClamp => keepBaseWithinClamp && Owner is not null && Owner.IsBatching;
+
+        internal void RecalculateSilently() => RecalculateValue(silent: true);
+
+        internal static bool HasChanged(float before, float after) =>
+            (before > 0f && after <= 0f) || Math.Abs(before - after) > 0.001f;
+
+        internal void NotifyChanged(float before, float after)
+        {
+            OnValueChanged?.Invoke(before, after);
+            if (after < before)
+                lastDamageTime = Time.time;
+        }
+
+        private void RecalculateValue(AttributeChangeReason reason = AttributeChangeReason.Unspecified, bool silent = false)
         {
             float oldValue = CurrentValue;
             float max = GetMaxForClamp();
             float normalizedBase = BaseValue;
 
-            if (keepBaseWithinClamp)
+            if (keepBaseWithinClamp && !DeferMaxClamp)
             {
                 normalizedBase = Mathf.Clamp(BaseValue, Definition.minValue, max);
                 BaseValue = normalizedBase;
@@ -305,12 +325,13 @@ namespace UnityGAS
             CurrentValue = Mathf.Clamp(finalValue, Definition.minValue, max);
 
             // 사망처럼 0 도달에 의존하는 처리는 작은 잔여 값도 반드시 통지한다.
-            bool depleted = oldValue > 0f && CurrentValue <= 0f;
-            if (depleted || Math.Abs(oldValue - CurrentValue) > 0.001f)
+            if (silent) return;
+            if (Owner is not null && Owner.IsBatching)
+                Owner.RecordChange(this, oldValue, reason);
+            else if (HasChanged(oldValue, CurrentValue))
             {
-                OnValueChanged?.Invoke(oldValue, CurrentValue);
-                if (CurrentValue < oldValue)
-                    lastDamageTime = Time.time;
+                if (Owner is not null) Owner.RecordChange(this, oldValue, reason);
+                else NotifyChanged(oldValue, CurrentValue);
             }
         }
 

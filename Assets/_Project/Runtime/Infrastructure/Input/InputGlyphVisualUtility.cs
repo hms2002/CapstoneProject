@@ -3,8 +3,25 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>Resolves and displays input icons, fallback labels and optional wide keycap sizing.</summary>
 public static class InputGlyphVisualUtility
 {
+    public static float ResolveKeycapWidth(KeyCode key, float originalWidth, float wideMultiplier = 1.3f)
+    {
+        return key is KeyCode.LeftShift or KeyCode.RightShift or KeyCode.Space
+            ? originalWidth * wideMultiplier
+            : originalWidth;
+    }
+
+    public static void ApplyKeycapWidth(Image image, KeyCode key, float originalWidth, float wideMultiplier)
+    {
+        if (image == null || wideMultiplier <= 1f)
+            return;
+
+        RectTransform rect = image.rectTransform;
+        rect.sizeDelta = new Vector2(ResolveKeycapWidth(key, originalWidth, wideMultiplier), rect.sizeDelta.y);
+    }
+
     public static string ResolveLabel(InputGlyphPresentation glyph, string fallbackLabel = "")
     {
         return !string.IsNullOrWhiteSpace(glyph.DisplayLabel)

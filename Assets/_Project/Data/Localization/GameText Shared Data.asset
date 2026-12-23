@@ -6571,6 +6571,10 @@ MonoBehaviour:
     m_Key: interaction.dungeonreturnportal.prompt
     m_Metadata:
       m_Items: []
+  - m_Id: 748296341275910
+    m_Key: interaction.dungeonbossshortcut.prompt
+    m_Metadata:
+      m_Items: []
   - m_Id: 61692175093803
     m_Key: interaction.sceneportal.interactprompttext
     m_Metadata:

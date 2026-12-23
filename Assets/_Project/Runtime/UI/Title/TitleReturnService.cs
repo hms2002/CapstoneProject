@@ -59,6 +59,7 @@ internal static class TitleReturnService
             request.UiManager?.CloseAllPopups();
             request.UiManager?.HideHoverImmediate();
             request.UiManager?.HideWorldPrompt();
+            if (RunSessionStore.IsRunActive) GameplayStatistics.EndRun(RunEndReason.Abort, RunSessionStore.Data.runElapsedSeconds);
             request.GamePlayDataManager?.EndRun(RunEndReason.None);
         }
 

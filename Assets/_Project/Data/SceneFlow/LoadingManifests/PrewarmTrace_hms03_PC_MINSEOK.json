@@ -1,71 +1,6 @@
 {
     "sessions": [
         {
-            "sessionId": "d8aaa42e2a17422d94a65a8f54133205",
-            "startedUtc": "2026-09-18T18:45:24.1108590Z",
-            "endedUtc": "2026-09-18T18:45:25.2313042Z",
-            "entries": []
-        },
-        {
-            "sessionId": "d16ea8b641894bd98c0a1e978908bf0a",
-            "startedUtc": "2026-09-18T18:49:45.4822147Z",
-            "endedUtc": "2026-09-18T18:49:46.4863298Z",
-            "entries": []
-        },
-        {
-            "sessionId": "8b713aae031740999a4994befe7d97be",
-            "startedUtc": "2026-09-18T19:05:53.2243108Z",
-            "endedUtc": "2026-09-18T19:08:02.3890563Z",
-            "entries": [
-                {
-                    "prefabPath": "Assets/_Project/Resources/DemonKing/Vfx/PF_ExplosionDebrisBounce_HighArc.prefab",
-                    "prefabName": "PF_ExplosionDebrisBounce_HighArc",
-                    "totalSpawns": 490,
-                    "coldSpawns": 119,
-                    "firstSeenSeconds": 31.88730812072754,
-                    "lastSeenSeconds": 129.15963745117188,
-                    "firstSceneName": "LeeJunmo_Boss_DemonKing",
-                    "lastSceneName": "LeeJunmo_Boss_DemonKing"
-                }
-            ]
-        },
-        {
-            "sessionId": "2919bf96de7a41139c942141c213a8d5",
-            "startedUtc": "2026-09-18T19:11:40.1107890Z",
-            "endedUtc": "2026-09-18T19:11:41.1147629Z",
-            "entries": []
-        },
-        {
-            "sessionId": "bf9d813e3418473ea739a2050649d0ba",
-            "startedUtc": "2026-09-18T19:25:31.3176525Z",
-            "endedUtc": "2026-09-18T19:25:32.3219900Z",
-            "entries": []
-        },
-        {
-            "sessionId": "a66bdfa56ca8488cbdcf2d85bb310f6e",
-            "startedUtc": "2026-09-18T19:32:56.1726529Z",
-            "endedUtc": "2026-09-18T19:32:57.1879152Z",
-            "entries": []
-        },
-        {
-            "sessionId": "1dfb9ef872a14e63bc27ad782afcab04",
-            "startedUtc": "2026-09-18T19:35:42.8881394Z",
-            "endedUtc": "2026-09-18T19:35:43.8945771Z",
-            "entries": []
-        },
-        {
-            "sessionId": "099066249ffa4834812362fa5cbee407",
-            "startedUtc": "2026-09-18T19:37:57.9176814Z",
-            "endedUtc": "2026-09-18T19:37:58.9204772Z",
-            "entries": []
-        },
-        {
-            "sessionId": "ed03bb44cad148dda6d01a16af207fb6",
-            "startedUtc": "2026-09-18T19:39:47.8975091Z",
-            "endedUtc": "2026-09-18T19:39:48.8998262Z",
-            "entries": []
-        },
-        {
             "sessionId": "3aa83dda6a8d4e6ea97345d826c4728e",
             "startedUtc": "2026-09-18T19:45:21.0786399Z",
             "endedUtc": "2026-09-18T19:45:22.0842937Z",
@@ -223,6 +158,60 @@
                     "lastSceneName": "ProceduralShadowCorridor"
                 }
             ]
+        },
+        {
+            "sessionId": "ce56d97846754534ae234b8998e67d0e",
+            "startedUtc": "2026-12-23T17:26:55.9677491Z",
+            "endedUtc": "2026-12-23T17:26:56.6863068Z",
+            "entries": []
+        },
+        {
+            "sessionId": "7fdb497b64dc48efbfe9146af07a1ec7",
+            "startedUtc": "2026-12-23T17:27:47.2923978Z",
+            "endedUtc": "2026-12-23T17:27:48.0054126Z",
+            "entries": []
+        },
+        {
+            "sessionId": "d32655caa3944458aea2f5bdeed14a0a",
+            "startedUtc": "2026-12-23T17:34:08.1519876Z",
+            "endedUtc": "2026-12-23T17:34:09.1640564Z",
+            "entries": []
+        },
+        {
+            "sessionId": "1b4a32a5c5134baeb573cdb36e5f10a4",
+            "startedUtc": "2026-12-23T17:35:37.3027482Z",
+            "endedUtc": "2026-12-23T17:35:38.3055743Z",
+            "entries": []
+        },
+        {
+            "sessionId": "3cb9c1f2f2f74e3bbd543e3f50b42ee7",
+            "startedUtc": "2026-12-23T17:40:53.4366938Z",
+            "endedUtc": "2026-12-23T17:40:54.4500357Z",
+            "entries": []
+        },
+        {
+            "sessionId": "245aeeae54944f53b75b2014e72b0b4f",
+            "startedUtc": "2026-12-23T17:42:03.4970505Z",
+            "endedUtc": "2026-12-23T17:42:04.5208850Z",
+            "entries": []
+        },
+        {
+            "sessionId": "877cf4a5afcf471db45740529498e614",
+            "startedUtc": "2026-12-23T17:43:16.9052169Z",
+            "endedUtc": "2026-12-23T17:43:17.9163135Z",
+            "entries": []
+        },
+        {
+            "sessionId": "ed00d2da3e304bf298839de119347173",
+            "startedUtc": "2026-12-23T18:03:52.2295105Z",
+            "endedUtc": "2026-12-23T18:03:53.2320044Z",
+            "entries": []
+        },
+        {
+            "sessionId": "ef57e71defe94fbcbfe8f9f82c24a4a7",
+            "startedUtc": "2026-12-23T18:05:27.1825046Z",
+            "endedUtc": "2026-12-23T18:05:28.1862386Z",
+            "entries": []
         }
     ]
 }

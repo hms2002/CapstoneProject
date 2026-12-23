@@ -141,8 +141,8 @@ public sealed class FixedAttackRelicPlayModeTests
         Assert.That(fixture.Read(fixture.AttackAdd), Is.Zero);
     }
 
-    [TestCase("RedContract", false)]
-    [TestCase("RotatingIornBall", true)]
+    [TestCase("RedContract", true)]
+    [TestCase("RotatingIornBall", false)]
     public void KillAttackBuff_GrantsFixedTwo_RefreshesFourSeconds_AndKeepsMovementPercentageAndOtherSources(
         string name, bool hasMovementBonus)
     {

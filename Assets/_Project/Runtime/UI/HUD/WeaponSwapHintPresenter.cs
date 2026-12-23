@@ -8,6 +8,7 @@ public sealed class WeaponSwapHintPresenter : MonoBehaviour
 {
     [SerializeField] private RectTransform prompt;
     [SerializeField] private Image keyIcon;
+    [SerializeField, Min(1f)] private float wideIconWidthMultiplier = 1.3f;
     [SerializeField] private TMP_Text promptText;
     [SerializeField] private GameObject levelUpPrompt;
     [SerializeField] private Vector3 worldOffset = new Vector3(0f, 1.4f, 0f);
@@ -18,10 +19,13 @@ public sealed class WeaponSwapHintPresenter : MonoBehaviour
     private WeaponInventory2D inventory;
     private KeyCode renderedKey;
     private bool hasRenderedKey;
+    private float originalIconWidth;
 
     private void Awake()
     {
         promptCanvas = prompt != null ? prompt.GetComponentInParent<Canvas>() : null;
+        if (keyIcon != null)
+            originalIconWidth = keyIcon.rectTransform.sizeDelta.x;
         SetVisible(false);
     }
 
@@ -87,6 +91,7 @@ public sealed class WeaponSwapHintPresenter : MonoBehaviour
         if (keyIcon != null)
         {
             keyIcon.sprite = icon;
+            InputGlyphVisualUtility.ApplyKeycapWidth(keyIcon, key, originalIconWidth, wideIconWidthMultiplier);
             keyIcon.gameObject.SetActive(icon != null);
         }
         if (promptText != null)

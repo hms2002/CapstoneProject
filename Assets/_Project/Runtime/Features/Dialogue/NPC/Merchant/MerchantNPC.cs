@@ -69,6 +69,7 @@ public sealed class MerchantNPC : MonoBehaviour
     private readonly LootPoolService lootPoolService = new LootPoolService();
     private readonly MerchantPurchaseService purchaseService = new MerchantPurchaseService();
 
+    internal int StatisticsRoomId { get; set; } = -1;
     private bool UsesRunGold => shopDefinition != null && shopDefinition.UsesRunGold;
     private string StockStateId => UsesRunGold
         ? $"{gameObject.scene.name}/{merchantId}/{transform.position.x:F2}/{transform.position.y:F2}"
@@ -197,6 +198,7 @@ public sealed class MerchantNPC : MonoBehaviour
         {
             SoundPlaybackUtility.Play(PurchaseSound, sourceObject: this);
             runStateService.MarkSlotSold(runtimeState, slotIndex);
+            GameplayStatistics.Room(GameplayStat.SHOP_PURCHASED, StatisticsRoomId);
             RefreshSlot(slotIndex);
             SpeakPurchaseSuccess();
             return;

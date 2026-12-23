@@ -6655,6 +6655,10 @@ MonoBehaviour:
     m_Localized: Return to the starting room
     m_Metadata:
       m_Items: []
+  - m_Id: 748296341275910
+    m_Localized: "Go to the boss room"
+    m_Metadata:
+      m_Items: []
   - m_Id: 61692175093803
     m_Localized: Travel
     m_Metadata:

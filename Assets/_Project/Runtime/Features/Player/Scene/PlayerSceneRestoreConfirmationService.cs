@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// 책임: 장비 복원을 확인하고 Grand Hall 복귀/보스방 진입의 체력 손실량을 확정한 뒤 pending 상태를 소비한다.
+// 책임: 동일한 플레이어와 복원 요청의 장비 및 체력 검증이 끝나야 저장 상태를 소비한다.
 internal static class PlayerSceneRestoreConfirmationService
 {
     public static bool TryConfirm(
@@ -8,7 +8,7 @@ internal static class PlayerSceneRestoreConfirmationService
         GameObject player,
         Object logContext)
     {
-        if (!RunSessionStore.IsAvailable || pendingState == null || player == null)
+        if (!IsCurrent(pendingState, player))
             return false;
 
         if (!PlayerSceneRestorePlanner.TryGatherPlayerComponents(player, logContext, out var ctx))
@@ -20,12 +20,18 @@ internal static class PlayerSceneRestoreConfirmationService
             return false;
         }
 
-        // Equipment hooks and Start-time initialization have completed before this confirmation.
-        if (!PlayerHealthRestoreUtility.TryPrepareHealthDeficitRestore(player) ||
-            !PlayerHealthRestoreUtility.TryRestoreHealthDeficit(player, pendingState, logContext))
+        if (!PlayerHealthRestoreUtility.TryRestoreHealthDeficit(player, pendingState, logContext) ||
+            !IsCurrent(pendingState, player))
             return false;
 
-        RunSessionStore.ConsumePendingPlayerState();
-        return true;
+        return ReferenceEquals(RunSessionStore.ConsumePendingPlayerState(), pendingState);
+    }
+
+    private static bool IsCurrent(PlayerRuntimeState state, GameObject player)
+    {
+        var current = PlayerRuntimeRegistry.ReadyPlayer;
+        return state != null && player != null && current != null && current.gameObject == player &&
+            ReferenceEquals(RunSessionStore.PeekPendingPlayerState(), state) &&
+            PlayerSceneRestorePlanner.IsRestoreAllowedForCurrentScene() && RunLevelRewards.AreEffectsReady(current);
     }
 }

@@ -853,7 +853,7 @@ namespace UnityGAS
 
             var attributeSet = caster.GetComponent<AttributeSet>();
             if (attributeSet != null)
-                attributeSet.TryModifyAttributeValue(costAttribute, -cost, this);
+                attributeSet.TryModifyAttributeValue(costAttribute, -cost, this, AttributeChangeReason.Cost);
         }
     }
 }
