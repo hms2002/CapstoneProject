@@ -80,7 +80,7 @@ public class AbilityLogic_DemonKingPierceCombo : AbilityLogic_DemonKingBase
                 if (IsAbilityCancelled(spec))
                     yield break;
 
-                trackingWarning?.HideImmediate();
+                trackingWarning?.Release();
                 trackingWarning = null;
 
                 if (currentLockOnSeconds > 0f)
@@ -88,7 +88,7 @@ public class AbilityLogic_DemonKingPierceCombo : AbilityLogic_DemonKingBase
                     lockOnStyle = CreateRuntimeWarningStyle(demon.DefaultWarningStyle, blinkFromStart: true);
                     lockOnWarning = ShowLineWarning(demon, start, lockedTarget, hitWidth, currentLockOnSeconds, lockOnStyle);
                     yield return WaitForSecondsUnlessCancelled(currentLockOnSeconds, spec);
-                    lockOnWarning?.HideImmediate();
+                    lockOnWarning?.Release();
                     lockOnWarning = null;
                     if (lockOnStyle != null)
                     {
@@ -150,8 +150,8 @@ public class AbilityLogic_DemonKingPierceCombo : AbilityLogic_DemonKingBase
             }
             finally
             {
-                trackingWarning?.HideImmediate();
-                lockOnWarning?.HideImmediate();
+                trackingWarning?.Release();
+                lockOnWarning?.Release();
                 if (lockOnStyle != null)
                     UnityEngine.Object.Destroy(lockOnStyle);
                 demon.PopFaceTargetLock();

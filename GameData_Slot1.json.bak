@@ -1,7 +1,7 @@
 {
     "hasInitializedProfile": true,
-    "magicStone": 25,
-    "retainedRunGold": 500,
+    "magicStone": 12,
+    "retainedRunGold": 0,
     "totalPlaySeconds": 2986.383056640625,
     "clearCount": 0,
     "knownTotalUpgradeCount": 16,
@@ -253,7 +253,8 @@
             "RD_ScorchingSong",
             "Relic.Electric.ThunderHeart",
             "Relic.Electric.TinglingShackles",
-            "Relic.Electric.ConductorRing"
+            "Relic.Electric.ConductorRing",
+            "Relic.Electric.CurrentJar"
         ],
         "monsterIds": [
             "monster.shadow",

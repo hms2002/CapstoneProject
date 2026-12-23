@@ -53,6 +53,7 @@ namespace UnityGAS
         private float duration;
         private bool isVisible;
         private bool isReleased;
+        private AttackTelegraphService detachedOwner;
         private AttackTelegraphWallClippedMeshView wallClippedMeshView;
         private LineRenderer thinOutlineRenderer;
         private Material thinOutlineMaterial;
@@ -62,7 +63,19 @@ namespace UnityGAS
         private int activeWallClipSampleCount;
         private float activeWallClipSkinWidth;
 
-        public bool IsVisible => isVisible;
+        public bool IsVisible => this != null && !isReleased && isVisible;
+
+        internal void RegisterDetachedOwner(AttackTelegraphService owner)
+        {
+            detachedOwner = owner;
+        }
+
+        private void ForgetDetachedOwner()
+        {
+            if (detachedOwner != null)
+                detachedOwner.ForgetDetachedView(this);
+            detachedOwner = null;
+        }
 
         private void Awake()
         {
@@ -90,6 +103,9 @@ namespace UnityGAS
         /// </summary>
         public void Show(AttackTelegraphSpec spec, AttackTelegraphStyle fallbackStyle = null, GameObject actionOwner = null)
         {
+            if (this == null || isReleased)
+                return;
+
             CaptureBaseScaleIfNeeded();
 
             activeStyle = spec.style != null ? spec.style : fallbackStyle;
@@ -136,7 +152,7 @@ namespace UnityGAS
         /// </summary>
         public void UpdateGeometry(AttackTelegraphSpec spec)
         {
-            if (!isVisible)
+            if (!IsVisible)
                 return;
 
             spec = ApplyShapeWallClippingPolicy(InheritActiveWallClipping(spec));
@@ -168,6 +184,9 @@ namespace UnityGAS
         /// </summary>
         public void HideImmediate()
         {
+            if (this == null || isReleased)
+                return;
+
             isVisible = false;
 
             if (fillRenderer != null)
@@ -190,8 +209,9 @@ namespace UnityGAS
             if (this == null || isReleased)
                 return;
 
-            isReleased = true;
             HideImmediate();
+            isReleased = true;
+            ForgetDetachedOwner();
             Destroy(gameObject);
         }
 
@@ -778,6 +798,9 @@ namespace UnityGAS
 
         private void OnDestroy()
         {
+            isReleased = true;
+            isVisible = false;
+            ForgetDetachedOwner();
             ReleaseRingSprites();
             ReleaseSectorSprites();
 

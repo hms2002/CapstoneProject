@@ -78,8 +78,7 @@ namespace UnityGAS
                 if (view == null)
                     continue;
 
-                view.HideImmediate();
-                Destroy(view.gameObject);
+                view.Release();
             }
 
             detachedViews.Clear();
@@ -99,9 +98,16 @@ namespace UnityGAS
             AttackTelegraphView view = Instantiate(telegraphPrefab, parent);
             view.HideImmediate();
             view.Show(spec, defaultStyle, GetComponentInParent<AbilitySystem>()?.gameObject);
+            view.RegisterDetachedOwner(this);
             detachedViews.Add(view);
-            StartCoroutine(DestroyDetachedViewAfter(view, spec.duration));
+            if (!spec.RequiresManualRelease)
+                StartCoroutine(DestroyDetachedViewAfter(view, spec.duration));
             return view;
+        }
+
+        internal void ForgetDetachedView(AttackTelegraphView view)
+        {
+            detachedViews.Remove(view);
         }
 
         IAttackTelegraphHandle IAttackTelegraphPresenter.SpawnDetachedView(AttackTelegraphSpec spec, Transform parent)
@@ -150,10 +156,8 @@ namespace UnityGAS
                 }
             }
 
-            detachedViews.Remove(view);
-
             if (view != null)
-                Destroy(view.gameObject);
+                view.Release();
         }
 
         private void OnDisable()

@@ -125,7 +125,7 @@ public class AbilityLogic_DemonKingHomingMagic : AbilityLogic_DemonKingBase
                 for (int k = 0; k < stockRenderers[j].Length; k++)
                     stockRenderers[j][k].color = stockColors[j][k];
             }
-            aimWarning?.HideImmediate();
+            aimWarning?.Release();
             aimWarning = null;
 
             for (int i = 0; i < count; i++)
@@ -182,7 +182,7 @@ public class AbilityLogic_DemonKingHomingMagic : AbilityLogic_DemonKingBase
                     yield return null;
                 }
 
-                aimWarning?.HideImmediate();
+                aimWarning?.Release();
                 if (IsAbilityCancelled(spec))
                     yield break;
 
@@ -234,7 +234,7 @@ public class AbilityLogic_DemonKingHomingMagic : AbilityLogic_DemonKingBase
         }
         finally
         {
-            aimWarning?.HideImmediate();
+            aimWarning?.Release();
             motion?.CancelMotion();
             CleanupStockOrbVisuals(stockOrbVisuals);
             demon.PopFaceTargetLock();

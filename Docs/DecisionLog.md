@@ -3752,3 +3752,7 @@ Core의 `CombatHitPrevention`은 대상 소유의 disposable 등록만 보관하
 ## 2026-12-22 — 유물 최고 등급 표기
 
 사용자가 유물 `ItemRarity.Epic`의 표시명을 한국어 **영웅**, 영어 **Epic**, 일본어 **エピック**, 중국어 간체 **史诗**, 번체 **史詩**로 확정했다. 상세 정보와 상점 보상, 배송 안내에 같은 등급명을 쓴다. 등급 값과 순서, 드롭 확률은 그대로다. [작업 기록](SessionLogs/2026-12-22-CubeHood-full-game-localization.md)
+
+## 2026-12-23 — 분리형 공격 예고의 수명
+
+고정 경고는 기본 시간 만료 방식을 유지한다. 공격이 매 프레임 위치를 갱신하거나 추적에서 방향 고정으로 전환하는 경고는 생성 시 `WithManualRelease()`를 지정하고 해당 공격이 단계 종료 및 취소 때 회수한다. 이때 `duration`은 표시 진행도에만 쓰인다. 서비스의 일괄 정리와 비활성화 시 회수는 두 방식에 모두 적용한다. [구조](StructureMemory/ScriptSystems/BossAndMobEncounterStructure.md) · [검증](SessionLogs/2026-12-23-CubeHood-boss-telegraph-lifetime.md)

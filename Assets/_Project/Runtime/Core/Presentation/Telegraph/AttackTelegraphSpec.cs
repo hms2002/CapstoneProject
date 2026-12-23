@@ -17,6 +17,8 @@ namespace UnityGAS
         public float sectorAngleDeg;
         public float rotationDeg;
         public float duration;
+        // Detached tracking warnings use duration for animation only. Their owner calls Release.
+        public bool RequiresManualRelease { get; private set; }
         public AttackTelegraphStyle style;
         public Vector3 origin;
         public Vector3 lineStart;
@@ -26,6 +28,12 @@ namespace UnityGAS
         public LayerMask wallClipLayers;
         public int wallClipSampleCount;
         public float wallClipSkinWidth;
+
+        public AttackTelegraphSpec WithManualRelease()
+        {
+            RequiresManualRelease = true;
+            return this;
+        }
 
         public static AttackTelegraphSpec CreateRectangle(
             Vector3 center,

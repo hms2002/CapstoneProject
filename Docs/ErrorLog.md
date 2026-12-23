@@ -2801,3 +2801,8 @@ Suggested Later: expanded validation found `CombatFeelLootQuestPlayModeTests.Imp
 
 - 사망 연출에서 분리된 검이 마왕보다 오래 남으면 `DemonKingController.OnDestroy`가 호출한 `CleanupForBossBattleEnd`에서 `SetParent`가 실패했다. 검이 먼저 제거되면 같은 귀환 경로에서도 오류가 나타나지 않을 수 있다.
 - 전투 중 검을 다시 드는 동작에서만 마왕에게 연결한다. 전투 종료 시에는 검의 효과와 동작을 중단하고 비활성화한 뒤 씬과 함께 제거되도록 둔다. 일반 귀환과 마왕을 먼저 제거하는 조건에서 모두 허브 진입과 두 오브젝트의 제거를 확인했다. [작업 기록](SessionLogs/2026-12-22-CubeHood-first-patch-dialogue.md)
+
+## 2026-12-23 — 강베기 추적 중 사라진 공격 예고를 갱신한 오류
+
+- 마왕의 강베기 추적 중 이미 파괴된 `IAttackTelegraphHandle`이 인터페이스의 null 검사를 통과했다. 9월에 보호한 `Release`와 달리 `UpdateGeometry`는 남아 있던 표시 상태만 읽었다. 제보와 같은 로그에서는 그로기 진입보다 예외가 먼저였다. 최초 파괴를 요청한 지점은 기록되지 않았다.
+- 복사본에서 추적 도중 경고를 먼저 파괴해 기존 예외를 재현했다. 갱신·표시·숨김·해제 모두 뷰 내부에서 생존 여부를 확인하고, 추적 경고는 패턴이 직접 회수한다. 재검증 시 예외 수와 함께 중단 뒤의 경고 잔류, 반격 완료, 최종 패턴 진입과 체력 제한 해제를 확인한다. [작업 기록](SessionLogs/2026-12-23-CubeHood-boss-telegraph-lifetime.md)

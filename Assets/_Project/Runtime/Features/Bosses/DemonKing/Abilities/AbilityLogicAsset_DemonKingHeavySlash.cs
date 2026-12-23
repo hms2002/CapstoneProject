@@ -61,6 +61,8 @@ public class AbilityLogic_DemonKingHeavySlash : AbilityLogic_DemonKingBase
         SpeakPattern(demon, BossSpeechSituationEnum.DemonKingHeavySlash);
 
         AbilityMotionController2D motion = demon.GetComponent<AbilityMotionController2D>();
+        IAttackTelegraphHandle warning = null;
+        AttackTelegraphStyle warningStyle = null;
         demon.PushFaceTargetLock();
         try
         {
@@ -98,10 +100,11 @@ public class AbilityLogic_DemonKingHeavySlash : AbilityLogic_DemonKingBase
                 out Vector2 lockedDirection,
                 out Vector2 lockedFacingDirection);
 
-            AttackTelegraphStyle trackingStyle = CreateRuntimeWarningStyle(demon.DefaultWarningStyle, blinkFromStart: false);
-            IAttackTelegraphHandle trackingWarning = trackingSeconds > 0f
-                ? ShowSectorWarningView(demon, lockedOrigin, lockedDirection, slashRadius, slashAngle, trackingSeconds, trackingStyle)
-                : null;
+            if (trackingSeconds > 0f)
+            {
+                warningStyle = CreateRuntimeWarningStyle(demon.DefaultWarningStyle, blinkFromStart: false);
+                warning = ShowSectorWarningView(demon, lockedOrigin, lockedDirection, slashRadius, slashAngle, trackingSeconds, warningStyle);
+            }
             float trackingElapsed = 0f;
             while (trackingElapsed < trackingSeconds)
             {
@@ -117,41 +120,37 @@ public class AbilityLogic_DemonKingHeavySlash : AbilityLogic_DemonKingBase
                     out lockedDirection,
                     out lockedFacingDirection);
                 UpdateSectorWarning(
-                    trackingWarning,
+                    warning,
                     demon,
                     lockedOrigin,
                     lockedDirection,
                     slashRadius,
                     slashAngle,
                     trackingSeconds,
-                    trackingStyle);
+                    warningStyle);
 
                 trackingElapsed += Time.deltaTime;
                 yield return null;
             }
 
-            trackingWarning?.HideImmediate();
-            if (trackingStyle != null)
-                UnityEngine.Object.Destroy(trackingStyle);
+            ReleaseSlashWarning(ref warning, ref warningStyle);
 
             if (IsAbilityCancelled(spec))
                 yield break;
 
             if (safeLockOnSeconds > 0f)
             {
-                AttackTelegraphStyle lockOnStyle = CreateRuntimeWarningStyle(demon.DefaultWarningStyle, blinkFromStart: true);
-                IAttackTelegraphHandle lockOnWarning = ShowSectorWarningView(
+                warningStyle = CreateRuntimeWarningStyle(demon.DefaultWarningStyle, blinkFromStart: true);
+                warning = ShowSectorWarningView(
                     demon,
                     lockedOrigin,
                     lockedDirection,
                     slashRadius,
                     slashAngle,
                     safeLockOnSeconds,
-                    lockOnStyle);
+                    warningStyle);
                 yield return WaitForSecondsUnlessCancelled(safeLockOnSeconds, spec);
-                lockOnWarning?.HideImmediate();
-                if (lockOnStyle != null)
-                    UnityEngine.Object.Destroy(lockOnStyle);
+                ReleaseSlashWarning(ref warning, ref warningStyle);
 
                 if (IsAbilityCancelled(spec))
                     yield break;
@@ -211,8 +210,18 @@ public class AbilityLogic_DemonKingHeavySlash : AbilityLogic_DemonKingBase
         }
         finally
         {
+            ReleaseSlashWarning(ref warning, ref warningStyle);
             demon.PopFaceTargetLock();
         }
+    }
+
+    private static void ReleaseSlashWarning(ref IAttackTelegraphHandle warning, ref AttackTelegraphStyle style)
+    {
+        warning?.Release();
+        warning = null;
+        if (style != null)
+            UnityEngine.Object.Destroy(style);
+        style = null;
     }
 
     private IEnumerator RunSlashCommitDash(
