@@ -22,6 +22,16 @@ public sealed class TitleLanguageMenuUI : MonoBehaviour
 
     public Button ToggleButton => toggleButton;
     public bool IsOpen => dropdownRoot != null && dropdownRoot.activeSelf;
+    public Sprite OptionBackground => languageButtons.Length > 0 && languageButtons[0] != null
+        ? languageButtons[0].image?.sprite : null;
+
+    // Reuse the authored native language fonts, including the CJK variants.
+    public TMPro.TMP_FontAsset GetNativeFont(GameLanguageOption language)
+    {
+        int index = System.Array.IndexOf(Languages, language);
+        if (index < 0 || index >= languageButtons.Length) return null;
+        return languageButtons[index].GetComponentInChildren<TMPro.TMP_Text>(true)?.font;
+    }
 
     private void Awake()
     {

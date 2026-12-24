@@ -45,6 +45,12 @@ public sealed class TitleMenuController : MonoBehaviour
     private bool mainMenuLockedBySettingsPanel;
     private Coroutine mainMenuUnlockCoroutine;
     private ButtonNavigationGroup keyboardNavigation;
+    private Button reportButton;
+    private TMPro.TextMeshProUGUI reportText;
+    private GameLanguageOption? reportLanguage;
+    private TMPro.TMP_FontAsset reportFont;
+    private float nextReportFontCheck;
+    private const string ReportUrl = "https://docs.google.com/forms/d/e/1FAIpQLSeGRhhOFP4Gw2I2svR7NLoYqveB4CmBXQJBlm-ItVdYvk91ew/viewform?usp=pp_url";
 
     private void Awake()
     {
@@ -53,7 +59,9 @@ public sealed class TitleMenuController : MonoBehaviour
         EnsurePresentationCanvasAdapter();
         EnsureUiInputReady();
         BindListeners();
-        keyboardNavigation = new ButtonNavigationGroup(false, newGameButton, settingsButton, quitButton, languageMenu != null ? languageMenu.ToggleButton : null);
+        if (languageMenu != null) CreateReportButton();
+        keyboardNavigation = new ButtonNavigationGroup(false, newGameButton, settingsButton, quitButton,
+            languageMenu != null ? languageMenu.ToggleButton : null, reportButton);
         TitleProfileSlotService.EnsureInstance();
     }
 
@@ -96,8 +104,94 @@ public sealed class TitleMenuController : MonoBehaviour
                             (keyBindingPanel == null || !keyBindingPanel.gameObject.activeSelf) &&
                             (SceneTransitionCoordinator.Instance == null || !SceneTransitionCoordinator.Instance.IsTransitionActive) &&
                             (LoadingOverlayController.Instance == null || !LoadingOverlayController.Instance.IsActiveLoadingPresentation);
-        keyboardNavigation?.Refresh(inputAllowed && (languageMenu == null || !languageMenu.IsOpen));
         languageMenu?.RefreshInput(inputAllowed);
+        bool menuAvailable = inputAllowed && (languageMenu == null || !languageMenu.IsOpen);
+        if (reportButton != null)
+        {
+            if (menuAvailable) RefreshReportLabel();
+            bool visible = menuAvailable && reportFont != null;
+            if (reportButton.gameObject.activeSelf != visible)
+                reportButton.gameObject.SetActive(visible);
+        }
+        keyboardNavigation?.Refresh(menuAvailable);
+    }
+
+    private void RefreshReportLabel()
+    {
+        var language = GameSettingsService.Instance?.DisplayedLanguage ?? GameLanguageOption.Korean;
+        if (reportLanguage == language && reportFont != null && reportText.font == reportFont) return;
+        if (Time.unscaledTime < nextReportFontCheck) return;
+        nextReportFontCheck = Time.unscaledTime + 0.25f;
+
+        // Retain the last readable label until both the translation and its glyphs are ready.
+        string caption = GameText.Get("title.bug_report", null);
+        var font = languageMenu.GetNativeFont(language);
+        if (string.IsNullOrEmpty(caption) || font == null) return;
+        foreach (char c in caption)
+            if (!char.IsWhiteSpace(c) && !font.HasCharacter(c, searchFallbacks: true, tryAddCharacter: true))
+                return;
+
+        reportText.font = reportFont = font;
+        reportText.text = caption;
+        reportLanguage = language;
+        nextReportFontCheck = 0f;
+    }
+
+    private void CreateReportButton()
+    {
+        var root = new GameObject("BugReportButton", typeof(RectTransform));
+        root.SetActive(false);
+        root.layer = languageMenu.gameObject.layer;
+        var rect = (RectTransform)root.transform;
+        rect.SetParent(languageMenu.transform, false);
+        rect.anchorMin = rect.anchorMax = rect.pivot = Vector2.right;
+        rect.anchoredPosition = new Vector2(-32f, 24f);
+        rect.sizeDelta = new Vector2(214f, 60f);
+        var panel = root.AddComponent<Image>();
+        panel.sprite = languageMenu.OptionBackground;
+        panel.type = Image.Type.Sliced;
+        if (panel.sprite == null) panel.color = new Color(.16f, .11f, .24f, .95f);
+
+        var label = new GameObject("Label", typeof(RectTransform));
+        label.layer = root.layer;
+        var labelRect = (RectTransform)label.transform;
+        labelRect.SetParent(rect, false);
+        labelRect.anchorMin = Vector2.zero;
+        labelRect.anchorMax = Vector2.one;
+        labelRect.offsetMin = new Vector2(12f, 4f);
+        labelRect.offsetMax = -labelRect.offsetMin;
+        reportText = label.AddComponent<TMPro.TextMeshProUGUI>();
+        reportText.fontSize = 29f;
+        reportText.alignment = TMPro.TextAlignmentOptions.Midline;
+        reportFont = languageMenu.GetNativeFont(GameLanguageOption.Korean);
+        if (reportFont != null)
+        {
+            reportText.font = reportFont;
+            reportText.text = "버그 제보";
+        }
+        reportText.raycastTarget = false;
+        reportButton = root.AddComponent<Button>();
+        reportButton.targetGraphic = reportText;
+        var colors = reportButton.colors;
+        colors.highlightedColor = colors.selectedColor = new Color(1f, .8f, .35f);
+        colors.pressedColor = new Color(1f, .62f, .2f);
+        reportButton.colors = colors;
+        reportButton.onClick.AddListener(OpenReport);
+    }
+
+    private void OpenReport()
+    {
+        if (!isActiveAndEnabled || isLoading || !reportButton.isActiveAndEnabled) return;
+        string language = reportLanguage switch
+        {
+            GameLanguageOption.English => "English",
+            GameLanguageOption.Japanese => "日本語",
+            GameLanguageOption.SimplifiedChinese => "简体中文",
+            GameLanguageOption.TraditionalChinese => "繁體中文",
+            _ => "한국어"
+        };
+        Application.OpenURL(ReportUrl + "&entry.1618433545=" + System.Uri.EscapeDataString(language)
+            + "&entry.984326341=" + System.Uri.EscapeDataString(Application.version));
     }
 
     private void Update()

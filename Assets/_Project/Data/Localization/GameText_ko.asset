@@ -9864,6 +9864,10 @@ MonoBehaviour:
     m_Localized: "\uD29C\uD1A0\uB9AC\uC5BC \uD544\uC218 \uC544\uC774\uD15C\uC785\uB2C8\uB2E4."
     m_Metadata:
       m_Items: []
+  - m_Id: 748296341275912
+    m_Localized: "\uBC84\uADF8 \uC81C\uBCF4"
+    m_Metadata:
+      m_Items: []
   - m_Id: 29166478113882128
     m_Localized: "\uC9C1\uC811 \uD53C\uD574 -15%\r\n\uD654\uC0C1 \uD53C\uD574\uB85C
       \uCC98\uCE58: 0/10"

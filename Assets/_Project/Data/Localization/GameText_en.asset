@@ -9447,6 +9447,10 @@ MonoBehaviour:
     m_Localized: "This item is required for the tutorial."
     m_Metadata:
       m_Items: []
+  - m_Id: 748296341275912
+    m_Localized: "Report a Bug"
+    m_Metadata:
+      m_Items: []
   - m_Id: 29166478113882128
     m_Localized: 'Direct Damage -15%
 

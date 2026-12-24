@@ -672,7 +672,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8a5d0f72c3e64e648a7f1d2f4e43b9c1, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UI::InputActionGlyphPresenter
   action: 17
   useSecondaryBinding: 0
@@ -735,7 +735,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 0.7644, g: 1, b: 0.38, a: 1}
@@ -745,7 +745,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: ""
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d6bdf7801fb0ca54290fd90d7bc5aecb, type: 2}
   m_sharedMaterial: {fileID: 735385094186251184, guid: d6bdf7801fb0ca54290fd90d7bc5aecb, type: 2}
@@ -33295,6 +33295,7 @@ MonoBehaviour:
   keyIconImage: {fileID: 7382164195295403074}
   fallbackLabel: {fileID: 0}
   fallbackIcon: {fileID: 5871290587228101311, guid: 8ce30451b3d0c4e44972a52bea991e52, type: 3}
+  wideIconWidthMultiplier: 1
 --- !u!1 &3825229836042664260
 GameObject:
   m_ObjectHideFlags: 0
