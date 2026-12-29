@@ -181,7 +181,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 46294667005969
-    m_Localized: Zoom In Minimap
+    m_Localized: Resize Minimap
     m_Metadata:
       m_Items: []
   - m_Id: 46294667005970
@@ -1911,11 +1911,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 46294734114848
-    m_Localized: Chest Rerolls
+    m_Localized: Chest Refresh
     m_Metadata:
       m_Items: []
   - m_Id: 46294734114849
-    m_Localized: Allows 5 rerolls of chest contents.
+    m_Localized: Allows 5 refreshes of chest contents.
     m_Metadata:
       m_Items: []
   - m_Id: 46294734114850
@@ -6294,7 +6294,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 57923739750447
-    m_Localized: No rerolls remaining.
+    m_Localized: No refreshes remaining.
     m_Metadata:
       m_Items: []
   - m_Id: 57923739750448
@@ -6302,7 +6302,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 57923739750449
-    m_Localized: No candidates can be rerolled.
+    m_Localized: No candidates can be refreshed.
     m_Metadata:
       m_Items: []
   - m_Id: 57923739750450
@@ -6756,7 +6756,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 64258392887298
-    m_Localized: Allows chest contents to be rerolled.
+    m_Localized: Allows chest contents to be refreshed.
     m_Metadata:
       m_Items: []
   - m_Id: 64258392887299
@@ -7089,7 +7089,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 139235322400769
-    m_Localized: '[R] Reroll {0}/{1}'
+    m_Localized: '[R] Refresh {0}/{1}'
     m_Metadata:
       m_Items: []
   - m_Id: 139235322400770
@@ -7944,7 +7944,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 11285827328839680
-    m_Localized: Reroll
+    m_Localized: Refresh
     m_Metadata:
       m_Items: []
   - m_Id: 5700027352858624

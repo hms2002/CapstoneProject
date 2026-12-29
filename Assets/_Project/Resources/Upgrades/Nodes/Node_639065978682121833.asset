@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Node_639065978682121833
   m_EditorClassIdentifier: 
   nodeID: 674725477
-  upgradeName: "\uC0C1\uC790 \uB9AC\uB864 \uAC00\uB2A5"
-  description: "상자의 내용물을 5회 리롤할 수 있습니다."
+  upgradeName: "\uC0C1\uC790 \uC0C8\uB85C\uACE0\uCE68 \uAC00\uB2A5"
+  description: "상자의 내용물을 5회 새로고침할 수 있습니다."
   icon: {fileID: 7898049890347936799, guid: 826417d7210a94a45b9d4c5f713591a5, type: 3}
   price: 5
   effects:

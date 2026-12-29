@@ -734,7 +734,7 @@ internal static class FullLocalizationValidation
                     checkedDisplays++;
                 }
                 CheckTranslated(GameText.Format("tutorial.dummy.damage", "피해 {0}/{1}\nDPS {2}/{3}\n누적 {4}", 90, 150, 90, 152, 371), code, "training damage");
-                CheckTranslated(GameText.Format("ui.level_reward.rerolls", "[R] 리롤 {0}/{1}", 2, 3), code, "reward rerolls");
+                CheckTranslated(GameText.Format("ui.level_reward.rerolls", "[R] 새로고침 {0}/{1}", 2, 3), code, "reward rerolls");
                 checkedDisplays += 2;
             }
         }

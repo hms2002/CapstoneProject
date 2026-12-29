@@ -1,100 +1,6 @@
 {
     "sessions": [
         {
-            "sessionId": "24c8ba2a88734e679a1849f637f59277",
-            "startedUtc": "2026-09-28T08:34:28.3172947Z",
-            "endedUtc": "2026-09-28T08:35:14.7720103Z",
-            "entries": [
-                {
-                    "prefabPath": "Assets/_Project/Prefabs/VFX/Element/ElectrocutedSparkParticle.prefab",
-                    "prefabName": "ElectrocutedSparkParticle",
-                    "totalSpawns": 2,
-                    "coldSpawns": 1,
-                    "firstSeenSeconds": 45.376121520996097,
-                    "lastSeenSeconds": 46.44483947753906,
-                    "firstSceneName": "ProceduralShadowCorridor",
-                    "lastSceneName": "ProceduralShadowCorridor"
-                }
-            ]
-        },
-        {
-            "sessionId": "db3ea81a6e8942f4b4823e213e9aee93",
-            "startedUtc": "2026-09-28T08:37:20.9502054Z",
-            "endedUtc": "2026-09-28T08:39:16.9201525Z",
-            "entries": [
-                {
-                    "prefabPath": "Assets/_Project/Resources/DemonKing/Vfx/PF_ExplosionDebrisBounce_HighArc.prefab",
-                    "prefabName": "PF_ExplosionDebrisBounce_HighArc",
-                    "totalSpawns": 72,
-                    "coldSpawns": 19,
-                    "firstSeenSeconds": 19.501155853271486,
-                    "lastSeenSeconds": 114.5572738647461,
-                    "firstSceneName": "HeoMinSeok_Boss_Dragon",
-                    "lastSceneName": "HeoMinSeok_Boss_Dragon"
-                },
-                {
-                    "prefabPath": "Assets/_Project/Prefabs/VFX/PF_Dragon_KegImpactSplash.prefab",
-                    "prefabName": "PF_Dragon_KegImpactSplash",
-                    "totalSpawns": 18,
-                    "coldSpawns": 4,
-                    "firstSeenSeconds": 20.555137634277345,
-                    "lastSeenSeconds": 115.3068618774414,
-                    "firstSceneName": "HeoMinSeok_Boss_Dragon",
-                    "lastSceneName": "HeoMinSeok_Boss_Dragon"
-                },
-                {
-                    "prefabPath": "Assets/_Project/Prefabs/VFX/Particle/DashDust.prefab",
-                    "prefabName": "DashDust",
-                    "totalSpawns": 4,
-                    "coldSpawns": 4,
-                    "firstSeenSeconds": 17.821229934692384,
-                    "lastSeenSeconds": 112.55157470703125,
-                    "firstSceneName": "HeoMinSeok_Boss_Dragon",
-                    "lastSceneName": "HeoMinSeok_Boss_Dragon"
-                },
-                {
-                    "prefabPath": "Assets/_Project/Prefabs/VFX/PF_Dragon_InhaleWind.prefab",
-                    "prefabName": "PF_Dragon_InhaleWind",
-                    "totalSpawns": 12,
-                    "coldSpawns": 1,
-                    "firstSeenSeconds": 26.186208724975587,
-                    "lastSeenSeconds": 100.83177947998047,
-                    "firstSceneName": "HeoMinSeok_Boss_Dragon",
-                    "lastSceneName": "HeoMinSeok_Boss_Dragon"
-                },
-                {
-                    "prefabPath": "Assets/_Project/Prefabs/VFX/PF_Dragon_LandEffect.prefab",
-                    "prefabName": "PF_Dragon_LandEffect",
-                    "totalSpawns": 4,
-                    "coldSpawns": 1,
-                    "firstSeenSeconds": 19.205595016479493,
-                    "lastSeenSeconds": 113.95230865478516,
-                    "firstSceneName": "HeoMinSeok_Boss_Dragon",
-                    "lastSceneName": "HeoMinSeok_Boss_Dragon"
-                },
-                {
-                    "prefabPath": "Assets/_Project/Art/Sprites/Bosses/Dragon/Effect_DragonMeleeAttack.prefab",
-                    "prefabName": "Effect_DragonMeleeAttack",
-                    "totalSpawns": 4,
-                    "coldSpawns": 1,
-                    "firstSeenSeconds": 70.67943572998047,
-                    "lastSeenSeconds": 105.14468383789063,
-                    "firstSceneName": "HeoMinSeok_Boss_Dragon",
-                    "lastSceneName": "HeoMinSeok_Boss_Dragon"
-                },
-                {
-                    "prefabPath": "Assets/_Project/Prefabs/VFX/PF_Dragon_LandingDust.prefab",
-                    "prefabName": "PF_Dragon_LandingDust",
-                    "totalSpawns": 3,
-                    "coldSpawns": 1,
-                    "firstSeenSeconds": 26.17640495300293,
-                    "lastSeenSeconds": 87.4115219116211,
-                    "firstSceneName": "HeoMinSeok_Boss_Dragon",
-                    "lastSceneName": "HeoMinSeok_Boss_Dragon"
-                }
-            ]
-        },
-        {
             "sessionId": "692c85ef22d342248c1ce60c4d259db9",
             "startedUtc": "2026-09-28T08:39:39.7348694Z",
             "endedUtc": "2026-09-28T08:39:40.7382376Z",
@@ -211,6 +117,18 @@
             "sessionId": "314e3c84184b43ad97e6bb15c1809192",
             "startedUtc": "2026-12-24T18:22:58.9381518Z",
             "endedUtc": "2026-12-24T18:22:59.9436410Z",
+            "entries": []
+        },
+        {
+            "sessionId": "5aae1a02730a464a89c8e2ed26005532",
+            "startedUtc": "2026-12-29T13:16:57.7797389Z",
+            "endedUtc": "2026-12-29T13:16:58.8235106Z",
+            "entries": []
+        },
+        {
+            "sessionId": "dd14da32c40e4c0c8e407aa1be11c208",
+            "startedUtc": "2026-12-29T13:21:12.6959254Z",
+            "endedUtc": "2026-12-29T13:21:13.7025978Z",
             "entries": []
         }
     ]

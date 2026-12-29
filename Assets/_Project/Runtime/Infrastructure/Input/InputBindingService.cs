@@ -654,8 +654,7 @@ public sealed class InputBindingService : MonoBehaviour, IInputActionQueryBacken
             InputActionId.DialogueAdvance => GameText.Get("code.inputbindingservice.ffe83b3699", "대화 넘기기"),
             InputActionId.InventoryDrop => GameText.Get("code.inputbindingservice.bf48063e2b", "인벤토리 아이템 버리기"),
             InputActionId.LevelRewardOpen => GameText.Get("code.inputbindingservice.207543e340", "레벨 보상 열기"),
-            InputActionId.MinimapExpand => GameText.Get("code.inputbindingservice.fecb0cc544", "미니맵 확대"),
-            InputActionId.MinimapShrink => GameText.Get("code.inputbindingservice.39e0a0073f", "미니맵 축소"),
+            InputActionId.MinimapExpand => GameText.Get("code.inputbindingservice.fecb0cc544", "지도 크기 변경"),
             _ => action.ToString(),
         };
     }
@@ -787,7 +786,7 @@ public sealed class InputBindingService : MonoBehaviour, IInputActionQueryBacken
 
             // Do not silently steal custom keys when adding the new actions to an existing profile.
             foreach (InputActionId action in new[] { InputActionId.InventoryDrop, InputActionId.LevelRewardOpen,
-                         InputActionId.MinimapExpand, InputActionId.MinimapShrink })
+                         InputActionId.MinimapExpand })
             {
                 if (PlayerPrefs.HasKey(GetPrimaryPrefKey(action)))
                     continue;

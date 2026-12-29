@@ -35,7 +35,6 @@ public sealed class InputBindingDefaultsSO : ScriptableObject
         InputActionId.InventoryDrop,
         InputActionId.LevelRewardOpen,
         InputActionId.MinimapExpand,
-        InputActionId.MinimapShrink,
     };
 
     private static InputBindingDefaultsSO runtimeInstance;
@@ -189,7 +188,6 @@ public sealed class InputBindingDefaultsSO : ScriptableObject
             InputActionId.InventoryDrop => new InputBinding(KeyCode.F),
             InputActionId.LevelRewardOpen => new InputBinding(KeyCode.R),
             InputActionId.MinimapExpand => new InputBinding(KeyCode.M, KeyCode.Equals),
-            InputActionId.MinimapShrink => new InputBinding(KeyCode.N, KeyCode.Minus),
             _ => new InputBinding(KeyCode.None),
         };
     }

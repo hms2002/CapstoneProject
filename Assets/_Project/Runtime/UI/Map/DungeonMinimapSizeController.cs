@@ -1,16 +1,19 @@
+using System.Globalization;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Responsibility: own only the minimap's local display size and authored button bindings,
+/// Responsibility: own only the minimap's local display size and shared keyboard/button cycle,
 /// independently of dungeon discovery and the presenter's scene visibility.
 /// </summary>
 [DisallowMultipleComponent]
 public sealed class DungeonMinimapSizeController : MonoBehaviour
 {
     [SerializeField] private RectTransform mapBody;
-    [SerializeField] private Button expandButton;
-    [SerializeField] private Button shrinkButton;
+    [UnityEngine.Serialization.FormerlySerializedAs("expandButton")]
+    [SerializeField] private Button sizeButton;
+    [SerializeField] private TMP_Text scaleLabel;
     [SerializeField, Min(1f)] private float expandedAreaMultiplier = 6f;
 
     private const int Collapsed = 0;
@@ -28,59 +31,46 @@ public sealed class DungeonMinimapSizeController : MonoBehaviour
 
     private void OnEnable()
     {
-        if (expandButton != null)
-            expandButton.onClick.AddListener(Expand);
-        if (shrinkButton != null)
-            shrinkButton.onClick.AddListener(Shrink);
+        if (sizeButton != null)
+            sizeButton.onClick.AddListener(CycleSize);
         ApplySize();
     }
 
     private void OnDisable()
     {
-        if (expandButton != null)
-            expandButton.onClick.RemoveListener(Expand);
-        if (shrinkButton != null)
-            shrinkButton.onClick.RemoveListener(Shrink);
+        if (sizeButton != null)
+            sizeButton.onClick.RemoveListener(CycleSize);
     }
 
     private void Update()
     {
+        // Keep the original expansion binding for existing player profiles.
+        if (InputActionQuery.WasPressedThisFrame(InputActionId.MinimapExpand))
+            CycleSize();
+    }
+
+    private void CycleSize()
+    {
         if (visibility != null && (!visibility.interactable || visibility.alpha <= 0f))
             return;
-        if (InputActionQuery.WasPressedThisFrame(InputActionId.MinimapExpand))
-            Expand();
-        else if (InputActionQuery.WasPressedThisFrame(InputActionId.MinimapShrink))
-            Shrink();
-    }
-
-    public void Expand()
-    {
         if (UiInteractionStateQuery.HasBlockingUI()) return;
-        sizeLevel = Mathf.Min(Expanded, sizeLevel + 1);
-        ApplySize();
-    }
 
-    public void Shrink()
-    {
-        if (UiInteractionStateQuery.HasBlockingUI()) return;
-        sizeLevel = Mathf.Max(Collapsed, sizeLevel - 1);
+        sizeLevel = sizeLevel == Expanded ? Collapsed : sizeLevel + 1;
         ApplySize();
     }
 
     private void ApplySize()
     {
+        float scale = sizeLevel == Expanded
+            ? Mathf.Sqrt(Mathf.Max(1f, expandedAreaMultiplier))
+            : 1f;
         if (mapBody != null)
         {
-            float scale = sizeLevel == Expanded
-                ? Mathf.Sqrt(Mathf.Max(1f, expandedAreaMultiplier))
-                : 1f;
             mapBody.localScale = new Vector3(normalScale.x * scale, normalScale.y * scale, normalScale.z);
             mapBody.gameObject.SetActive(sizeLevel != Collapsed);
         }
 
-        if (expandButton != null)
-            expandButton.interactable = sizeLevel < Expanded;
-        if (shrinkButton != null)
-            shrinkButton.interactable = sizeLevel > Collapsed;
+        if (scaleLabel != null)
+            scaleLabel.text = sizeLevel == Collapsed ? "OFF" : scale.ToString("0.##", CultureInfo.InvariantCulture) + "x";
     }
 }

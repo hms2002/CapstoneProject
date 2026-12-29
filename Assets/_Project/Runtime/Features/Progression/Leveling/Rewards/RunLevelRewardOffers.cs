@@ -79,7 +79,7 @@ public static class RunLevelRewardOffers
 
         if (offer.rerollsUsed >= offer.maxRerolls)
         {
-            failureReason = GameText.Get("code.runlevelrewardoffers.12a42c8ca5", "리롤 횟수를 모두 사용했습니다.");
+            failureReason = GameText.Get("code.runlevelrewardoffers.12a42c8ca5", "새로고침 횟수를 모두 사용했습니다.");
             return false;
         }
 
@@ -93,7 +93,7 @@ public static class RunLevelRewardOffers
         if (!RollCandidates(progression, offer))
         {
             offer.rerollsUsed--;
-            failureReason = GameText.Get("code.runlevelrewardoffers.7baca9486b", "리롤할 수 있는 후보가 없습니다.");
+            failureReason = GameText.Get("code.runlevelrewardoffers.7baca9486b", "새로고침할 수 있는 후보가 없습니다.");
             return false;
         }
 

@@ -80,7 +80,10 @@
             "RD_WindTablet",
             "RD_MeltedBell",
             "RD_SpeedMedal",
-            "RD_CalmHeart"
+            "RD_CalmHeart",
+            "RD_CombatGloves",
+            "RD_RecoveryPendant",
+            "Relic.New1"
         ],
         "monsterIds": []
     },
