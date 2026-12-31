@@ -1,29 +1,6 @@
 {
     "sessions": [
         {
-            "sessionId": "692c85ef22d342248c1ce60c4d259db9",
-            "startedUtc": "2026-09-28T08:39:39.7348694Z",
-            "endedUtc": "2026-09-28T08:39:40.7382376Z",
-            "entries": []
-        },
-        {
-            "sessionId": "86678d8b82584693ae5efd26ff74675b",
-            "startedUtc": "2026-12-22T07:02:06.8205037Z",
-            "endedUtc": "2026-12-22T07:07:29.7690596Z",
-            "entries": [
-                {
-                    "prefabPath": "Assets/_Project/Prefabs/VFX/Element/ElectrocutedSparkParticle.prefab",
-                    "prefabName": "ElectrocutedSparkParticle",
-                    "totalSpawns": 7,
-                    "coldSpawns": 7,
-                    "firstSeenSeconds": 52.94441223144531,
-                    "lastSeenSeconds": 322.93218994140627,
-                    "firstSceneName": "ProceduralShadowCorridor",
-                    "lastSceneName": "ProceduralShadowCorridor"
-                }
-            ]
-        },
-        {
             "sessionId": "ce56d97846754534ae234b8998e67d0e",
             "startedUtc": "2026-12-23T17:26:55.9677491Z",
             "endedUtc": "2026-12-23T17:26:56.6863068Z",
@@ -130,6 +107,40 @@
             "startedUtc": "2026-12-29T13:21:12.6959254Z",
             "endedUtc": "2026-12-29T13:21:13.7025978Z",
             "entries": []
+        },
+        {
+            "sessionId": "5a3dc7e8c7bd4bb0acac92cbb25742fc",
+            "startedUtc": "2026-12-31T03:00:26.9838248Z",
+            "endedUtc": "2026-12-31T03:00:48.3561063Z",
+            "entries": [
+                {
+                    "prefabPath": "Assets/_Project/Resources/DemonKing/Vfx/PF_ExplosionDebrisBounce_HighArc.prefab",
+                    "prefabName": "PF_ExplosionDebrisBounce_HighArc",
+                    "totalSpawns": 3,
+                    "coldSpawns": 3,
+                    "firstSeenSeconds": 21.35808563232422,
+                    "lastSeenSeconds": 21.361270904541017,
+                    "firstSceneName": "LeeJunmo_Boss_DemonKing",
+                    "lastSceneName": "LeeJunmo_Boss_DemonKing"
+                }
+            ]
+        },
+        {
+            "sessionId": "aab2073766344b4795bd7d184be8390d",
+            "startedUtc": "2026-12-31T03:09:41.6240571Z",
+            "endedUtc": "2026-12-31T03:10:15.9246025Z",
+            "entries": [
+                {
+                    "prefabPath": "Assets/_Project/Resources/DemonKing/Vfx/PF_ExplosionDebrisBounce_HighArc.prefab",
+                    "prefabName": "PF_ExplosionDebrisBounce_HighArc",
+                    "totalSpawns": 19,
+                    "coldSpawns": 13,
+                    "firstSeenSeconds": 15.666290283203125,
+                    "lastSeenSeconds": 34.29276657104492,
+                    "firstSceneName": "LeeJunmo_Boss_DemonKing",
+                    "lastSceneName": "LeeJunmo_Boss_DemonKing"
+                }
+            ]
         }
     ]
 }

@@ -2,6 +2,16 @@ using UnityEngine;
 
 namespace UnityGAS
 {
+    /// <summary>책임: 벽 침투 보정 실패 시 게임의 지형 규칙에 맞는 복귀 위치를 제공한다.</summary>
+    public interface IWallReturnSource2D
+    {
+        bool TryGetWallReturn(Vector2 position, out Vector2 destination);
+        void ClearWallHistory();
+#if UNITY_EDITOR
+        void TraceWallReturn(string reason, float elapsed, float initialDepth, float residualDepth);
+#endif
+    }
+
     /// <summary>
     /// 최종 이동 승인 및 적용 책임자.
     /// 규칙:
@@ -60,6 +70,20 @@ namespace UnityGAS
         private bool slideCurrentMovement;
         private readonly Collider2D[] wallOverlapHits = new Collider2D[16];
         private ContactFilter2D wallContactFilter;
+        private IWallReturnSource2D wallReturn;
+        private Vector2 penetrationOrigin;
+        private float penetrationTime;
+#if UNITY_EDITOR
+        private float initialDepth, residualDepth;
+#endif
+
+        [System.Diagnostics.Conditional("UNITY_EDITOR")]
+        private void TraceWallReturn(string reason)
+        {
+#if UNITY_EDITOR
+            wallReturn?.TraceWallReturn(reason, penetrationTime, initialDepth, residualDepth);
+#endif
+        }
 
         private bool hasPendingWarp;
         private Vector2 pendingWarpPosition;
@@ -102,6 +126,7 @@ namespace UnityGAS
 
             CacheBodyColliders();
             ConfigureWallContactFilter();
+            wallReturn = GetComponent<IWallReturnSource2D>();
             EnsureCollisionDetectionMode();
 
             if (externalMovement == null)
@@ -194,6 +219,12 @@ namespace UnityGAS
                 layerMask = wallCollisionLayers,
                 useTriggers = false
             };
+        }
+
+        private void OnDisable()
+        {
+            penetrationTime = 0f;
+            wallReturn?.ClearWallHistory();
         }
 
         private void FixedUpdate()
@@ -393,16 +424,31 @@ namespace UnityGAS
         /// </summary>
         private Vector2 ResolveWallSafeVelocity(Vector2 velocity)
         {
+#if UNITY_EDITOR
+            initialDepth = residualDepth = 0f;
+#endif
             if (!preventWallTunneling || body == null || wallCollisionLayers.value == 0)
+            {
+                TraceWallReturn("wall-safety-off");
+                penetrationTime = 0f;
                 return velocity;
+            }
 
             if (!body.simulated || CombatHitPause2D.IsPausedOn(gameObject) || IsHardStopped())
+            {
+#if UNITY_EDITOR
+                TraceWallReturn(!body.simulated ? "unsimulated" : IsHardStopped() ? "hard-stop" : "hit-pause");
+#endif
+                penetrationTime = 0f;
                 return velocity;
+            }
             if (bodyColliders == null || bodyColliders.Length == 0)
                 CacheBodyColliders();
 
             // Recovery must still run when navigation has stopped because of an overlap.
-            ResolveWallPenetration();
+            bool exhausted = ResolveWallPenetration();
+            if (wallReturn != null && TryReturnFromWall(exhausted))
+                return Vector2.zero;
             float speed = velocity.magnitude;
             if (speed <= 0.0001f || (!slideCurrentMovement && speed < wallSafetyMinSpeed))
                 return velocity;
@@ -491,11 +537,12 @@ namespace UnityGAS
         }
 
         /// <summary>Resolve existing overlaps before performing a wall sweep.</summary>
-        private void ResolveWallPenetration()
+        private bool ResolveWallPenetration()
         {
             for (int iteration = 0; iteration < maxDepenetrationIterations; iteration++)
             {
                 bool resolvedAny = false;
+                bool foundOverlap = false;
 
                 for (int i = 0; i < bodyColliders.Length; i++)
                 {
@@ -511,9 +558,14 @@ namespace UnityGAS
                             continue;
 
                         ColliderDistance2D distance = bodyCollider.Distance(wallCollider);
-                        if (!distance.isOverlapped)
+                        if (!distance.isValid || !distance.isOverlapped)
                             continue;
 
+                        foundOverlap = true;
+#if UNITY_EDITOR
+                        if (iteration == 0 && wallReturn != null)
+                            initialDepth = Mathf.Max(initialDepth, -distance.distance);
+#endif
                         Vector2 correction = distance.normal * (distance.distance - depenetrationSkinWidth);
                         if (!float.IsFinite(correction.x) || !float.IsFinite(correction.y) || correction.sqrMagnitude <= 0.000001f)
                             continue;
@@ -524,8 +576,61 @@ namespace UnityGAS
                 }
 
                 if (!resolvedAny)
-                    return;
+                    return foundOverlap;
             }
+            return true;
+        }
+
+        // Only sustained, measurable penetration after normal correction qualifies.
+        private bool TryReturnFromWall(bool exhausted)
+        {
+            if (!exhausted || !StillInsideWall())
+            {
+                TraceWallReturn(exhausted ? "below-threshold" : "no-residual");
+                penetrationTime = 0f;
+                return false;
+            }
+
+            if (penetrationTime == 0f || (body.position - penetrationOrigin).sqrMagnitude > 0.05f * 0.05f)
+            {
+                if (penetrationTime > 0f) TraceWallReturn("drift-reset");
+                penetrationOrigin = body.position;
+                penetrationTime = 0f;
+            }
+            penetrationTime += Time.fixedDeltaTime;
+            if (penetrationTime < 0.3f)
+            {
+                TraceWallReturn("counting");
+                return false;
+            }
+            TraceWallReturn("search");
+            penetrationTime = 0f;
+            if (!wallReturn.TryGetWallReturn(body.position, out Vector2 destination)) return false;
+
+            StopAllMotion();
+            body.position = destination;
+            wallReturn.ClearWallHistory();
+            return true;
+        }
+
+        private bool StillInsideWall()
+        {
+            foreach (Collider2D shape in bodyColliders)
+            {
+                if (!IsUsableBodyCollider(shape) || shape.attachedRigidbody != body) continue;
+                int count = shape.Overlap(wallContactFilter, wallOverlapHits);
+                for (int i = 0; i < count; i++)
+                {
+                    Collider2D wall = wallOverlapHits[i];
+                    if (wall == null || wall.attachedRigidbody == body) continue;
+                    ColliderDistance2D d = shape.Distance(wall);
+#if UNITY_EDITOR
+                    if (d.isValid && d.isOverlapped) residualDepth = Mathf.Max(residualDepth, -d.distance);
+#endif
+                    if (d.isValid && d.isOverlapped && d.distance < -0.01f) return true;
+                }
+            }
+            return false;
         }
 
         private static bool IsUsableBodyCollider(Collider2D bodyCollider)
@@ -556,6 +661,8 @@ namespace UnityGAS
                 return;
 
             hasPendingWarp = false;
+            penetrationTime = 0f;
+            wallReturn?.ClearWallHistory();
 
             body.position = pendingWarpPosition;
             body.linearVelocity = Vector2.zero;

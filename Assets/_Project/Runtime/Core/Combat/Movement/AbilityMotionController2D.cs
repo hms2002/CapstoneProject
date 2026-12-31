@@ -30,6 +30,7 @@ namespace UnityGAS
         private float moveToDuration;
         private float moveToElapsed;
         private float moveToEaseOutPower = 2f;
+        private System.Func<Vector2, bool> isLungeStepBlocked;
 
         public bool HasActiveMotion => activeKind != MotionKind.None;
         public int MotionVersion { get; private set; }
@@ -102,6 +103,10 @@ namespace UnityGAS
         /// 예: 보스 도약처럼 초반 가속감과 후반 착지감을 더 강하게 줘야 하는 특수이동.
         /// </summary>
         public void StartLunge(Vector2 start, Vector2 direction, float distance, float duration, float easeOutPower)
+            => StartLunge(start, direction, distance, duration, easeOutPower, null);
+
+        public void StartLunge(Vector2 start, Vector2 direction, float distance, float duration,
+            float easeOutPower, System.Func<Vector2, bool> stepBlocked)
         {
             if (duration <= 0f || distance <= 0f)
                 return;
@@ -121,6 +126,7 @@ namespace UnityGAS
             moveToDuration = duration;
             moveToElapsed = 0f;
             moveToEaseOutPower = Mathf.Max(1f, easeOutPower);
+            isLungeStepBlocked = stepBlocked;
 
             motionVelocity = Vector2.zero;
             motionRemainingTime = duration;
@@ -139,6 +145,7 @@ namespace UnityGAS
             moveToDuration = 0f;
             moveToElapsed = 0f;
             moveToEaseOutPower = 2f;
+            isLungeStepBlocked = null;
         }
 
         /// <summary>
@@ -207,6 +214,13 @@ namespace UnityGAS
                             moveToStart,
                             moveToEnd,
                             nextProgress);
+
+                        // Check even the final step before returning velocity to the motor.
+                        if (isLungeStepBlocked != null && isLungeStepBlocked(nextPos - prevPos))
+                        {
+                            CancelMotion();
+                            return Vector2.zero;
+                        }
 
                         motionRemainingTime = Mathf.Max(0f, moveToDuration - moveToElapsed);
 

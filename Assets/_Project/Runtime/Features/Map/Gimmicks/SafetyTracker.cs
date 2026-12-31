@@ -8,10 +8,71 @@ using UnityGAS;
 /// <summary>
 /// 책임:
 /// - 플레이어가 구덩이에 빠졌을 때 돌아갈 마지막 안전 위치를 추적한다.
+/// - 벽 끼임 복구용으로 실제 이동 지점을 기록하고 현재도 안전한 복귀 후보를 검증한다.
 /// - 땅/구덩이 타일과 일시적인 위험 상태 태그를 함께 고려해 리스폰 후보를 갱신한다.
 /// </summary>
-public class SafetyTracker : MonoBehaviour
+public class SafetyTracker : MonoBehaviour, IWallReturnSource2D
 {
+    // Wall recovery remembers actual positions, not the pit respawn tile center.
+    private readonly Vector2[] wallHistory = new Vector2[8];
+    private int historyCount;
+    private int historyNext;
+    private Collider2D playerShape;
+    private ContactFilter2D returnObstacles;
+    private ContactFilter2D returnWalls;
+    private readonly Collider2D[] obstacles = new Collider2D[1];
+    private readonly RaycastHit2D[] wallHits = new RaycastHit2D[1];
+#if UNITY_EDITOR
+    private readonly List<Tilemap> diagnosticWalls = new();
+    private readonly Dictionary<string, int> rejected = new();
+    private float nextWallSample, nextWallEvent;
+    private string lastWallEvent;
+
+    public void TraceWallReturn(string reason, float elapsed, float initialDepth, float residualDepth)
+    {
+        float now = Time.unscaledTime;
+        bool important = elapsed > 0f && reason != "counting" || initialDepth > 0f && reason == "no-residual";
+        if (important)
+        {
+            if (lastWallEvent == reason && now < nextWallEvent) return;
+            lastWallEvent = reason;
+            nextWallEvent = now + 0.5f;
+        }
+        else
+        {
+            if (now < nextWallSample) return;
+            nextWallSample = now + 0.1f;
+        }
+
+        Vector2 center = playerShape != null ? playerShape.bounds.center : transform.position;
+        Vector2 foot = transform.position + footOffset;
+        Tilemap occupied = null;
+        foreach (Tilemap map in diagnosticWalls)
+            if (IsActiveTilemap(map) && (map.HasTile(map.WorldToCell(center)) || map.HasTile(map.WorldToCell(foot))))
+            {
+                occupied = map;
+                break;
+            }
+
+        // Sample proximity independently: outline walls may have no overlap inside.
+        bool nearWall = Physics2D.OverlapCircle(center, 0.35f, returnWalls, obstacles) > 0;
+        if (!important && occupied == null && !nearWall && reason != "counting") return;
+        if (!important) nextWallSample = now + 0.5f;
+        Debug.Log($"[WallReturnDiagnostics] {name} scene={SceneManager.GetActiveScene().name} t={Time.fixedTime:F3} " +
+            $"reason={reason} center={center} foot={foot} wallTile={occupied?.name ?? "none"} maps={diagnosticWalls.Count} " +
+            $"nearWall={nearWall} initialDepth={initialDepth:F4} residualDepth={residualDepth:F4} " +
+            $"timer={elapsed:F3}/0.300 history={historyCount} unsafe={IsStatusUnsafe()}", this);
+    }
+#endif
+
+    private bool RejectReturn(string reason)
+    {
+#if UNITY_EDITOR
+        rejected.TryGetValue(reason, out int count);
+        rejected[reason] = count + 1;
+#endif
+        return false;
+    }
     [Header("Auto Detection Settings")]
     [Tooltip("이 레이어가 설정된 모든 타일맵을 '땅'으로 인식합니다.")]
     [SerializeField] private LayerMask groundLayer;
@@ -40,6 +101,17 @@ public class SafetyTracker : MonoBehaviour
     private void Awake()
     {
         abilitySystem = GetComponent<AbilitySystem>();
+        Rigidbody2D body = GetComponent<Rigidbody2D>();
+        foreach (Collider2D shape in GetComponentsInChildren<Collider2D>(true))
+        {
+            if (shape.isTrigger || body == null || shape.attachedRigidbody != body) continue;
+            playerShape = shape;
+            break;
+        }
+        returnWalls.SetLayerMask(LayerMask.GetMask("Wall"));
+        returnWalls.useTriggers = false;
+        returnObstacles.SetLayerMask(returnWalls.layerMask.value | LayerMask.GetMask("TEMP_Enemy_LAYER"));
+        returnObstacles.useTriggers = false;
 
         // 씬 로드 이벤트 등록 (플레이어가 DontDestroyOnLoad여도 대응 가능)
         SceneManager.sceneLoaded += OnSceneLoaded;
@@ -70,8 +142,12 @@ public class SafetyTracker : MonoBehaviour
 
     public void RefreshTilemaps()
     {
+        ClearWallHistory();
         groundMaps.Clear();
         holeMaps.Clear();
+#if UNITY_EDITOR
+        diagnosticWalls.Clear();
+#endif
 
         // 현재 씬에 있는 모든 타일맵 컴포넌트를 가져옴
         Tilemap[] allMaps = FindObjectsOfType<Tilemap>(true); // 비활성 객체 포함 여부 선택
@@ -82,6 +158,9 @@ public class SafetyTracker : MonoBehaviour
                 continue;
 
             // 레이어 마스크 비교 (비트 연산)
+#if UNITY_EDITOR
+            if (IsInLayerMask(map.gameObject.layer, returnWalls.layerMask)) diagnosticWalls.Add(map);
+#endif
             if (IsInLayerMask(map.gameObject.layer, groundLayer))
             {
                 groundMaps.Add(map);
@@ -118,8 +197,111 @@ public class SafetyTracker : MonoBehaviour
             if (IsStatusUnsafe()) continue;
 
             // 현재 위치 검사 및 저장
-            UpdateSafePositionIfValid(transform.position);
+            Vector2 position = transform.position;
+            if (UpdateSafePositionIfValid(transform.position) && CanFit(position) &&
+                (historyCount == 0 || (position - wallHistory[(historyNext + wallHistory.Length - 1) % wallHistory.Length]).sqrMagnitude > 0.01f))
+            {
+                wallHistory[historyNext] = position;
+                historyNext = (historyNext + 1) % wallHistory.Length;
+                historyCount = Mathf.Min(historyCount + 1, wallHistory.Length);
+            }
         }
+    }
+
+    public void ClearWallHistory()
+    {
+        historyCount = historyNext = 0;
+    }
+
+    private bool CanFit(Vector2 position)
+    {
+        if (playerShape == null || !playerShape.isActiveAndEnabled) return RejectReturn("body-disabled");
+        Bounds bounds = playerShape.bounds;
+        Vector2 center = position + ((Vector2)bounds.center - playerShape.attachedRigidbody.position);
+        Vector2 size = (Vector2)bounds.size + Vector2.one * 0.06f;
+        if (Physics2D.OverlapBox(center, size, 0f, returnObstacles, obstacles) != 0) return RejectReturn("wall-or-actor");
+        foreach (Tilemap map in holeMaps)
+        {
+            if (!IsActiveTilemap(map)) continue;
+            Vector2 half = size * 0.5f;
+            Vector3Int min = map.WorldToCell(center - half);
+            Vector3Int max = map.WorldToCell(center + half);
+            for (int x = min.x; x <= max.x; x++)
+                for (int y = min.y; y <= max.y; y++)
+                    if (map.HasTile(new Vector3Int(x, y, min.z))) return RejectReturn("body-hole");
+        }
+        return true;
+    }
+
+    public bool TryGetWallReturn(Vector2 position, out Vector2 destination)
+    {
+#if UNITY_EDITOR
+        rejected.Clear();
+        bool found = FindWallReturn(position, out destination);
+        Debug.Log($"[WallReturnDiagnostics] t={Time.fixedTime:F3} result={(found ? "return" : "failed")} " +
+            $"from={position} to={(found ? destination.ToString() : "none")} rejected={string.Join(", ", rejected)}", this);
+        return found;
+#else
+        return FindWallReturn(position, out destination);
+#endif
+    }
+
+    private bool FindWallReturn(Vector2 position, out Vector2 destination)
+    {
+        destination = default;
+        if (!isActiveAndEnabled) return RejectReturn("tracker-disabled");
+        if (IsStatusUnsafe()) return RejectReturn("unsafe-tag");
+        if (playerShape == null) return RejectReturn("missing-body");
+        MonsterRoomArea2D[] rooms = MapQuery2D.FindRooms();
+
+        for (int i = 0; i < historyCount; i++)
+        {
+            Vector2 candidate = wallHistory[(historyNext + wallHistory.Length - 1 - i) % wallHistory.Length];
+            if (!CanReturn(position, candidate, rooms)) continue;
+            destination = candidate;
+            return true;
+        }
+
+        // A spawn or warp may not have produced a safe sample yet.
+        for (int ring = 1; ring <= 4; ring++)
+        {
+            for (int i = 0; i < 8; i++)
+            {
+                float angle = i * Mathf.PI / 4f;
+                Vector2 candidate = position + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * (ring * 0.25f);
+                if (!CanReturn(position, candidate, rooms)) continue;
+                destination = candidate;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private bool CanReturn(Vector2 from, Vector2 candidate, MonsterRoomArea2D[] rooms)
+    {
+        Vector2 delta = from - candidate;
+        if (delta.sqrMagnitude > 4f) return RejectReturn("too-far");
+        if (!CanFit(candidate)) return false;
+        foreach (MonsterRoomArea2D room in rooms)
+            if (room != null && room.Contains(from) != room.Contains(candidate)) return RejectReturn("room-boundary");
+
+        Vector2 offset = (Vector2)playerShape.bounds.center - playerShape.attachedRigidbody.position;
+        // Cast from the clear side: a cast starting in a wall cannot identify a crossing.
+        if (Physics2D.Linecast(candidate + offset, from + offset, returnWalls, wallHits) != 0)
+        {
+            // Allow only the final embedded segment, on the depenetration side of this wall.
+            RaycastHit2D hit = wallHits[0];
+            ColliderDistance2D d = playerShape.Distance(hit.collider);
+            if (!d.isValid || !d.isOverlapped || !hit.collider.OverlapPoint(from + offset) ||
+                Vector2.Dot(hit.normal, -d.normal) < 0.5f || delta.magnitude - hit.distance > -d.distance + 0.03f)
+                return RejectReturn("wall-crossing");
+        }
+        Vector2 foot = candidate + (Vector2)footOffset;
+        foreach (Tilemap map in holeMaps)
+            if (IsActiveTilemap(map) && map.HasTile(map.WorldToCell(foot))) return RejectReturn("foot-hole");
+        foreach (Tilemap map in groundMaps)
+            if (IsActiveTilemap(map) && map.HasTile(map.WorldToCell(foot))) return true;
+        return RejectReturn("no-ground");
     }
 
     // 위치가 안전하면 LastSafePosition을 갱신하고 true 반환

@@ -5,6 +5,7 @@ using CapstoneAudio;
 using UnityEngine;
 using UnityGAS;
 
+// 책임: 마왕의 연속 마법 발사 전략을 에셋으로 제공한다.
 public sealed class AbilityLogicAsset_DemonKingHomingMagic : AbilityLogic_DemonKingHomingMagic
 {
 }
@@ -60,6 +61,7 @@ public class AbilityLogic_DemonKingHomingMagic : AbilityLogic_DemonKingBase
         SpeakPattern(demon, BossSpeechSituationEnum.DemonKingHomingMagic);
 
         AbilityMotionController2D motion = demon.GetComponent<AbilityMotionController2D>();
+        Func<Vector2, bool> stepBlocked = delta => IsMagicStepBlocked(demon, delta);
         demon.PushFaceTargetLock();
         List<GameObject> stockOrbVisuals = null;
         IAttackTelegraphHandle aimWarning = null;
@@ -207,16 +209,19 @@ public class AbilityLogic_DemonKingHomingMagic : AbilityLogic_DemonKingBase
                 PlayPatternSound(demon, fireSound, spawnPosition, this);
                 PlayBodyAnimation(demon, fireAnimation, DemonKingController.DarkLordHandBaltState);
 
+                bossPosition = demon.transform.position;
                 Vector2 moveDirection = ResolveMagicMoveDirection(demon, bossPosition);
                 float moveDistance = demon.PlayerDashDistanceReference;
                 float moveWaitSeconds = Mathf.Max(0f, moveSeconds);
+                if (moveDirection == Vector2.zero || motion == null || moveDistance <= 0f)
+                {
+                    yield return WaitForSecondsUnlessCancelled(Mathf.Max(moveWaitSeconds, shotIntervalSeconds), spec);
+                    continue;
+                }
                 demon.BeginBodyAfterimage();
                 try
                 {
-                    if (motion != null && moveDistance > 0f)
-                        motion.StartLunge(bossPosition, moveDirection, moveDistance, moveSeconds, 1.8f);
-                    else
-                        demon.transform.position = bossPosition + moveDirection * moveDistance;
+                    motion.StartLunge(bossPosition, moveDirection, moveDistance, moveSeconds, 1.8f, stepBlocked);
 
                     yield return WaitForSecondsUnlessCancelled(moveWaitSeconds, spec);
                 }
@@ -520,12 +525,39 @@ public class AbilityLogic_DemonKingHomingMagic : AbilityLogic_DemonKingBase
         for (int i = 0; i < CardinalDirections.Length; i++)
         {
             Vector2 direction = CardinalDirections[(startIndex + i) % CardinalDirections.Length];
-            if (!WouldHitWall(demon, origin, direction, distance))
+            if (!WouldHitWall(demon, origin, direction, distance) &&
+                !IsMagicStepBlocked(demon, direction * distance))
                 return direction;
         }
 
-        return CardinalDirections[startIndex];
+        return Vector2.zero;
     }
+
+    // The scene's solid box is offset above the boss pivot. Sweep that box, not the hurtbox.
+    private bool IsMagicStepBlocked(DemonKingController demon, Vector2 delta)
+    {
+        if (demon == null || demon.CurrentTarget == null) return true;
+        Collider2D probe = demon.WallRushCollisionProbe;
+        Vector2 center = demon.transform.position;
+        Vector2 size = Vector2.one * (2f * wallProbeRadius);
+        if (probe != null && probe.isActiveAndEnabled && !probe.isTrigger)
+        {
+            Bounds bounds = probe.bounds;
+            center = bounds.center;
+            size = bounds.size;
+        }
+
+        ContactFilter2D filter = new() { useTriggers = false };
+        filter.SetLayerMask(demon.WallMask.value | demon.TargetMask.value);
+        float distance = delta.magnitude;
+        if (distance < 0.00001f) return false;
+        Vector2 direction = delta / distance;
+        return Physics2D.BoxCast(center, size, 0f, direction, filter, magicHits, distance + 0.04f) > 0 ||
+            Physics2D.OverlapBox(center + delta, size, 0f, filter, landingHits) > 0;
+    }
+
+    [NonSerialized] private readonly RaycastHit2D[] magicHits = new RaycastHit2D[1];
+    [NonSerialized] private readonly Collider2D[] landingHits = new Collider2D[1];
 
     private bool WouldHitWall(DemonKingController demon, Vector2 origin, Vector2 direction, float distance)
     {
@@ -534,7 +566,6 @@ public class AbilityLogic_DemonKingHomingMagic : AbilityLogic_DemonKingBase
         filter.useLayerMask = true;
         filter.useTriggers = false;
 
-        RaycastHit2D[] hits = new RaycastHit2D[4];
-        return Physics2D.CircleCast(origin, wallProbeRadius, direction, filter, hits, distance) > 0;
+        return Physics2D.CircleCast(origin, wallProbeRadius, direction, filter, magicHits, distance) > 0;
     }
 }
